@@ -28,7 +28,12 @@ li .acts{display:grid;gap:10px}
 li button.fav{background:transparent;border:2px solid var(--mut);color:var(--mut)}
 li button.fav[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
 .empty{color:var(--mut);font-size:17px}
-button[hidden]{display:none}
+button[hidden],form[hidden]{display:none}
+form{margin-top:24px;background:var(--card);color:var(--cink);border-radius:22px;padding:20px}
+form label{font-weight:600}
+form .row{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+form input{flex:1 1 220px;font:16px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--mut);background:#000;color:var(--cink)}
+form p{margin:0;font-size:14px;color:var(--mut)}
 blockquote{margin:0;font:500 clamp(21px,3.2vw,30px)/1.3 Fraunces,Georgia,serif}
 cite{display:block;margin-top:10px;font:400 15px Inter,sans-serif;font-style:normal;color:var(--mut)}
 .note{margin-top:28px;font-size:14px;color:var(--mut)}
@@ -42,7 +47,8 @@ cite{display:block;margin-top:10px;font:400 15px Inter,sans-serif;font-style:nor
 <div class="ctrl"><button id="prev" aria-label="Earlier set">Earlier</button><button class="main" id="all">Play all three</button><button id="next" aria-label="Later set">Later</button><button id="saved">Saved (0)</button></div>
 </header>
 <ol id="list"></ol>
-<p class="note">Read aloud by Kokoro, an open-source voice model, using its male voice “Michael”. A new set of three appears every hour. Tap the heart to save a quote to your Saved list. <span id="where">Saves on this copy stay in this browser. To send them to your Claude account, use the app in Claude.</span></p>
+<form id="send" hidden><label for="mail">Your email</label><div class="row"><input id="mail" type="email" autocomplete="email" placeholder="you@example.com" required><button class="main" type="submit">Email my saved quotes</button></div><p>This opens an email to yourself with your saved quotes. Press send and Claude can read them from your inbox. Your address stays on this device only.</p></form>
+<p class="note">Read aloud by Kokoro, an open-source voice model, using its male voice “Michael”. A new set of three appears every hour. Tap the heart to save a quote to your Saved list. <span id="where">Saves stay in this browser. To send them to Claude, open Saved and email them to yourself.</span></p>
 </main>
 <audio id="au" preload="none"></audio>
 <script>
@@ -74,6 +80,7 @@ function render(){
     $('when').textContent=ids.length?`${ids.length} saved, newest first`:'';
     list.innerHTML=ids.length?ids.map(card).join(''):'<p class="empty">Nothing saved yet. Tap the heart on a quote you love and it lands here.</p>';
   }
+  $('send').hidden=hv||!!store||!favs.size;
   mark();
 }
 function mark(){for(const li of list.querySelectorAll('li')){const on=+li.dataset.i===cur;li.classList.toggle('on',on);li.querySelector('.pl').innerHTML=on?stop:play}}
@@ -92,6 +99,11 @@ $('prev').addEventListener('click',()=>{halt();off--;render()});
 $('next').addEventListener('click',()=>{halt();off++;render()});
 $('saved').addEventListener('click',()=>{halt();view=view==='hour'?'saved':'hour';render()});
 addEventListener('keydown',e=>{if(view!=='hour')return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click()});
+try{$('mail').value=localStorage.getItem('quotes-mail')||''}catch(e){}
+$('send').addEventListener('submit',e=>{e.preventDefault();const m=$('mail').value.trim();if(!m)return;try{localStorage.setItem('quotes-mail',m)}catch(x){}
+  const ids=[...favs].sort((a,b)=>b[1]-a[1]).map(x=>x[0]).filter(i=>Q[i]);
+  const body=ids.map(i=>`"${Q[i][0]}" (${Q[i][1]})`).join('\n\n');
+  location.href='mailto:'+encodeURIComponent(m)+'?subject='+encodeURIComponent('Saved quotes for Claude')+'&body='+encodeURIComponent(body)});
 lsLoad();render();
 setInterval(()=>{if(cur<0&&off===0&&view==='hour')render()},60000);
 (async()=>{
