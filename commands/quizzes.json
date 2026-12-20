@@ -109,5 +109,118 @@
 }
 ],
 "t": "2026-12-20T02:26:00Z"
+},
+{
+"n": 2,
+"title": "Dans la cuisine",
+"t": "2026-12-20T04:27:00Z",
+"qs": [
+{
+"s": "Ouvre la fenêtre.",
+"o": [
+"Close the window.",
+"Open the window.",
+"Open the door."
+],
+"a": 1,
+"x": "ouvrir → ouvre (open). la fenêtre = the window, la porte = the door.",
+"au": "audio/q2-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Mange ta soupe.",
+"o": [
+"Eat your soup.",
+"Finish your bread.",
+"Make your soup."
+],
+"a": 0,
+"x": "manger → mange (eat). la soupe = the soup.",
+"au": "audio/q2-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Bois un verre d'eau.",
+"o": [
+"Take a glass of milk.",
+"Bring a glass of water.",
+"Drink a glass of water."
+],
+"a": 2,
+"x": "boire → bois (drink). un verre d'eau = a glass of water. le lait = milk.",
+"au": "audio/q2-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Coupe le pain, s'il te plaît.",
+"o": [
+"Buy the bread, please.",
+"Cut the bread, please.",
+"Cut the cheese, please."
+],
+"a": 1,
+"x": "couper → coupe (cut). le pain = bread, le fromage = cheese.",
+"au": "audio/q2-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Mets la table.",
+"o": [
+"Clean the table.",
+"Clear the table.",
+"Set the table."
+],
+"a": 2,
+"x": "mettre la table = to set the table. mets = put.",
+"au": "audio/q2-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Regarde dans le frigo.",
+"o": [
+"Look in the fridge.",
+"Look on the table.",
+"Put it in the fridge."
+],
+"a": 0,
+"x": "regarder → regarde (look). dans = in, sur = on. le frigo = the fridge.",
+"au": "audio/q2-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ne touche pas, c'est chaud !",
+"o": [
+"Don't touch, it's cold!",
+"Don't touch, it's hot!",
+"Touch it, it's hot!"
+],
+"a": 1,
+"lv": "A2",
+"x": "(A2) Negative command: ne + verb + pas. chaud = hot, froid = cold.",
+"au": "audio/q2-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Rappelle-moi d'acheter du lait demain.",
+"o": [
+"Remind me to buy milk tomorrow.",
+"Call me when you buy milk tomorrow.",
+"Remind me to buy bread today."
+],
+"a": 0,
+"lv": "B1",
+"x": "(B1) rappeler à quelqu'un de + verb = to remind someone to. demain = tomorrow, aujourd'hui = today.",
+"au": "audio/q2-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
