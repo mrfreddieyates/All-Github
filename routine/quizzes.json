@@ -290,5 +290,88 @@
 "au": "audio/q4-6.mp3"
 }
 ]
+},
+{
+"n": 5,
+"title": "La soirée vidéo",
+"created": "2026-12-20T04:55:00Z",
+"qs": [
+{
+"p": "Hier soir, j'ai ______ un film.",
+"s": "Hier soir, j'ai regardé un film.",
+"h": "Last night, I watched a film.",
+"o": [
+"regardé",
+"couru",
+"garé"
+],
+"a": 0,
+"x": "regarder → j'ai regardé (watched). hier soir = last night.",
+"au": "audio/q5-1.mp3"
+},
+{
+"p": "Pendant deux heures, j'ai ______ une vidéo sur mon ordinateur.",
+"s": "Pendant deux heures, j'ai monté une vidéo sur mon ordinateur.",
+"h": "For two hours, I edited a video on my computer.",
+"o": [
+"bu",
+"lavé",
+"monté"
+],
+"a": 2,
+"x": "monter une vidéo = to edit a video (monter also means to go up). (A2)",
+"au": "audio/q5-2.mp3"
+},
+{
+"p": "Après, je me suis ______ à minuit.",
+"s": "Après, je me suis couché à minuit.",
+"h": "Afterwards, I went to bed at midnight.",
+"o": [
+"réveillé",
+"couché",
+"brossé"
+],
+"a": 1,
+"x": "se coucher = to go to bed, se réveiller = to wake up. Both take être.",
+"au": "audio/q5-3.mp3"
+},
+{
+"p": "How do you say “I went”?",
+"s": "Je suis allé.",
+"o": [
+"Je suis allé",
+"J'ai allé",
+"Je suis couru"
+],
+"a": 0,
+"x": "aller uses être: je suis allé. courir uses avoir: j'ai couru.",
+"au": "audio/q5-4.mp3"
+},
+{
+"p": "What does « pendant » mean?",
+"s": "pendant",
+"o": [
+"after",
+"during, for",
+"before"
+],
+"a": 1,
+"x": "pendant = during / for (a length of time). après = after, avant = before.",
+"pre": true,
+"au": "audio/q5-5.mp3"
+},
+{
+"p": "How do you say “the evening”?",
+"s": "le soir",
+"o": [
+"le matin",
+"le midi",
+"le soir"
+],
+"a": 2,
+"x": "le matin = morning, midi = noon, le soir = evening.",
+"au": "audio/q5-6.mp3"
+}
+]
 }
 ]
