@@ -445,5 +445,116 @@
 "pre": true
 }
 ]
+},
+{
+"n": 5,
+"title": "Les courses",
+"t": "2026-12-20T23:24:00Z",
+"qs": [
+{
+"s": "Achète du pain.",
+"o": [
+"Cut some bread.",
+"Buy some milk.",
+"Buy some bread."
+],
+"a": 2,
+"x": "acheter → achète (buy). du pain = some bread, du lait = some milk.",
+"au": "audio/q5-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Entrez, s'il vous plaît.",
+"o": [
+"Come in, please.",
+"Go out, please.",
+"Sit down, please."
+],
+"a": 0,
+"x": "entrer → entrez (polite 'vous' form). sortir = to go out.",
+"au": "audio/q5-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Paie à la caisse.",
+"o": [
+"Wait at the checkout.",
+"Pay at the checkout.",
+"Pay at the door."
+],
+"a": 1,
+"x": "payer → paie (pay). la caisse = the checkout.",
+"au": "audio/q5-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Cherche les œufs.",
+"o": [
+"Look for the eggs.",
+"Buy the eggs.",
+"Look for the apples."
+],
+"a": 0,
+"x": "chercher → cherche (look for). les œufs = the eggs, les pommes = the apples.",
+"au": "audio/q5-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Porte ce sac.",
+"o": [
+"Open this bag.",
+"Carry this box.",
+"Carry this bag."
+],
+"a": 2,
+"x": "porter → porte (carry). le sac = the bag, la boîte = the box.",
+"au": "audio/q5-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Va au marché.",
+"o": [
+"Go to the bank.",
+"Go to the market.",
+"Come to the market."
+],
+"a": 1,
+"x": "aller → va (go). le marché = the market, la banque = the bank.",
+"au": "audio/q5-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Choisis un fruit.",
+"o": [
+"Choose a fruit.",
+"Eat a fruit.",
+"Choose a vegetable."
+],
+"a": 0,
+"x": "choisir → choisis (choose). un légume = a vegetable.",
+"au": "audio/q5-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Rentre à la maison.",
+"o": [
+"Stay at home.",
+"Leave the house.",
+"Go back home."
+],
+"a": 2,
+"x": "rentrer → rentre (go back home). rester = to stay, quitter = to leave.",
+"au": "audio/q5-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
