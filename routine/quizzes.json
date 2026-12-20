@@ -539,5 +539,88 @@
 "au": "audio/q7-6.mp3"
 }
 ]
+},
+{
+"n": 8,
+"title": "Les courses",
+"created": "2026-12-20T13:47:00Z",
+"qs": [
+{
+"p": "Ce matin, je suis allé au ______.",
+"s": "Ce matin, je suis allé au supermarché.",
+"h": "This morning, I went to the supermarket.",
+"o": [
+"supermarché",
+"lit",
+"miroir"
+],
+"a": 0,
+"x": "le supermarché = the supermarket. aller → je suis allé (takes être).",
+"au": "audio/q8-1.mp3"
+},
+{
+"p": "J'ai acheté du pain et beaucoup de ______.",
+"s": "J'ai acheté du pain et beaucoup de fruits.",
+"h": "I bought bread and a lot of fruit.",
+"o": [
+"voitures",
+"fruits",
+"chaussures"
+],
+"a": 1,
+"x": "acheter → j'ai acheté (bought). les fruits = fruit. beaucoup de = a lot of.",
+"au": "audio/q8-2.mp3"
+},
+{
+"p": "Comme il y avait du monde, j'ai ______ longtemps à la caisse.",
+"s": "Comme il y avait du monde, j'ai attendu longtemps à la caisse.",
+"h": "As it was crowded, I waited a long time at the checkout.",
+"o": [
+"couru",
+"dormi",
+"attendu"
+],
+"a": 2,
+"x": "attendre → j'ai attendu (waited). la caisse = the checkout. il y avait du monde = it was crowded (A2)",
+"au": "audio/q8-3.mp3"
+},
+{
+"p": "What does « vite » mean?",
+"s": "vite",
+"o": [
+"slowly",
+"quickly",
+"late"
+],
+"a": 1,
+"x": "vite = quickly.",
+"pre": true,
+"au": "audio/q8-4.mp3"
+},
+{
+"p": "How do you say “I took a shower”?",
+"s": "J'ai pris une douche.",
+"o": [
+"J'ai pris une douche",
+"J'ai mis une douche",
+"J'ai bu une douche"
+],
+"a": 0,
+"x": "prendre une douche = to take a shower → j'ai pris une douche.",
+"au": "audio/q8-5.mp3"
+},
+{
+"p": "How do you say “the trousers”?",
+"s": "le pantalon",
+"o": [
+"le pain",
+"le parc",
+"le pantalon"
+],
+"a": 2,
+"x": "le pantalon = trousers, le pain = bread, le parc = the park.",
+"au": "audio/q8-6.mp3"
+}
+]
 }
 ]
