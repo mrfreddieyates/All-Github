@@ -213,5 +213,48 @@
 "au": "audio/q5-3.mp3"
 }
 ]
+},
+{
+"n": 6,
+"t": "2026-12-20T19:10:29Z",
+"title": "Les courses",
+"qs": [
+{
+"p": "Où est-ce que j'ai acheté du pain ce matin ?",
+"s": "Où est-ce que j'ai acheté du pain ce matin ?",
+"pre": true,
+"o": [
+"Where did I eat bread this morning?",
+"Where did I buy bread this morning?"
+],
+"a": 1,
+"x": "acheter → j'ai acheté (I bought). manger → j'ai mangé (I ate). du pain = some bread.",
+"au": "audio/q6-1.mp3"
+},
+{
+"p": "Combien de fois est-ce que j'ai oublié mes clés cette semaine ?",
+"s": "Combien de fois est-ce que j'ai oublié mes clés cette semaine ?",
+"pre": true,
+"o": [
+"How many times did I forget my keys this week?",
+"How many times did I lose my keys this week?"
+],
+"a": 0,
+"x": "combien de fois = how many times. oublier = to forget, perdre = to lose. les clés = keys.",
+"au": "audio/q6-2.mp3"
+},
+{
+"p": "Si j'avais pris la voiture, est-ce que je serais arrivé à l'heure ?",
+"s": "Si j'avais pris la voiture, est-ce que je serais arrivé à l'heure ?",
+"pre": true,
+"o": [
+"If I had taken the bus, would I have arrived on time?",
+"If I had taken the car, would I have arrived on time?"
+],
+"a": 1,
+"x": "(B1) Si + plus-que-parfait, then conditionnel passé: si j'avais pris = if I had taken, je serais arrivé = I would have arrived. à l'heure = on time.",
+"au": "audio/q6-3.mp3"
+}
+]
 }
 ]
