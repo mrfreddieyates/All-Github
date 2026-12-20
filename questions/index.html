@@ -37,7 +37,7 @@ select{font:16px Inter,sans-serif;padding:8px 10px;border-radius:10px;border:0;m
 <label class="sub" for="pick">Quiz </label><select id="pick"></select>
 <div id="qs"></div>
 <div class="end" id="end"></div>
-<p class="note">Listen first: tap 🔊 to hear the French question, then pick the English meaning. The French words appear after you answer. Voice: Siwis, Kokoro's free open-source French voice. Four new quizzes a day, at random times.</p>
+<p class="note">Listen first: tap 🔊 to hear the French question, then pick the English meaning. The French words appear after you answer. On the third listen the answer is shown and counts as wrong. Voice: Siwis, Kokoro's free open-source French voice. Four new quizzes a day, at random times.</p>
 </main>
 <script>
 {
@@ -67,17 +67,18 @@ function render(qz){
     const t=document.createElement('span');t.textContent='Question '+(qi+1)+' · tap to listen';p.appendChild(t);
     const sp=document.createElement('button');sp.className='sp';sp.innerHTML=ico;sp.setAttribute('aria-label','Play French audio');
     const fr=document.createElement('div');fr.className='fr';fr.textContent=q.s||q.p;
-    sp.addEventListener('click',()=>play(q));p.appendChild(sp);d.appendChild(p);
+    let plays=0;sp.addEventListener('click',()=>{play(q);if(++plays>=3&&!d.dataset.a)answer(-1)});p.appendChild(sp);d.appendChild(p);
     const bs=[];
-    q.o.forEach((o,i)=>{const b=document.createElement('button');b.className='o';b.textContent=o;bs.push(b);
-      b.addEventListener('click',()=>{
+    function answer(i){
         if(d.dataset.a)return;d.dataset.a=1;done++;
-        if(i===q.a){score++;b.classList.add('ok');b.textContent='✓ '+o}
-        else{b.classList.add('no');bs[q.a].classList.add('ok');bs[q.a].textContent='✓ '+q.o[q.a]}
+        if(i===q.a){score++;bs[i].classList.add('ok');bs[i].textContent='✓ '+q.o[i]}
+        else{if(i>=0)bs[i].classList.add('no');bs[q.a].classList.add('ok');bs[q.a].textContent='✓ '+q.o[q.a];if(i<0)x.textContent='Marked wrong after 3 listens. '+(q.x||'')}
         x.style.display='block';fr.style.display='block';
         upd();mark(qz,score,done);
         if(done===n){const e=$('end');e.style.display='block';e.textContent=(score===n?'Parfait ! ':score>=n/2?'Bien joué ! ':'Courage ! ')+'You got '+score+' of '+n+'.'}
-      });d.appendChild(b)});
+    }
+    q.o.forEach((o,i)=>{const b=document.createElement('button');b.className='o';b.textContent=o;bs.push(b);
+      b.addEventListener('click',()=>answer(i));d.appendChild(b)});
     d.appendChild(fr);
     const x=document.createElement('div');x.className='x';x.textContent=q.x||'';d.appendChild(x);
     box.appendChild(d);
