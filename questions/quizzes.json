@@ -256,5 +256,48 @@
 "au": "audio/q6-3.mp3"
 }
 ]
+},
+{
+"n": 7,
+"t": "2026-12-20T21:10:32Z",
+"title": "Le soir",
+"qs": [
+{
+"p": "À quelle heure est-ce que je suis rentré à la maison ?",
+"s": "À quelle heure est-ce que je suis rentré à la maison ?",
+"pre": true,
+"o": [
+"What time did I get home?",
+"What time did I leave home?"
+],
+"a": 0,
+"x": "à quelle heure = at what time. rentrer → je suis rentré (I came back home). partir = to leave.",
+"au": "audio/q7-1.mp3"
+},
+{
+"p": "Pourquoi est-ce que je me suis couché si tôt hier soir ?",
+"s": "Pourquoi est-ce que je me suis couché si tôt hier soir ?",
+"pre": true,
+"o": [
+"Why did I go to bed so late last night?",
+"Why did I go to bed so early last night?"
+],
+"a": 1,
+"x": "(A2) se coucher is reflexive and uses être: je me suis couché = I went to bed. tôt = early, tard = late.",
+"au": "audio/q7-2.mp3"
+},
+{
+"p": "Qu'est-ce que j'ai regardé à la télé après le dîner ?",
+"s": "Qu'est-ce que j'ai regardé à la télé après le dîner ?",
+"pre": true,
+"o": [
+"What did I watch on TV after dinner?",
+"What did I watch on TV before dinner?"
+],
+"a": 0,
+"x": "après = after, avant = before. le dîner = dinner. regarder → j'ai regardé.",
+"au": "audio/q7-3.mp3"
+}
+]
 }
 ]
