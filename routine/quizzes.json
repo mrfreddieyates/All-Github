@@ -636,5 +636,90 @@
 "pre": true
 }
 ]
+},
+{
+"n": 9,
+"title": "Le dîner",
+"created": "2026-12-20T19:08:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Ce soir, j'ai préparé le dîner dans la cuisine.",
+"o": [
+"This evening, I made dinner in the kitchen.",
+"This evening, I ate dinner in the kitchen.",
+"This morning, I made breakfast in the kitchen."
+],
+"a": 0,
+"x": "préparer → j'ai préparé (made). le dîner = dinner, la cuisine = the kitchen.",
+"au": "audio/q9-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai coupé des légumes et j'ai fait cuire du riz.",
+"o": [
+"I bought vegetables and I ate rice.",
+"I cut vegetables and I cooked rice.",
+"I washed vegetables and I cooked pasta."
+],
+"a": 1,
+"x": "couper → j'ai coupé (cut). les légumes = vegetables. faire cuire = to cook. le riz = rice.",
+"au": "audio/q9-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Après, j'ai mangé deux grandes assiettes.",
+"o": [
+"Before, I washed two big plates.",
+"Afterwards, I ate two small plates.",
+"Afterwards, I ate two big plates."
+],
+"a": 2,
+"x": "manger → j'ai mangé. une assiette = a plate. grande = big.",
+"au": "audio/q9-3.mp3"
+},
+{
+"p": "Word 4: tap 🔊 and listen",
+"pre": true,
+"s": "la caisse",
+"o": [
+"The box.",
+"The checkout.",
+"The car."
+],
+"a": 1,
+"x": "la caisse = the checkout (in a shop).",
+"au": "audio/q9-4.mp3"
+},
+{
+"p": "Sentence 5: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai attendu longtemps.",
+"o": [
+"I waited a long time.",
+"I ran a long time.",
+"I slept a long time."
+],
+"a": 0,
+"x": "attendre → j'ai attendu (waited). longtemps = a long time.",
+"au": "audio/q9-5.mp3"
+},
+{
+"p": "Word 6: tap 🔊 and listen",
+"pre": true,
+"s": "les fruits",
+"o": [
+"The vegetables.",
+"The bread.",
+"The fruit."
+],
+"a": 2,
+"x": "les fruits = fruit, les légumes = vegetables, le pain = bread.",
+"au": "audio/q9-6.mp3"
+}
+]
 }
 ]
