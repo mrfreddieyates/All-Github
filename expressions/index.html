@@ -37,7 +37,7 @@ select{font:16px Inter,sans-serif;padding:8px 10px;border-radius:10px;border:0;m
 <label class="sub" for="pick">Quiz </label><select id="pick"></select>
 <div id="qs"></div>
 <div class="end" id="end"></div>
-<p class="note">Listen first: the French words appear at the bottom of each card once you tap 🔊. Audio plays only when you tap it. Voice: Siwis, Kokoro's free open-source French voice. A new quiz arrives 4 times a day.</p>
+<p class="note">Listen first: the French words appear at the bottom of each card after you pick an answer. Audio plays only when you tap it. Voice: Siwis, Kokoro's free open-source French voice. A new quiz arrives 4 times a day.</p>
 </main>
 <script>
 {
@@ -66,7 +66,7 @@ function render(qz){
     const p=document.createElement('div');p.className='p';
     const t=document.createElement('span');t.textContent=q.p;p.appendChild(t);
     const sp=document.createElement('button');sp.className='sp';sp.innerHTML=ico;sp.setAttribute('aria-label','Play French audio');
-    sp.hidden=!(q.s&&q.pre);sp.addEventListener('click',()=>{play(q);w.style.display='block'});p.appendChild(sp);d.appendChild(p);
+    sp.hidden=!(q.s&&q.pre);sp.addEventListener('click',()=>play(q));p.appendChild(sp);d.appendChild(p);
     if(q.h){const h=document.createElement('div');h.className='h';h.textContent=q.h;d.appendChild(h)}
     const bs=[];
     q.o.forEach((o,i)=>{const b=document.createElement('button');b.className='o';b.textContent=o;bs.push(b);
