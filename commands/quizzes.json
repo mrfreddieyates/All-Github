@@ -1,0 +1,113 @@
+[
+{
+"n": 1,
+"title": "À la maison",
+"qs": [
+{
+"s": "Ferme la porte, s'il te plaît.",
+"o": [
+"Close the door, please.",
+"Open the door, please.",
+"Lock the door, please."
+],
+"a": 0,
+"x": "fermer = to close, ouvrir = to open.",
+"au": "audio/q1-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Viens ici tout de suite !",
+"o": [
+"Go over there right now!",
+"Come here right now!",
+"Come back later!"
+],
+"a": 1,
+"x": "venir → viens (come). ici = here. tout de suite = right now.",
+"au": "audio/q1-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Assieds-toi.",
+"o": [
+"Stand up.",
+"Lie down.",
+"Sit down."
+],
+"a": 2,
+"x": "s'asseoir → assieds-toi (sit down). Lève-toi = stand up.",
+"au": "audio/q1-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Éteins la lumière.",
+"o": [
+"Turn off the TV.",
+"Turn off the light.",
+"Turn on the light."
+],
+"a": 1,
+"x": "éteindre → éteins (turn off). allumer = to turn on. la lumière = the light.",
+"au": "audio/q1-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Lave-toi les mains avant de manger.",
+"o": [
+"Wash your hands before eating.",
+"Wash your hands after eating.",
+"Dry your hands before eating."
+],
+"a": 0,
+"x": "se laver → lave-toi. avant = before, après = after.",
+"au": "audio/q1-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Dépêche-toi, on va être en retard !",
+"o": [
+"Calm down, we're early!",
+"Hurry up, we're going to miss the train!",
+"Hurry up, we're going to be late!"
+],
+"a": 2,
+"x": "se dépêcher → dépêche-toi (hurry up). en retard = late.",
+"au": "audio/q1-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Attends-moi devant la voiture.",
+"o": [
+"Wait for me behind the car.",
+"Wait for me in front of the car.",
+"Meet me inside the car."
+],
+"a": 1,
+"x": "attendre → attends-moi (wait for me). devant = in front of, derrière = behind.",
+"au": "audio/q1-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Donne-moi ton téléphone.",
+"o": [
+"Give me your phone.",
+"Show me your phone.",
+"Give me your keys."
+],
+"a": 0,
+"x": "donner → donne-moi (give me). montrer = to show. les clés = the keys.",
+"au": "audio/q1-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+],
+"t": "2026-12-20T02:26:00Z"
+}
+]
