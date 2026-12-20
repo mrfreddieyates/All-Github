@@ -5,7 +5,7 @@
 "title": "Les bases de tous les jours",
 "qs": [
 {
-"p": "« Ça va ? »",
+"p": "Expression 1: tap 🔊 and listen",
 "s": "Ça va ?",
 "o": [
 "Where are you going?",
@@ -15,11 +15,10 @@
 "a": 1,
 "x": "Literally \"it goes?\". The everyday way to ask how someone is. Answer: « Ça va bien. »",
 "pre": true,
-"h": "What does it mean?",
 "au": "audio/q1-1.mp3"
 },
 {
-"p": "« Pas de souci. »",
+"p": "Expression 2: tap 🔊 and listen",
 "s": "Pas de souci.",
 "o": [
 "No problem.",
@@ -29,11 +28,10 @@
 "a": 0,
 "x": "un souci = a worry. Said after « merci » or when someone asks a favour, like \"no worries\".",
 "pre": true,
-"h": "What does it mean?",
 "au": "audio/q1-2.mp3"
 },
 {
-"p": "« Bon appétit ! »",
+"p": "Expression 3: tap 🔊 and listen",
 "s": "Bon appétit !",
 "o": [
 "I'm very hungry!",
@@ -43,11 +41,10 @@
 "a": 2,
 "x": "Said before eating, to the people at the table.",
 "pre": true,
-"h": "What does it mean?",
 "au": "audio/q1-3.mp3"
 },
 {
-"p": "« À tout à l'heure ! »",
+"p": "Expression 4: tap 🔊 and listen",
 "s": "À tout à l'heure !",
 "o": [
 "See you later today!",
@@ -57,11 +54,10 @@
 "a": 0,
 "x": "Used when you will see the person again the same day. « À demain » = see you tomorrow.",
 "pre": true,
-"h": "What does it mean?",
 "au": "audio/q1-4.mp3"
 },
 {
-"p": "« J'ai faim. »",
+"p": "Expression 5: tap 🔊 and listen",
 "s": "J'ai faim.",
 "o": [
 "I'm tired.",
@@ -71,11 +67,10 @@
 "a": 1,
 "x": "Literally \"I have hunger\". French uses avoir: j'ai soif (thirsty), j'ai froid (cold).",
 "pre": true,
-"h": "What does it mean?",
 "au": "audio/q1-5.mp3"
 },
 {
-"p": "« C'est pas grave. »",
+"p": "Expression 6: tap 🔊 and listen",
 "s": "C'est pas grave.",
 "o": [
 "It's very serious.",
@@ -85,7 +80,6 @@
 "a": 2,
 "x": "grave = serious. Spoken French often drops the « ne » (Ce n'est pas grave).",
 "pre": true,
-"h": "What does it mean?",
 "au": "audio/q1-6.mp3"
 }
 ]
@@ -96,7 +90,7 @@
 "title": "Poli et sympa",
 "qs": [
 {
-"p": "« Enchanté ! »",
+"p": "Expression 1: tap 🔊 and listen",
 "s": "Enchanté !",
 "o": [
 "Nice to meet you!",
@@ -106,11 +100,10 @@
 "a": 0,
 "x": "Literally \"enchanted\". Said when you meet someone for the first time. A woman writes « Enchantée ».",
 "pre": true,
-"h": "What does it mean?",
 "au": "audio/q2-1.mp3"
 },
 {
-"p": "« Bien sûr ! »",
+"p": "Expression 2: tap 🔊 and listen",
 "s": "Bien sûr !",
 "o": [
 "Very good!",
@@ -120,11 +113,10 @@
 "a": 1,
 "x": "sûr = sure. The everyday \"of course!\" when you agree or say yes to a request.",
 "pre": true,
-"h": "What does it mean?",
 "au": "audio/q2-2.mp3"
 },
 {
-"p": "« Avec plaisir ! »",
+"p": "Expression 3: tap 🔊 and listen",
 "s": "Avec plaisir !",
 "o": [
 "Have fun!",
@@ -134,11 +126,10 @@
 "a": 2,
 "x": "A warm yes to an invitation: « Un café ? — Avec plaisir ! »",
 "pre": true,
-"h": "What does it mean?",
 "au": "audio/q2-3.mp3"
 },
 {
-"p": "« Il fait beau. »",
+"p": "Expression 4: tap 🔊 and listen",
 "s": "Il fait beau.",
 "o": [
 "The weather is nice.",
@@ -148,11 +139,10 @@
 "a": 0,
 "x": "Weather uses « il fait »: il fait beau (nice), il fait froid (cold), il fait chaud (hot).",
 "pre": true,
-"h": "What does it mean?",
 "au": "audio/q2-4.mp3"
 },
 {
-"p": "« Ça dépend. »",
+"p": "Expression 5: tap 🔊 and listen",
 "s": "Ça dépend.",
 "o": [
 "That's enough.",
@@ -162,11 +152,10 @@
 "a": 1,
 "x": "A handy answer when you're not sure: « Tu viens ce soir ? — Ça dépend. »",
 "pre": true,
-"h": "What does it mean?",
 "au": "audio/q2-5.mp3"
 },
 {
-"p": "« Bonne journée ! »",
+"p": "Expression 6: tap 🔊 and listen",
 "s": "Bonne journée !",
 "o": [
 "Good night!",
@@ -176,7 +165,6 @@
 "a": 2,
 "x": "Said when leaving a shop or a person during the day. In the evening: « Bonne soirée ! »",
 "pre": true,
-"h": "What does it mean?",
 "au": "audio/q2-6.mp3"
 }
 ]
