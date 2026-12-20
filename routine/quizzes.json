@@ -373,5 +373,88 @@
 "au": "audio/q5-6.mp3"
 }
 ]
+},
+{
+"n": 6,
+"title": "Les amis",
+"created": "2026-12-20T05:55:00Z",
+"qs": [
+{
+"p": "Samedi, j'ai ______ mes amis au café.",
+"s": "Samedi, j'ai vu mes amis au café.",
+"h": "On Saturday, I saw my friends at the café.",
+"o": [
+"vu",
+"bu",
+"couru"
+],
+"a": 0,
+"x": "voir → j'ai vu (saw). les amis = friends.",
+"au": "audio/q6-1.mp3"
+},
+{
+"p": "Nous avons ______ un café ensemble.",
+"s": "Nous avons bu un café ensemble.",
+"h": "We drank a coffee together.",
+"o": [
+"mangé",
+"bu",
+"conduit"
+],
+"a": 1,
+"x": "boire → nous avons bu. ensemble = together.",
+"au": "audio/q6-2.mp3"
+},
+{
+"p": "Ensuite, nous avons ______ en ville.",
+"s": "Ensuite, nous avons marché en ville.",
+"h": "Then we walked around town.",
+"o": [
+"dormi",
+"garé",
+"marché"
+],
+"a": 2,
+"x": "marcher → nous avons marché (walked). la ville = town.",
+"au": "audio/q6-3.mp3"
+},
+{
+"p": "What does « hier soir » mean?",
+"s": "hier soir",
+"o": [
+"last night",
+"this morning",
+"tomorrow"
+],
+"a": 0,
+"x": "hier = yesterday, le soir = evening → hier soir = last night.",
+"pre": true,
+"au": "audio/q6-4.mp3"
+},
+{
+"p": "How do you say “I watched”?",
+"s": "J'ai regardé.",
+"o": [
+"J'ai gardé",
+"J'ai regardé",
+"J'ai garé"
+],
+"a": 1,
+"x": "regarder = to watch. garder = to keep, garer = to park.",
+"au": "audio/q6-5.mp3"
+},
+{
+"p": "How do you say “I went to bed”?",
+"s": "Je me suis couché.",
+"o": [
+"Je me suis réveillé",
+"Je me suis brossé",
+"Je me suis couché"
+],
+"a": 2,
+"x": "se coucher = to go to bed. se réveiller = to wake up.",
+"au": "audio/q6-6.mp3"
+}
+]
 }
 ]
