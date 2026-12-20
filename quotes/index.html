@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hourly quotes</title>
+<meta name="claude:search" content="A small app that shows three positive quotes each hour and reads them aloud in a recorded male voice. Press play on one quote or play all three, and step back or forward through earlier and later sets. A bright marigold quote player, like a daily affirmation or quote-of-the-day app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffb81c,#1d1408);--ink:light-dark(#1d1408,#ffcf66);--card:light-dark(#fff8e8,#2b1f0e);--cink:light-dark(#1d1408,#fbe9c4);--acc:light-dark(#b0124f,#ff6a9a);--mut:light-dark(#5c4520,#c9a868)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+main{max-width:1000px;margin:0 auto;padding:28px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:24px}
+h1{font:700 clamp(32px,6vw,52px)/1.05 Fraunces,Georgia,serif;margin:0}
+.when{margin:6px 0 0;color:var(--mut);font-size:15px}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+li{background:var(--card);color:var(--cink);border-radius:22px;padding:24px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:start;transition:transform .2s}
+li.on{transform:scale(1.015);box-shadow:0 0 0 4px var(--acc)}
+li button{width:56px;height:56px;padding:0;border:0;background:var(--acc);color:#fff;display:grid;place-items:center}
+li svg{width:22px;height:22px;fill:currentColor}
+blockquote{margin:0;font:500 clamp(21px,3.2vw,30px)/1.3 Fraunces,Georgia,serif}
+cite{display:block;margin-top:10px;font:400 15px Inter,sans-serif;font-style:normal;color:light-dark(#6b5530,#c9a868)}
+.note{margin-top:28px;font-size:14px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){li{transition:none}li.on{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><h1>Three good words this hour</h1><p class="when" id="when"></p></div>
+<div class="ctrl"><button id="prev" aria-label="Earlier set">Earlier</button><button class="main" id="all">Play all three</button><button id="next" aria-label="Later set">Later</button></div>
+</header>
+<ol id="list"></ol>
+<p class="note">Read aloud by Kokoro, an open-source voice model, using its male voice “Michael”. A new set of three appears every hour.</p>
+</main>
+<audio id="au" preload="none"></audio>
+<script>
+{
+const Q=[["Keep your face always toward the sunshine, and shadows will fall behind you.", "Often attributed to Walt Whitman"], ["The best way to predict the future is to create it.", "Often attributed to Peter Drucker"], ["You are never too old to set another goal or to dream a new dream.", "Often attributed to C. S. Lewis"], ["It does not matter how slowly you go as long as you do not stop.", "Often attributed to Confucius"], ["What lies behind us and what lies before us are tiny matters compared to what lies within us.", "Often attributed to Ralph Waldo Emerson"], ["No act of kindness, no matter how small, is ever wasted.", "Aesop"], ["It always seems impossible until it's done.", "Often attributed to Nelson Mandela"], ["If there is no struggle, there is no progress.", "Frederick Douglass"], ["Happiness is not something ready made. It comes from your own actions.", "The Dalai Lama"], ["Believe you can and you're halfway there.", "Theodore Roosevelt"], ["Act as if what you do makes a difference. It does.", "William James"], ["Try to be a rainbow in someone's cloud.", "Maya Angelou"], ["We may encounter many defeats but we must not be defeated.", "Maya Angelou"], ["Education is the most powerful weapon which you can use to change the world.", "Nelson Mandela"], ["When you want to go fast, go alone. When you want to go far, go together.", "African proverb"], ["However long the night, the dawn will break.", "African proverb"], ["Smooth seas do not make skillful sailors.", "African proverb"], ["The secret of getting ahead is getting started.", "Often attributed to Mark Twain"], ["In the middle of every difficulty lies opportunity.", "Often attributed to Albert Einstein"], ["Start where you are. Use what you have. Do what you can.", "Arthur Ashe"], ["The future belongs to those who believe in the beauty of their dreams.", "Often attributed to Eleanor Roosevelt"], ["Do what you can, with what you have, where you are.", "Theodore Roosevelt"], ["Darkness cannot drive out darkness; only light can do that.", "Martin Luther King Jr."], ["If you can't fly then run, if you can't run then walk, if you can't walk then crawl, but whatever you do you have to keep moving forward.", "Martin Luther King Jr."], ["Turn your wounds into wisdom.", "Oprah Winfrey"], ["You must be the change you wish to see in the world.", "Often attributed to Mahatma Gandhi"], ["Nothing is impossible. The word itself says I'm possible.", "Audrey Hepburn"], ["What you do today can improve all your tomorrows.", "Ralph Marston"], ["The only way to do great work is to love what you do.", "Steve Jobs"], ["Hope is being able to see that there is light despite all of the darkness.", "Desmond Tutu"], ["Do your little bit of good where you are; it's those little bits of good put together that overwhelm the world.", "Desmond Tutu"], ["Little by little, one travels far.", "J. R. R. Tolkien"], ["Not all those who wander are lost.", "J. R. R. Tolkien"], ["The man who moves a mountain begins by carrying away small stones.", "Often attributed to Confucius"], ["Keep your eyes on the stars, and your feet on the ground.", "Theodore Roosevelt"], ["Our greatest glory is not in never falling, but in rising every time we fall.", "Often attributed to Confucius"], ["Every day may not be good, but there is something good in every day.", "Author unknown"], ["With the new day comes new strength and new thoughts.", "Often attributed to Eleanor Roosevelt"], ["The time is always right to do what is right.", "Martin Luther King Jr."], ["You are braver than you believe, stronger than you seem, and smarter than you think.", "Christopher Robin, in Pooh's Grand Adventure"], ["A journey of a thousand miles begins with a single step.", "Lao Tzu"], ["Courage doesn't always roar. Sometimes courage is the quiet voice at the end of the day saying, I will try again tomorrow.", "Mary Anne Radmacher"], ["Wherever you go, go with all your heart.", "Often attributed to Confucius"], ["Dream big and dare to fail.", "Norman Vaughan"], ["Your present circumstances don't determine where you can go; they merely determine where you start.", "Nido Qubein"], ["Light tomorrow with today.", "Elizabeth Barrett Browning"], ["Don't watch the clock; do what it does. Keep going.", "Often attributed to Sam Levenson"], ["Be the reason someone smiles today.", "Author unknown"], ["When we strive to become better than we are, everything around us becomes better too.", "Paulo Coelho"], ["Kindness is a language which the deaf can hear and the blind can see.", "Often attributed to Mark Twain"], ["The sun himself is weak when he first rises, and gathers strength and courage as the day gets on.", "Charles Dickens"], ["One small positive thought in the morning can change your whole day.", "Author unknown"], ["Rivers know this: there is no hurry. We shall get there some day.", "A. A. Milne"], ["Where there is love there is life.", "Often attributed to Mahatma Gandhi"], ["Grow old along with me! The best is yet to be.", "Robert Browning"], ["It's not whether you get knocked down, it's whether you get up.", "Vince Lombardi"], ["Success is not final, failure is not fatal: it is the courage to continue that counts.", "Often attributed to Winston Churchill"], ["You have within you right now, everything you need to deal with whatever the world can throw at you.", "Brian Tracy"], ["There is no greater thing you can do with your life and your work than follow your passions in a way that serves the world and you.", "Richard Branson"], ["Grow through what you go through.", "Author unknown"]];
+const play='<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',stop='<svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>';
+const sets=Math.floor(Q.length/3),au=document.getElementById('au'),list=document.getElementById('list');
+const hourNow=()=>Math.floor(Date.now()/3600000);
+let off=0,cur=-1,queue=[];
+const idx=()=>((hourNow()+off)%sets+sets)%sets;
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function render(){
+  const s=idx(),d=new Date((hourNow()+off)*3600000);
+  document.getElementById('when').textContent=(off===0?'This hour, ':'')+d.toLocaleString([], {weekday:'long',hour:'numeric'});
+  list.innerHTML=[0,1,2].map(k=>{const i=s*3+k,[t,a]=Q[i];return `<li data-i="${i}"><button aria-label="Play quote ${k+1}">${play}</button><div><blockquote>“${esc(t)}”</blockquote><cite>${esc(a)}</cite></div></li>`}).join('');
+  mark();
+}
+function mark(){for(const li of list.children){const on=+li.dataset.i===cur;li.classList.toggle('on',on);li.querySelector('button').innerHTML=on?stop:play}}
+function start(i){cur=i;au.src='audio/q'+String(i).padStart(2,'0')+'.mp3';au.play().catch(()=>{cur=-1;mark()});mark()}
+function halt(){queue=[];au.pause();cur=-1;mark()}
+au.addEventListener('ended',()=>{if(queue.length)start(queue.shift());else{cur=-1;mark()}});
+list.addEventListener('click',e=>{const li=e.target.closest('li');if(!li||!e.target.closest('button'))return;const i=+li.dataset.i;if(i===cur)halt();else{queue=[];start(i)}});
+document.getElementById('all').addEventListener('click',()=>{const b=idx()*3;queue=[b+1,b+2];start(b)});
+document.getElementById('prev').addEventListener('click',()=>{halt();off--;render()});
+document.getElementById('next').addEventListener('click',()=>{halt();off++;render()});
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')document.getElementById('prev').click();if(e.key==='ArrowRight')document.getElementById('next').click()});
+render();
+setInterval(()=>{if(cur<0&&off===0)render()},60000);
+}
+</script>
+</body>
+</html>
