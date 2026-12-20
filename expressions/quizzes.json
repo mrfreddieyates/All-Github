@@ -1,0 +1,93 @@
+[
+{
+"n": 1,
+"t": "2026-12-20T06:15:42Z",
+"title": "Les bases de tous les jours",
+"qs": [
+{
+"p": "« Ça va ? »",
+"s": "Ça va ?",
+"o": [
+"Where are you going?",
+"How are you?",
+"Is it far?"
+],
+"a": 1,
+"x": "Literally \"it goes?\". The everyday way to ask how someone is. Answer: « Ça va bien. »",
+"pre": true,
+"h": "What does it mean?",
+"au": "audio/q1-1.mp3"
+},
+{
+"p": "« Pas de souci. »",
+"s": "Pas de souci.",
+"o": [
+"No problem.",
+"Don't worry about money.",
+"Not today."
+],
+"a": 0,
+"x": "un souci = a worry. Said after « merci » or when someone asks a favour, like \"no worries\".",
+"pre": true,
+"h": "What does it mean?",
+"au": "audio/q1-2.mp3"
+},
+{
+"p": "« Bon appétit ! »",
+"s": "Bon appétit !",
+"o": [
+"I'm very hungry!",
+"The food is good!",
+"Enjoy your meal!"
+],
+"a": 2,
+"x": "Said before eating, to the people at the table.",
+"pre": true,
+"h": "What does it mean?",
+"au": "audio/q1-3.mp3"
+},
+{
+"p": "« À tout à l'heure ! »",
+"s": "À tout à l'heure !",
+"o": [
+"See you later today!",
+"See you tomorrow!",
+"At what time?"
+],
+"a": 0,
+"x": "Used when you will see the person again the same day. « À demain » = see you tomorrow.",
+"pre": true,
+"h": "What does it mean?",
+"au": "audio/q1-4.mp3"
+},
+{
+"p": "« J'ai faim. »",
+"s": "J'ai faim.",
+"o": [
+"I'm tired.",
+"I'm hungry.",
+"I'm cold."
+],
+"a": 1,
+"x": "Literally \"I have hunger\". French uses avoir: j'ai soif (thirsty), j'ai froid (cold).",
+"pre": true,
+"h": "What does it mean?",
+"au": "audio/q1-5.mp3"
+},
+{
+"p": "« C'est pas grave. »",
+"s": "C'est pas grave.",
+"o": [
+"It's very serious.",
+"It's not ready.",
+"It's no big deal."
+],
+"a": 2,
+"x": "grave = serious. Spoken French often drops the « ne » (Ce n'est pas grave).",
+"pre": true,
+"h": "What does it mean?",
+"au": "audio/q1-6.mp3"
+}
+]
+}
+]
