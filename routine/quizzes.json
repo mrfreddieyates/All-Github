@@ -721,5 +721,90 @@
 "au": "audio/q9-6.mp3"
 }
 ]
+},
+{
+"n": 10,
+"title": "Le ménage",
+"created": "2026-12-20T22:22:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Dimanche, j'ai fait le ménage chez moi.",
+"o": [
+"On Sunday, I cleaned my home.",
+"On Saturday, I cleaned my car.",
+"On Sunday, I visited my home town."
+],
+"a": 0,
+"x": "faire le ménage = to do the cleaning. chez moi = at my home. dimanche = Sunday.",
+"au": "audio/q10-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai lavé mes vêtements et mes serviettes.",
+"o": [
+"I bought my clothes and my towels.",
+"I washed my clothes and my towels.",
+"I washed my car and my bike."
+],
+"a": 1,
+"x": "laver → j'ai lavé (washed). les vêtements = clothes, les serviettes = towels.",
+"au": "audio/q10-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Ensuite, j'ai rangé ma chambre.",
+"o": [
+"Then, I painted my bedroom.",
+"Before, I tidied the kitchen.",
+"Then, I tidied my bedroom."
+],
+"a": 2,
+"x": "ranger → j'ai rangé (tidied). la chambre = the bedroom.",
+"au": "audio/q10-3.mp3"
+},
+{
+"p": "Sentence 4: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai préparé le dîner.",
+"o": [
+"I ate dinner.",
+"I made dinner.",
+"I missed dinner."
+],
+"a": 1,
+"x": "préparer = to prepare, to make → j'ai préparé.",
+"au": "audio/q10-4.mp3"
+},
+{
+"p": "Word 5: tap 🔊 and listen",
+"pre": true,
+"s": "les légumes",
+"o": [
+"The vegetables.",
+"The fruit.",
+"The plates."
+],
+"a": 0,
+"x": "les légumes = vegetables, les fruits = fruit, les assiettes = plates.",
+"au": "audio/q10-5.mp3"
+},
+{
+"p": "Word 6: tap 🔊 and listen",
+"pre": true,
+"s": "la cuisine",
+"o": [
+"The bathroom.",
+"The bedroom.",
+"The kitchen."
+],
+"a": 2,
+"x": "la cuisine = the kitchen (also: cooking).",
+"au": "audio/q10-6.mp3"
+}
+]
 }
 ]
