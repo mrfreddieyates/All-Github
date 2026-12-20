@@ -168,5 +168,90 @@
 "au": "audio/q2-6.mp3"
 }
 ]
+},
+{
+"n": 3,
+"t": "2026-12-20T17:23:54Z",
+"title": "Comment ça va ?",
+"qs": [
+{
+"s": "C'est génial !",
+"o": [
+"That's strange!",
+"That's great!",
+"That's gentle!"
+],
+"a": 1,
+"x": "génial = great, awesome. A very common happy reaction.",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q3-1.mp3"
+},
+{
+"s": "J'ai soif.",
+"o": [
+"I'm thirsty.",
+"I'm hungry.",
+"I'm sleepy."
+],
+"a": 0,
+"x": "Literally \"I have thirst\". Like « j'ai faim » (hungry), French uses avoir.",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q3-2.mp3"
+},
+{
+"s": "Moi aussi.",
+"o": [
+"Me neither.",
+"Not me.",
+"Me too."
+],
+"a": 2,
+"x": "aussi = also. « Moi non plus » = me neither.",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q3-3.mp3"
+},
+{
+"s": "J'en ai marre !",
+"o": [
+"I've had enough of this!",
+"I'm so excited!",
+"I'm getting married!"
+],
+"a": 0,
+"x": "(A2) Informal: \"I'm fed up!\". « J'en ai marre du travail » = I'm sick of work.",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q3-4.mp3"
+},
+{
+"s": "Pas mal !",
+"o": [
+"Not my fault!",
+"Not bad!",
+"No pain!"
+],
+"a": 1,
+"x": "mal = bad(ly). « Pas mal » often means \"pretty good\".",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q3-5.mp3"
+},
+{
+"s": "Je suis fatigué.",
+"o": [
+"I'm bored.",
+"I'm late.",
+"I'm tired."
+],
+"a": 2,
+"x": "fatigué = tired. A woman says « fatiguée » (same sound).",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q3-6.mp3"
+}
+]
 }
 ]
