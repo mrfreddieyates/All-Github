@@ -84,5 +84,48 @@
 "au": "audio/q2-3.mp3"
 }
 ]
+},
+{
+"n": 3,
+"t": "2026-12-20T04:16:15Z",
+"title": "Le déjeuner",
+"qs": [
+{
+"p": "Qu'est-ce que j'ai mangé à midi ?",
+"s": "Qu'est-ce que j'ai mangé à midi ?",
+"pre": true,
+"o": [
+"Where did I eat at noon?",
+"What did I eat at noon?"
+],
+"a": 1,
+"x": "qu'est-ce que = what, où = where. à midi = at noon. manger → j'ai mangé.",
+"au": "audio/q3-1.mp3"
+},
+{
+"p": "Quand est-ce que j'ai fait la cuisine ?",
+"s": "Quand est-ce que j'ai fait la cuisine ?",
+"pre": true,
+"o": [
+"When did I cook?",
+"Why did I cook?"
+],
+"a": 0,
+"x": "quand = when, pourquoi = why. faire la cuisine = to cook (la cuisine is also the kitchen).",
+"au": "audio/q3-2.mp3"
+},
+{
+"p": "Est-ce que j'ai bu un café après le déjeuner ?",
+"s": "Est-ce que j'ai bu un café après le déjeuner ?",
+"pre": true,
+"o": [
+"Did I drink a coffee after lunch?",
+"Did I drink a tea after lunch?"
+],
+"a": 0,
+"x": "boire → j'ai bu (I drank). le déjeuner = lunch, après = after.",
+"au": "audio/q3-3.mp3"
+}
+]
 }
 ]
