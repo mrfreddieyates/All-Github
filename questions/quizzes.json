@@ -127,5 +127,48 @@
 "au": "audio/q3-3.mp3"
 }
 ]
+},
+{
+"n": 4,
+"t": "2026-12-20T05:16:13Z",
+"title": "Le travail sur l'ordinateur",
+"qs": [
+{
+"p": "Combien d'heures est-ce que j'ai travaillé sur l'ordinateur ?",
+"s": "Combien d'heures est-ce que j'ai travaillé sur l'ordinateur ?",
+"pre": true,
+"o": [
+"How many days did I work on the computer?",
+"How many hours did I work on the computer?"
+],
+"a": 1,
+"x": "combien de = how many. une heure = an hour, un jour = a day. travailler → j'ai travaillé.",
+"au": "audio/q4-1.mp3"
+},
+{
+"p": "Pourquoi est-ce que j'ai regardé la vidéo deux fois ?",
+"s": "Pourquoi est-ce que j'ai regardé la vidéo deux fois ?",
+"pre": true,
+"o": [
+"Why did I watch the video twice?",
+"Why did I watch the video three times?"
+],
+"a": 0,
+"x": "deux fois = twice (two times), trois fois = three times. regarder → j'ai regardé.",
+"au": "audio/q4-2.mp3"
+},
+{
+"p": "Où est-ce que j'ai mis mon téléphone ce matin ?",
+"s": "Où est-ce que j'ai mis mon téléphone ce matin ?",
+"pre": true,
+"o": [
+"Where did I find my phone this morning?",
+"Where did I put my phone this morning?"
+],
+"a": 1,
+"x": "mettre → j'ai mis (I put). trouver → j'ai trouvé (I found).",
+"au": "audio/q4-3.mp3"
+}
+]
 }
 ]
