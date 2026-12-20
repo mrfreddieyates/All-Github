@@ -334,5 +334,116 @@
 "pre": true
 }
 ]
+},
+{
+"n": 4,
+"title": "Au bureau",
+"t": "2026-12-20T20:33:00Z",
+"qs": [
+{
+"s": "Allume l'ordinateur.",
+"o": [
+"Turn on the computer.",
+"Turn off the computer.",
+"Turn on the television."
+],
+"a": 0,
+"x": "allumer → allume (turn on). éteindre = to turn off. l'ordinateur = the computer.",
+"au": "audio/q4-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Écris ton nom ici.",
+"o": [
+"Read your name here.",
+"Write your name here.",
+"Write your address here."
+],
+"a": 1,
+"x": "écrire → écris (write). le nom = the name, l'adresse = the address.",
+"au": "audio/q4-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Lis ce message.",
+"o": [
+"Send this message.",
+"Write this message.",
+"Read this message."
+],
+"a": 2,
+"x": "lire → lis (read). envoyer = to send.",
+"au": "audio/q4-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Écoute-moi, s'il te plaît.",
+"o": [
+"Listen to me, please.",
+"Look at me, please.",
+"Wait for me, please."
+],
+"a": 0,
+"x": "écouter → écoute-moi (listen to me). regarde-moi = look at me, attends-moi = wait for me.",
+"au": "audio/q4-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Appelle ton ami.",
+"o": [
+"Help your friend.",
+"Call your friend.",
+"Call your mother."
+],
+"a": 1,
+"x": "appeler → appelle (call). aider = to help. ton ami = your friend.",
+"au": "audio/q4-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Répétez, s'il vous plaît.",
+"o": [
+"Answer, please.",
+"Stop, please.",
+"Repeat, please."
+],
+"a": 2,
+"x": "répéter → répétez (polite 'vous' form). répondre = to answer.",
+"au": "audio/q4-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Travaille bien !",
+"o": [
+"Sleep well!",
+"Work well!",
+"Eat well!"
+],
+"a": 1,
+"x": "travailler → travaille (work). dors bien = sleep well, mange bien = eat well.",
+"au": "audio/q4-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Envoie-moi la photo.",
+"o": [
+"Send me the photo.",
+"Show me the photo.",
+"Send me the address."
+],
+"a": 0,
+"x": "envoyer → envoie-moi (send me). montre-moi = show me.",
+"au": "audio/q4-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
