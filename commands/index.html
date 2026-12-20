@@ -36,7 +36,7 @@ select{font:16px Inter,sans-serif;padding:8px 10px;border-radius:10px;border:0;m
 <label class="sub" for="pick">Quiz </label><select id="pick"></select>
 <div id="qs"></div>
 <div class="end" id="end"></div>
-<p class="note">Listen first: the French words appear only after you answer. Audio plays only when you tap 🔊. Voice: Siwis, Kokoro's free open-source French voice. A new quiz arrives 4 times a day.</p>
+<p class="note">Listen first: the French words appear only after you answer. Audio plays only when you tap 🔊. You get two listens: on the third tap the right answer is shown and the question counts as wrong. Voice: Siwis, Kokoro's free open-source French voice. A new quiz arrives 4 times a day.</p>
 </main>
 <script>
 {
@@ -65,19 +65,21 @@ function render(qz){
     const p=document.createElement('div');p.className='p';
     const t=document.createElement('span');t.textContent=q.p;p.appendChild(t);
     const sp=document.createElement('button');sp.className='sp';sp.innerHTML=ico;sp.setAttribute('aria-label','Play French audio');
-    sp.hidden=!(q.s&&q.pre);sp.addEventListener('click',()=>play(q));p.appendChild(sp);d.appendChild(p);
+    sp.hidden=!(q.s&&q.pre);let taps=0;sp.addEventListener('click',()=>{if(!d.dataset.a&&++taps>=3){finish(-1);return}play(q)});p.appendChild(sp);d.appendChild(p);
     if(q.h){const h=document.createElement('div');h.className='h';h.textContent=q.h;d.appendChild(h)}
     const bs=[];
+    const finish=i=>{
+      if(d.dataset.a)return;d.dataset.a=1;done++;
+      if(i===q.a)score++;else if(i>=0)bs[i].classList.add('no');
+      bs[q.a].classList.add('ok');bs[q.a].textContent='✓ '+q.o[q.a];
+      if(i<0)x.textContent='Third listen: answer shown, counted as wrong. '+x.textContent;
+      x.style.display='block';
+      if(q.s){sp.hidden=false;play(q)}
+      upd();mark(qz,score,done);
+      if(done===n){const e=$('end');e.style.display='block';e.textContent=(score===n?'Parfait ! ':score>=n/2?'Bien joué ! ':'Courage ! ')+'You got '+score+' of '+n+'.'}
+    };
     q.o.forEach((o,i)=>{const b=document.createElement('button');b.className='o';b.textContent=o;bs.push(b);
-      b.addEventListener('click',()=>{
-        if(d.dataset.a)return;d.dataset.a=1;done++;
-        if(i===q.a){score++;b.classList.add('ok');b.textContent='✓ '+o}
-        else{b.classList.add('no');bs[q.a].classList.add('ok');bs[q.a].textContent='✓ '+q.o[q.a]}
-        x.style.display='block';
-        if(q.s){sp.hidden=false;play(q)}
-        upd();mark(qz,score,done);
-        if(done===n){const e=$('end');e.style.display='block';e.textContent=(score===n?'Parfait ! ':score>=n/2?'Bien joué ! ':'Courage ! ')+'You got '+score+' of '+n+'.'}
-      });d.appendChild(b)});
+      b.addEventListener('click',()=>finish(i));d.appendChild(b)});
     const x=document.createElement('div');x.className='x';x.textContent=(q.s?q.s+' · ':'')+(q.x||'');d.appendChild(x);
     box.appendChild(d);
   });
