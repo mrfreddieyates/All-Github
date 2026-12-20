@@ -37,7 +37,7 @@ select{font:16px Inter,sans-serif;padding:8px 10px;border-radius:10px;border:0;m
 <label class="sub" for="pick">Quiz </label><select id="pick"></select>
 <div id="qs"></div>
 <div class="end" id="end"></div>
-<p class="note">Listen first: the French words appear at the bottom of each card after you pick an answer. Audio plays only when you tap it. Voice: Siwis, Kokoro's free open-source French voice. A new quiz arrives 4 times a day.</p>
+<p class="note">Listen first: the French words appear at the bottom of each card after you pick an answer. Audio plays only when you tap it. On the 3rd listen the answer is shown and counted as wrong. Voice: Siwis, Kokoro's free open-source French voice. A new quiz arrives 4 times a day.</p>
 </main>
 <script>
 {
@@ -66,19 +66,21 @@ function render(qz){
     const p=document.createElement('div');p.className='p';
     const t=document.createElement('span');t.textContent=q.p;p.appendChild(t);
     const sp=document.createElement('button');sp.className='sp';sp.innerHTML=ico;sp.setAttribute('aria-label','Play French audio');
-    sp.hidden=!(q.s&&q.pre);sp.addEventListener('click',()=>play(q));p.appendChild(sp);d.appendChild(p);
+    sp.hidden=!(q.s&&q.pre);let taps=0;sp.addEventListener('click',()=>{play(q);if(!d.dataset.a&&++taps>=3)pick(-1)});p.appendChild(sp);d.appendChild(p);
     if(q.h){const h=document.createElement('div');h.className='h';h.textContent=q.h;d.appendChild(h)}
     const bs=[];
-    q.o.forEach((o,i)=>{const b=document.createElement('button');b.className='o';b.textContent=o;bs.push(b);
-      b.addEventListener('click',()=>{
-        if(d.dataset.a)return;d.dataset.a=1;done++;
-        if(i===q.a){score++;b.classList.add('ok');b.textContent='✓ '+o}
-        else{b.classList.add('no');bs[q.a].classList.add('ok');bs[q.a].textContent='✓ '+q.o[q.a]}
+    const pick=i=>{
+        if(d.dataset.a)return;d.dataset.a=1;done++;const b=bs[i];
+        if(i===q.a){score++;b.classList.add('ok');b.textContent='✓ '+q.o[i]}
+        else{if(b)b.classList.add('no');bs[q.a].classList.add('ok');bs[q.a].textContent='✓ '+q.o[q.a]}
+        if(i<0){const m=document.createElement('div');m.className='h';m.textContent='✗ Counted as wrong: answer shown after 3 listens.';d.insertBefore(m,x)}
         x.style.display='block';
-        if(q.s){sp.hidden=false;play(q);w.style.display='block'}
+        if(q.s){sp.hidden=false;if(i>=0)play(q);w.style.display='block'}
         upd();mark(qz,score,done);
         if(done===n){const e=$('end');e.style.display='block';e.textContent=(score===n?'Parfait ! ':score>=n/2?'Bien joué ! ':'Courage ! ')+'You got '+score+' of '+n+'.'}
-      });d.appendChild(b)});
+      };
+    q.o.forEach((o,i)=>{const b=document.createElement('button');b.className='o';b.textContent=o;bs.push(b);
+      b.addEventListener('click',()=>pick(i));d.appendChild(b)});
     const w=document.createElement('div');w.className='w';w.lang='fr';w.textContent=q.s||'';
     const x=document.createElement('div');x.className='x';x.textContent=q.x||'';d.appendChild(x);d.appendChild(w);
     box.appendChild(d);
