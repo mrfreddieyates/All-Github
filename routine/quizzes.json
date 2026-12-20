@@ -456,5 +456,88 @@
 "au": "audio/q6-6.mp3"
 }
 ]
+},
+{
+"n": 7,
+"title": "S'habiller",
+"created": "2026-12-20T12:10:00Z",
+"qs": [
+{
+"p": "Ce matin, j'ai pris une ______ chaude.",
+"s": "Ce matin, j'ai pris une douche chaude.",
+"h": "This morning, I took a hot shower.",
+"o": [
+"douche",
+"voiture",
+"pizza"
+],
+"a": 0,
+"x": "prendre → j'ai pris (took). la douche = the shower, chaude = hot.",
+"au": "audio/q7-1.mp3"
+},
+{
+"p": "Je me suis ______ vite.",
+"s": "Je me suis habillé vite.",
+"h": "I got dressed quickly.",
+"o": [
+"couché",
+"habillé",
+"réveillé"
+],
+"a": 1,
+"x": "s'habiller = to get dressed (takes être). vite = quickly.",
+"au": "audio/q7-2.mp3"
+},
+{
+"p": "J'ai mis mon ______ bleu.",
+"s": "J'ai mis mon pantalon bleu.",
+"h": "I put on my blue trousers.",
+"o": [
+"café",
+"ordinateur",
+"pantalon"
+],
+"a": 2,
+"x": "mettre → j'ai mis (put on). le pantalon = trousers, bleu = blue.",
+"au": "audio/q7-3.mp3"
+},
+{
+"p": "What does « ensemble » mean?",
+"s": "ensemble",
+"o": [
+"together",
+"alone",
+"again"
+],
+"a": 0,
+"x": "ensemble = together.",
+"pre": true,
+"au": "audio/q7-4.mp3"
+},
+{
+"p": "How do you say “I walked”?",
+"s": "J'ai marché.",
+"o": [
+"J'ai mangé",
+"J'ai marché",
+"J'ai monté"
+],
+"a": 1,
+"x": "marcher = to walk. manger = to eat, monter = to go up / edit.",
+"au": "audio/q7-5.mp3"
+},
+{
+"p": "How do you say “the friends”?",
+"s": "les amis",
+"o": [
+"les enfants",
+"les voisins",
+"les amis"
+],
+"a": 2,
+"x": "les amis = friends, les enfants = children, les voisins = neighbours.",
+"au": "audio/q7-6.mp3"
+}
+]
 }
 ]
