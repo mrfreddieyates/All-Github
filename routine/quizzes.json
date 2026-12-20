@@ -1,0 +1,211 @@
+[
+{
+"n": 1,
+"title": "Le matin",
+"qs": [
+{
+"p": "Ce matin, je me suis ______ à sept heures.",
+"s": "Ce matin, je me suis réveillé à sept heures.",
+"h": "This morning, I woke up at seven.",
+"o": [
+"réveillé",
+"brossé",
+"conduit"
+],
+"a": 0,
+"x": "se réveiller = to wake up. It takes être: je me suis réveillé.",
+"au": "audio/q1-1.mp3"
+},
+{
+"p": "Je me suis brossé les ______.",
+"s": "Je me suis brossé les dents.",
+"h": "I brushed my teeth.",
+"o": [
+"cheveux",
+"dents",
+"mains"
+],
+"a": 1,
+"x": "les dents = teeth (les cheveux = hair, les mains = hands).",
+"au": "audio/q1-2.mp3"
+},
+{
+"p": "J'ai ______ jusqu'au bureau.",
+"s": "J'ai conduit jusqu'au bureau.",
+"h": "I drove to the office.",
+"o": [
+"mangé",
+"éteint",
+"conduit"
+],
+"a": 2,
+"x": "conduire → j'ai conduit.",
+"au": "audio/q1-3.mp3"
+},
+{
+"p": "How do you say “I turned off the alarm”?",
+"s": "J'ai éteint le réveil.",
+"o": [
+"J'ai éteint le réveil",
+"J'ai allumé le réveil",
+"J'ai réveillé le réveil"
+],
+"a": 0,
+"x": "éteindre = to turn off, allumer = to turn on.",
+"au": "audio/q1-4.mp3"
+},
+{
+"p": "What does « le miroir » mean?",
+"s": "Le miroir.",
+"o": [
+"the window",
+"the mirror",
+"the sink"
+],
+"a": 1,
+"x": "le miroir = the mirror.",
+"pre": true,
+"au": "audio/q1-5.mp3"
+},
+{
+"p": "How do you say “the bathroom”?",
+"s": "La salle de bain.",
+"o": [
+"la cuisine",
+"la chambre",
+"la salle de bain"
+],
+"a": 2,
+"x": "la cuisine = kitchen, la chambre = bedroom.",
+"au": "audio/q1-6.mp3"
+}
+],
+"created": "2026-12-20T02:02:00Z"
+},
+{
+"n": 2,
+"title": "Le petit-déjeuner",
+"qs": [
+{
+"p": "Est-ce que je me suis brossé les dents avant le petit-déjeuner ?",
+"s": "Est-ce que je me suis brossé les dents avant le petit-déjeuner ?",
+"o": [
+"Did I brush my hair after breakfast?",
+"Did I brush my teeth before breakfast?"
+],
+"a": 1,
+"x": "avant = before, après = after. le petit-déjeuner = breakfast.",
+"pre": true,
+"au": "audio/q2-1.mp3"
+},
+{
+"p": "Pourquoi est-ce que j'ai mangé trois croissants ce matin ?",
+"s": "Pourquoi est-ce que j'ai mangé trois croissants ce matin ?",
+"o": [
+"Why did I eat three croissants this morning?",
+"Why did I buy three croissants this morning?"
+],
+"a": 0,
+"x": "manger → j'ai mangé (ate). acheter → j'ai acheté (bought).",
+"pre": true,
+"au": "audio/q2-2.mp3"
+},
+{
+"p": "Où est-ce que j'ai garé ma voiture près du bureau ?",
+"s": "Où est-ce que j'ai garé ma voiture près du bureau ?",
+"o": [
+"When did I wash my car near the office?",
+"Where did I park my car near the office?"
+],
+"a": 1,
+"x": "où = where, quand = when. garer = to park. près de = near.",
+"pre": true,
+"au": "audio/q2-3.mp3"
+}
+],
+"created": "2026-12-20T02:15:00Z"
+},
+{
+"n": 3,
+"title": "Le déjeuner",
+"created": "2026-12-20T02:55:00Z",
+"qs": [
+{
+"p": "À midi, j'ai ______ une grande pizza.",
+"s": "À midi, j'ai mangé une grande pizza.",
+"h": "At noon, I ate a big pizza.",
+"o": [
+"bu",
+"mangé",
+"lavé"
+],
+"a": 1,
+"x": "manger → j'ai mangé (ate). boire → j'ai bu (drank).",
+"au": "audio/q3-1.mp3"
+},
+{
+"p": "J'ai bu un grand verre d'______.",
+"s": "J'ai bu un grand verre d'eau.",
+"h": "I drank a big glass of water.",
+"o": [
+"eau",
+"pain",
+"fromage"
+],
+"a": 0,
+"x": "l'eau = water, le pain = bread, le fromage = cheese.",
+"au": "audio/q3-2.mp3"
+},
+{
+"p": "Après le déjeuner, j'ai ______ sur mon ordinateur.",
+"s": "Après le déjeuner, j'ai travaillé sur mon ordinateur.",
+"h": "After lunch, I worked on my computer.",
+"o": [
+"dormi",
+"conduit",
+"travaillé"
+],
+"a": 2,
+"x": "travailler → j'ai travaillé. l'ordinateur = computer. le déjeuner = lunch.",
+"au": "audio/q3-3.mp3"
+},
+{
+"p": "How do you say “before”?",
+"s": "avant",
+"o": [
+"après",
+"avant",
+"près"
+],
+"a": 1,
+"x": "avant = before, après = after, près = near.",
+"au": "audio/q3-4.mp3"
+},
+{
+"p": "What does « le petit-déjeuner » mean?",
+"s": "le petit-déjeuner",
+"o": [
+"breakfast",
+"lunch",
+"dinner"
+],
+"a": 0,
+"x": "le petit-déjeuner = breakfast, le déjeuner = lunch, le dîner = dinner.",
+"pre": true,
+"au": "audio/q3-5.mp3"
+},
+{
+"p": "How do you say “I parked”?",
+"s": "J'ai garé.",
+"o": [
+"J'ai gardé",
+"J'ai mangé",
+"J'ai garé"
+],
+"a": 2,
+"x": "garer = to park (j'ai garé). garder = to keep.",
+"au": "audio/q3-6.mp3"
+}
+]
+}
+]
