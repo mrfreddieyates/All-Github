@@ -207,5 +207,88 @@
 "au": "audio/q3-6.mp3"
 }
 ]
+},
+{
+"n": 4,
+"title": "Le sport",
+"created": "2026-12-20T03:55:00Z",
+"qs": [
+{
+"p": "Ce soir, je suis ______ au parc.",
+"s": "Ce soir, je suis allé au parc.",
+"h": "This evening, I went to the park.",
+"o": [
+"allé",
+"mangé",
+"garé"
+],
+"a": 0,
+"x": "aller → je suis allé (it takes être, not avoir). le soir = the evening.",
+"au": "audio/q4-1.mp3"
+},
+{
+"p": "J'ai couru pendant trente ______.",
+"s": "J'ai couru pendant trente minutes.",
+"h": "I ran for thirty minutes.",
+"o": [
+"heures",
+"minutes",
+"jours"
+],
+"a": 1,
+"x": "courir → j'ai couru (ran). pendant = for/during.",
+"au": "audio/q4-2.mp3"
+},
+{
+"p": "Après le sport, j'ai bu beaucoup d'______.",
+"s": "Après le sport, j'ai bu beaucoup d'eau.",
+"h": "After exercise, I drank a lot of water.",
+"o": [
+"pain",
+"fromage",
+"eau"
+],
+"a": 2,
+"x": "beaucoup de = a lot of. l'eau = water.",
+"au": "audio/q4-3.mp3"
+},
+{
+"p": "What does « le déjeuner » mean?",
+"s": "le déjeuner",
+"o": [
+"lunch",
+"breakfast",
+"dinner"
+],
+"a": 0,
+"x": "le déjeuner = lunch, le petit-déjeuner = breakfast.",
+"pre": true,
+"au": "audio/q4-4.mp3"
+},
+{
+"p": "How do you say “I worked”?",
+"s": "J'ai travaillé.",
+"o": [
+"J'ai trouvé",
+"J'ai travaillé",
+"J'ai voyagé"
+],
+"a": 1,
+"x": "travailler = to work. trouver = to find, voyager = to travel.",
+"au": "audio/q4-5.mp3"
+},
+{
+"p": "How do you say “the computer”?",
+"s": "l'ordinateur",
+"o": [
+"la télévision",
+"le téléphone",
+"l'ordinateur"
+],
+"a": 2,
+"x": "l'ordinateur = the computer.",
+"au": "audio/q4-6.mp3"
+}
+]
 }
 ]
