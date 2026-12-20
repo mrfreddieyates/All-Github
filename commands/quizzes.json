@@ -222,5 +222,117 @@
 "pre": true
 }
 ]
+},
+{
+"n": 3,
+"title": "Le matin, en route",
+"t": "2026-12-20T12:18:00Z",
+"qs": [
+{
+"s": "Réveille-toi !",
+"o": [
+"Wake up!",
+"Go to sleep!",
+"Get dressed!"
+],
+"a": 0,
+"x": "se réveiller → réveille-toi (wake up). s'habiller = to get dressed.",
+"au": "audio/q3-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Brosse-toi les dents.",
+"o": [
+"Brush your hair.",
+"Wash your hands.",
+"Brush your teeth."
+],
+"a": 2,
+"x": "se brosser les dents = to brush your teeth. les cheveux = hair.",
+"au": "audio/q3-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Prends ton sac.",
+"o": [
+"Leave your bag.",
+"Take your bag.",
+"Take your coat."
+],
+"a": 1,
+"x": "prendre → prends (take). le sac = the bag, le manteau = the coat.",
+"au": "audio/q3-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Monte dans la voiture.",
+"o": [
+"Get out of the car.",
+"Wash the car.",
+"Get in the car."
+],
+"a": 2,
+"x": "monter dans = to get in. descendre de = to get out of.",
+"au": "audio/q3-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Tourne à gauche.",
+"o": [
+"Turn left.",
+"Turn right.",
+"Go straight ahead."
+],
+"a": 0,
+"x": "tourner → tourne. à gauche = left, à droite = right, tout droit = straight ahead.",
+"au": "audio/q3-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Arrête-toi ici.",
+"o": [
+"Wait here.",
+"Stop here.",
+"Park over there."
+],
+"a": 1,
+"x": "s'arrêter → arrête-toi (stop). ici = here, là-bas = over there.",
+"au": "audio/q3-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Parle plus lentement, s'il te plaît.",
+"o": [
+"Speak louder, please.",
+"Walk more slowly, please.",
+"Speak more slowly, please."
+],
+"a": 2,
+"x": "parler → parle (speak). plus lentement = more slowly, plus fort = louder.",
+"au": "audio/q3-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "N'oublie pas tes clés !",
+"o": [
+"Don't lose your keys!",
+"Don't forget your keys!",
+"Don't forget your phone!"
+],
+"a": 1,
+"lv": "A2",
+"x": "(A2) Negative command: n'oublie pas = don't forget. oublier = to forget, perdre = to lose. les clés = the keys.",
+"au": "audio/q3-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
