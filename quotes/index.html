@@ -42,7 +42,7 @@ cite{display:block;margin-top:10px;font:400 15px Inter,sans-serif;font-style:nor
 <div class="ctrl"><button id="prev" aria-label="Earlier set">Earlier</button><button class="main" id="all">Play all three</button><button id="next" aria-label="Later set">Later</button><button id="saved">Saved (0)</button></div>
 </header>
 <ol id="list"></ol>
-<p class="note">Read aloud by Kokoro, an open-source voice model, using its male voice “Michael”. A new set of three appears every hour. Tap the heart to save a quote to your Saved list.</p>
+<p class="note">Read aloud by Kokoro, an open-source voice model, using its male voice “Michael”. A new set of three appears every hour. Tap the heart to save a quote to your Saved list. <span id="where">Saves on this copy stay in this browser. To send them to your Claude account, use the app in Claude.</span></p>
 </main>
 <audio id="au" preload="none"></audio>
 <script>
@@ -55,6 +55,7 @@ let off=0,cur=-1,queue=[],view='hour',favs=new Map(),store=null;
 const idx=()=>((hourNow()+off)%sets+sets)%sets;
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const LS='quotes-favs';
+const rec=(i,at)=>({i,at,text:Q[i][0],author:Q[i][1]});
 function lsLoad(){try{for(const [i,at] of JSON.parse(localStorage.getItem(LS)||'[]'))favs.set(i,at)}catch(e){}}
 function lsSave(){try{localStorage.setItem(LS,JSON.stringify([...favs]))}catch(e){}}
 const card=i=>{const [t,a]=Q[i],f=favs.has(i);return `<li data-i="${i}"><div class="acts"><button class="pl" aria-label="Play quote">${play}</button><button class="fav" aria-pressed="${f}" aria-label="${f?'Remove from saved':'Save quote'}">${heart}</button></div><div><blockquote>“${esc(t)}”</blockquote><cite>${esc(a)}</cite></div></li>`};
@@ -82,7 +83,7 @@ async function toggleFav(i){
   const on=!favs.has(i),at=Date.now();
   if(on)favs.set(i,at);else favs.delete(i);
   lsSave();render();
-  if(store){try{const d=store.doc('q'+i);if(on)await d.set({i,at});else await d.delete()}catch(e){}}
+  if(store){try{const d=store.doc('q'+i);if(on)await d.set(rec(i,at));else await d.delete()}catch(e){}}
 }
 au.addEventListener('ended',()=>{if(queue.length)start(queue.shift());else{cur=-1;mark()}});
 list.addEventListener('click',e=>{const li=e.target.closest('li'),b=e.target.closest('button');if(!li||!b)return;const i=+li.dataset.i;if(b.classList.contains('fav'))return toggleFav(i);if(i===cur)halt();else{queue=[];start(i)}});
@@ -96,13 +97,14 @@ setInterval(()=>{if(cur<0&&off===0&&view==='hour')render()},60000);
 (async()=>{
   try{
     const db=await window.claude?.use?.('db'),user=await window.claude?.use?.('user');
-    if(!db||!user)return;
-    const id=await user.id();if(!id)return;
-    store=db.collection('data/users/'+id+'/favs');let first=true;
+    if(!db)return;
+    store=db.collection('favs');let first=true;
+    try{const id=await user?.id?.();if(id){const old=await db.collection('data/users/'+id+'/favs').get();for(const d of old.docs){const v=d.data();if(Number.isInteger(v.i)&&!favs.has(v.i))favs.set(v.i,v.at||0)}}}catch(e){}
+    $('where').textContent='Saved quotes go to your Claude account only.';
     store.onSnapshot(snap=>{
       if(snap.metadata?.fromCache&&!snap.docs.length)return;
       const m=new Map();for(const d of snap.docs){const v=d.data();if(Number.isInteger(v.i))m.set(v.i,v.at||0)}
-      if(!snap.metadata?.fromCache){if(first)for(const [i,at] of favs)if(!m.has(i)){store.doc('q'+i).set({i,at}).catch(()=>{});m.set(i,at)}first=false}
+      if(!snap.metadata?.fromCache){if(first)for(const [i,at] of favs)if(!m.has(i)){store.doc('q'+i).set(rec(i,at)).catch(()=>{});m.set(i,at)}first=false}
       favs=m;lsSave();if(cur<0)render();else $('saved').textContent=view==='hour'?`Saved (${favs.size})`:'Back to quotes';
     },()=>{});
   }catch(e){}
