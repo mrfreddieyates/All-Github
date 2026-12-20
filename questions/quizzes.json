@@ -170,5 +170,48 @@
 "au": "audio/q4-3.mp3"
 }
 ]
+},
+{
+"n": 5,
+"t": "2026-12-20T12:10:35Z",
+"title": "Les amis",
+"qs": [
+{
+"p": "Où est-ce que j'ai vu mes amis samedi ?",
+"s": "Où est-ce que j'ai vu mes amis samedi ?",
+"pre": true,
+"o": [
+"When did I see my friends on Saturday?",
+"Where did I see my friends on Saturday?"
+],
+"a": 1,
+"x": "où = where, quand = when. voir → j'ai vu (I saw). samedi = Saturday.",
+"au": "audio/q5-1.mp3"
+},
+{
+"p": "Pourquoi est-ce que je n'avais pas encore répondu à leur message quand ils sont arrivés ?",
+"s": "Pourquoi est-ce que je n'avais pas encore répondu à leur message quand ils sont arrivés ?",
+"pre": true,
+"o": [
+"Why hadn't I answered their message yet when they arrived?",
+"Why hadn't I answered their message yet when they left?"
+],
+"a": 0,
+"x": "(B1) Plus-que-parfait: je n'avais pas répondu = I hadn't answered. pas encore = not yet. ils sont arrivés = they arrived (partir = to leave).",
+"au": "audio/q5-2.mp3"
+},
+{
+"p": "Qu'est-ce que j'ai commandé au café avec mes amis ?",
+"s": "Qu'est-ce que j'ai commandé au café avec mes amis ?",
+"pre": true,
+"o": [
+"What did I order at the café with my friends?",
+"What did I drink at the café with my friends?"
+],
+"a": 0,
+"x": "commander → j'ai commandé (I ordered). boire → j'ai bu (I drank).",
+"au": "audio/q5-3.mp3"
+}
+]
 }
 ]
