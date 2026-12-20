@@ -253,5 +253,90 @@
 "au": "audio/q3-6.mp3"
 }
 ]
+},
+{
+"n": 4,
+"t": "2026-12-20T20:23:34Z",
+"title": "Le temps qui passe",
+"qs": [
+{
+"s": "On y va !",
+"o": [
+"Let's go!",
+"We're there!",
+"Where are we going?"
+],
+"a": 0,
+"x": "Literally \"we go there\". Said when it's time to leave or to start something.",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q4-1.mp3"
+},
+{
+"s": "Je ne sais pas.",
+"o": [
+"I'm not sure it's true.",
+"I don't know.",
+"I can't do it."
+],
+"a": 1,
+"x": "savoir = to know. In speech you often hear « Je sais pas » or even « Chais pas ».",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q4-2.mp3"
+},
+{
+"s": "Pas encore.",
+"o": [
+"Not again.",
+"Not anymore.",
+"Not yet."
+],
+"a": 2,
+"x": "encore = still/yet/again. « Pas encore » = not yet. « Plus jamais » = never again.",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q4-3.mp3"
+},
+{
+"s": "À bientôt !",
+"o": [
+"See you soon!",
+"Good luck!",
+"Come back here!"
+],
+"a": 0,
+"x": "bientôt = soon. A friendly goodbye when you'll meet again in the near future.",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q4-4.mp3"
+},
+{
+"s": "Il est quelle heure ?",
+"o": [
+"How long is it?",
+"What time is it?",
+"When does it start?"
+],
+"a": 1,
+"x": "l'heure = the hour/time. Answer: « Il est trois heures. » (It's three o'clock.)",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q4-5.mp3"
+},
+{
+"s": "Bonne nuit !",
+"o": [
+"Good evening!",
+"Have a nice day!",
+"Good night!"
+],
+"a": 2,
+"x": "Said only before going to bed. « Bonsoir » = good evening (hello in the evening).",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q4-6.mp3"
+}
+]
 }
 ]
