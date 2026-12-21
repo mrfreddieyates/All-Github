@@ -342,5 +342,48 @@
 "au": "audio/q8-3.mp3"
 }
 ]
+},
+{
+"n": 9,
+"t": "2026-12-21T14:10:38Z",
+"title": "Le trajet",
+"qs": [
+{
+"p": "Combien de temps est-ce que j'ai conduit ce matin ?",
+"s": "Combien de temps est-ce que j'ai conduit ce matin ?",
+"pre": true,
+"o": [
+"How long did I drive this morning?",
+"How long did I walk this morning?"
+],
+"a": 0,
+"x": "combien de temps = how long. conduire → j'ai conduit (I drove). marcher → j'ai marché (I walked).",
+"au": "audio/q9-1.mp3"
+},
+{
+"p": "Pourquoi est-ce que je suis parti si tard de la maison ?",
+"s": "Pourquoi est-ce que je suis parti si tard de la maison ?",
+"pre": true,
+"o": [
+"Why did I come back home so late?",
+"Why did I leave the house so late?"
+],
+"a": 1,
+"x": "(A2) partir uses être: je suis parti = I left. rentrer = to come back. si tard = so late.",
+"au": "audio/q9-2.mp3"
+},
+{
+"p": "Est-ce que j'ai pris le bus ou la voiture pour aller au bureau ?",
+"s": "Est-ce que j'ai pris le bus ou la voiture pour aller au bureau ?",
+"pre": true,
+"o": [
+"Did I take the train or the car to go to the office?",
+"Did I take the bus or the car to go to the office?"
+],
+"a": 1,
+"x": "le bus = the bus, le train = the train. prendre → j'ai pris (I took). aller au bureau = to go to the office.",
+"au": "audio/q9-3.mp3"
+}
+]
 }
 ]
