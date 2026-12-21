@@ -171,7 +171,7 @@ $('prev').addEventListener('click',()=>step(-1));
 $('next').addEventListener('click',()=>step(1));
 
 // Links to the other quiz sets: folders on the website, artifact links inside Claude
-const HERE='commands',web=!/claude/.test(location.hostname);
+const HERE='commands',web=/github\.io$|^localhost$/.test(location.hostname);
 [['routine','French sentences','K3nTqmCN1HcRTAAdSSRCxY'],['questions','French questions','16VXsW3sSF7sW3L3YZ9Sma'],['commands','French commands','4rnC5bzLx1nuJsJSpEWHxH'],['expressions','French expressions','ADsiPULFwsasRLTzDtiqRt']].forEach(([dir,name,id])=>{
   const a=document.createElement('a');a.textContent=name;
   if(dir===HERE){a.href='#';a.setAttribute('aria-current','page');a.addEventListener('click',e=>{e.preventDefault();scrollTo(0,0)})}
