@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>French expressions</title>
-<meta name="claude:search" content="A French quiz of everyday expressions and idioms: tap 🔊 to hear a common French phrase, without seeing it at first, and pick its English meaning out of three choices. A new set of six expressions arrives four times a day. Like a flashcard or Duolingo-style drill, on a deep blue page with white question cards.">
+<meta name="claude:search" content="A French quiz of everyday expressions and idioms: tap 🔊 to hear a common French phrase, without seeing it at first, and pick its English meaning out of three choices. A new set of six expressions arrives four times a day. Like a flashcard or Duolingo-style drill, on a deep blue page with white question cards. A loop button replays the correct answers with pauses to repeat them.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#0b2a5b,#071a38);--card:light-dark(#fff,#12284a);--ink:light-dark(#14213d,#eef2fa);--mute:light-dark(#5b6782,#a7b3cc);--line:light-dark(#dfe5f0,#2a426b);--ok:light-dark(#1a8a4a,#4fd18b);--no:light-dark(#c8283c,#ff7085);--acc:#ef4155}
@@ -30,6 +30,25 @@ select{font:16px Inter,sans-serif;padding:8px 10px;border-radius:10px;border:0;m
 .x{display:none;color:var(--mute);font-size:14px;margin-top:10px}
 .end{display:none;background:#fff;color:#0b2a5b;border-radius:16px;padding:18px;text-align:center;font-weight:600;font-size:18px}
 .note{color:#c9d6ef;font-size:13px;margin-top:20px}
+.loop{margin:16px 0 0;background:var(--card);color:var(--ink);border-radius:16px;padding:16px}
+.loop.on{position:sticky;bottom:8px;box-shadow:0 8px 28px #0006}
+.loopb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:10px 14px;border:0;border-radius:12px;background:#c8283c;color:#fff;font:600 17px Inter,sans-serif;cursor:pointer}
+.loopb svg{width:20px;height:20px;fill:currentColor;flex:none}
+.loop p{margin:10px 0 0;color:var(--mute);font-size:14px}
+.loop .now{color:var(--ink);font-size:18px;font-weight:600}
+.loop .bar{height:6px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden}
+.loop .bar i{display:block;height:100%;width:0;background:var(--acc)}
+.loop [hidden]{display:none}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pn button{min-height:52px;padding:8px 12px;border:1.5px solid #c9d6ef;border-radius:12px;background:transparent;color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+.pn button:disabled{opacity:.4;cursor:default}
+footer{margin-top:28px;padding-top:18px;border-top:1px solid #ffffff40}
+footer h2{font:600 22px/1.1 Fraunces,Georgia,serif;margin:0 0 10px}
+footer nav{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+footer a{display:flex;align-items:center;min-height:48px;padding:8px 14px;border-radius:12px;background:#fff;color:#0b2a5b;font-weight:600;text-decoration:none}
+footer a[aria-current]{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #c9d6ef}
+footer a.all{grid-column:1/-1;justify-content:center;background:transparent;color:#fff;text-decoration:underline}
+.loopb:focus-visible,.pn button:focus-visible,footer a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style></head><body>
 <main>
 <div class="top"><div><h1>French expressions</h1><p class="sub" id="sub">Loading…</p></div>
@@ -37,7 +56,14 @@ select{font:16px Inter,sans-serif;padding:8px 10px;border-radius:10px;border:0;m
 <label class="sub" for="pick">Quiz </label><select id="pick"></select>
 <div id="qs"></div>
 <div class="end" id="end"></div>
+<section class="loop" id="loop" aria-label="Loop the correct answers">
+<button class="loopb" id="loopb" type="button"></button>
+<div id="loopnow" hidden><p class="now" id="loopt"></p><p id="loops"></p><div class="bar"><i id="loopbar"></i></div></div>
+<p id="loophint">Plays every correct answer in French, with a 7.5-second pause after each so you can repeat it. It starts over at the end until you press stop.</p>
+</section>
+<div class="pn"><button type="button" id="prev">← Previous quiz</button><button type="button" id="next">Next quiz →</button></div>
 <p class="note">Listen first: the French words appear at the bottom of each card after you pick an answer. Audio plays only when you tap it. On the 3rd listen the answer is shown and counted as wrong. Voice: Siwis, Kokoro's free open-source French voice. A new quiz arrives 4 times a day.</p>
+<footer><h2>More French quizzes</h2><nav id="sets"></nav></footer>
 </main>
 <script>
 {
@@ -49,6 +75,7 @@ function mark(qz,score,done){try{db?.doc('answered/q'+qz.n).set({n:qz.n,at:new D
 try{window.claude?.use?.('tts').then(t=>{tts=t}).catch(()=>{})}catch(e){}
 function browserSay(txt){try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=.9;s.speak(u)}catch(e){}}
 function play(q){
+  stopLoop();
   if(player){player.pause();player=null}
   if(q.au){try{const l=[].concat(q.au);let j=Math.floor(Math.random()*l.length);if(l.length>1&&l[j]===last)j=(j+1)%l.length;last=l[j];player=new Audio(l[j]);player.play().catch(()=>{});return}catch(e){}}
   if(tts){try{tts.stop()}catch(e){}tts.speak(q.s,{language:'fr',rate:.9}).catch(()=>browserSay(q.s));return}
@@ -56,6 +83,7 @@ function play(q){
 }
 let all=[];
 function render(qz){
+  stopLoop();cur=qz;const at=all.indexOf(qz);$('prev').disabled=at<=0;$('next').disabled=at>=all.length-1;
   let score=0,done=0;const n=qz.qs.length;
   $('sub').textContent='Quiz '+qz.n+' · '+qz.title;
   const upd=()=>{$('score').firstChild.textContent=score+' / '+n};upd();
@@ -86,12 +114,80 @@ function render(qz){
     box.appendChild(d);
   });
 }
+// Loop: plays each correct answer, then GAP seconds of silence, round and round until stopped.
+// The pause is a silent clip on the same player, which helps phones keep going when the screen locks.
+const GAP=7.5,icoPlay='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>',icoStop='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>';
+let cur=null,lp=null,lt=0,run=0,looping=false,quiet='';
+function silence(){
+  if(quiet)return quiet;
+  const r=8000,n=r*GAP,b=new Uint8Array(44+n).fill(128),v=new DataView(b.buffer),s=(o,t)=>{for(let i=0;i<4;i++)b[o+i]=t.charCodeAt(i)};
+  s(0,'RIFF');v.setUint32(4,36+n,true);s(8,'WAVE');s(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,r,true);v.setUint32(28,r,true);v.setUint16(32,1,true);v.setUint16(34,8,true);s(36,'data');v.setUint32(40,n,true);
+  return quiet=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));
+}
+function loopUI(on){
+  looping=on;$('loop').classList.toggle('on',on);$('loopnow').hidden=!on;$('loophint').hidden=on;
+  $('loopb').innerHTML=(on?icoStop:icoPlay)+'<span>'+(on?'Stop the loop':'Loop the correct answers')+'</span>';
+}
+function stopLoop(){
+  run++;clearTimeout(lt);
+  if(lp){lp.onended=lp.onerror=lp.ontimeupdate=null;lp.pause()}
+  if(looping){try{speechSynthesis.cancel()}catch(e){}}
+  loopUI(false);
+}
+function clip(src,id,end,fail){
+  let over=false;const once=f=>()=>{if(over||id!==run)return;over=true;f()};
+  lp.onended=once(end);lp.onerror=once(fail);lp.src=src;lp.play().catch(once(fail));
+}
+function loopStep(i,id){
+  if(id!==run)return;
+  const q=cur.qs[i],n=cur.qs.length,known=$('qs').children[i]?.dataset.a; // French stays hidden until the card is answered
+  const tail=(known?q.o[q.a]+' · ':'')+(i+1)+' of '+n;
+  $('loopt').textContent=known?q.s:'Answer '+(i+1);
+  $('loops').textContent='Listen · '+tail;$('loopbar').style.width='0';lp.ontimeupdate=null;
+  const next=()=>loopStep((i+1)%n,id);
+  const rest=()=>{
+    if(id!==run)return;
+    $('loops').textContent='Your turn, repeat it · '+tail;
+    lp.ontimeupdate=()=>{$('loopbar').style.width=Math.min(100,lp.currentTime/GAP*100)+'%'};
+    clip(silence(),id,next,()=>{lt=setTimeout(next,GAP*1000)});
+  };
+  // No audio file: use the free built-in voice, and allow time for it to finish
+  const speak=()=>{browserSay(q.s);lt=setTimeout(rest,1500+q.s.length*80)};
+  const src=[].concat(q.au||[])[0];
+  if(src)clip(src,id,rest,speak);else speak();
+}
+function startLoop(){
+  if(!cur)return;
+  if(player){player.pause();player=null}
+  try{tts?.stop()}catch(e){}
+  lp=lp||new Audio();loopUI(true);loopStep(0,++run);
+}
+$('loopb').addEventListener('click',()=>looping?stopLoop():startLoop());
+loopUI(false);
+
+// Previous / next quiz
+function show(qz,top){render(qz);$('pick').value=String(qz.n);if(top)scrollTo(0,0)}
+function step(d){const q=all[all.indexOf(cur)+d];if(q)show(q,true)}
+$('prev').addEventListener('click',()=>step(-1));
+$('next').addEventListener('click',()=>step(1));
+
+// Links to the other quiz sets: folders on the website, artifact links inside Claude
+const HERE='expressions',web=!/claude/.test(location.hostname);
+[['routine','French sentences','K3nTqmCN1HcRTAAdSSRCxY'],['questions','French questions','16VXsW3sSF7sW3L3YZ9Sma'],['commands','French commands','4rnC5bzLx1nuJsJSpEWHxH'],['expressions','French expressions','ADsiPULFwsasRLTzDtiqRt']].forEach(([dir,name,id])=>{
+  const a=document.createElement('a');a.textContent=name;
+  if(dir===HERE){a.href='#';a.setAttribute('aria-current','page');a.addEventListener('click',e=>{e.preventDefault();scrollTo(0,0)})}
+  else a.href=web?'../'+dir+'/':'https://claude.ai/artifact/'+id;
+  $('sets').appendChild(a);
+});
+if(web){const a=document.createElement('a');a.className='all';a.href='../';a.textContent='All French practice';$('sets').appendChild(a)}
+
 fetch('quizzes.json').then(r=>r.json()).then(list=>{
   all=list;const pick=$('pick');
   if(!list.length){$('sub').textContent='The next quiz arrives within the hour.';return}
   list.slice().reverse().forEach(q=>{const o=document.createElement('option');o.value=q.n;o.textContent=q.n+' · '+q.title;pick.appendChild(o)});
-  pick.addEventListener('change',()=>render(all.find(q=>String(q.n)===pick.value)));
-  render(list[list.length-1]);
+  pick.addEventListener('change',()=>show(all.find(q=>String(q.n)===pick.value)));
+  show(list[list.length-1]);
 }).catch(()=>{$('sub').textContent='Could not load the quiz.'});
 }
 </script>
