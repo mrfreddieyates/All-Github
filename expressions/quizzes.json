@@ -508,5 +508,90 @@
 "au": "audio/q6-6.mp3"
 }
 ]
+},
+{
+"n": 7,
+"t": "2026-12-21T19:23:38Z",
+"title": "On discute",
+"qs": [
+{
+"s": "Allô ?",
+"o": [
+"Hello? (on the phone)",
+"Are you there? (at the door)",
+"Excuse me? (in a shop)"
+],
+"a": 0,
+"x": "« Allô » is only used to answer or start a phone call. In person you say « Bonjour » or « Salut ».",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q7-1.mp3"
+},
+{
+"s": "Tu as raison.",
+"o": [
+"You have a reason.",
+"You're right.",
+"You're wrong."
+],
+"a": 1,
+"x": "Literally \"you have reason\". « Tu as tort » = you're wrong.",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q7-2.mp3"
+},
+{
+"s": "Pourquoi pas ?",
+"o": [
+"Why is that?",
+"Why me?",
+"Why not?"
+],
+"a": 2,
+"x": "pourquoi = why, pas = not. Said to agree to an idea: « Un film ce soir ? — Pourquoi pas ! »",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q7-3.mp3"
+},
+{
+"s": "C'est vrai ?",
+"o": [
+"Really?",
+"Is it new?",
+"Is it far?"
+],
+"a": 0,
+"x": "vrai = true. Literally \"it's true?\". Surprised reaction, like \"really?\".",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q7-4.mp3"
+},
+{
+"s": "D'accord !",
+"o": [
+"Thanks a lot!",
+"OK!",
+"Calm down!"
+],
+"a": 1,
+"x": "The everyday \"OK / agreed\". Very informal: « OK ! » or « Ouais ! ».",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q7-5.mp3"
+},
+{
+"s": "Je ne comprends pas.",
+"o": [
+"I can't hear you.",
+"I don't agree.",
+"I don't understand."
+],
+"a": 2,
+"x": "comprendre = to understand. Useful follow-up: « Vous pouvez répéter ? » (Can you repeat?)",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q7-6.mp3"
+}
+]
 }
 ]
