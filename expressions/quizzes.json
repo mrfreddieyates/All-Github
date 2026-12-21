@@ -593,5 +593,90 @@
 "au": "audio/q7-6.mp3"
 }
 ]
+},
+{
+"n": 8,
+"t": "2026-12-21T21:23:44Z",
+"title": "Dans les magasins",
+"qs": [
+{
+"s": "C'est combien ?",
+"o": [
+"How many are there?",
+"How much is it?",
+"Which one is it?"
+],
+"a": 1,
+"x": "combien = how much / how many. In a shop: « C'est combien ? » = what does it cost?",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q8-1.mp3"
+},
+{
+"s": "C'est cher !",
+"o": [
+"That's expensive!",
+"That's dear to me!",
+"That's cheap!"
+],
+"a": 0,
+"x": "cher = expensive (also \"dear\"). Not expensive: « C'est pas cher ».",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q8-2.mp3"
+},
+{
+"s": "Je regarde seulement.",
+"o": [
+"I'm only asking.",
+"I'm just waiting.",
+"I'm just looking."
+],
+"a": 2,
+"x": "regarder = to look, seulement = only. What you say when a shop assistant offers help.",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q8-3.mp3"
+},
+{
+"s": "Excusez-moi.",
+"o": [
+"Excuse me.",
+"Help me.",
+"Follow me."
+],
+"a": 0,
+"x": "Polite way to get attention or say sorry for a small thing. With a friend: « Excuse-moi ».",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q8-4.mp3"
+},
+{
+"s": "Où sont les toilettes ?",
+"o": [
+"Where is the exit?",
+"Where are the toilets?",
+"Where is the table?"
+],
+"a": 1,
+"x": "où = where. « les toilettes » is always plural in French.",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q8-5.mp3"
+},
+{
+"s": "C'est tout.",
+"o": [
+"It's everything here.",
+"It's all wrong.",
+"That's all."
+],
+"a": 2,
+"x": "tout = all/everything. At the checkout: « Ce sera tout ? — Oui, c'est tout. »",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q8-6.mp3"
+}
+]
 }
 ]
