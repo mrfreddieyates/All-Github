@@ -338,5 +338,90 @@
 "au": "audio/q4-6.mp3"
 }
 ]
+},
+{
+"n": 5,
+"t": "2026-12-21T01:24:01Z",
+"title": "À table !",
+"qs": [
+{
+"s": "Santé !",
+"o": [
+"Bless you!",
+"Cheers!",
+"Be careful!"
+],
+"a": 1,
+"x": "Literally \"health!\". Said when clinking glasses. « À tes souhaits ! » = bless you.",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q5-1.mp3"
+},
+{
+"s": "Ça sent bon !",
+"o": [
+"That smells good!",
+"That feels good!",
+"That sounds good!"
+],
+"a": 0,
+"x": "sentir = to smell. « Ça sent mauvais » = it smells bad.",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q5-2.mp3"
+},
+{
+"s": "L'addition, s'il vous plaît.",
+"o": [
+"The menu, please.",
+"One more, please.",
+"The check, please."
+],
+"a": 2,
+"x": "l'addition = the bill in a restaurant (also \"addition\" in maths).",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q5-3.mp3"
+},
+{
+"s": "C'est délicieux !",
+"o": [
+"It's too spicy!",
+"It's delicious!",
+"It's a delicacy!"
+],
+"a": 1,
+"x": "délicieux = delicious. Also: « C'est très bon ! »",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q5-4.mp3"
+},
+{
+"s": "J'ai l'eau à la bouche.",
+"o": [
+"My mouth is watering.",
+"I need some water.",
+"I have a sore mouth."
+],
+"a": 0,
+"x": "(A2) Literally \"I have water in my mouth\": said when food looks or smells very good.",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q5-5.mp3"
+},
+{
+"s": "J'ai trop mangé.",
+"o": [
+"I didn't eat enough.",
+"I ate too late.",
+"I ate too much."
+],
+"a": 2,
+"x": "trop = too much. « J'ai trop mangé » after a big meal. tard = late.",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q5-6.mp3"
+}
+]
 }
 ]
