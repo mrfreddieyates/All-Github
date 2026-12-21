@@ -891,5 +891,90 @@
 "au": "audio/q11-6.mp3"
 }
 ]
+},
+{
+"n": 12,
+"title": "Les bouchons",
+"created": "2026-12-21T17:54:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Ce matin, j'ai pris la voiture pour aller au travail.",
+"o": [
+"This morning, I took the car to go to work.",
+"This morning, I took the bus to go to work.",
+"This evening, I took the car to go home."
+],
+"a": 0,
+"x": "prendre la voiture = to take the car. aller au travail = to go to work.",
+"au": "audio/q12-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "Il y avait beaucoup de bouchons sur la route.",
+"o": [
+"There were a lot of cars in the car park.",
+"There was a lot of traffic on the road.",
+"There was a lot of snow on the road."
+],
+"a": 1,
+"x": "un bouchon = a traffic jam. il y avait = there was/were. la route = the road.",
+"au": "audio/q12-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Si j'étais parti plus tôt, je ne serais pas arrivé en retard.",
+"o": [
+"If I leave earlier, I will arrive on time.",
+"I left early, so I arrived on time.",
+"If I had left earlier, I wouldn't have arrived late."
+],
+"a": 2,
+"x": "si + plus-que-parfait (j'étais parti) → conditionnel passé (je ne serais pas arrivé). en retard = late (B1)",
+"au": "audio/q12-3.mp3"
+},
+{
+"p": "Word 4: tap 🔊 and listen",
+"pre": true,
+"s": "le coiffeur",
+"o": [
+"The doctor.",
+"The hairdresser.",
+"The baker."
+],
+"a": 1,
+"x": "le coiffeur = the hairdresser.",
+"au": "audio/q12-4.mp3"
+},
+{
+"p": "Sentence 5: tap 🔊 and listen",
+"pre": true,
+"s": "un peu trop court",
+"o": [
+"A little too short.",
+"A little too long.",
+"Much too slow."
+],
+"a": 0,
+"x": "un peu = a little, trop = too, court = short (long = long).",
+"au": "audio/q12-5.mp3"
+},
+{
+"p": "Word 6: tap 🔊 and listen",
+"pre": true,
+"s": "lundi",
+"o": [
+"Sunday.",
+"Tuesday.",
+"Monday."
+],
+"a": 2,
+"x": "lundi = Monday, mardi = Tuesday, dimanche = Sunday.",
+"au": "audio/q12-6.mp3"
+}
+]
 }
 ]
