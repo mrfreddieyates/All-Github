@@ -780,5 +780,117 @@
 "pre": true
 }
 ]
+},
+{
+"n": 8,
+"title": "À table",
+"t": "2026-12-21T17:07:00Z",
+"qs": [
+{
+"s": "Passe-moi le sel.",
+"o": [
+"Pass me the pepper.",
+"Pass me the salt.",
+"Give me the sugar."
+],
+"a": 1,
+"x": "passer → passe-moi (pass me). le sel = salt, le poivre = pepper, le sucre = sugar.",
+"au": "audio/q8-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Goûte ce fromage.",
+"o": [
+"Taste this cheese.",
+"Cut this cheese.",
+"Taste this cake."
+],
+"a": 0,
+"x": "goûter → goûte (taste). le fromage = cheese, le gâteau = cake.",
+"au": "audio/q8-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Commande une pizza.",
+"o": [
+"Eat a pizza.",
+"Order a salad.",
+"Order a pizza."
+],
+"a": 2,
+"x": "commander → commande (order). une salade = a salad.",
+"au": "audio/q8-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Apportez l'addition, s'il vous plaît.",
+"o": [
+"Bring the bill, please.",
+"Bring the menu, please.",
+"Pay the bill, please."
+],
+"a": 0,
+"x": "apporter → apportez (polite 'vous' form: bring). l'addition = the bill, la carte = the menu.",
+"au": "audio/q8-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Finis ton assiette.",
+"o": [
+"Wash your plate.",
+"Finish your plate.",
+"Finish your glass."
+],
+"a": 1,
+"x": "finir → finis (finish). l'assiette = the plate, le verre = the glass.",
+"au": "audio/q8-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Attends une minute.",
+"o": [
+"Wait an hour.",
+"Come back in a minute.",
+"Wait a minute."
+],
+"a": 2,
+"x": "attendre → attends (wait). une minute = a minute, une heure = an hour.",
+"au": "audio/q8-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Lave les tasses.",
+"o": [
+"Wash the cups.",
+"Wash the plates.",
+"Dry the cups."
+],
+"a": 0,
+"x": "laver → lave (wash). les tasses = the cups. essuyer = to dry.",
+"au": "audio/q8-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Sers-toi, je t'en prie.",
+"o": [
+"Sit down, please.",
+"Help yourself, please.",
+"Serve me, please."
+],
+"a": 1,
+"lv": "A2",
+"x": "(A2) se servir → sers-toi (help yourself). je t'en prie = please, go ahead.",
+"au": "audio/q8-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
