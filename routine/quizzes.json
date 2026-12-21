@@ -976,5 +976,90 @@
 "au": "audio/q12-6.mp3"
 }
 ]
+},
+{
+"n": 13,
+"title": "Au bureau",
+"created": "2026-12-21T21:27:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Au bureau, j'ai lu mes e-mails.",
+"o": [
+"At the office, I read my emails.",
+"At home, I wrote my emails.",
+"At the office, I deleted my emails."
+],
+"a": 0,
+"x": "lire → j'ai lu (read). un e-mail = an email. le bureau = the office.",
+"au": "audio/q13-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "Ensuite, j'ai écrit un message à mon chef.",
+"o": [
+"Then, I called my boss.",
+"Then, I wrote a message to my boss.",
+"Before, I wrote a message to my friend."
+],
+"a": 1,
+"x": "écrire → j'ai écrit (wrote). le chef = the boss.",
+"au": "audio/q13-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "À midi, j'ai fini mon travail.",
+"o": [
+"At midnight, I started my work.",
+"At noon, I forgot my work.",
+"At noon, I finished my work."
+],
+"a": 2,
+"x": "finir → j'ai fini (finished). à midi = at noon. le travail = work.",
+"au": "audio/q13-3.mp3"
+},
+{
+"p": "Word 4: tap 🔊 and listen",
+"pre": true,
+"s": "la route",
+"o": [
+"The street light.",
+"The road.",
+"The car."
+],
+"a": 1,
+"x": "la route = the road.",
+"au": "audio/q13-4.mp3"
+},
+{
+"p": "Word 5: tap 🔊 and listen",
+"pre": true,
+"s": "en retard",
+"o": [
+"Late.",
+"Early.",
+"On time."
+],
+"a": 0,
+"x": "en retard = late, en avance = early, à l'heure = on time.",
+"au": "audio/q13-5.mp3"
+},
+{
+"p": "Sentence 6: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai pris la voiture.",
+"o": [
+"I washed the car.",
+"I sold the car.",
+"I took the car."
+],
+"a": 2,
+"x": "prendre → j'ai pris (took). la voiture = the car.",
+"au": "audio/q13-6.mp3"
+}
+]
 }
 ]
