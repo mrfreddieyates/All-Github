@@ -59,7 +59,7 @@ footer a.all{grid-column:1/-1;justify-content:center;background:transparent;colo
 <section class="loop" id="loop" aria-label="Loop the correct answers">
 <button class="loopb" id="loopb" type="button"></button>
 <div id="loopnow" hidden><p class="now" id="loopt"></p><p id="loops"></p><div class="bar"><i id="loopbar"></i></div></div>
-<p id="loophint">Plays every correct answer in French, with a 7.5-second pause after each so you can repeat it. It starts over at the end until you press stop.</p>
+<p id="loophint">Plays every correct answer in French, at 1.5x speed, with a 6-second pause after each so you can repeat it. It starts over at the end until you press stop.</p>
 </section>
 <div class="pn"><button type="button" id="prev">← Previous quiz</button><button type="button" id="next">Next quiz →</button></div>
 <p class="note">Listen first: the French words appear at the bottom of each card after you pick an answer. Audio plays only when you tap it. On the 3rd listen the answer is shown and counted as wrong. Voice: Siwis, Kokoro's free open-source French voice. A new quiz arrives 4 times a day.</p>
@@ -73,7 +73,7 @@ let player=null,tts=null,last='';
 let db=null;try{window.claude?.use?.('db').then(d=>{db=d}).catch(()=>{})}catch(e){}
 function mark(qz,score,done){try{db?.doc('answered/q'+qz.n).set({n:qz.n,at:new Date().toISOString(),score,answered:done,of:qz.qs.length}).catch(()=>{})}catch(e){}}
 try{window.claude?.use?.('tts').then(t=>{tts=t}).catch(()=>{})}catch(e){}
-function browserSay(txt){try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=.9;s.speak(u)}catch(e){}}
+function browserSay(txt,speed=1){try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=.9*speed;s.speak(u)}catch(e){}}
 function play(q){
   stopLoop();
   if(player){player.pause();player=null}
@@ -114,9 +114,9 @@ function render(qz){
     box.appendChild(d);
   });
 }
-// Loop: plays each correct answer, then GAP seconds of silence, round and round until stopped.
+// Loop: plays each correct answer, at SPEED, then GAP seconds of silence, round and round until stopped.
 // The pause is a silent clip on the same player, which helps phones keep going when the screen locks.
-const GAP=7.5,icoPlay='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>',icoStop='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>';
+const GAP=6,SPEED=1.5,icoPlay='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>',icoStop='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>';
 let cur=null,lp=null,lt=0,run=0,looping=false,quiet='';
 function silence(){
   if(quiet)return quiet;
@@ -135,9 +135,9 @@ function stopLoop(){
   if(looping){try{speechSynthesis.cancel()}catch(e){}}
   loopUI(false);
 }
-function clip(src,id,end,fail){
+function clip(src,rate,id,end,fail){
   let over=false;const once=f=>()=>{if(over||id!==run)return;over=true;f()};
-  lp.onended=once(end);lp.onerror=once(fail);lp.src=src;lp.play().catch(once(fail));
+  lp.onended=once(end);lp.onerror=once(fail);lp.defaultPlaybackRate=rate;lp.src=src;lp.playbackRate=rate;lp.play().catch(once(fail));
 }
 function loopStep(i,id){
   if(id!==run)return;
@@ -150,12 +150,12 @@ function loopStep(i,id){
     if(id!==run)return;
     $('loops').textContent='Your turn, repeat it · '+tail;
     lp.ontimeupdate=()=>{$('loopbar').style.width=Math.min(100,lp.currentTime/GAP*100)+'%'};
-    clip(silence(),id,next,()=>{lt=setTimeout(next,GAP*1000)});
+    clip(silence(),1,id,next,()=>{lt=setTimeout(next,GAP*1000)});
   };
   // No audio file: use the free built-in voice, and allow time for it to finish
-  const speak=()=>{browserSay(q.s);lt=setTimeout(rest,1500+q.s.length*80)};
+  const speak=()=>{browserSay(q.s,SPEED);lt=setTimeout(rest,1000+q.s.length*60)};
   const src=[].concat(q.au||[])[0];
-  if(src)clip(src,id,rest,speak);else speak();
+  if(src)clip(src,SPEED,id,rest,speak);else speak();
 }
 function startLoop(){
   if(!cur)return;
