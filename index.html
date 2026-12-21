@@ -8,12 +8,33 @@ h1{font-size:40px;line-height:1.05;margin:0 0 8px}
 p{color:#c9d6ef;margin:0 0 24px}
 a{display:block;background:#fff;color:#0b2a5b;text-decoration:none;border-radius:16px;padding:18px;margin:12px 0;font-weight:600;font-size:19px}
 a span{display:block;font-weight:400;font-size:15px;color:#5b6782}
+a b{display:block;font-size:15px;color:#1a7a42;margin-top:4px}
+a b:empty{display:none}
 </style></head><body><main>
 <h1>French practice</h1>
 <p>A new quiz every hour. Bookmark this page or add it to your Home Screen.</p>
-<a href="routine/">French routine quiz<span>Fill in the missing word, with audio</span></a>
-<a href="questions/">French questions<span>Pick the right English for each French question</span></a>
-<a href="commands/">French commands<span>Practice everyday commands</span></a>
-<a href="expressions/">French expressions<span>Everyday expressions and idioms, with audio</span></a>
+<a href="routine/">French routine quiz<span>Fill in the missing word, with audio</span><b data-set="routine"></b></a>
+<a href="questions/">French questions<span>Pick the right English for each French question</span><b data-set="questions"></b></a>
+<a href="commands/">French commands<span>Practice everyday commands</span><b data-set="commands"></b></a>
+<a href="expressions/">French expressions<span>Everyday expressions and idioms, with audio</span><b data-set="expressions"></b></a>
 <a href="quotes/">Hourly quotes<span>Three positive quotes every hour, read aloud</span></a>
-</main></body></html>
+</main>
+<script>
+{
+// Quizzes finished in this browser; each quiz page saves its list under the same key
+const quizzes={};
+function showDone(){
+  let done={};try{done=JSON.parse(localStorage.getItem('french-done'))||{}}catch(e){}
+  document.querySelectorAll('[data-set]').forEach(el=>{
+    const list=quizzes[el.dataset.set];if(!list)return;
+    const n=list.filter(q=>(done[el.dataset.set]||[]).includes(q.n)).length;
+    el.textContent=!n?'':n===list.length?'✓ All '+n+' quizzes completed':'✓ '+n+' of '+list.length+' quizzes completed';
+  });
+}
+document.querySelectorAll('[data-set]').forEach(el=>{
+  fetch(el.dataset.set+'/quizzes.json').then(r=>r.json()).then(list=>{quizzes[el.dataset.set]=list;showDone()}).catch(()=>{});
+});
+addEventListener('pageshow',showDone);
+}
+</script>
+</body></html>

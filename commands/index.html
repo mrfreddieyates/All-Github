@@ -69,8 +69,31 @@ footer a.all{grid-column:1/-1;justify-content:center;background:transparent;colo
 const $=i=>document.getElementById(i);
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 let player=null,tts=null,last='';
-let db=null;try{window.claude?.use?.('db').then(d=>{db=d}).catch(()=>{})}catch(e){}
-function mark(qz,score,done){try{db?.doc('answered/q'+qz.n).set({n:qz.n,at:new Date().toISOString(),score,answered:done,of:qz.qs.length}).catch(()=>{})}catch(e){}}
+// Finished quizzes: kept in this browser (the website's main page reads the same list), and in the artifact's database inside Claude
+let all=[],cur=null;
+const SET='commands',DONE='french-done';
+const readDone=()=>{try{return JSON.parse(localStorage.getItem(DONE))||{}}catch(e){return {}}};
+const finished=new Set(readDone()[SET]||[]);
+function finish(ns){
+  ns.forEach(n=>finished.add(n));
+  try{const s=readDone();s[SET]=[...new Set([...(s[SET]||[]),...finished])];localStorage.setItem(DONE,JSON.stringify(s))}catch(e){}
+  showDone();
+}
+function showDone(){
+  for(const o of $('pick').options){const q=all.find(q=>String(q.n)===o.value);o.textContent=(finished.has(q.n)?'✓ ':'')+q.n+' · '+q.title}
+  if(cur)$('sub').textContent='Quiz '+cur.n+' · '+cur.title+(finished.has(cur.n)?' · ✓ Completed':'');
+}
+let db=null;
+const dbReady=(async()=>{try{
+  db=await window.claude?.use?.('db')||null;if(!db)return;
+  const snap=await db.collection('answered').get();
+  finish(snap.docs.map(s=>s.data()).filter(x=>x.done||x.of&&x.answered===x.of).map(x=>x.n));
+}catch(e){}})();
+function mark(qz,score,done){
+  const of=qz.qs.length;if(done===of)finish([qz.n]);
+  // Wait for the saved list first, so retaking a finished quiz never loses its check mark
+  dbReady.then(()=>db?.doc('answered/q'+qz.n).set({n:qz.n,at:new Date().toISOString(),score,answered:done,of,done:finished.has(qz.n)})).catch(()=>{});
+}
 try{window.claude?.use?.('tts').then(t=>{tts=t}).catch(()=>{})}catch(e){}
 function browserSay(txt,speed=1){try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=.9*speed;s.speak(u)}catch(e){}}
 function play(q){
@@ -80,11 +103,10 @@ function play(q){
   if(tts){try{tts.stop()}catch(e){}tts.speak(q.s,{language:'fr',rate:.9}).catch(()=>browserSay(q.s));return}
   browserSay(q.s);
 }
-let all=[];
 function render(qz){
   stopLoop();cur=qz;const at=all.indexOf(qz);$('prev').disabled=at<=0;$('next').disabled=at>=all.length-1;
   let score=0,done=0;const n=qz.qs.length;
-  $('sub').textContent='Quiz '+qz.n+' · '+qz.title;
+  showDone();
   const upd=()=>{$('score').firstChild.textContent=score+' / '+n};upd();
   $('end').style.display='none';
   const box=$('qs');box.textContent='';
@@ -115,7 +137,7 @@ function render(qz){
 // Loop: plays each correct answer, at SPEED, then GAP seconds of silence, round and round until stopped.
 // The pause is a silent clip on the same player, which helps phones keep going when the screen locks.
 const GAP=6,SPEED=1.5,icoPlay='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>',icoStop='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>';
-let cur=null,lp=null,lt=0,run=0,looping=false,quiet='';
+let lp=null,lt=0,run=0,looping=false,quiet='';
 function silence(){
   if(quiet)return quiet;
   const r=8000,n=r*GAP,b=new Uint8Array(44+n).fill(128),v=new DataView(b.buffer),s=(o,t)=>{for(let i=0;i<4;i++)b[o+i]=t.charCodeAt(i)};
@@ -171,7 +193,7 @@ $('prev').addEventListener('click',()=>step(-1));
 $('next').addEventListener('click',()=>step(1));
 
 // Links to the other quiz sets: folders on the website, artifact links inside Claude
-const HERE='commands',web=/github\.io$|^localhost$/.test(location.hostname);
+const HERE=SET,web=/github\.io$|^localhost$/.test(location.hostname);
 [['routine','French sentences','K3nTqmCN1HcRTAAdSSRCxY'],['questions','French questions','16VXsW3sSF7sW3L3YZ9Sma'],['commands','French commands','4rnC5bzLx1nuJsJSpEWHxH'],['expressions','French expressions','ADsiPULFwsasRLTzDtiqRt']].forEach(([dir,name,id])=>{
   const a=document.createElement('a');a.textContent=name;
   if(dir===HERE){a.href='#';a.setAttribute('aria-current','page');a.addEventListener('click',e=>{e.preventDefault();scrollTo(0,0)})}
@@ -183,7 +205,7 @@ if(web){const a=document.createElement('a');a.className='all';a.href='../';a.tex
 fetch('quizzes.json').then(r=>r.json()).then(list=>{
   all=list;const pick=$('pick');
   if(!list.length){$('sub').textContent='The next quiz arrives within the hour.';return}
-  list.slice().reverse().forEach(q=>{const o=document.createElement('option');o.value=q.n;o.textContent=q.n+' · '+q.title;pick.appendChild(o)});
+  list.slice().reverse().forEach(q=>{const o=document.createElement('option');o.value=q.n;pick.appendChild(o)});
   pick.addEventListener('change',()=>show(all.find(q=>String(q.n)===pick.value)));
   show(list[list.length-1]);
 }).catch(()=>{$('sub').textContent='Could not load the quiz.'});
