@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Way, daily</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#ffb81c;--card:#141414;--cink:#f5efe2;--acc:#ff4f8b;--mut:#b8995a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--cink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:820px;margin:0 auto;padding:28px 16px 56px}
+.kick{color:var(--mut);margin:0 0 6px;font-size:15px}
+h1{font:700 clamp(32px,6vw,50px)/1.05 Fraunces,Georgia,serif;margin:0 0 6px;color:var(--ink)}
+.sum{color:var(--mut);margin:0 0 22px}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#000;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+ol{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+li{background:var(--card);border-radius:20px;padding:18px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px}
+li.on{box-shadow:0 0 0 3px var(--acc)}
+li button{width:48px;height:48px;padding:0;display:grid;place-items:center;background:transparent;color:var(--ink)}
+li.on button{background:var(--acc);border-color:var(--acc);color:#fff}
+li svg{width:20px;height:20px;fill:currentColor}
+h2{margin:0 0 4px;font:600 13px Inter,sans-serif;color:var(--mut);text-transform:none}
+.q{font:500 clamp(20px,3vw,26px)/1.35 Fraunces,Georgia,serif;color:var(--ink);margin:0}
+.t{margin:0;white-space:pre-line}
+details{margin-top:8px}summary{cursor:pointer;color:var(--mut);font-size:14px;min-height:32px}
+.eps{margin-top:40px}.eps h3{font:700 22px Fraunces,serif;color:var(--ink);margin:0 0 10px}
+.eps a{display:block;color:var(--cink);text-decoration:none;padding:12px 0;border-top:1px solid #2a2a2a}
+.eps a b{color:var(--ink);font-weight:600}
+.note{margin-top:28px;font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<p class="kick" id="kick">Loading…</p>
+<h1 id="ttl">The Way, daily</h1>
+<p class="sum" id="sum"></p>
+<button id="all">Play whole episode</button>
+<ol id="steps"></ol>
+<section class="eps"><h3>All episodes</h3><div id="list"></div></section>
+<p class="note">Passages from James Legge's 1891 translation of the Tao Te Ching. Read aloud by Kokoro, an open-source voice.</p>
+</main>
+<audio id="au" preload="none"></audio>
+<script>
+{
+const $=id=>document.getElementById(id),au=$('au');
+const play='<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',stop='<svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const P=[['1-quote','The quote','quote','q'],['2-passage','The passage','passage','t'],['3-example','How to use it','example','t'],['4-quote','The quote, once more','quote','q']];
+let eps=[],ep=null,cur=-1,queue=[];
+function show(){
+  const id=location.hash.slice(1);ep=eps.find(e=>e.id===id)||eps[eps.length-1];if(!ep)return;
+  halt();
+  $('kick').textContent=`Episode ${+ep.id} · Chapter ${ep.chapter}`;
+  $('ttl').textContent=ep.title;$('sum').textContent=ep.summary||'';
+  $('steps').innerHTML=P.map(([f,l,k,c],n)=>{const txt=esc(ep[k]);const body=k==='quote'?`<p class="${c}">“${txt}”</p>`:(k==='passage'?`<details><summary>Read the passage</summary><p class="${c}">${txt}</p></details>`:`<details><summary>Read along</summary><p class="${c}">${txt}</p></details>`);return `<li data-n="${n}"><button aria-label="Play ${l}">${play}</button><div><h2>${n+1}. ${l}</h2>${body}</div></li>`}).join('');
+  $('list').innerHTML=eps.slice().reverse().map(e=>`<a href="#${esc(e.id)}"><b>${+e.id}. ${esc(e.title)}</b> · Chapter ${esc(e.chapter)}</a>`).join('');
+  document.title=ep.title;
+}
+function mark(){for(const li of $('steps').children){const on=+li.dataset.n===cur;li.classList.toggle('on',on);li.querySelector('button').innerHTML=on?stop:play}}
+function start(n){cur=n;au.src=`audio/${ep.id}/${P[n][0]}.mp3`;au.play().catch(()=>{cur=-1;mark()});mark()}
+function halt(){queue=[];au.pause();cur=-1;mark()}
+au.addEventListener('ended',()=>{if(queue.length)start(queue.shift());else{cur=-1;mark()}});
+$('steps').addEventListener('click',e=>{const b=e.target.closest('li button');if(!b)return;const n=+b.closest('li').dataset.n;if(n===cur)halt();else{queue=[];start(n)}});
+$('all').addEventListener('click',()=>{queue=[1,2,3];start(0)});
+addEventListener('hashchange',show);
+fetch('episodes.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{eps=d;show()}).catch(()=>{$('kick').textContent='Could not load episodes.'});
+}
+</script>
+</body>
+</html>
