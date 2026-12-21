@@ -892,5 +892,116 @@
 "pre": true
 }
 ]
+},
+{
+"n": 9,
+"title": "En ville",
+"t": "2026-12-21T22:26:00Z",
+"qs": [
+{
+"s": "Traverse la rue.",
+"o": [
+"Cross the street.",
+"Follow the street.",
+"Cross the bridge."
+],
+"a": 0,
+"x": "traverser → traverse (cross). la rue = the street, le pont = the bridge.",
+"au": "audio/q9-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Prends le bus.",
+"o": [
+"Wait for the bus.",
+"Take the train.",
+"Take the bus."
+],
+"a": 2,
+"x": "prendre → prends (take). le bus = the bus, le train = the train.",
+"au": "audio/q9-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Achète un billet.",
+"o": [
+"Show your ticket.",
+"Buy a ticket.",
+"Buy a book."
+],
+"a": 1,
+"x": "acheter → achète (buy). un billet = a ticket, un livre = a book.",
+"au": "audio/q9-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Descends ici.",
+"o": [
+"Get off here.",
+"Get on here.",
+"Sit down here."
+],
+"a": 0,
+"x": "descendre → descends (get off, go down). monter = to get on.",
+"au": "audio/q9-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Tournez à droite.",
+"o": [
+"Turn left.",
+"Turn right.",
+"Go straight ahead."
+],
+"a": 1,
+"x": "tourner → tournez (polite 'vous' form). à droite = right, à gauche = left.",
+"au": "audio/q9-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Marche lentement.",
+"o": [
+"Walk quickly.",
+"Speak slowly.",
+"Walk slowly."
+],
+"a": 2,
+"x": "marcher → marche (walk). lentement = slowly, vite = quickly.",
+"au": "audio/q9-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Regarde la carte.",
+"o": [
+"Look at the map.",
+"Take the map.",
+"Look at the car."
+],
+"a": 0,
+"x": "regarder → regarde (look at). la carte = the map (also the menu in a restaurant).",
+"au": "audio/q9-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Entre dans le magasin.",
+"o": [
+"Leave the shop.",
+"Go into the shop.",
+"Go into the house."
+],
+"a": 1,
+"x": "entrer dans → entre (go into). le magasin = the shop. sortir de = to leave.",
+"au": "audio/q9-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
