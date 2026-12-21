@@ -44,7 +44,7 @@ const $=i=>document.getElementById(i);
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 let player=null,tts=null,last='';
 let db=null;try{window.claude?.use?.('db').then(d=>{db=d}).catch(()=>{})}catch(e){}
-function mark(qz,score,done){try{db?.doc('answered/q'+qz.n).set({n:qz.n,at:new Date().toISOString(),score,answered:done,of:qz.qs.length}).catch(()=>{})}catch(e){}}
+function mark(qz,score,done){try{db?.doc('answered/q'+qz.n).set(Object.assign({n:qz.n,at:new Date().toISOString(),score,answered:done,of:qz.qs.length},done>=qz.qs.length?{completedAt:new Date().toISOString()}:{})).catch(()=>{})}catch(e){}}
 try{window.claude?.use?.('tts').then(t=>{tts=t}).catch(()=>{})}catch(e){}
 function browserSay(txt){try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=.9;s.speak(u)}catch(e){}}
 function play(q){
