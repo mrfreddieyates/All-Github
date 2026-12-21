@@ -385,5 +385,48 @@
 "au": "audio/q9-3.mp3"
 }
 ]
+},
+{
+"n": 10,
+"t": "2026-12-21T15:10:29Z",
+"title": "Le montage vidéo",
+"qs": [
+{
+"p": "Avec quel logiciel est-ce que j'ai monté la vidéo ?",
+"s": "Avec quel logiciel est-ce que j'ai monté la vidéo ?",
+"pre": true,
+"o": [
+"Which software did I edit the video with?",
+"Which software did I watch the video with?"
+],
+"a": 0,
+"x": "monter une vidéo = to edit a video. regarder = to watch. le logiciel = software. quel = which.",
+"au": "audio/q10-1.mp3"
+},
+{
+"p": "Pourquoi est-ce que j'ai envoyé le fichier à mon client ?",
+"s": "Pourquoi est-ce que j'ai envoyé le fichier à mon client ?",
+"pre": true,
+"o": [
+"Why did I send the file to my boss?",
+"Why did I send the file to my client?"
+],
+"a": 1,
+"x": "envoyer → j'ai envoyé (I sent). le fichier = the file. le client = client, le patron = boss.",
+"au": "audio/q10-2.mp3"
+},
+{
+"p": "Quand est-ce que j'ai fini le montage ?",
+"s": "Quand est-ce que j'ai fini le montage ?",
+"pre": true,
+"o": [
+"When did I start the edit?",
+"When did I finish the edit?"
+],
+"a": 1,
+"x": "finir → j'ai fini (I finished). commencer = to start. le montage = the edit.",
+"au": "audio/q10-3.mp3"
+}
+]
 }
 ]
