@@ -556,5 +556,116 @@
 "pre": true
 }
 ]
+},
+{
+"n": 6,
+"title": "Le soir",
+"t": "2026-12-21T02:38:00Z",
+"qs": [
+{
+"s": "Fais la vaisselle.",
+"o": [
+"Do the laundry.",
+"Do the dishes.",
+"Make dinner."
+],
+"a": 1,
+"x": "faire → fais (do). faire la vaisselle = to do the dishes. la lessive = the laundry.",
+"au": "audio/q6-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Range ta chambre.",
+"o": [
+"Tidy your room.",
+"Leave your room.",
+"Tidy the kitchen."
+],
+"a": 0,
+"x": "ranger → range (tidy). la chambre = the bedroom, la cuisine = the kitchen.",
+"au": "audio/q6-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Éteins la télévision.",
+"o": [
+"Turn on the television.",
+"Watch television.",
+"Turn off the television."
+],
+"a": 2,
+"x": "éteindre → éteins (turn off). allume = turn on, regarde = watch.",
+"au": "audio/q6-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Prends une douche.",
+"o": [
+"Take a shower.",
+"Take a bath.",
+"Take a break."
+],
+"a": 0,
+"x": "prendre une douche = to take a shower. un bain = a bath, une pause = a break.",
+"au": "audio/q6-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Mets ton pyjama.",
+"o": [
+"Take off your pajamas.",
+"Put on your pajamas.",
+"Put on your shoes."
+],
+"a": 1,
+"x": "mettre → mets (put on). enlever = to take off. les chaussures = the shoes.",
+"au": "audio/q6-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Va au lit.",
+"o": [
+"Get out of bed.",
+"Go to the bathroom.",
+"Go to bed."
+],
+"a": 2,
+"x": "aller → va (go). le lit = the bed. au lit = to bed.",
+"au": "audio/q6-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ferme les yeux.",
+"o": [
+"Open your eyes.",
+"Close your eyes.",
+"Close your mouth."
+],
+"a": 1,
+"x": "fermer → ferme (close). les yeux = the eyes, la bouche = the mouth.",
+"au": "audio/q6-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Dors bien !",
+"o": [
+"Sleep well!",
+"Eat well!",
+"Work well!"
+],
+"a": 0,
+"x": "dormir → dors (sleep). bien = well.",
+"au": "audio/q6-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
