@@ -667,5 +667,118 @@
 "pre": true
 }
 ]
+},
+{
+"n": 7,
+"title": "Au parc avec des amis",
+"t": "2026-12-21T12:00:00Z",
+"qs": [
+{
+"s": "Viens avec moi.",
+"o": [
+"Come with me.",
+"Go without me.",
+"Stay with me."
+],
+"a": 0,
+"x": "venir → viens (come). avec moi = with me, sans moi = without me.",
+"au": "audio/q7-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Cours plus vite !",
+"o": [
+"Walk faster!",
+"Run faster!",
+"Run more slowly!"
+],
+"a": 1,
+"x": "courir → cours (run). plus vite = faster. marcher = to walk.",
+"au": "audio/q7-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Lance le ballon.",
+"o": [
+"Catch the ball.",
+"Take the ball.",
+"Throw the ball."
+],
+"a": 2,
+"x": "lancer → lance (throw). attraper = to catch. le ballon = the ball.",
+"au": "audio/q7-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Saute !",
+"o": [
+"Jump!",
+"Run!",
+"Stop!"
+],
+"a": 0,
+"x": "sauter → saute (jump).",
+"au": "audio/q7-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Reste ici.",
+"o": [
+"Come here.",
+"Stay here.",
+"Stop here."
+],
+"a": 1,
+"x": "rester → reste (stay). viens ici = come here. arrête-toi ici = stop here.",
+"au": "audio/q7-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Aide ton frère.",
+"o": [
+"Call your brother.",
+"Help your sister.",
+"Help your brother."
+],
+"a": 2,
+"x": "aider → aide (help). ton frère = your brother, ta sœur = your sister.",
+"au": "audio/q7-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ne t'inquiète pas, tout va bien.",
+"o": [
+"Don't move, everything is fine.",
+"Don't worry, everything is fine.",
+"Don't worry, it's too late."
+],
+"a": 1,
+"lv": "A2",
+"x": "(A2) s'inquiéter → ne t'inquiète pas (don't worry). tout va bien = everything is fine.",
+"au": "audio/q7-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Fais attention à ne pas glisser sur la glace.",
+"o": [
+"Be careful not to slip on the ice.",
+"Be careful not to fall in the water.",
+"Remember to skate on the ice."
+],
+"a": 0,
+"lv": "B1",
+"x": "(B1) faire attention à ne pas + verb = to be careful not to. glisser = to slip. la glace = the ice.",
+"au": "audio/q7-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
