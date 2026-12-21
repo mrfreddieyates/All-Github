@@ -423,5 +423,90 @@
 "au": "audio/q5-6.mp3"
 }
 ]
+},
+{
+"n": 6,
+"t": "2026-12-21T17:23:32Z",
+"title": "Au boulot",
+"qs": [
+{
+"s": "Ça marche !",
+"o": [
+"It's walking!",
+"Sounds good!",
+"It's broken!"
+],
+"a": 1,
+"x": "Literally \"it walks/works\". An everyday \"OK, deal!\" when you agree to a plan.",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q6-1.mp3"
+},
+{
+"s": "De rien.",
+"o": [
+"You're welcome.",
+"Nothing new.",
+"Never mind."
+],
+"a": 0,
+"x": "Literally \"of nothing\". The usual answer to « merci ».",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q6-2.mp3"
+},
+{
+"s": "Je suis désolé.",
+"o": [
+"I'm lonely.",
+"I'm ready.",
+"I'm sorry."
+],
+"a": 2,
+"x": "désolé = sorry. A woman writes « désolée » (same sound). Shorter: « Désolé ! »",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q6-3.mp3"
+},
+{
+"s": "Bon courage !",
+"o": [
+"Hang in there!",
+"Be brave, it's dangerous!",
+"Good choice!"
+],
+"a": 0,
+"x": "Said to someone facing work or a hard day, like \"good luck with it!\". « Bonne chance » = good luck.",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q6-4.mp3"
+},
+{
+"s": "Je suis en retard.",
+"o": [
+"I'm early.",
+"I'm late.",
+"I'm back."
+],
+"a": 1,
+"x": "en retard = late. en avance = early. « Je suis de retour » = I'm back.",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q6-5.mp3"
+},
+{
+"s": "Bon week-end !",
+"o": [
+"Good weekday!",
+"See you next week!",
+"Have a nice weekend!"
+],
+"a": 2,
+"x": "Said on Friday when leaving work or friends. French uses the English word « week-end ».",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q6-6.mp3"
+}
+]
 }
 ]
