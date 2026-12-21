@@ -149,7 +149,7 @@ const thalt=()=>{tq=[];tau.pause();if(tc>=0)stat('Paused');tc=-1;tmark()};
 const tstart=n=>{halt();tc=n;tau.src=`tao/audio/${ep.id}/${P[n][0]}.mp3`;tau.play().catch(()=>{tc=-1;tmark()});tmark()};
 function tshow(id){
   ep=eps.find(e=>e.id===id)||eps[eps.length-1];if(!ep)return;thalt();whole=false;$('tprog').hidden=true;$('tbar').style.width='0';
-  $('tkick').textContent=`The Way, daily · Episode ${+ep.id} · Chapter ${ep.chapter}`;
+  const src=/^\d/.test(ep.chapter)?'Chapter '+ep.chapter:ep.chapter;const bk=(ep.book||'the Tao Te Ching').replace(/^the /,'The ');$('tkick').textContent=`A lesson from ${bk} · Episode ${+ep.id} · ${src}`;
   $('tttl').textContent=ep.title;$('tsum').textContent=ep.summary||'';$('tsel').value=ep.id;
   $('tsteps').innerHTML=P.map(([f,l,k],n)=>{const x=esc(ep[k]);const b=k==='quote'?`<p class="q">“${x}”</p>`:`<details><summary>Read along</summary><p class="t">${x}${k==='example'?'\n\nAnd once more: “'+esc(ep.quote)+'”':''}</p></details>`;return `<li data-n="${n}"><div class="acts"><button class="pl" aria-label="Play ${l}">${play}</button></div><div><h3>${n+1}. ${l}</h3>${b}</div></li>`}).join('');
 }
@@ -160,7 +160,7 @@ $('tsteps').addEventListener('click',e=>{const b=e.target.closest('li button');i
 $('tall').addEventListener('click',()=>{for(const li of $('tsteps').children)li.classList.remove('fin');tq=[1,2];tstart(0);whole=true});
 $('tsel').addEventListener('change',e=>tshow(e.target.value));
 fetch('tao/episodes.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(!Array.isArray(d)||!d.length)return;eps=d;
-  $('tsel').innerHTML=eps.slice().reverse().map(e=>`<option value="${esc(e.id)}">Episode ${+e.id}: ${esc(e.title)}</option>`).join('');
+  $('tsel').innerHTML=eps.slice().reverse().map(e=>`<option value="${esc(e.id)}">Episode ${+e.id}: ${esc(e.title)}${e.book&&!/tao/i.test(e.book)?' ('+esc(e.book)+')':''}</option>`).join('');
   $('tao').hidden=false;tshow(null)}).catch(()=>{});
 }
 }
