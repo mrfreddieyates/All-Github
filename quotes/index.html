@@ -140,7 +140,7 @@ setInterval(()=>{if(cur<0&&off===0&&view==='hour')render()},60000);
 
 // Tao Te Ching episodes (loaded from tao/episodes.json where available)
 {
-const tau=$('tau'),P=[['1-quote','The quote','quote'],['2-passage','The passage','passage'],['3-example','How to use it','example'],['4-quote','The quote, once more','quote']];
+const tau=$('tau'),P=[['1-quote','The quote','quote'],['2-meaning','What it means','meaning'],['3-example','How to use it','example'],['4-quote','The quote, once more','quote']];
 let eps=[],ep=null,tc=-1,tq=[],whole=false;
 const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
 const stat=(t,done)=>{$('tprog').hidden=false;$('tprog').classList.toggle('done',!!done);$('tstat').textContent=t};
