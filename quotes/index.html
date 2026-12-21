@@ -35,6 +35,9 @@ button[hidden],form[hidden],section[hidden]{display:none}
 .ts{margin:0 0 16px;color:var(--mut)}
 #tao select{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:999px;border:2px solid var(--ink);background:#000;color:var(--ink);max-width:100%}
 #tsteps{margin-top:16px}
+.prog{margin-top:16px}.bar{height:8px;border-radius:99px;background:#2a2a2a;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ink)}
+#tstat{margin:8px 0 0;font-weight:600;color:var(--ink)}.prog.done .bar i{background:var(--acc)}.prog.done #tstat{color:var(--acc)}
+#tsteps li.fin h3::after{content:" · played";color:var(--ink)}
 #tsteps h3{margin:0 0 4px;font:600 13px Inter,sans-serif;color:var(--mut)}
 #tsteps .q{font:500 clamp(19px,2.8vw,24px)/1.35 Fraunces,Georgia,serif;margin:0}
 #tsteps details{margin-top:4px}#tsteps summary{cursor:pointer;color:var(--mut);font-size:14px;min-height:32px}
@@ -56,7 +59,7 @@ cite{display:block;margin-top:10px;font:400 15px Inter,sans-serif;font-style:nor
 <div><h1 id="ttl">Three good words this hour</h1><p class="when" id="when"></p></div>
 <div class="ctrl"><button id="prev" aria-label="Earlier set">Earlier</button><button class="main" id="all">Play all three</button><button id="next" aria-label="Later set">Later</button><button id="saved">Saved (0)</button></div>
 </header>
-<section id="tao" hidden><p class="tk" id="tkick"></p><h2 class="th" id="tttl"></h2><p class="ts" id="tsum"></p><div class="ctrl"><button class="main" id="tall">Play whole episode</button><select id="tsel" aria-label="Choose episode"></select></div><ol id="tsteps"></ol></section>
+<section id="tao" hidden><p class="tk" id="tkick"></p><h2 class="th" id="tttl"></h2><p class="ts" id="tsum"></p><div class="ctrl"><button class="main" id="tall">Play whole episode</button><select id="tsel" aria-label="Choose episode"></select></div><div class="prog" id="tprog" hidden><div class="bar"><i id="tbar"></i></div><p id="tstat" aria-live="polite"></p></div><ol id="tsteps"></ol></section>
 <ol id="list"></ol>
 <form id="send" hidden><label for="mail">Your email</label><div class="row"><input id="mail" type="email" autocomplete="email" placeholder="you@example.com" required><button class="main" type="submit">Email my saved quotes</button></div><p>This opens an email to yourself with your saved quotes. Press send and Claude can read them from your inbox. Your address stays on this device only.</p></form>
 <p class="note">Read aloud by Kokoro, an open-source voice model, using its male voice “Michael”. A new set of three appears every hour. Tap the heart to save a quote to your Saved list. <span id="where">Saves stay in this browser. To send them to Claude, open Saved and email them to yourself.</span></p>
@@ -136,20 +139,23 @@ setInterval(()=>{if(cur<0&&off===0&&view==='hour')render()},60000);
 // Tao Te Ching episodes (loaded from tao/episodes.json where available)
 {
 const tau=$('tau'),P=[['1-quote','The quote','quote'],['2-passage','The passage','passage'],['3-example','How to use it','example'],['4-quote','The quote, once more','quote']];
-let eps=[],ep=null,tc=-1,tq=[];
+let eps=[],ep=null,tc=-1,tq=[],whole=false;
+const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+const stat=(t,done)=>{$('tprog').hidden=false;$('tprog').classList.toggle('done',!!done);$('tstat').textContent=t};
 const tmark=()=>{for(const li of $('tsteps').children){const on=+li.dataset.n===tc;li.classList.toggle('on',on);li.querySelector('button').innerHTML=on?stop:play}};
-const thalt=()=>{tq=[];tau.pause();tc=-1;tmark()};
+const thalt=()=>{tq=[];tau.pause();if(tc>=0)stat('Paused');tc=-1;tmark()};
 const tstart=n=>{halt();tc=n;tau.src=`tao/audio/${ep.id}/${P[n][0]}.mp3`;tau.play().catch(()=>{tc=-1;tmark()});tmark()};
 function tshow(id){
-  ep=eps.find(e=>e.id===id)||eps[eps.length-1];if(!ep)return;thalt();
+  ep=eps.find(e=>e.id===id)||eps[eps.length-1];if(!ep)return;thalt();whole=false;$('tprog').hidden=true;$('tbar').style.width='0';
   $('tkick').textContent=`The Way, daily · Episode ${+ep.id} · Chapter ${ep.chapter}`;
   $('tttl').textContent=ep.title;$('tsum').textContent=ep.summary||'';$('tsel').value=ep.id;
   $('tsteps').innerHTML=P.map(([f,l,k],n)=>{const x=esc(ep[k]);const b=k==='quote'?`<p class="q">“${x}”</p>`:`<details><summary>Read along</summary><p class="t">${x}</p></details>`;return `<li data-n="${n}"><div class="acts"><button class="pl" aria-label="Play ${l}">${play}</button></div><div><h3>${n+1}. ${l}</h3>${b}</div></li>`}).join('');
 }
-tau.addEventListener('ended',()=>{if(tq.length)tstart(tq.shift());else{tc=-1;tmark()}});
+tau.addEventListener('timeupdate',()=>{if(tc<0)return;const d=tau.duration,t=tau.currentTime;const frac=whole?(tc+(d?t/d:0))/4:(d?t/d:0);$('tbar').style.width=(frac*100)+'%';stat(`${whole?'Part '+(tc+1)+' of 4: ':''}${P[tc][1]} · ${fmt(t)} / ${fmt(d)}`)});
+tau.addEventListener('ended',()=>{const li=$('tsteps').children[tc];li&&li.classList.add('fin');if(tq.length)tstart(tq.shift());else{const w=whole;tc=-1;tmark();$('tbar').style.width='100%';stat(w?'✓ Episode finished':'✓ Part finished',true);whole=false}});
 au.addEventListener('play',thalt);
-$('tsteps').addEventListener('click',e=>{const b=e.target.closest('li button');if(!b)return;const n=+b.closest('li').dataset.n;if(n===tc)thalt();else{tq=[];tstart(n)}});
-$('tall').addEventListener('click',()=>{tq=[1,2,3];tstart(0)});
+$('tsteps').addEventListener('click',e=>{const b=e.target.closest('li button');if(!b)return;const n=+b.closest('li').dataset.n;if(n===tc)thalt();else{whole=false;tq=[];tstart(n)}});
+$('tall').addEventListener('click',()=>{for(const li of $('tsteps').children)li.classList.remove('fin');tq=[1,2,3];tstart(0);whole=true});
 $('tsel').addEventListener('change',e=>tshow(e.target.value));
 fetch('tao/episodes.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(!Array.isArray(d)||!d.length)return;eps=d;
   $('tsel').innerHTML=eps.slice().reverse().map(e=>`<option value="${esc(e.id)}">Episode ${+e.id}: ${esc(e.title)}</option>`).join('');
