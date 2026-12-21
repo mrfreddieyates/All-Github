@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hourly quotes</title>
+<title>The Way, daily</title>
 <meta name="claude:search" content="A small app that shows three positive quotes each hour and reads them aloud in a recorded male voice. Press play on one quote or play all three, step back or forward through earlier and later sets, and save favourites to a Saved list. A black, dark-mode quote player with marigold text, like a daily affirmation or quote-of-the-day app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -29,6 +29,8 @@ li button.fav{background:transparent;border:2px solid var(--mut);color:var(--mut
 li button.fav[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
 .empty{color:var(--mut);font-size:17px}
 button[hidden],form[hidden],section[hidden]{display:none}
+.taoonly header,.taoonly #list,.taoonly .note,.taoonly #send{display:none!important}
+.taoonly #tao{border:0}
 #tao{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid #2a2a2a}
 .tk{margin:0 0 4px;color:var(--mut);font-size:15px}
 .th{margin:0 0 4px;font:700 clamp(26px,4.5vw,38px)/1.1 Fraunces,Georgia,serif;color:var(--ink)}
@@ -53,7 +55,7 @@ cite{display:block;margin-top:10px;font:400 15px Inter,sans-serif;font-style:nor
 @media(prefers-reduced-motion:reduce){li{transition:none}li.on{transform:none}}
 </style>
 </head>
-<body>
+<body class="taoonly">
 <main>
 <header>
 <div><h1 id="ttl">Three good words this hour</h1><p class="when" id="when"></p></div>
