@@ -1,90 +1,5 @@
 [
 {
-"n": 1,
-"t": "2026-12-20T06:15:42Z",
-"title": "Les bases de tous les jours",
-"qs": [
-{
-"p": "Expression 1: tap 🔊 and listen",
-"s": "Ça va ?",
-"o": [
-"Where are you going?",
-"How are you?",
-"Is it far?"
-],
-"a": 1,
-"x": "Literally \"it goes?\". The everyday way to ask how someone is. Answer: « Ça va bien. »",
-"pre": true,
-"au": "audio/q1-1.mp3"
-},
-{
-"p": "Expression 2: tap 🔊 and listen",
-"s": "Pas de souci.",
-"o": [
-"No problem.",
-"Don't worry about money.",
-"Not today."
-],
-"a": 0,
-"x": "un souci = a worry. Said after « merci » or when someone asks a favour, like \"no worries\".",
-"pre": true,
-"au": "audio/q1-2.mp3"
-},
-{
-"p": "Expression 3: tap 🔊 and listen",
-"s": "Bon appétit !",
-"o": [
-"I'm very hungry!",
-"The food is good!",
-"Enjoy your meal!"
-],
-"a": 2,
-"x": "Said before eating, to the people at the table.",
-"pre": true,
-"au": "audio/q1-3.mp3"
-},
-{
-"p": "Expression 4: tap 🔊 and listen",
-"s": "À tout à l'heure !",
-"o": [
-"See you later today!",
-"See you tomorrow!",
-"At what time?"
-],
-"a": 0,
-"x": "Used when you will see the person again the same day. « À demain » = see you tomorrow.",
-"pre": true,
-"au": "audio/q1-4.mp3"
-},
-{
-"p": "Expression 5: tap 🔊 and listen",
-"s": "J'ai faim.",
-"o": [
-"I'm tired.",
-"I'm hungry.",
-"I'm cold."
-],
-"a": 1,
-"x": "Literally \"I have hunger\". French uses avoir: j'ai soif (thirsty), j'ai froid (cold).",
-"pre": true,
-"au": "audio/q1-5.mp3"
-},
-{
-"p": "Expression 6: tap 🔊 and listen",
-"s": "C'est pas grave.",
-"o": [
-"It's very serious.",
-"It's not ready.",
-"It's no big deal."
-],
-"a": 2,
-"x": "grave = serious. Spoken French often drops the « ne » (Ce n'est pas grave).",
-"pre": true,
-"au": "audio/q1-6.mp3"
-}
-]
-},
-{
 "n": 2,
 "t": "2026-12-20T14:23:51Z",
 "title": "Poli et sympa",
@@ -761,6 +676,91 @@
 "p": "Expression 6: tap 🔊 and listen",
 "pre": true,
 "au": "audio/q9-6.mp3"
+}
+]
+},
+{
+"n": 10,
+"t": "2026-12-22T13:23:47Z",
+"title": "Le matin",
+"qs": [
+{
+"s": "Bien dormi ?",
+"o": [
+"Did you sleep well?",
+"Are you going to bed?",
+"Did you eat well?"
+],
+"a": 0,
+"x": "dormir = to sleep. Short for « Tu as bien dormi ? », asked in the morning.",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q10-1.mp3"
+},
+{
+"s": "J'ai sommeil.",
+"o": [
+"I'm hungry.",
+"I'm sleepy.",
+"I'm dreaming."
+],
+"a": 1,
+"x": "le sommeil = sleep. Another « avoir » expression, like j'ai faim and j'ai froid.",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q10-2.mp3"
+},
+{
+"s": "Je suis prêt.",
+"o": [
+"I'm close.",
+"I'm busy.",
+"I'm ready."
+],
+"a": 2,
+"x": "prêt = ready. A woman says « prête ». Question: « Tu es prêt ? »",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q10-3.mp3"
+},
+{
+"s": "Il est tôt !",
+"o": [
+"It's early!",
+"It's late!",
+"It's too much!"
+],
+"a": 0,
+"x": "tôt = early, tard = late. « Il est tôt » = it's early (in the day).",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q10-4.mp3"
+},
+{
+"s": "Vite !",
+"o": [
+"Slowly!",
+"Quick!",
+"Look!"
+],
+"a": 1,
+"x": "vite = fast, quickly. « Plus vite ! » = faster! « Doucement ! » = gently / slow down.",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q10-5.mp3"
+},
+{
+"s": "À plus !",
+"o": [
+"Plus one!",
+"More, please!",
+"See you!"
+],
+"a": 2,
+"x": "Short for « À plus tard » (see you later). Very casual, also written « A+ » in texts.",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q10-6.mp3"
 }
 ]
 }
