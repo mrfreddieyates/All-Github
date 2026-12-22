@@ -1,558 +1,5 @@
 [
 {
-"n": 1,
-"title": "Le matin",
-"qs": [
-{
-"p": "Sentence 1: tap 🔊 and listen",
-"s": "Ce matin, je me suis réveillé à sept heures.",
-"o": [
-"This morning, I woke up at seven.",
-"This morning, I went to bed at seven.",
-"This evening, I woke up at seven."
-],
-"a": 0,
-"x": "se réveiller = to wake up (je me suis réveillé).",
-"au": "audio/q1-1.mp3",
-"pre": true
-},
-{
-"p": "Sentence 2: tap 🔊 and listen",
-"s": "Je me suis brossé les dents.",
-"o": [
-"I washed my hands.",
-"I brushed my teeth.",
-"I brushed my hair."
-],
-"a": 1,
-"x": "se brosser les dents = to brush your teeth.",
-"au": "audio/q1-2.mp3",
-"pre": true
-},
-{
-"p": "Sentence 3: tap 🔊 and listen",
-"s": "J'ai conduit jusqu'au bureau.",
-"o": [
-"I walked to the office.",
-"I ate at the office.",
-"I drove to the office."
-],
-"a": 2,
-"x": "conduire → j'ai conduit (drove). le bureau = the office.",
-"au": "audio/q1-3.mp3",
-"pre": true
-},
-{
-"p": "Sentence 4: tap 🔊 and listen",
-"s": "J'ai éteint le réveil.",
-"o": [
-"I turned off the alarm.",
-"I turned on the alarm.",
-"I set the alarm."
-],
-"a": 0,
-"x": "éteindre = to turn off → j'ai éteint. le réveil = alarm clock.",
-"au": "audio/q1-4.mp3",
-"pre": true
-},
-{
-"p": "Sentence 5: tap 🔊 and listen",
-"s": "Le miroir.",
-"o": [
-"The window.",
-"The mirror.",
-"The sink."
-],
-"a": 1,
-"x": "le miroir = the mirror.",
-"pre": true,
-"au": "audio/q1-5.mp3"
-},
-{
-"p": "Sentence 6: tap 🔊 and listen",
-"s": "La salle de bain.",
-"o": [
-"The kitchen.",
-"The bedroom.",
-"The bathroom."
-],
-"a": 2,
-"x": "la salle de bain = bathroom, la cuisine = kitchen, la chambre = bedroom.",
-"au": "audio/q1-6.mp3",
-"pre": true
-}
-],
-"created": "2026-12-20T02:02:00Z"
-},
-{
-"n": 2,
-"title": "Le petit-déjeuner",
-"qs": [
-{
-"p": "Sentence 1: tap 🔊 and listen",
-"s": "Est-ce que je me suis brossé les dents avant le petit-déjeuner ?",
-"o": [
-"Did I brush my hair after breakfast?",
-"Did I brush my teeth before breakfast?"
-],
-"a": 1,
-"x": "avant = before, après = after.",
-"pre": true,
-"au": "audio/q2-1.mp3"
-},
-{
-"p": "Sentence 2: tap 🔊 and listen",
-"s": "Pourquoi est-ce que j'ai mangé trois croissants ce matin ?",
-"o": [
-"Why did I eat three croissants this morning?",
-"Why did I buy three croissants this morning?"
-],
-"a": 0,
-"x": "pourquoi = why. manger → j'ai mangé.",
-"pre": true,
-"au": "audio/q2-2.mp3"
-},
-{
-"p": "Sentence 3: tap 🔊 and listen",
-"s": "Où est-ce que j'ai garé ma voiture près du bureau ?",
-"o": [
-"When did I wash my car near the office?",
-"Where did I park my car near the office?"
-],
-"a": 1,
-"x": "où = where. garer = to park.",
-"pre": true,
-"au": "audio/q2-3.mp3"
-}
-],
-"created": "2026-12-20T02:15:00Z"
-},
-{
-"n": 3,
-"title": "Le déjeuner",
-"created": "2026-12-20T02:55:00Z",
-"qs": [
-{
-"p": "Sentence 1: tap 🔊 and listen",
-"s": "À midi, j'ai mangé une grande pizza.",
-"o": [
-"At noon, I drank a big coffee.",
-"At noon, I ate a big pizza.",
-"At night, I ate a big pizza."
-],
-"a": 1,
-"x": "à midi = at noon. manger → j'ai mangé.",
-"au": "audio/q3-1.mp3",
-"pre": true
-},
-{
-"p": "Sentence 2: tap 🔊 and listen",
-"s": "J'ai bu un grand verre d'eau.",
-"o": [
-"I drank a big glass of water.",
-"I drank a small glass of milk.",
-"I bought a big bottle of water."
-],
-"a": 0,
-"x": "boire → j'ai bu (drank). un verre d'eau = a glass of water.",
-"au": "audio/q3-2.mp3",
-"pre": true
-},
-{
-"p": "Sentence 3: tap 🔊 and listen",
-"s": "Après le déjeuner, j'ai travaillé sur mon ordinateur.",
-"o": [
-"After lunch, I slept on the sofa.",
-"Before lunch, I worked on my phone.",
-"After lunch, I worked on my computer."
-],
-"a": 2,
-"x": "travailler → j'ai travaillé. l'ordinateur = the computer.",
-"au": "audio/q3-3.mp3",
-"pre": true
-},
-{
-"p": "Word 4: tap 🔊 and listen",
-"s": "avant",
-"o": [
-"After.",
-"Before.",
-"Near."
-],
-"a": 1,
-"x": "avant = before, après = after, près = near.",
-"au": "audio/q3-4.mp3",
-"pre": true
-},
-{
-"p": "Sentence 5: tap 🔊 and listen",
-"s": "le petit-déjeuner",
-"o": [
-"Breakfast.",
-"Lunch.",
-"Dinner."
-],
-"a": 0,
-"x": "le petit-déjeuner = breakfast.",
-"pre": true,
-"au": "audio/q3-5.mp3"
-},
-{
-"p": "Sentence 6: tap 🔊 and listen",
-"s": "J'ai garé.",
-"o": [
-"I kept.",
-"I ate.",
-"I parked."
-],
-"a": 2,
-"x": "garer = to park → j'ai garé. garder = to keep.",
-"au": "audio/q3-6.mp3",
-"pre": true
-}
-]
-},
-{
-"n": 4,
-"title": "Le sport",
-"created": "2026-12-20T03:55:00Z",
-"qs": [
-{
-"p": "Sentence 1: tap 🔊 and listen",
-"s": "Ce soir, je suis allé au parc.",
-"o": [
-"This evening, I went to the park.",
-"This morning, I went to the park.",
-"This evening, I went to the café."
-],
-"a": 0,
-"x": "aller → je suis allé (takes être). le parc = the park.",
-"au": "audio/q4-1.mp3",
-"pre": true
-},
-{
-"p": "Sentence 2: tap 🔊 and listen",
-"s": "J'ai couru pendant trente minutes.",
-"o": [
-"I walked for thirty minutes.",
-"I ran for thirty minutes.",
-"I ran for three hours."
-],
-"a": 1,
-"x": "courir → j'ai couru. pendant = for, during.",
-"au": "audio/q4-2.mp3",
-"pre": true
-},
-{
-"p": "Sentence 3: tap 🔊 and listen",
-"s": "Après le sport, j'ai bu beaucoup d'eau.",
-"o": [
-"After exercise, I ate a lot of bread.",
-"Before exercise, I drank a little water.",
-"After exercise, I drank a lot of water."
-],
-"a": 2,
-"x": "boire → j'ai bu. beaucoup d'eau = a lot of water.",
-"au": "audio/q4-3.mp3",
-"pre": true
-},
-{
-"p": "Sentence 4: tap 🔊 and listen",
-"s": "le déjeuner",
-"o": [
-"Lunch.",
-"Breakfast.",
-"Dinner."
-],
-"a": 0,
-"x": "le déjeuner = lunch.",
-"pre": true,
-"au": "audio/q4-4.mp3"
-},
-{
-"p": "Sentence 5: tap 🔊 and listen",
-"s": "J'ai travaillé.",
-"o": [
-"I found.",
-"I worked.",
-"I travelled."
-],
-"a": 1,
-"x": "travailler = to work → j'ai travaillé.",
-"au": "audio/q4-5.mp3",
-"pre": true
-},
-{
-"p": "Word 6: tap 🔊 and listen",
-"s": "l'ordinateur",
-"o": [
-"The television.",
-"The phone.",
-"The computer."
-],
-"a": 2,
-"x": "l'ordinateur = the computer.",
-"au": "audio/q4-6.mp3",
-"pre": true
-}
-]
-},
-{
-"n": 5,
-"title": "La soirée vidéo",
-"created": "2026-12-20T04:55:00Z",
-"qs": [
-{
-"p": "Sentence 1: tap 🔊 and listen",
-"s": "Hier soir, j'ai regardé un film.",
-"o": [
-"Last night, I watched a film.",
-"Last night, I made a film.",
-"This morning, I watched a film."
-],
-"a": 0,
-"x": "hier soir = last night. regarder → j'ai regardé.",
-"au": "audio/q5-1.mp3",
-"pre": true
-},
-{
-"p": "Sentence 2: tap 🔊 and listen",
-"s": "Pendant deux heures, j'ai monté une vidéo sur mon ordinateur.",
-"o": [
-"For two hours, I watched a video on my phone.",
-"For two days, I edited a photo on my computer.",
-"For two hours, I edited a video on my computer."
-],
-"a": 2,
-"x": "monter une vidéo = to edit a video (A2). pendant deux heures = for two hours.",
-"au": "audio/q5-2.mp3",
-"pre": true
-},
-{
-"p": "Sentence 3: tap 🔊 and listen",
-"s": "Après, je me suis couché à minuit.",
-"o": [
-"Afterwards, I woke up at midnight.",
-"Afterwards, I went to bed at midnight.",
-"Afterwards, I went out at midnight."
-],
-"a": 1,
-"x": "se coucher = to go to bed → je me suis couché. minuit = midnight.",
-"au": "audio/q5-3.mp3",
-"pre": true
-},
-{
-"p": "Sentence 4: tap 🔊 and listen",
-"s": "Je suis allé.",
-"o": [
-"I went.",
-"I ran.",
-"I ate."
-],
-"a": 0,
-"x": "aller takes être: je suis allé (not j'ai allé).",
-"au": "audio/q5-4.mp3",
-"pre": true
-},
-{
-"p": "Word 5: tap 🔊 and listen",
-"s": "pendant",
-"o": [
-"After.",
-"During, for.",
-"Before."
-],
-"a": 1,
-"x": "pendant = during, for.",
-"pre": true,
-"au": "audio/q5-5.mp3"
-},
-{
-"p": "Sentence 6: tap 🔊 and listen",
-"s": "le soir",
-"o": [
-"The morning.",
-"Noon.",
-"The evening."
-],
-"a": 2,
-"x": "le soir = the evening, le matin = the morning, midi = noon.",
-"au": "audio/q5-6.mp3",
-"pre": true
-}
-]
-},
-{
-"n": 6,
-"title": "Les amis",
-"created": "2026-12-20T05:55:00Z",
-"qs": [
-{
-"p": "Sentence 1: tap 🔊 and listen",
-"s": "Samedi, j'ai vu mes amis au café.",
-"o": [
-"On Saturday, I saw my friends at the café.",
-"On Sunday, I saw my friends at the park.",
-"On Saturday, I called my friends at the café."
-],
-"a": 0,
-"x": "voir → j'ai vu (saw). samedi = Saturday.",
-"au": "audio/q6-1.mp3",
-"pre": true
-},
-{
-"p": "Sentence 2: tap 🔊 and listen",
-"s": "Nous avons bu un café ensemble.",
-"o": [
-"We ate a cake together.",
-"We drank a coffee together.",
-"We drank a coffee alone."
-],
-"a": 1,
-"x": "boire → nous avons bu. ensemble = together.",
-"au": "audio/q6-2.mp3",
-"pre": true
-},
-{
-"p": "Sentence 3: tap 🔊 and listen",
-"s": "Ensuite, nous avons marché en ville.",
-"o": [
-"Then we drove into town.",
-"Then we slept in town.",
-"Then we walked around town."
-],
-"a": 2,
-"x": "marcher → nous avons marché. en ville = in town.",
-"au": "audio/q6-3.mp3",
-"pre": true
-},
-{
-"p": "Sentence 4: tap 🔊 and listen",
-"s": "hier soir",
-"o": [
-"Last night.",
-"This morning.",
-"Tomorrow."
-],
-"a": 0,
-"x": "hier soir = last night.",
-"pre": true,
-"au": "audio/q6-4.mp3"
-},
-{
-"p": "Sentence 5: tap 🔊 and listen",
-"s": "J'ai regardé.",
-"o": [
-"I kept.",
-"I watched.",
-"I parked."
-],
-"a": 1,
-"x": "regarder = to watch → j'ai regardé.",
-"au": "audio/q6-5.mp3",
-"pre": true
-},
-{
-"p": "Sentence 6: tap 🔊 and listen",
-"s": "Je me suis couché.",
-"o": [
-"I woke up.",
-"I brushed.",
-"I went to bed."
-],
-"a": 2,
-"x": "se coucher = to go to bed → je me suis couché.",
-"au": "audio/q6-6.mp3",
-"pre": true
-}
-]
-},
-{
-"n": 7,
-"title": "S'habiller",
-"created": "2026-12-20T12:10:00Z",
-"qs": [
-{
-"p": "Sentence 1: tap 🔊 and listen",
-"s": "Ce matin, j'ai pris une douche chaude.",
-"o": [
-"This morning, I took a hot shower.",
-"This morning, I took a cold shower.",
-"This evening, I took a hot bath."
-],
-"a": 0,
-"x": "prendre → j'ai pris. la douche = the shower, chaude = hot.",
-"au": "audio/q7-1.mp3",
-"pre": true
-},
-{
-"p": "Sentence 2: tap 🔊 and listen",
-"s": "Je me suis habillé vite.",
-"o": [
-"I went to bed quickly.",
-"I got dressed quickly.",
-"I woke up quickly."
-],
-"a": 1,
-"x": "s'habiller = to get dressed (je me suis habillé). vite = quickly.",
-"au": "audio/q7-2.mp3",
-"pre": true
-},
-{
-"p": "Sentence 3: tap 🔊 and listen",
-"s": "J'ai mis mon pantalon bleu.",
-"o": [
-"I bought my blue trousers.",
-"I put on my black trousers.",
-"I put on my blue trousers."
-],
-"a": 2,
-"x": "mettre → j'ai mis (put on). le pantalon = trousers, bleu = blue.",
-"au": "audio/q7-3.mp3",
-"pre": true
-},
-{
-"p": "Word 4: tap 🔊 and listen",
-"s": "ensemble",
-"o": [
-"Together.",
-"Alone.",
-"Again."
-],
-"a": 0,
-"x": "ensemble = together.",
-"pre": true,
-"au": "audio/q7-4.mp3"
-},
-{
-"p": "Sentence 5: tap 🔊 and listen",
-"s": "J'ai marché.",
-"o": [
-"I ate.",
-"I walked.",
-"I went up."
-],
-"a": 1,
-"x": "marcher = to walk → j'ai marché.",
-"au": "audio/q7-5.mp3",
-"pre": true
-},
-{
-"p": "Sentence 6: tap 🔊 and listen",
-"s": "les amis",
-"o": [
-"The children.",
-"The neighbours.",
-"The friends."
-],
-"a": 2,
-"x": "les amis = friends, les enfants = children, les voisins = neighbours.",
-"au": "audio/q7-6.mp3",
-"pre": true
-}
-]
-},
-{
 "n": 8,
 "title": "Les courses",
 "created": "2026-12-20T13:47:00Z",
@@ -1144,6 +591,91 @@
 "a": 2,
 "x": "finir → j'ai fini (finished).",
 "au": "audio/q14-6.mp3"
+}
+]
+},
+{
+"n": 15,
+"title": "Le chien",
+"created": "2026-12-22T12:32:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Ce matin, j'ai promené le chien de mon voisin.",
+"o": [
+"This morning, I walked my neighbour's dog.",
+"This morning, I fed my neighbour's cat.",
+"This evening, I walked my brother's dog."
+],
+"a": 0,
+"x": "promener le chien = to walk the dog → j'ai promené. le voisin = the neighbour.",
+"au": "audio/q15-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "Il a plu, alors nous sommes rentrés vite.",
+"o": [
+"It was sunny, so we stayed outside.",
+"It rained, so we came back quickly.",
+"It snowed, so we came back slowly."
+],
+"a": 1,
+"x": "pleuvoir → il a plu (it rained). rentrer → nous sommes rentrés (came back). alors = so.",
+"au": "audio/q15-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "À la maison, j'ai séché le chien avec une serviette.",
+"o": [
+"At home, I washed the dog with soap.",
+"At the park, I dried the dog with a towel.",
+"At home, I dried the dog with a towel."
+],
+"a": 2,
+"x": "sécher → j'ai séché (dried). une serviette = a towel. à la maison = at home.",
+"au": "audio/q15-3.mp3"
+},
+{
+"p": "Sentence 4: tap 🔊 and listen",
+"pre": true,
+"s": "Nous avons gagné.",
+"o": [
+"We lost.",
+"We won.",
+"We played."
+],
+"a": 1,
+"x": "gagner = to win → nous avons gagné. perdre = to lose.",
+"au": "audio/q15-4.mp3"
+},
+{
+"p": "Word 5: tap 🔊 and listen",
+"pre": true,
+"s": "le frère",
+"o": [
+"The brother.",
+"The father.",
+"The friend."
+],
+"a": 0,
+"x": "le frère = brother, le père = father, l'ami = friend.",
+"au": "audio/q15-5.mp3"
+},
+{
+"p": "Word 6: tap 🔊 and listen",
+"pre": true,
+"s": "un bouchon",
+"o": [
+"A bridge.",
+"A bus stop.",
+"A traffic jam."
+],
+"a": 2,
+"x": "un bouchon = a traffic jam (also: a cork).",
+"au": "audio/q15-6.mp3"
 }
 ]
 }
