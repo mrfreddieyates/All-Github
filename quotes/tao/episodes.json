@@ -373,5 +373,44 @@
    "File:Business agreement handshake at coffee shop.jpg",
    "File:Business man and woman handshake in work office.jpg"
   ]
+ },
+ {
+  "id": "10",
+  "book": "SPIN Selling",
+  "title": "Ask What It's Costing Them",
+  "chapter": "Implication questions",
+  "quote": "Situation, Problem, Implication, Need-payoff. (Neil Rackham, SPIN Selling)",
+  "passage": "From the SPIN strategy in SPIN Selling by Neil Rackham",
+  "meaning": "Imagine your friend has a squeaky bike. You say, hey, want me to fix that squeak? And they shrug. It's just a little noise. Now imagine you ask a different question. Does the squeak mean the chain is wearing out? What happens if it snaps while you're riding down a hill? Suddenly that little squeak feels like a big deal, and they want it fixed today. You didn't push them. You just helped them see what the problem could really cost. That's the heart of SPIN Selling. Neil Rackham and his team studied a huge number of real sales calls, and they found the best sellers asked questions in a certain order. First, situation questions, to learn the basics. Then problem questions, to find what's not working. Then the big one, implication questions, which ask what that problem leads to. Finally, need-payoff questions, which let the person say out loud how much better things would be if it were solved. The magic is that the buyer talks themselves into wanting the fix. You're not selling. You're helping someone see their own problem clearly.",
+  "example": "Think about pitching your platform to a creator. You could list all its features, and they'd nod politely. Instead, ask a few questions. What do you use now to reach your fans? What's frustrating about it? Then the key question. When a post doesn't reach your fans, what does that cost you, in money or in motivation? Let them answer fully. Then ask, if your fans always saw your posts, what would that change for you? Now they've described the value in their own words, and your platform is the answer to something they care about. Here's a small practice for today. Before your next pitch, write down one implication question, something that starts with, what happens when. And a question to sit with. In your own life, is there a small problem you've been shrugging off that's quietly costing you more than you admit?",
+  "summary": "Help people see what a problem is really costing them, and they'll want the fix without being pushed.",
+  "v": "20261222",
+  "tips": [
+   {
+    "type": "do",
+    "text": "Ask what happens when the problem shows up, before you mention your solution."
+   },
+   {
+    "type": "dont",
+    "text": "Don't open with a list of features; open with questions about their situation."
+   },
+   {
+    "type": "do",
+    "text": "Let the other person say the benefit out loud, by asking how things would change if it were solved."
+   },
+   {
+    "type": "dont",
+    "text": "Don't pile on too many basic background questions; people get bored answering them."
+   },
+   {
+    "type": "do",
+    "text": "Write two or three implication questions before any important pitch or meeting."
+   }
+  ],
+  "chapters": [
+   "The SPIN strategy",
+   "Implication questions",
+   "Need-payoff questions"
+  ]
  }
 ]
