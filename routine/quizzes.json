@@ -1,90 +1,5 @@
 [
 {
-"n": 8,
-"title": "Les courses",
-"created": "2026-12-20T13:47:00Z",
-"qs": [
-{
-"p": "Sentence 1: tap 🔊 and listen",
-"s": "Ce matin, je suis allé au supermarché.",
-"o": [
-"This morning, I went to the supermarket.",
-"This morning, I went to the bakery.",
-"This evening, I went to the supermarket."
-],
-"a": 0,
-"x": "le supermarché = the supermarket. aller → je suis allé.",
-"au": "audio/q8-1.mp3",
-"pre": true
-},
-{
-"p": "Sentence 2: tap 🔊 and listen",
-"s": "J'ai acheté du pain et beaucoup de fruits.",
-"o": [
-"I bought bread and a little cheese.",
-"I bought bread and a lot of fruit.",
-"I ate bread and a lot of fruit."
-],
-"a": 1,
-"x": "acheter → j'ai acheté. beaucoup de = a lot of.",
-"au": "audio/q8-2.mp3",
-"pre": true
-},
-{
-"p": "Sentence 3: tap 🔊 and listen",
-"s": "Comme il y avait du monde, j'ai attendu longtemps à la caisse.",
-"o": [
-"As it was empty, I paid quickly at the checkout.",
-"As it was late, I ran to the checkout.",
-"As it was crowded, I waited a long time at the checkout."
-],
-"a": 2,
-"x": "attendre → j'ai attendu. il y avait du monde = it was crowded. la caisse = the checkout (A2).",
-"au": "audio/q8-3.mp3",
-"pre": true
-},
-{
-"p": "Word 4: tap 🔊 and listen",
-"s": "vite",
-"o": [
-"Slowly.",
-"Quickly.",
-"Late."
-],
-"a": 1,
-"x": "vite = quickly.",
-"pre": true,
-"au": "audio/q8-4.mp3"
-},
-{
-"p": "Sentence 5: tap 🔊 and listen",
-"s": "J'ai pris une douche.",
-"o": [
-"I took a shower.",
-"I took a bath.",
-"I took a coffee."
-],
-"a": 0,
-"x": "prendre une douche = to take a shower.",
-"au": "audio/q8-5.mp3",
-"pre": true
-},
-{
-"p": "Sentence 6: tap 🔊 and listen",
-"s": "le pantalon",
-"o": [
-"Bread.",
-"The park.",
-"The trousers."
-],
-"a": 2,
-"x": "le pantalon = trousers, le pain = bread, le parc = the park.",
-"au": "audio/q8-6.mp3",
-"pre": true
-}
-]
-},
-{
 "n": 9,
 "title": "Le dîner",
 "created": "2026-12-20T19:08:00Z",
@@ -676,6 +591,91 @@
 "a": 2,
 "x": "un bouchon = a traffic jam (also: a cork).",
 "au": "audio/q15-6.mp3"
+}
+]
+},
+{
+"n": 16,
+"title": "Le vélo",
+"created": "2026-12-22T16:28:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Cet après-midi, j'ai fait du vélo au bord de la rivière.",
+"o": [
+"This afternoon, I rode my bike along the river.",
+"This afternoon, I went swimming in the river.",
+"This morning, I rode my bike in town."
+],
+"a": 0,
+"x": "faire du vélo = to ride a bike → j'ai fait du vélo. au bord de la rivière = along the river.",
+"au": "audio/q16-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai roulé pendant une heure sans m'arrêter.",
+"o": [
+"I walked for an hour without a break.",
+"I rode for an hour without stopping.",
+"I rode for ten minutes and then stopped."
+],
+"a": 1,
+"x": "rouler → j'ai roulé (rode, drove). sans m'arrêter = without stopping. une heure = an hour.",
+"au": "audio/q16-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Ensuite, je me suis reposé sur un banc.",
+"o": [
+"Then, I fell asleep in my bed.",
+"Then, I ate on a bench.",
+"Then, I rested on a bench."
+],
+"a": 2,
+"x": "se reposer = to rest → je me suis reposé. un banc = a bench.",
+"au": "audio/q16-3.mp3"
+},
+{
+"p": "Word 4: tap 🔊 and listen",
+"pre": true,
+"s": "le chien",
+"o": [
+"The cat.",
+"The dog.",
+"The horse."
+],
+"a": 1,
+"x": "le chien = the dog, le chat = the cat.",
+"au": "audio/q16-4.mp3"
+},
+{
+"p": "Sentence 5: tap 🔊 and listen",
+"pre": true,
+"s": "Il a plu.",
+"o": [
+"It rained.",
+"It snowed.",
+"It was windy."
+],
+"a": 0,
+"x": "pleuvoir → il a plu (it rained).",
+"au": "audio/q16-5.mp3"
+},
+{
+"p": "Word 6: tap 🔊 and listen",
+"pre": true,
+"s": "le voisin",
+"o": [
+"The cousin.",
+"The visitor.",
+"The neighbour."
+],
+"a": 2,
+"x": "le voisin = the neighbour.",
+"au": "audio/q16-6.mp3"
 }
 ]
 }
