@@ -37,7 +37,14 @@ button[hidden],form[hidden],section[hidden]{display:none}
 .ts{margin:0 0 16px;color:var(--mut)}
 #tao select{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:999px;border:2px solid var(--ink);background:#000;color:var(--ink);max-width:100%}
 #tsteps{margin-top:16px}
-#timg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;margin:0 0 16px}#timg[hidden]{display:none}
+.show{margin:0 0 16px}.show[hidden]{display:none}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:20px;scrollbar-width:none;background:#111}.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:center;position:relative;aspect-ratio:16/10;background:#111}
+.track img{width:100%;height:100%;object-fit:contain;display:block}
+.track img.fill{object-fit:cover}
+.track figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;font-size:13px;color:#f5efe2;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.track figcaption a{color:var(--ink)}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:8px}.dots button{width:10px;height:10px;min-height:0;padding:0;border-radius:50%;border:0;background:#444}.dots button.on{background:var(--ink)}
 .tips{margin-top:16px;background:var(--card);border-radius:20px;padding:18px 20px}.tips h3{margin:0 0 8px;font:700 20px Fraunces,serif;color:var(--ink)}
 .tips ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.tips li{display:block;background:none;padding:0;box-shadow:none}
 .tips b{display:inline-block;min-width:64px;font-weight:600}.tips .do b{color:var(--ink)}.tips .dont b{color:var(--acc)}
@@ -68,7 +75,7 @@ cite{display:block;margin-top:10px;font:400 15px Inter,sans-serif;font-style:nor
 <div><h1 id="ttl">Three good words this hour</h1><p class="when" id="when"></p></div>
 <div class="ctrl"><button id="prev" aria-label="Earlier set">Earlier</button><button class="main" id="all">Play all three</button><button id="next" aria-label="Later set">Later</button><button id="saved">Saved (0)</button></div>
 </header>
-<section id="tao" hidden><img id="timg" alt="" hidden><p class="tk" id="tkick"></p><h2 class="th" id="tttl"></h2><p class="ts" id="tsum"></p><div class="ctrl"><button class="main" id="tall">Play whole episode</button><select id="trate" aria-label="Playback speed"><option value="1">1x</option><option value="1.2">1.2x</option><option value="1.4">1.4x</option><option value="1.5">1.5x</option><option value="1.6">1.6x</option></select></div><div class="prog" id="tprog" hidden><div class="bar"><i id="tbar"></i></div><p id="tstat" aria-live="polite"></p></div><ol id="tsteps"></ol><div class="tips" id="ttips" hidden><h3>Tips</h3><ul id="tlist"></ul></div><nav class="books"><h3>Books</h3><div class="tabs" id="ttabs" role="tablist"></div><div id="teps"></div></nav></section>
+<section id="tao" hidden><div class="show" id="tshow" hidden><div class="track" id="ttrack"></div><div class="dots" id="tdots"></div></div><p class="tk" id="tkick"></p><h2 class="th" id="tttl"></h2><p class="ts" id="tsum"></p><div class="ctrl"><button class="main" id="tall">Play whole episode</button><select id="trate" aria-label="Playback speed"><option value="1">1x</option><option value="1.2">1.2x</option><option value="1.4">1.4x</option><option value="1.5">1.5x</option><option value="1.6">1.6x</option></select></div><div class="prog" id="tprog" hidden><div class="bar"><i id="tbar"></i></div><p id="tstat" aria-live="polite"></p></div><ol id="tsteps"></ol><div class="tips" id="ttips" hidden><h3>Tips</h3><ul id="tlist"></ul></div><nav class="books"><h3>Books</h3><div class="tabs" id="ttabs" role="tablist"></div><div id="teps"></div></nav></section>
 <ol id="list"></ol>
 <form id="send" hidden><label for="mail">Your email</label><div class="row"><input id="mail" type="email" autocomplete="email" placeholder="you@example.com" required><button class="main" type="submit">Email my saved quotes</button></div><p>This opens an email to yourself with your saved quotes. Press send and Claude can read them from your inbox. Your address stays on this device only.</p></form>
 <p class="note">Read aloud by Kokoro, an open-source voice model, using its male voice “Michael”. A new set of three appears every hour. Tap the heart to save a quote to your Saved list. <span id="where">Saves stay in this browser. To send them to Claude, open Saved and email them to yourself.</span></p>
@@ -148,6 +155,31 @@ setInterval(()=>{if(cur<0&&off===0&&view==='hour')render()},60000);
 // Tao Te Ching episodes (loaded from tao/episodes.json where available)
 {
 const tau=$('tau'),P=[['1-quote','The quote','quote'],['2-meaning','What it means','meaning'],['3-example','How to use it','example']];
+const AUTH={'the tao te ching':['Laozi','Lao Tzu','Tao Te Ching','Laozi'],'the 48 laws of power':['Robert_Greene_(American_author)','Robert Greene','The 48 Laws of Power','Robert Greene'],'the power of intention':['Wayne_Dyer','Wayne Dyer','The Power of Intention','Wayne Dyer'],'working':['Studs_Terkel','Studs Terkel','Working','Studs Terkel'],'contagious':['Jonah_Berger','Jonah Berger','Contagious','Jonah Berger'],'jab, jab, jab, right hook':['Gary_Vaynerchuk','Gary Vaynerchuk','Jab, Jab, Jab, Right Hook','Gary Vaynerchuk'],'primal branding':[null,'Patrick Hanlon','Primal Branding','Patrick Hanlon'],'what every body is saying':['Joe_Navarro','Joe Navarro','What Every Body Is Saying','Joe Navarro'],'spy the lie':[null,'Philip Houston','Spy the Lie','Philip Houston'],'models':['Mark_Manson','Mark Manson','Models','Mark Manson'],'the way of the superior man':['David_Deida','David Deida','The Way of the Superior Man','David Deida'],'the let them theory':['Mel_Robbins','Mel Robbins','The Let Them Theory','Mel Robbins'],'abundance':['Ezra_Klein','Ezra Klein','Abundance','Ezra Klein'],'spin selling':['Neil_Rackham','Neil Rackham','SPIN Selling','Neil Rackham'],'the psychology of selling':['Brian_Tracy','Brian Tracy','The Psychology of Selling','Brian Tracy'],'way of the wolf':['Jordan_Belfort','Jordan Belfort','Way of the Wolf','Jordan Belfort']};
+const cache={};const getJ=u=>cache[u]||(cache[u]=fetch(u).then(r=>r.ok?r.json():null).catch(()=>null));
+let sTimer=null,sTok=0;
+async function slides(e){
+  const tok=++sTok;clearInterval(sTimer);const box=$('tshow'),tr=$('ttrack'),dots=$('tdots');
+  const a=AUTH[(e.book||'the Tao Te Ching').toLowerCase()]||[];const list=[];
+  if(e.image&&/^tao\/[\w.-]+$/.test(e.image))list.push({src:e.image,cap:'Topic image',fill:1});
+  for(const im of (Array.isArray(e.images)?e.images:[]))if(/^tao\/[\w.\/-]+$/.test(im.src||''))list.push({src:im.src,cap:im.caption||'Topic image',fill:1});
+  const jobs=[];
+  if(a[0])jobs.push(getJ('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(a[0])).then(j=>{const s=j&&j.type==='standard'&&(j.thumbnail||j.originalimage);if(s&&/^https:\/\/upload\.wikimedia\.org\//.test(s.source))return{src:s.source,cap:a[1],link:'https://en.wikipedia.org/wiki/'+encodeURIComponent(a[0]),lt:'Wikipedia'}}));
+  if(a[2])jobs.push(getJ('https://openlibrary.org/search.json?limit=5&fields=key,cover_i&title='+encodeURIComponent(a[2])+'&author='+encodeURIComponent(a[3]||'')).then(j=>{const d=j&&(j.docs||[]).find(x=>x.cover_i);if(d)return{src:'https://covers.openlibrary.org/b/id/'+d.cover_i+'-L.jpg',cap:'The book: '+a[2],link:'https://openlibrary.org'+d.key,lt:'Open Library'}}));
+  const got=(await Promise.all(jobs)).filter(Boolean);if(tok!==sTok)return;
+  const all=[...got,...list];
+  if(!all.length){box.hidden=true;return}
+  tr.innerHTML=all.map(s=>`<figure><img src="${esc(s.src)}" alt="${esc(s.cap)}" class="${s.fill?'fill':''}" loading="lazy" referrerpolicy="no-referrer"><figcaption>${esc(s.cap)}${s.link?` · <a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.lt)}</a>`:''}</figcaption></figure>`).join('');
+  for(const img of tr.querySelectorAll('img'))img.addEventListener('error',()=>{img.closest('figure').remove();mkdots()});
+  box.hidden=false;tr.scrollLeft=0;
+  function mkdots(){const n=tr.children.length;if(!n){box.hidden=true;return}dots.innerHTML=n>1?[...tr.children].map((_,i)=>`<button aria-label="Picture ${i+1}" data-i="${i}"></button>`).join(''):'';on()}
+  function on(){const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i))}
+  mkdots();tr.onscroll=on;dots.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;clearInterval(sTimer);tr.scrollTo({left:b.dataset.i*tr.clientWidth,behavior:'smooth'})};
+  // auto-rotate through one full pass, then stop; swiping always works
+  let step=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce)sTimer=setInterval(()=>{const n=tr.children.length;step++;if(step>=n){clearInterval(sTimer);tr.scrollTo({left:0,behavior:'smooth'});return}tr.scrollTo({left:step*tr.clientWidth,behavior:'smooth'})},4000);
+  tr.addEventListener('touchstart',()=>clearInterval(sTimer),{passive:true,once:true});
+}
 let eps=[],ep=null,tc=-1,tq=[],whole=false,rate=1.2,book='';
 const bkey=e=>(e.book||'the Tao Te Ching').replace(/^the /i,'The ');
 function tabs(){
@@ -167,7 +199,7 @@ function tshow(id){
   ep=eps.find(e=>e.id===id)||eps[eps.length-1];if(!ep)return;thalt();whole=false;$('tprog').hidden=true;$('tbar').style.width='0';
   const src=/^\d/.test(ep.chapter)?'Chapter '+ep.chapter:ep.chapter;const bk=(ep.book||'the Tao Te Ching').replace(/^the /,'The ');$('tkick').textContent=`A lesson from ${bk} · Episode ${+ep.id} · ${src}`;
   $('tttl').textContent=ep.title;$('tsum').textContent=ep.summary||'';
-  const im=$('timg');if(ep.image&&/^tao\/[\w.-]+$/.test(ep.image)){im.src=ep.image;im.hidden=false}else{im.hidden=true;im.removeAttribute('src')}
+  slides(ep);
   const tp=Array.isArray(ep.tips)?ep.tips:[];$('ttips').hidden=!tp.length;$('tlist').innerHTML=tp.map(t=>{const d=t.type==='do';return `<li class="${d?'do':'dont'}"><b>${d?'Do:':'Don\'t:'}</b> ${esc(t.text||'')}</li>`}).join('');
   if(book!=='All lessons')book=bkey(ep);tabs();
   $('tsteps').innerHTML=P.map(([f,l,k],n)=>{const x=esc(ep[k]);const b=k==='quote'?`<p class="q">“${x}”</p>`:`<details><summary>Read along</summary><p class="t">${x}${k==='example'?'\n\nAnd once more: “'+esc(ep.quote)+'”':''}</p></details>`;return `<li data-n="${n}"><div class="acts"><button class="pl" aria-label="Play ${l}">${play}</button></div><div><h3>${n+1}. ${l}</h3>${b}</div></li>`}).join('');
