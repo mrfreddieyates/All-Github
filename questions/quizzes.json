@@ -1,134 +1,5 @@
 [
 {
-"n": 1,
-"title": "Le soir et le matin",
-"qs": [
-{
-"p": "Pourquoi est-ce que je me suis réveillé si tard ce matin ?",
-"o": [
-"Why did I wake up so early this morning?",
-"Why did I wake up so late this morning?"
-],
-"a": 1,
-"x": "tard = late, tôt = early. se réveiller → je me suis réveillé.",
-"s": "Pourquoi est-ce que je me suis réveillé si tard ce matin ?",
-"pre": true,
-"au": "audio/q1-1-ff_siwis.mp3"
-},
-{
-"p": "Est-ce que j'ai éteint l'ordinateur avant de quitter le bureau ?",
-"o": [
-"Did I turn off the computer before leaving the office?",
-"Did I turn on the computer before leaving the office?"
-],
-"a": 0,
-"x": "éteindre = to turn off, allumer = to turn on. quitter = to leave.",
-"s": "Est-ce que j'ai éteint l'ordinateur avant de quitter le bureau ?",
-"pre": true,
-"au": "audio/q1-2-ff_siwis.mp3"
-},
-{
-"p": "Avec qui est-ce que j'ai mangé au restaurant hier soir ?",
-"o": [
-"What did I eat at the restaurant last night?",
-"Who did I eat with at the restaurant last night?"
-],
-"a": 1,
-"x": "avec qui = with whom, qu'est-ce que = what. hier soir = last night.",
-"s": "Avec qui est-ce que j'ai mangé au restaurant hier soir ?",
-"pre": true,
-"au": "audio/q1-3-ff_siwis.mp3"
-}
-],
-"t": "2026-12-20T02:16:00Z"
-},
-{
-"n": 2,
-"t": "2026-12-20T03:16:15Z",
-"title": "Le sport",
-"qs": [
-{
-"p": "Où est-ce que j'ai couru ce matin ?",
-"s": "Où est-ce que j'ai couru ce matin ?",
-"pre": true,
-"o": [
-"Where did I run this morning?",
-"When did I run this morning?"
-],
-"a": 0,
-"x": "où = where, quand = when. courir → j'ai couru (I ran).",
-"au": "audio/q2-1.mp3"
-},
-{
-"p": "Pourquoi est-ce que j'ai pris une douche après le sport ?",
-"s": "Pourquoi est-ce que j'ai pris une douche après le sport ?",
-"pre": true,
-"o": [
-"Why did I take a shower before sport?",
-"Why did I take a shower after sport?"
-],
-"a": 1,
-"x": "après = after, avant = before. prendre une douche = to take a shower.",
-"au": "audio/q2-2.mp3"
-},
-{
-"p": "Avec qui est-ce que je suis allé à la salle de sport ?",
-"s": "Avec qui est-ce que je suis allé à la salle de sport ?",
-"pre": true,
-"o": [
-"Who did I go to the gym with?",
-"When did I go to the gym?"
-],
-"a": 0,
-"x": "avec qui = with whom. la salle de sport = the gym. aller → je suis allé (with être).",
-"au": "audio/q2-3.mp3"
-}
-]
-},
-{
-"n": 3,
-"t": "2026-12-20T04:16:15Z",
-"title": "Le déjeuner",
-"qs": [
-{
-"p": "Qu'est-ce que j'ai mangé à midi ?",
-"s": "Qu'est-ce que j'ai mangé à midi ?",
-"pre": true,
-"o": [
-"Where did I eat at noon?",
-"What did I eat at noon?"
-],
-"a": 1,
-"x": "qu'est-ce que = what, où = where. à midi = at noon. manger → j'ai mangé.",
-"au": "audio/q3-1.mp3"
-},
-{
-"p": "Quand est-ce que j'ai fait la cuisine ?",
-"s": "Quand est-ce que j'ai fait la cuisine ?",
-"pre": true,
-"o": [
-"When did I cook?",
-"Why did I cook?"
-],
-"a": 0,
-"x": "quand = when, pourquoi = why. faire la cuisine = to cook (la cuisine is also the kitchen).",
-"au": "audio/q3-2.mp3"
-},
-{
-"p": "Est-ce que j'ai bu un café après le déjeuner ?",
-"s": "Est-ce que j'ai bu un café après le déjeuner ?",
-"pre": true,
-"o": [
-"Did I drink a coffee after lunch?",
-"Did I drink a tea after lunch?"
-],
-"a": 0,
-"x": "boire → j'ai bu (I drank). le déjeuner = lunch, après = after.",
-"au": "audio/q3-3.mp3"
-}
-]
-},
-{
 "n": 4,
 "t": "2026-12-20T05:16:13Z",
 "title": "Le travail sur l'ordinateur",
@@ -512,6 +383,49 @@
 "a": 1,
 "x": "combien de = how much. l'eau = water. boire → j'ai bu. après = after, avant = before.",
 "au": "audio/q12-3.mp3"
+}
+]
+},
+{
+"n": 13,
+"t": "2026-12-22T14:10:38Z",
+"title": "Le réveil",
+"qs": [
+{
+"p": "Qu'est-ce que j'ai bu au petit-déjeuner ce matin ?",
+"s": "Qu'est-ce que j'ai bu au petit-déjeuner ce matin ?",
+"pre": true,
+"o": [
+"What did I eat for breakfast this morning?",
+"What did I drink at breakfast this morning?"
+],
+"a": 1,
+"x": "bu = drank (boire), le petit-déjeuner = breakfast.",
+"au": "audio/q13-1.mp3"
+},
+{
+"p": "Pourquoi est-ce que je me suis levé avant mon réveil ?",
+"s": "Pourquoi est-ce que je me suis levé avant mon réveil ?",
+"pre": true,
+"o": [
+"Why did I get up before my alarm?",
+"Why did I get up after my alarm?"
+],
+"a": 0,
+"x": "(A2) se lever = to get up (reflexive, uses être: je me suis levé). avant = before, le réveil = alarm clock.",
+"au": "audio/q13-2.mp3"
+},
+{
+"p": "À quelle heure est-ce que j'ai pris ma douche ?",
+"s": "À quelle heure est-ce que j'ai pris ma douche ?",
+"pre": true,
+"o": [
+"What time did I take my shower?",
+"Where did I take my shower?"
+],
+"a": 0,
+"x": "à quelle heure = what time, prendre une douche = to take a shower.",
+"au": "audio/q13-3.mp3"
 }
 ]
 }
