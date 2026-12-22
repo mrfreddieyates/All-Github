@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hourly quotes</title>
+<title>The Way, daily</title>
 <meta name="claude:search" content="A small app that shows three positive quotes each hour and reads them aloud in a recorded male voice. Press play on one quote or play all three, step back or forward through earlier and later sets, and save favourites to a Saved list. A black, dark-mode quote player with marigold text, like a daily affirmation or quote-of-the-day app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -29,12 +29,31 @@ li button.fav{background:transparent;border:2px solid var(--mut);color:var(--mut
 li button.fav[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
 .empty{color:var(--mut);font-size:17px}
 button[hidden],form[hidden],section[hidden]{display:none}
+.taoonly header,.taoonly #list,.taoonly .note,.taoonly #send{display:none!important}
+.taoonly #tao{border:0}
 #tao{margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid #2a2a2a}
 .tk{margin:0 0 4px;color:var(--mut);font-size:15px}
 .th{margin:0 0 4px;font:700 clamp(26px,4.5vw,38px)/1.1 Fraunces,Georgia,serif;color:var(--ink)}
 .ts{margin:0 0 16px;color:var(--mut)}
 #tao select{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:999px;border:2px solid var(--ink);background:#000;color:var(--ink);max-width:100%}
 #tsteps{margin-top:16px}
+.show{margin:0 0 16px}.show[hidden]{display:none}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:20px;scrollbar-width:none;background:#111}.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:center;position:relative;aspect-ratio:16/10;background:#111}
+.track img{width:100%;height:100%;object-fit:contain;display:block}
+.track img.fill{object-fit:cover}
+.track figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 14px;font-size:13px;color:#f5efe2;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.track figcaption a{color:var(--ink)}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:8px}.dots button{width:10px;height:10px;min-height:0;padding:0;border-radius:50%;border:0;background:#444}.dots button.on{background:var(--ink)}
+.tips{margin-top:16px;background:var(--card);border-radius:20px;padding:18px 20px}.tips h3{margin:0 0 8px;font:700 20px Fraunces,serif;color:var(--ink)}
+.tips ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.tips li{display:block;background:none;padding:0;box-shadow:none}
+.tips b{display:inline-block;min-width:64px;font-weight:600}.tips .do b{color:var(--ink)}.tips .dont b{color:var(--acc)}
+.books{margin-top:36px}.books h3{font:700 22px Fraunces,serif;color:var(--ink);margin:0 0 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.tabs button{background:transparent;color:var(--ink)}.tabs button[aria-selected=true]{background:var(--ink);color:#000}
+#teps a{display:block;color:var(--cink);text-decoration:none;padding:12px 0;border-top:1px solid #2a2a2a}#teps a b{color:var(--ink);font-weight:600}#teps a.cur b{color:var(--acc)}
+.prog{margin-top:16px}.bar{height:8px;border-radius:99px;background:#2a2a2a;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ink)}
+#tstat{margin:8px 0 0;font-weight:600;color:var(--ink)}.prog.done .bar i{background:var(--acc)}.prog.done #tstat{color:var(--acc)}
+#tsteps li.fin h3::after{content:" · played";color:var(--ink)}
 #tsteps h3{margin:0 0 4px;font:600 13px Inter,sans-serif;color:var(--mut)}
 #tsteps .q{font:500 clamp(19px,2.8vw,24px)/1.35 Fraunces,Georgia,serif;margin:0}
 #tsteps details{margin-top:4px}#tsteps summary{cursor:pointer;color:var(--mut);font-size:14px;min-height:32px}
@@ -48,15 +67,15 @@ blockquote{margin:0;font:500 clamp(21px,3.2vw,30px)/1.3 Fraunces,Georgia,serif}
 cite{display:block;margin-top:10px;font:400 15px Inter,sans-serif;font-style:normal;color:var(--mut)}
 .note{margin-top:28px;font-size:14px;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){li{transition:none}li.on{transform:none}}
-</style>
+#tchw h4{margin:14px 0 6px;font-size:13px;color:var(--ink);text-transform:uppercase;letter-spacing:.05em}#tch{margin:0;padding-left:18px;color:#d8d0c0;font-size:14px;line-height:1.6}#tchw[hidden]{display:none}</style>
 </head>
-<body>
+<body class="taoonly">
 <main>
 <header>
 <div><h1 id="ttl">Three good words this hour</h1><p class="when" id="when"></p></div>
 <div class="ctrl"><button id="prev" aria-label="Earlier set">Earlier</button><button class="main" id="all">Play all three</button><button id="next" aria-label="Later set">Later</button><button id="saved">Saved (0)</button></div>
 </header>
-<section id="tao" hidden><p class="tk" id="tkick"></p><h2 class="th" id="tttl"></h2><p class="ts" id="tsum"></p><div class="ctrl"><button class="main" id="tall">Play whole episode</button><select id="tsel" aria-label="Choose episode"></select></div><ol id="tsteps"></ol></section>
+<section id="tao" hidden><div class="show" id="tshow" hidden><div class="track" id="ttrack"></div><div class="dots" id="tdots"></div></div><p class="tk" id="tkick"></p><h2 class="th" id="tttl"></h2><p class="ts" id="tsum"></p><div class="ctrl"><button class="main" id="tall">Play whole episode</button><select id="trate" aria-label="Playback speed"><option value="1">1x</option><option value="1.2">1.2x</option><option value="1.4">1.4x</option><option value="1.5">1.5x</option><option value="1.6">1.6x</option></select></div><div class="prog" id="tprog" hidden><div class="bar"><i id="tbar"></i></div><p id="tstat" aria-live="polite"></p></div><ol id="tsteps"></ol><div class="tips" id="ttips" hidden><h3>Tips</h3><ul id="tlist"></ul><div id="tchw" hidden><h4>Chapters it draws on</h4><ul id="tch"></ul></div></div><nav class="books"><h3>Books</h3><div class="tabs" id="ttabs" role="tablist"></div><div id="teps"></div></nav></section>
 <ol id="list"></ol>
 <form id="send" hidden><label for="mail">Your email</label><div class="row"><input id="mail" type="email" autocomplete="email" placeholder="you@example.com" required><button class="main" type="submit">Email my saved quotes</button></div><p>This opens an email to yourself with your saved quotes. Press send and Claude can read them from your inbox. Your address stays on this device only.</p></form>
 <p class="note">Read aloud by Kokoro, an open-source voice model, using its male voice “Michael”. A new set of three appears every hour. Tap the heart to save a quote to your Saved list. <span id="where">Saves stay in this browser. To send them to Claude, open Saved and email them to yourself.</span></p>
@@ -135,25 +154,73 @@ setInterval(()=>{if(cur<0&&off===0&&view==='hour')render()},60000);
 
 // Tao Te Ching episodes (loaded from tao/episodes.json where available)
 {
-const tau=$('tau'),P=[['1-quote','The quote','quote'],['2-passage','The passage','passage'],['3-example','How to use it','example'],['4-quote','The quote, once more','quote']];
-let eps=[],ep=null,tc=-1,tq=[];
-const tmark=()=>{for(const li of $('tsteps').children){const on=+li.dataset.n===tc;li.classList.toggle('on',on);li.querySelector('button').innerHTML=on?stop:play}};
-const thalt=()=>{tq=[];tau.pause();tc=-1;tmark()};
-const tstart=n=>{halt();tc=n;tau.src=`tao/audio/${ep.id}/${P[n][0]}.mp3`;tau.play().catch(()=>{tc=-1;tmark()});tmark()};
-function tshow(id){
-  ep=eps.find(e=>e.id===id)||eps[eps.length-1];if(!ep)return;thalt();
-  $('tkick').textContent=`The Way, daily · Episode ${+ep.id} · Chapter ${ep.chapter}`;
-  $('tttl').textContent=ep.title;$('tsum').textContent=ep.summary||'';$('tsel').value=ep.id;
-  $('tsteps').innerHTML=P.map(([f,l,k],n)=>{const x=esc(ep[k]);const b=k==='quote'?`<p class="q">“${x}”</p>`:`<details><summary>Read along</summary><p class="t">${x}</p></details>`;return `<li data-n="${n}"><div class="acts"><button class="pl" aria-label="Play ${l}">${play}</button></div><div><h3>${n+1}. ${l}</h3>${b}</div></li>`}).join('');
+const tau=$('tau'),P=[['1-quote','The quote','quote'],['2-meaning','What it means','meaning'],['3-example','How to use it','example']];
+const AUTH={'the tao te ching':[null,'Lao Tzu','Tao Te Ching','Laozi','File:Zhang_Lu-Laozi_Riding_an_Ox.jpg'],'the 48 laws of power':['Robert_Greene_(American_author)','Robert Greene','The 48 Laws of Power','Robert Greene'],'the power of intention':['Wayne_Dyer','Wayne Dyer','The Power of Intention','Wayne Dyer'],'working':['Studs_Terkel','Studs Terkel','Working','Studs Terkel'],'contagious':['Jonah_Berger','Jonah Berger','Contagious','Jonah Berger'],'jab, jab, jab, right hook':['Gary_Vaynerchuk','Gary Vaynerchuk','Jab, Jab, Jab, Right Hook','Gary Vaynerchuk'],'primal branding':[null,'Patrick Hanlon','Primal Branding','Patrick Hanlon'],'what every body is saying':['Joe_Navarro','Joe Navarro','What Every Body Is Saying','Joe Navarro'],'spy the lie':[null,'Philip Houston','Spy the Lie','Philip Houston'],'models':['Mark_Manson','Mark Manson','Models','Mark Manson'],'the way of the superior man':['David_Deida','David Deida','The Way of the Superior Man','David Deida'],'the let them theory':['Mel_Robbins','Mel Robbins','The Let Them Theory','Mel Robbins'],'abundance':['Ezra_Klein','Ezra Klein','Abundance','Ezra Klein'],'spin selling':['Neil_Rackham','Neil Rackham','SPIN Selling','Neil Rackham'],'the psychology of selling':['Brian_Tracy','Brian Tracy','The Psychology of Selling','Brian Tracy'],'way of the wolf':['Jordan_Belfort','Jordan Belfort','Way of the Wolf','Jordan Belfort']};
+const cache={};const getJ=u=>cache[u]||(cache[u]=fetch(u).then(r=>r.ok?r.json():null).catch(()=>null));
+let sTimer=null,sTok=0;
+async function slides(e){
+  const tok=++sTok;clearInterval(sTimer);const box=$('tshow'),tr=$('ttrack'),dots=$('tdots');
+  const a=AUTH[(e.book||'the Tao Te Ching').toLowerCase()]||[];const list=[];
+  if(e.image&&/^tao\/[\w.-]+$/.test(e.image))list.push({src:e.image,cap:'Topic image',fill:1});
+  for(const im of (Array.isArray(e.images)?e.images:[]))if(/^tao\/[\w.\/-]+$/.test(im.src||''))list.push({src:im.src,cap:im.caption||'Topic image',fill:1});
+  const jobs=[];
+  if(a[0])jobs.push(getJ('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(a[0])).then(j=>{const s=j&&j.type==='standard'&&(j.thumbnail||j.originalimage);if(s&&/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(s.source))return{src:s.source,cap:a[1],link:'https://en.wikipedia.org/wiki/'+encodeURIComponent(a[0]),lt:'Wikipedia'}}));
+  if(a[2])jobs.push(getJ('https://openlibrary.org/search.json?limit=5&fields=key,cover_i&title='+encodeURIComponent(a[2])+'&author='+encodeURIComponent(a[3]||'')).then(j=>{const d=j&&(j.docs||[]).find(x=>x.cover_i);if(d)return{src:'https://covers.openlibrary.org/b/id/'+d.cover_i+'-L.jpg',cap:'The book: '+a[2],link:'https://openlibrary.org'+d.key,lt:'Open Library'}}));
+  const cm=(f,cap)=>getJ('https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=900&format=json&origin=*&titles='+encodeURIComponent(f)).then(j=>{const p=j&&Object.values(j.query&&j.query.pages||{})[0];const ii=p&&p.imageinfo&&p.imageinfo[0];if(!ii)return;const m=ii.extmetadata||{};const by=(m.Artist&&m.Artist.value||'').replace(/<[^>]*>/g,'').trim().slice(0,60);const lic=m.LicenseShortName&&m.LicenseShortName.value||'';const src=ii.thumburl||ii.url;if(!/^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(src))return;return{src,cap:cap+(by?' · '+by:'')+(lic?' ('+lic+')':''),link:ii.descriptionurl,lt:'Wikimedia Commons',fill:1}});
+  if(a[4])jobs.unshift(cm(a[4],'Lao Tzu, painting by Zhang Lu'));
+  for(const f of (Array.isArray(e.photos)?e.photos:[]))if(/^File:[^<>]+$/.test(f))jobs.push(cm(f,'Topic'));
+  const got=(await Promise.all(jobs)).filter(Boolean);if(tok!==sTok)return;
+  const all=[...got,...list];
+  if(!all.length){box.hidden=true;return}
+  tr.innerHTML=all.map(s=>`<figure><img src="${esc(s.src)}" alt="${esc(s.cap)}" class="${s.fill?'fill':''}" loading="lazy" referrerpolicy="no-referrer"><figcaption>${esc(s.cap)}${s.link?` · <a href="${esc(s.link)}" target="_blank" rel="noopener">${esc(s.lt)}</a>`:''}</figcaption></figure>`).join('');
+  for(const img of tr.querySelectorAll('img'))img.addEventListener('error',()=>{img.closest('figure').remove();mkdots()});
+  box.hidden=false;tr.scrollLeft=0;
+  function mkdots(){const n=tr.children.length;if(!n){box.hidden=true;return}dots.innerHTML=n>1?[...tr.children].map((_,i)=>`<button aria-label="Picture ${i+1}" data-i="${i}"></button>`).join(''):'';on()}
+  function on(){const i=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i))}
+  mkdots();tr.onscroll=on;dots.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;clearInterval(sTimer);tr.scrollTo({left:b.dataset.i*tr.clientWidth,behavior:'smooth'})};
+  // auto-rotate through one full pass, then stop; swiping always works
+  let step=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce)sTimer=setInterval(()=>{const n=tr.children.length;step++;if(step>=n){clearInterval(sTimer);tr.scrollTo({left:0,behavior:'smooth'});return}tr.scrollTo({left:step*tr.clientWidth,behavior:'smooth'})},4000);
+  tr.addEventListener('touchstart',()=>clearInterval(sTimer),{passive:true,once:true});
 }
-tau.addEventListener('ended',()=>{if(tq.length)tstart(tq.shift());else{tc=-1;tmark()}});
+let eps=[],ep=null,tc=-1,tq=[],whole=false,rate=1.2,book='';
+const bkey=e=>(e.book||'the Tao Te Ching').replace(/^the /i,'The ');
+function tabs(){
+  const books=['All lessons',...new Set(eps.map(bkey))];
+  $('ttabs').innerHTML=books.map(b=>`<button role="tab" aria-selected="${b===book}" data-b="${esc(b)}">${esc(b)} (${b==='All lessons'?eps.length:eps.filter(e=>bkey(e)===b).length})</button>`).join('');
+  $('teps').innerHTML=eps.filter(e=>book==='All lessons'||bkey(e)===book).slice().reverse().map(e=>`<a href="#ep-${esc(e.id)}" data-id="${esc(e.id)}" class="${e===ep?'cur':''}"><b>${e===ep?'▶ ':''}${esc(e.title)}</b> · ${book==='All lessons'?esc(bkey(e))+' · ':''}Lesson ${+e.id}</a>`).join('');
+}
+try{const r=parseFloat(localStorage.getItem('tao-rate2'));if([1,1.2,1.4,1.5,1.6].includes(r))rate=r}catch(e){}
+$('trate').value=String(rate);
+const setRate=()=>{tau.defaultPlaybackRate=rate;tau.playbackRate=rate;tau.preservesPitch=true};
+const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+const stat=(t,done)=>{$('tprog').hidden=false;$('tprog').classList.toggle('done',!!done);$('tstat').textContent=t};
+const tmark=()=>{for(const li of $('tsteps').children){const on=+li.dataset.n===tc;li.classList.toggle('on',on);li.querySelector('button').innerHTML=on?stop:play}};
+const thalt=()=>{tq=[];tau.pause();if(tc>=0)stat('Paused');tc=-1;tmark()};
+const tstart=n=>{halt();tc=n;tau.src=`tao/audio/${ep.id}/${P[n][0]}.mp3?v=${encodeURIComponent(ep.v||'1')}`;setRate();tau.play().catch(()=>{tc=-1;tmark()});tmark()};
+function tshow(id){
+  ep=eps.find(e=>e.id===id)||eps[eps.length-1];if(!ep)return;thalt();whole=false;$('tprog').hidden=true;$('tbar').style.width='0';
+  const src=/^\d/.test(ep.chapter)?'Chapter '+ep.chapter:ep.chapter;const bk=(ep.book||'the Tao Te Ching').replace(/^the /,'The ');$('tkick').textContent=`A lesson from ${bk} · Episode ${+ep.id} · ${src}`;
+  $('tttl').textContent=ep.title;$('tsum').textContent=ep.summary||'';
+  slides(ep);
+  const tp=Array.isArray(ep.tips)?ep.tips:[];$('ttips').hidden=!tp.length;{const ch=Array.isArray(ep.chapters)?ep.chapters:[];$('tchw').hidden=!ch.length;$('tch').innerHTML=ch.map(c=>`<li>${esc(String(c))}</li>`).join('')}$('tlist').innerHTML=tp.map(t=>{const d=t.type==='do';return `<li class="${d?'do':'dont'}"><b>${d?'Do:':'Don\'t:'}</b> ${esc(t.text||'')}</li>`}).join('');
+  if(book!=='All lessons')book=bkey(ep);tabs();
+  $('tsteps').innerHTML=P.map(([f,l,k],n)=>{const x=esc(ep[k]);const b=k==='quote'?`<p class="q">“${x}”</p>`:`<details><summary>Read along</summary><p class="t">${x}${k==='example'?'\n\nAnd once more: “'+esc(ep.quote)+'”':''}</p></details>`;return `<li data-n="${n}"><div class="acts"><button class="pl" aria-label="Play ${l}">${play}</button></div><div><h3>${n+1}. ${l}</h3>${b}</div></li>`}).join('');
+}
+tau.addEventListener('timeupdate',()=>{if(tc<0)return;const d=tau.duration,t=tau.currentTime;const frac=whole?(tc+(d?t/d:0))/3:(d?t/d:0);$('tbar').style.width=(frac*100)+'%';stat(`${whole?'Part '+(tc+1)+' of 3: ':''}${P[tc][1]} · ${fmt(t/rate)} / ${fmt(d/rate)}`)});
+tau.addEventListener('ended',()=>{const li=$('tsteps').children[tc];li&&li.classList.add('fin');if(tq.length)tstart(tq.shift());else{const w=whole;tc=-1;tmark();$('tbar').style.width='100%';stat(w?'✓ Episode finished':'✓ Part finished',true);whole=false}});
 au.addEventListener('play',thalt);
-$('tsteps').addEventListener('click',e=>{const b=e.target.closest('li button');if(!b)return;const n=+b.closest('li').dataset.n;if(n===tc)thalt();else{tq=[];tstart(n)}});
-$('tall').addEventListener('click',()=>{tq=[1,2,3];tstart(0)});
-$('tsel').addEventListener('change',e=>tshow(e.target.value));
-fetch('tao/episodes.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(!Array.isArray(d)||!d.length)return;eps=d;
-  $('tsel').innerHTML=eps.slice().reverse().map(e=>`<option value="${esc(e.id)}">Episode ${+e.id}: ${esc(e.title)}</option>`).join('');
+$('tsteps').addEventListener('click',e=>{const b=e.target.closest('li button');if(!b)return;const n=+b.closest('li').dataset.n;if(n===tc)thalt();else{whole=false;tq=[];tstart(n)}});
+$('tall').addEventListener('click',()=>{for(const li of $('tsteps').children)li.classList.remove('fin');tq=[1,2];tstart(0);whole=true});
+$('ttabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.b;if(k==='All lessons'){book=k;tabs();return}const l=eps.filter(x=>bkey(x)===k).pop();if(l){tshow(l.id);book=k;tabs()}});
+$('teps').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();tshow(a.dataset.id);$('tao').scrollIntoView({behavior:'smooth'})});
+$('trate').addEventListener('change',e=>{rate=parseFloat(e.target.value)||1.2;try{localStorage.setItem('tao-rate2',String(rate))}catch(x){}setRate()});
+const load=first=>fetch('tao/episodes.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(!Array.isArray(d)||!d.length)return;
+  if(!first){const had=eps.length;eps=d;if(ep)ep=eps.find(x=>x.id===ep.id)||ep;if(d.length!==had&&tc<0)tshow(null);else tabs();return}eps=d;
   $('tao').hidden=false;tshow(null)}).catch(()=>{});
+load(true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&eps.length)load(false)});
+setInterval(()=>{if(eps.length&&!document.hidden)load(false)},300000);
 }
 }
 </script>
