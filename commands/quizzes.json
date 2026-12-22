@@ -1,341 +1,5 @@
 [
 {
-"n": 1,
-"title": "À la maison",
-"qs": [
-{
-"s": "Ferme la porte, s'il te plaît.",
-"o": [
-"Close the door, please.",
-"Open the door, please.",
-"Lock the door, please."
-],
-"a": 0,
-"x": "fermer = to close, ouvrir = to open.",
-"au": "audio/q1-1.mp3",
-"p": "Command 1: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Viens ici tout de suite !",
-"o": [
-"Go over there right now!",
-"Come here right now!",
-"Come back later!"
-],
-"a": 1,
-"x": "venir → viens (come). ici = here. tout de suite = right now.",
-"au": "audio/q1-2.mp3",
-"p": "Command 2: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Assieds-toi.",
-"o": [
-"Stand up.",
-"Lie down.",
-"Sit down."
-],
-"a": 2,
-"x": "s'asseoir → assieds-toi (sit down). Lève-toi = stand up.",
-"au": "audio/q1-3.mp3",
-"p": "Command 3: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Éteins la lumière.",
-"o": [
-"Turn off the TV.",
-"Turn off the light.",
-"Turn on the light."
-],
-"a": 1,
-"x": "éteindre → éteins (turn off). allumer = to turn on. la lumière = the light.",
-"au": "audio/q1-4.mp3",
-"p": "Command 4: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Lave-toi les mains avant de manger.",
-"o": [
-"Wash your hands before eating.",
-"Wash your hands after eating.",
-"Dry your hands before eating."
-],
-"a": 0,
-"x": "se laver → lave-toi. avant = before, après = after.",
-"au": "audio/q1-5.mp3",
-"p": "Command 5: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Dépêche-toi, on va être en retard !",
-"o": [
-"Calm down, we're early!",
-"Hurry up, we're going to miss the train!",
-"Hurry up, we're going to be late!"
-],
-"a": 2,
-"x": "se dépêcher → dépêche-toi (hurry up). en retard = late.",
-"au": "audio/q1-6.mp3",
-"p": "Command 6: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Attends-moi devant la voiture.",
-"o": [
-"Wait for me behind the car.",
-"Wait for me in front of the car.",
-"Meet me inside the car."
-],
-"a": 1,
-"x": "attendre → attends-moi (wait for me). devant = in front of, derrière = behind.",
-"au": "audio/q1-7.mp3",
-"p": "Command 7: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Donne-moi ton téléphone.",
-"o": [
-"Give me your phone.",
-"Show me your phone.",
-"Give me your keys."
-],
-"a": 0,
-"x": "donner → donne-moi (give me). montrer = to show. les clés = the keys.",
-"au": "audio/q1-8.mp3",
-"p": "Command 8: tap 🔊 and listen",
-"pre": true
-}
-],
-"t": "2026-12-20T02:26:00Z"
-},
-{
-"n": 2,
-"title": "Dans la cuisine",
-"t": "2026-12-20T04:27:00Z",
-"qs": [
-{
-"s": "Ouvre la fenêtre.",
-"o": [
-"Close the window.",
-"Open the window.",
-"Open the door."
-],
-"a": 1,
-"x": "ouvrir → ouvre (open). la fenêtre = the window, la porte = the door.",
-"au": "audio/q2-1.mp3",
-"p": "Command 1: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Mange ta soupe.",
-"o": [
-"Eat your soup.",
-"Finish your bread.",
-"Make your soup."
-],
-"a": 0,
-"x": "manger → mange (eat). la soupe = the soup.",
-"au": "audio/q2-2.mp3",
-"p": "Command 2: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Bois un verre d'eau.",
-"o": [
-"Take a glass of milk.",
-"Bring a glass of water.",
-"Drink a glass of water."
-],
-"a": 2,
-"x": "boire → bois (drink). un verre d'eau = a glass of water. le lait = milk.",
-"au": "audio/q2-3.mp3",
-"p": "Command 3: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Coupe le pain, s'il te plaît.",
-"o": [
-"Buy the bread, please.",
-"Cut the bread, please.",
-"Cut the cheese, please."
-],
-"a": 1,
-"x": "couper → coupe (cut). le pain = bread, le fromage = cheese.",
-"au": "audio/q2-4.mp3",
-"p": "Command 4: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Mets la table.",
-"o": [
-"Clean the table.",
-"Clear the table.",
-"Set the table."
-],
-"a": 2,
-"x": "mettre la table = to set the table. mets = put.",
-"au": "audio/q2-5.mp3",
-"p": "Command 5: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Regarde dans le frigo.",
-"o": [
-"Look in the fridge.",
-"Look on the table.",
-"Put it in the fridge."
-],
-"a": 0,
-"x": "regarder → regarde (look). dans = in, sur = on. le frigo = the fridge.",
-"au": "audio/q2-6.mp3",
-"p": "Command 6: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Ne touche pas, c'est chaud !",
-"o": [
-"Don't touch, it's cold!",
-"Don't touch, it's hot!",
-"Touch it, it's hot!"
-],
-"a": 1,
-"lv": "A2",
-"x": "(A2) Negative command: ne + verb + pas. chaud = hot, froid = cold.",
-"au": "audio/q2-7.mp3",
-"p": "Command 7: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Rappelle-moi d'acheter du lait demain.",
-"o": [
-"Remind me to buy milk tomorrow.",
-"Call me when you buy milk tomorrow.",
-"Remind me to buy bread today."
-],
-"a": 0,
-"lv": "B1",
-"x": "(B1) rappeler à quelqu'un de + verb = to remind someone to. demain = tomorrow, aujourd'hui = today.",
-"au": "audio/q2-8.mp3",
-"p": "Command 8: tap 🔊 and listen",
-"pre": true
-}
-]
-},
-{
-"n": 3,
-"title": "Le matin, en route",
-"t": "2026-12-20T12:18:00Z",
-"qs": [
-{
-"s": "Réveille-toi !",
-"o": [
-"Wake up!",
-"Go to sleep!",
-"Get dressed!"
-],
-"a": 0,
-"x": "se réveiller → réveille-toi (wake up). s'habiller = to get dressed.",
-"au": "audio/q3-1.mp3",
-"p": "Command 1: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Brosse-toi les dents.",
-"o": [
-"Brush your hair.",
-"Wash your hands.",
-"Brush your teeth."
-],
-"a": 2,
-"x": "se brosser les dents = to brush your teeth. les cheveux = hair.",
-"au": "audio/q3-2.mp3",
-"p": "Command 2: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Prends ton sac.",
-"o": [
-"Leave your bag.",
-"Take your bag.",
-"Take your coat."
-],
-"a": 1,
-"x": "prendre → prends (take). le sac = the bag, le manteau = the coat.",
-"au": "audio/q3-3.mp3",
-"p": "Command 3: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Monte dans la voiture.",
-"o": [
-"Get out of the car.",
-"Wash the car.",
-"Get in the car."
-],
-"a": 2,
-"x": "monter dans = to get in. descendre de = to get out of.",
-"au": "audio/q3-4.mp3",
-"p": "Command 4: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Tourne à gauche.",
-"o": [
-"Turn left.",
-"Turn right.",
-"Go straight ahead."
-],
-"a": 0,
-"x": "tourner → tourne. à gauche = left, à droite = right, tout droit = straight ahead.",
-"au": "audio/q3-5.mp3",
-"p": "Command 5: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Arrête-toi ici.",
-"o": [
-"Wait here.",
-"Stop here.",
-"Park over there."
-],
-"a": 1,
-"x": "s'arrêter → arrête-toi (stop). ici = here, là-bas = over there.",
-"au": "audio/q3-6.mp3",
-"p": "Command 6: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Parle plus lentement, s'il te plaît.",
-"o": [
-"Speak louder, please.",
-"Walk more slowly, please.",
-"Speak more slowly, please."
-],
-"a": 2,
-"x": "parler → parle (speak). plus lentement = more slowly, plus fort = louder.",
-"au": "audio/q3-7.mp3",
-"p": "Command 7: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "N'oublie pas tes clés !",
-"o": [
-"Don't lose your keys!",
-"Don't forget your keys!",
-"Don't forget your phone!"
-],
-"a": 1,
-"lv": "A2",
-"x": "(A2) Negative command: n'oublie pas = don't forget. oublier = to forget, perdre = to lose. les clés = the keys.",
-"au": "audio/q3-8.mp3",
-"p": "Command 8: tap 🔊 and listen",
-"pre": true
-}
-]
-},
-{
 "n": 4,
 "title": "Au bureau",
 "t": "2026-12-20T20:33:00Z",
@@ -1111,6 +775,117 @@
 "lv": "A2",
 "x": "(A2) s'habiller → habille-toi (get dressed). chaudement = warmly. il fait froid = it's cold.",
 "au": "audio/q10-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
+},
+{
+"n": 11,
+"title": "En classe",
+"t": "2026-12-22T12:52:00Z",
+"qs": [
+{
+"s": "Ouvre ton livre.",
+"o": [
+"Close your book.",
+"Open your book.",
+"Open your notebook."
+],
+"a": 1,
+"x": "ouvrir → ouvre (open). le livre = the book, le cahier = the notebook.",
+"au": "audio/q11-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Prends un stylo.",
+"o": [
+"Take a pen.",
+"Give me a pen.",
+"Take a pencil."
+],
+"a": 0,
+"x": "prendre → prends (take). un stylo = a pen, un crayon = a pencil.",
+"au": "audio/q11-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Lève la main.",
+"o": [
+"Wash your hand.",
+"Lower your hand.",
+"Raise your hand."
+],
+"a": 2,
+"x": "lever → lève (raise). la main = the hand. baisser = to lower.",
+"au": "audio/q11-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Réponds à la question.",
+"o": [
+"Answer the question.",
+"Ask the question.",
+"Repeat the question."
+],
+"a": 0,
+"x": "répondre à → réponds (answer). poser une question = to ask a question.",
+"au": "audio/q11-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Écoutez bien.",
+"o": [
+"Look carefully.",
+"Listen carefully.",
+"Work well."
+],
+"a": 1,
+"x": "écouter → écoutez (polite or plural 'vous' form). bien = well, carefully.",
+"au": "audio/q11-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Compte jusqu'à dix.",
+"o": [
+"Count to six.",
+"Wait until ten.",
+"Count to ten."
+],
+"a": 2,
+"x": "compter → compte (count). jusqu'à = up to, until. dix = ten, six = six.",
+"au": "audio/q11-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Dessine une maison.",
+"o": [
+"Draw a house.",
+"Build a house.",
+"Draw a tree."
+],
+"a": 0,
+"x": "dessiner → dessine (draw). une maison = a house, un arbre = a tree.",
+"au": "audio/q11-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Apprends ces mots.",
+"o": [
+"Read these words.",
+"Learn these words.",
+"Write these words."
+],
+"a": 1,
+"x": "apprendre → apprends (learn). ces mots = these words.",
+"au": "audio/q11-8.mp3",
 "p": "Command 8: tap 🔊 and listen",
 "pre": true
 }
