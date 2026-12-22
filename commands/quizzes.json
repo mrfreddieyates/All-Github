@@ -890,5 +890,116 @@
 "pre": true
 }
 ]
+},
+{
+"n": 12,
+"title": "Dans le jardin",
+"t": "2026-12-22T16:37:00Z",
+"qs": [
+{
+"s": "Arrose les fleurs.",
+"o": [
+"Water the flowers.",
+"Cut the flowers.",
+"Water the trees."
+],
+"a": 0,
+"x": "arroser → arrose (water). les fleurs = the flowers, les arbres = the trees.",
+"au": "audio/q12-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Promène le chien.",
+"o": [
+"Feed the dog.",
+"Walk the dog.",
+"Wash the dog."
+],
+"a": 1,
+"x": "promener → promène (take for a walk). le chien = the dog.",
+"au": "audio/q12-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Donne à manger au chat.",
+"o": [
+"Call the cat.",
+"Feed the dog.",
+"Feed the cat."
+],
+"a": 2,
+"x": "donner à manger à = to feed. le chat = the cat, le chien = the dog.",
+"au": "audio/q12-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Sors la poubelle.",
+"o": [
+"Take out the trash.",
+"Wash the trash can.",
+"Take out the dog."
+],
+"a": 0,
+"x": "sortir → sors (take out). la poubelle = the trash can.",
+"au": "audio/q12-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ferme le portail.",
+"o": [
+"Open the gate.",
+"Close the gate.",
+"Close the window."
+],
+"a": 1,
+"x": "fermer → ferme (close). le portail = the gate, la fenêtre = the window.",
+"au": "audio/q12-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Joue dehors.",
+"o": [
+"Play inside.",
+"Eat outside.",
+"Play outside."
+],
+"a": 2,
+"x": "jouer → joue (play). dehors = outside, dedans = inside.",
+"au": "audio/q12-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ramasse les feuilles.",
+"o": [
+"Pick up the leaves.",
+"Pick up the toys.",
+"Burn the leaves."
+],
+"a": 0,
+"x": "ramasser → ramasse (pick up). les feuilles = the leaves, les jouets = the toys.",
+"au": "audio/q12-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Rentre le vélo.",
+"o": [
+"Ride the bike.",
+"Bring the bike inside.",
+"Repair the bike."
+],
+"a": 1,
+"x": "rentrer → rentre (bring inside). le vélo = the bike. réparer = to repair.",
+"au": "audio/q12-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
