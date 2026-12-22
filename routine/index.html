@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>French routine quiz</title>
-<meta name="claude:search" content="A French listening quiz of everyday commands: you hear a spoken French instruction, without seeing the words, and tap its English meaning out of three choices. The French text appears only after you answer. A new set of eight commands arrives four times a day. Like a flashcard or Duolingo-style drill, on a deep blue page with white question cards. A loop button replays the correct answers with pauses to repeat them.">
+<meta name="claude:search" content="A French listening quiz of everyday commands: you hear a spoken French instruction, without seeing the words, and tap its English meaning out of three choices. The French text appears only after you answer. A new set of eight commands arrives four times a day. Like a flashcard or Duolingo-style drill, on a deep blue page with white question cards. A loop button replays the correct answers with pauses to repeat them. Shows when each quiz was completed, and keeps a short note under each question.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#0b2a5b,#071a38);--card:light-dark(#fff,#12284a);--ink:light-dark(#14213d,#eef2fa);--mute:light-dark(#5b6782,#a7b3cc);--line:light-dark(#dfe5f0,#2a426b);--ok:light-dark(#1a8a4a,#4fd18b);--no:light-dark(#c8283c,#ff7085);--acc:#ef4155}
@@ -29,6 +29,22 @@ select{font:16px Inter,sans-serif;padding:8px 10px;border-radius:10px;border:0;m
 .x{display:none;color:var(--mute);font-size:14px;margin-top:10px}
 .end{display:none;background:#fff;color:#0b2a5b;border-radius:16px;padding:18px;text-align:center;font-weight:600;font-size:18px}
 .note{color:#c9d6ef;font-size:13px;margin-top:20px}
+.when{margin:4px 0 0;color:#c9d6ef;font-weight:600}
+.when.ok{color:#8ff0b8}
+#pick{max-width:100%}
+.nb{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.nb label{font-size:14px;font-weight:600;color:var(--mute)}
+.nb div{display:flex;gap:8px;margin-top:4px}
+.nb input,.sheet input{flex:1;font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:var(--ink)}
+.nb button,.sheet button{flex:none;min-height:44px;padding:8px 14px;border:0;border-radius:10px;background:light-dark(#0b2a5b,#35568f);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.nb p{margin:4px 0 0;min-height:20px;font-size:13px;color:var(--mute)}
+.nb :focus-visible,.sheet :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.saves{margin-top:20px;color:#c9d6ef;font-size:14px}
+.saves p{margin:0 0 8px}
+.saves [hidden]{display:none}
+.saves summary{min-height:44px;display:flex;align-items:center;text-decoration:underline;cursor:pointer}
+.sheet div{display:flex;gap:8px;background:var(--card);padding:12px;border-radius:12px}
+#unsheet{min-height:44px;padding:0;border:0;background:none;color:#c9d6ef;font:14px Inter,sans-serif;text-decoration:underline;cursor:pointer}
 .loop{margin:16px 0 0;background:var(--card);color:var(--ink);border-radius:16px;padding:16px}
 .loop.on{position:sticky;bottom:8px;box-shadow:0 8px 28px #0006}
 .loopb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:10px 14px;border:0;border-radius:12px;background:#c8283c;color:#fff;font:600 17px Inter,sans-serif;cursor:pointer}
@@ -50,7 +66,7 @@ footer a.all{grid-column:1/-1;justify-content:center;background:transparent;colo
 .loopb:focus-visible,.pn button:focus-visible,footer a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style></head><body>
 <main>
-<div class="top"><div><h1>French routine quiz</h1><p class="sub" id="sub">Loading…</p></div>
+<div class="top"><div><h1>French routine quiz</h1><p class="sub" id="sub">Loading…</p><p class="when" id="when"></p></div>
 <div class="score" id="score">0 / 8<small>this quiz</small></div></div>
 <label class="sub" for="pick">Quiz </label><select id="pick"></select>
 <div id="qs"></div>
@@ -62,6 +78,9 @@ footer a.all{grid-column:1/-1;justify-content:center;background:transparent;colo
 </section>
 <div class="pn"><button type="button" id="prev">← Previous quiz</button><button type="button" id="next">Next quiz →</button></div>
 <p class="note">Listen first: the French words appear only after you answer. On your 3rd listen, the answer is shown and counted as wrong. Audio plays only when you tap 🔊. Voice: Siwis, Kokoro's free open-source French voice. A new quiz arrives 4 times a day.</p>
+<section class="saves" aria-label="Saved progress"><p id="saves" role="status"></p>
+<details class="sheet" id="sheet"><summary>Connect your Google Sheet</summary><div><input id="sheetid" aria-label="Google Sheet code" placeholder="Paste your code" autocomplete="off"><button id="sheetgo" type="button">Connect</button></div></details>
+<button id="unsheet" type="button" hidden>Disconnect the Google Sheet on this device</button></section>
 <footer><h2>More French quizzes</h2><nav id="sets"></nav></footer>
 </main>
 <script>
@@ -69,37 +88,116 @@ footer a.all{grid-column:1/-1;justify-content:center;background:transparent;colo
 const $=i=>document.getElementById(i);
 const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 let player=null,tts=null,last='';
-// Finished quizzes: kept in this browser (the website's main page reads the same list), and in the artifact's database inside Claude
+// What is saved: when each quiz was completed, and one note per French sentence.
+// It is kept in this browser, in the artifact's database inside Claude, and in the Google Sheet once connected.
+// Notes are stored by the French text, so a note comes back whenever the same sentence is used again.
 let all=[],cur=null;
-const SET='routine',DONE='french-done';
-const readDone=()=>{try{return JSON.parse(localStorage.getItem(DONE))||{}}catch(e){return {}}};
-const finished=new Set(readDone()[SET]||[]);
-function finish(ns){
-  ns.forEach(n=>finished.add(n));
-  try{const s=readDone();s[SET]=[...new Set([...(s[SET]||[]),...finished])];localStorage.setItem(DONE,JSON.stringify(s))}catch(e){}
+const SET='routine',DONE='french-done',SAVED='french-saved',SHEET='french-sheet';
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v));return v}catch(e){return null}};
+const finished=new Set((ls(DONE)||{})[SET]||[]); // also covers quizzes finished before completion times were kept
+const saved={done:{},notes:{},...(ls(SAVED)||{})[SET]};
+const keyOf=q=>(q.s||q.p).toLowerCase().replace(/\s+/g,' ').trim().slice(0,300);
+const when=(at,short)=>new Date(at).toLocaleString('en-US',short?{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}:{weekday:'short',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});
+function keep(){
+  Object.keys(saved.done).forEach(n=>finished.add(+n));
+  ls(SAVED,{...ls(SAVED),[SET]:saved});ls(DONE,{...ls(DONE),[SET]:[...finished]});
   showDone();
 }
+// The newest version of each entry wins. "unsent" marks what the Google Sheet does not have yet.
+function merge(kind,entries){
+  for(const [k,v] of Object.entries(entries||{}))if(v&&v.at&&!(saved[kind][k]?.at>=v.at)){
+    saved[kind][k]=v;
+    if(kind==='notes')for(const f of document.querySelectorAll('.nb input'))if(f.dataset.k===k&&f!==document.activeElement){f.value=v.note;f.oninput(null)}
+  }
+  keep();
+}
 function showDone(){
-  for(const o of $('pick').options){const q=all.find(q=>String(q.n)===o.value);o.textContent=(finished.has(q.n)?'✓ ':'')+q.n+' · '+q.title}
-  if(cur)$('sub').textContent='Quiz '+cur.n+' · '+cur.title+(finished.has(cur.n)?' · ✓ Completed':'');
+  for(const o of $('pick').options){const q=all.find(q=>String(q.n)===o.value),at=saved.done[q.n]?.at;
+    o.textContent=(finished.has(q.n)?'✓ ':'')+q.n+' · '+q.title+' · '+(at?when(at,true):finished.has(q.n)?'Completed':'Incomplete')}
+  if(!cur)return;
+  const at=saved.done[cur.n]?.at,ok=finished.has(cur.n);
+  $('sub').textContent='Quiz '+cur.n+' · '+cur.title;
+  $('when').textContent=at?'✓ Completed '+when(at):ok?'✓ Completed (date not recorded)':'Incomplete';
+  $('when').classList.toggle('ok',ok);
 }
 let db=null;
-const completed=new Set(); // quizzes whose saved record is a finished one
+const noteId=k=>{let a=5381,b=52711;for(const c of k){a=(a*33^c.codePointAt(0))>>>0;b=(b*31^c.codePointAt(0))>>>0}return a.toString(36)+b.toString(36)};
 const dbReady=(async()=>{try{
   db=await window.claude?.use?.('db')||null;if(!db)return;
-  const snap=await db.collection('answered').get();
-  snap.docs.map(s=>s.data()).filter(x=>x.done||x.completedAt||x.of&&x.answered===x.of).forEach(x=>completed.add(x.n));
-  finish([...completed]);
+  saveUI();
+  const [answers,notes]=await Promise.all([db.collection('answered').get(),db.collection('notes').get()]);
+  const done={};
+  answers.docs.map(s=>s.data()).filter(x=>x.done||x.completedAt||x.of&&x.answered===x.of).forEach(x=>{finished.add(x.n);done[x.n]={at:x.completedAt||x.at,score:x.score,of:x.of,unsent:1}});
+  merge('done',done);
+  merge('notes',Object.fromEntries(notes.docs.map(s=>s.data()).map(x=>[x.k,{n:x.n,q:x.q,note:x.note,at:x.at,unsent:1}])));
 }catch(e){}})();
 // The scheduled cleanup reads these records: completedAt starts the clock for deleting a finished quiz
 function mark(qz,score,done){
-  const n=qz.n,of=qz.qs.length,at=new Date().toISOString(),full=done===of;if(full)finish([n]);
+  const n=qz.n,of=qz.qs.length,at=new Date().toISOString(),full=done===of;
+  if(full){finished.add(n);merge('done',{[n]:{at,score,of,unsent:1}});sync()}
   dbReady.then(()=>{
-    if(!full&&completed.has(n))return; // a retake in progress must not replace the finished record
-    if(full)completed.add(n);
+    if(!full&&finished.has(n))return; // a retake in progress must not replace the finished record
     return db?.doc('answered/q'+n).set({n,at,score,answered:done,of,done:full,...(full?{completedAt:at}:{})});
   }).catch(()=>{});
 }
+// Note box under each question: up to 100 characters, a new note replaces the old one
+function noteBox(card,q,n){
+  const k=keyOf(q),w=document.createElement('div'),l=document.createElement('label'),f=document.createElement('input'),b=document.createElement('button'),s=document.createElement('p');
+  w.className='nb';l.textContent='My note';l.htmlFor=f.id='note-'+n+'-'+cur.qs.indexOf(q);
+  f.type='text';f.maxLength=100;f.dataset.k=k;f.placeholder='Write a note, up to 100 characters';f.autocomplete='off';f.value=saved.notes[k]?.note||'';
+  b.type='button';b.textContent='Save';s.setAttribute('role','status');
+  let t=0;
+  const had=()=>saved.notes[k]?.note||'';
+  const save=()=>{
+    clearTimeout(t);const note=f.value.trim();if(note===had())return;
+    const e={n,q:q.s||q.p,note,at:new Date().toISOString(),unsent:1};
+    merge('notes',{[k]:e});s.textContent=note?'Note saved · '+when(e.at,true):'Note removed';
+    dbReady.then(()=>db?.doc('notes/'+noteId(k)).set({k,n,q:e.q,note,at:e.at})).catch(()=>{s.textContent='Saved on this device only'});
+    sync();
+  };
+  f.oninput=e=>{const at=saved.notes[k]?.at;s.textContent=e?f.value.length+' / 100':f.value&&at?'Saved '+when(at,true):'';clearTimeout(t);if(e)t=setTimeout(save,1500)};
+  f.onchange=save;f.onkeydown=e=>{if(e.key==='Enter')f.blur()};b.onclick=save;f.oninput(null);
+  const r=document.createElement('div');r.append(f,b);w.append(l,r,s);card.appendChild(w);
+}
+// Google Sheet: the address of Max's own web app is typed in or arrives in the link, and stays in this browser
+let busy=false,again=false,sheetSays='';
+const sheetId=()=>ls(SHEET)||'';
+const codeIn=t=>(t.match(/\/s\/([\w-]{30,})/)||t.match(/^\s*([\w-]{30,})\s*$/)||[])[1]||'';
+async function sync(){
+  const id=sheetId();if(!id||!all.length)return;
+  if(busy){again=true;return}
+  busy=true;
+  try{
+    const pick=kind=>Object.entries(saved[kind]).filter(([,v])=>v.unsent);
+    const done=pick('done'),notes=pick('notes');
+    // No content-type header: that keeps it a simple request, which Apps Script needs
+    const r=await fetch('https://script.google.com/macros/s/'+id+'/exec',{method:'POST',body:JSON.stringify({set:SET,
+      quizzes:all.map(q=>({n:q.n,title:q.title})),done:done.map(([n,v])=>({n:+n,at:v.at,score:v.score,of:v.of})),notes:notes.map(([k,v])=>({k,n:v.n,q:v.q,note:v.note,at:v.at}))})}).then(r=>r.json());
+    if(!r.ok)throw new Error(r.error);
+    [...done,...notes].forEach(([,v])=>delete v.unsent);
+    merge('done',r.done);merge('notes',r.notes);
+    sheetSays='Saved to your Google Sheet, last checked '+when(new Date(),true)+'.';
+  }catch(e){sheetSays='Could not reach your Google Sheet. Everything is saved on this device and will be sent next time.'}
+  busy=false;saveUI();
+  if(again){again=false;sync()}
+}
+function saveUI(){
+  const on=!!sheetId();
+  $('saves').textContent=db?'Completion times and notes are saved in Claude.':on?sheetSays||'Connecting to your Google Sheet…':'Completion times and notes are saved on this device only.';
+  $('sheet').hidden=!!db||on;$('unsheet').hidden=!!db||!on;
+}
+$('sheetgo').addEventListener('click',()=>{
+  const id=codeIn($('sheetid').value);
+  if(!id){$('saves').textContent='That code does not look right. Copy the whole code from your French quizzes page.';return}
+  ls(SHEET,id);if(location.hash)history.replaceState(null,'',location.pathname);sheetSays='';
+  // Send everything this device already has
+  const s=ls(SAVED)||{};for(const x of Object.values({...s,[SET]:saved}))for(const kind of ['done','notes'])for(const v of Object.values(x[kind]||{}))v.unsent=1;
+  ls(SAVED,{...s,[SET]:saved});saveUI();sync();
+});
+$('unsheet').addEventListener('click',()=>{try{localStorage.removeItem(SHEET)}catch(e){}saveUI()});
+{const m=location.hash.match(/^#sheet=([\w-]{30,})$/);if(m){$('sheetid').value=m[1];$('sheet').open=true;setTimeout(()=>$('sheet').scrollIntoView({block:'center'}),600)}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+saveUI();
 try{window.claude?.use?.('tts').then(t=>{tts=t}).catch(()=>{})}catch(e){}
 function browserSay(txt,speed=1){try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=.9*speed;s.speak(u)}catch(e){}}
 function play(q){
@@ -135,6 +233,7 @@ function render(qz){
         if(done===n){const e=$('end');e.style.display='block';e.textContent=(score===n?'Parfait ! ':score>=n/2?'Bien joué ! ':'Courage ! ')+'You got '+score+' of '+n+'.'}
       });d.appendChild(b)});
     const x=document.createElement('div');x.className='x';x.textContent=(q.s?q.s+' · ':'')+(q.x||'');d.appendChild(x);
+    noteBox(d,q,qz.n);
     box.appendChild(d);
   });
 }
@@ -211,7 +310,7 @@ fetch('quizzes.json').then(r=>r.json()).then(list=>{
   if(!list.length){$('sub').textContent='The next quiz arrives within the hour.';return}
   list.slice().reverse().forEach(q=>{const o=document.createElement('option');o.value=q.n;pick.appendChild(o)});
   pick.addEventListener('change',()=>show(all.find(q=>String(q.n)===pick.value)));
-  show(list[list.length-1]);
+  show(list[list.length-1]);sync();
 }).catch(()=>{$('sub').textContent='Could not load the quiz.'});
 }
 </script>
