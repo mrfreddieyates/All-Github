@@ -428,5 +428,48 @@
 "au": "audio/q15-3.mp3"
 }
 ]
+},
+{
+"n": 16,
+"t": "2026-12-22T23:10:37Z",
+"title": "La cuisine du soir",
+"qs": [
+{
+"p": "Qu'est-ce que j'ai cuisiné pour le dîner ?",
+"o": [
+"What did I cook for dinner?",
+"What did I buy for dinner?"
+],
+"a": 0,
+"x": "cuisiner = to cook, le dîner = dinner.",
+"s": "Qu'est-ce que j'ai cuisiné pour le dîner ?",
+"pre": true,
+"au": "audio/q16-1.mp3"
+},
+{
+"p": "Pourquoi est-ce que je suis allé au supermarché avant de rentrer ?",
+"o": [
+"Why did I go to the supermarket after getting home?",
+"Why did I go to the supermarket before going home?"
+],
+"a": 1,
+"x": "(A2) avant de + infinitive = before doing, rentrer = to go home, aller uses être: je suis allé.",
+"s": "Pourquoi est-ce que je suis allé au supermarché avant de rentrer ?",
+"pre": true,
+"au": "audio/q16-2.mp3"
+},
+{
+"p": "Combien de légumes est-ce que j'ai coupés ?",
+"o": [
+"How many vegetables did I cut?",
+"How many vegetables did I wash?"
+],
+"a": 0,
+"x": "combien de = how many, les légumes = vegetables, couper = to cut (laver = to wash).",
+"s": "Combien de légumes est-ce que j'ai coupés ?",
+"pre": true,
+"au": "audio/q16-3.mp3"
+}
+]
 }
 ]
