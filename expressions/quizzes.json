@@ -678,5 +678,90 @@
 "au": "audio/q8-6.mp3"
 }
 ]
+},
+{
+"n": 9,
+"t": "2026-12-22T00:23:52Z",
+"title": "Le week-end",
+"qs": [
+{
+"s": "Bonne idée !",
+"o": [
+"Good idea!",
+"Good night!",
+"Nice try!"
+],
+"a": 0,
+"x": "une idée = an idea. A quick way to agree with a plan.",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q9-1.mp3"
+},
+{
+"s": "Amuse-toi bien !",
+"o": [
+"Be careful!",
+"Have fun!",
+"Get well soon!"
+],
+"a": 1,
+"x": "s'amuser = to have fun. To several people or politely: « Amusez-vous bien ! »",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q9-2.mp3"
+},
+{
+"s": "Il pleut.",
+"o": [
+"It's cold.",
+"It's windy.",
+"It's raining."
+],
+"a": 2,
+"x": "pleuvoir = to rain. Also: il neige (it's snowing), il y a du vent (it's windy).",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q9-3.mp3"
+},
+{
+"s": "C'est parti !",
+"o": [
+"Here we go!",
+"It's gone!",
+"The party's over!"
+],
+"a": 0,
+"x": "Literally \"it's left\". Said at the start of something, like \"let's go / here we go!\".",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q9-4.mp3"
+},
+{
+"s": "Quelle chance !",
+"o": [
+"What a shame!",
+"How lucky!",
+"What a choice!"
+],
+"a": 1,
+"x": "la chance = luck. Opposite: « Quel dommage ! » (what a shame!).",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q9-5.mp3"
+},
+{
+"s": "J'ai froid.",
+"o": [
+"I'm afraid.",
+"I'm hot.",
+"I'm cold."
+],
+"a": 2,
+"x": "Like « j'ai faim », French uses avoir: j'ai froid (cold), j'ai chaud (hot), j'ai peur (afraid).",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q9-6.mp3"
+}
+]
 }
 ]
