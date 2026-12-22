@@ -1061,5 +1061,90 @@
 "au": "audio/q13-6.mp3"
 }
 ]
+},
+{
+"n": 14,
+"title": "Les jeux vidéo",
+"created": "2026-12-22T01:04:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Hier soir, j'ai joué aux jeux vidéo avec mon frère.",
+"o": [
+"Last night, I played video games with my brother.",
+"Last night, I watched a film with my brother.",
+"This morning, I played video games with my sister."
+],
+"a": 0,
+"x": "jouer aux jeux vidéo = to play video games → j'ai joué. le frère = brother.",
+"au": "audio/q14-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "Nous avons gagné trois parties.",
+"o": [
+"We lost three games.",
+"We won three games.",
+"We played two games."
+],
+"a": 1,
+"x": "gagner → nous avons gagné (won). perdre = to lose. une partie = a game, a round.",
+"au": "audio/q14-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Après, j'ai éteint la télévision à minuit.",
+"o": [
+"Afterwards, I turned on the television at noon.",
+"Before, I turned off the computer at midnight.",
+"Afterwards, I turned off the television at midnight."
+],
+"a": 2,
+"x": "éteindre → j'ai éteint (turned off). la télévision = the TV. minuit = midnight.",
+"au": "audio/q14-3.mp3"
+},
+{
+"p": "Sentence 4: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai lu mes e-mails.",
+"o": [
+"I sent my emails.",
+"I read my emails.",
+"I deleted my emails."
+],
+"a": 1,
+"x": "lire → j'ai lu (read).",
+"au": "audio/q14-4.mp3"
+},
+{
+"p": "Word 5: tap 🔊 and listen",
+"pre": true,
+"s": "le chef",
+"o": [
+"The boss.",
+"The cook's knife.",
+"The friend."
+],
+"a": 0,
+"x": "le chef = the boss (also: a head chef).",
+"au": "audio/q14-5.mp3"
+},
+{
+"p": "Sentence 6: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai fini mon travail.",
+"o": [
+"I started my work.",
+"I forgot my work.",
+"I finished my work."
+],
+"a": 2,
+"x": "finir → j'ai fini (finished).",
+"au": "audio/q14-6.mp3"
+}
+]
 }
 ]

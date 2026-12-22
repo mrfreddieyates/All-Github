@@ -84,15 +84,21 @@ function showDone(){
   if(cur)$('sub').textContent='Quiz '+cur.n+' · '+cur.title+(finished.has(cur.n)?' · ✓ Completed':'');
 }
 let db=null;
+const completed=new Set(); // quizzes whose saved record is a finished one
 const dbReady=(async()=>{try{
   db=await window.claude?.use?.('db')||null;if(!db)return;
   const snap=await db.collection('answered').get();
-  finish(snap.docs.map(s=>s.data()).filter(x=>x.done||x.of&&x.answered===x.of).map(x=>x.n));
+  snap.docs.map(s=>s.data()).filter(x=>x.done||x.completedAt||x.of&&x.answered===x.of).forEach(x=>completed.add(x.n));
+  finish([...completed]);
 }catch(e){}})();
+// The scheduled cleanup reads these records: completedAt starts the clock for deleting a finished quiz
 function mark(qz,score,done){
-  const of=qz.qs.length;if(done===of)finish([qz.n]);
-  // Wait for the saved list first, so retaking a finished quiz never loses its check mark
-  dbReady.then(()=>db?.doc('answered/q'+qz.n).set(Object.assign({n:qz.n,at:new Date().toISOString(),score,answered:done,of,done:finished.has(qz.n)},done>=of?{completedAt:new Date().toISOString()}:{}))).catch(()=>{});
+  const n=qz.n,of=qz.qs.length,at=new Date().toISOString(),full=done===of;if(full)finish([n]);
+  dbReady.then(()=>{
+    if(!full&&completed.has(n))return; // a retake in progress must not replace the finished record
+    if(full)completed.add(n);
+    return db?.doc('answered/q'+n).set({n,at,score,answered:done,of,done:full,...(full?{completedAt:at}:{})});
+  }).catch(()=>{});
 }
 try{window.claude?.use?.('tts').then(t=>{tts=t}).catch(()=>{})}catch(e){}
 function browserSay(txt,speed=1){try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=.9*speed;s.speak(u)}catch(e){}}
