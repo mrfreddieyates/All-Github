@@ -428,5 +428,48 @@
 "au": "audio/q13-3.mp3"
 }
 ]
+},
+{
+"n": 14,
+"t": "2026-12-22T18:10:34Z",
+"title": "La pause café",
+"qs": [
+{
+"p": "Où est-ce que j'ai pris un café cet après-midi ?",
+"o": [
+"Where did I have a coffee this afternoon?",
+"Where did I have a tea this afternoon?"
+],
+"a": 0,
+"x": "prendre un café = to have a coffee, cet après-midi = this afternoon.",
+"s": "Où est-ce que j'ai pris un café cet après-midi ?",
+"pre": true,
+"au": "audio/q14-1.mp3"
+},
+{
+"p": "Avec qui est-ce que j'ai parlé pendant la pause ?",
+"o": [
+"Who did I eat with during the break?",
+"Who did I talk with during the break?"
+],
+"a": 1,
+"x": "parler = to talk, pendant = during, la pause = the break.",
+"s": "Avec qui est-ce que j'ai parlé pendant la pause ?",
+"pre": true,
+"au": "audio/q14-2.mp3"
+},
+{
+"p": "Combien est-ce que j'ai payé pour le gâteau ?",
+"o": [
+"How much did I pay for the cake?",
+"How much did I pay for the bread?"
+],
+"a": 0,
+"x": "combien = how much, payer = to pay, le gâteau = the cake (le pain = bread).",
+"s": "Combien est-ce que j'ai payé pour le gâteau ?",
+"pre": true,
+"au": "audio/q14-3.mp3"
+}
+]
 }
 ]
