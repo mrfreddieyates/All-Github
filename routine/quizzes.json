@@ -678,5 +678,90 @@
 "au": "audio/q16-6.mp3"
 }
 ]
+},
+{
+"n": 17,
+"title": "Au téléphone",
+"created": "2026-12-22T18:47:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Ce midi, j'ai appelé ma mère au téléphone.",
+"o": [
+"At noon today, I called my mother on the phone.",
+"At noon today, I visited my mother.",
+"This evening, I called my sister on the phone."
+],
+"a": 0,
+"x": "appeler → j'ai appelé (called). la mère = mother. au téléphone = on the phone.",
+"au": "audio/q17-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "Nous avons parlé pendant vingt minutes.",
+"o": [
+"We argued for two minutes.",
+"We talked for twenty minutes.",
+"We waited for twenty hours."
+],
+"a": 1,
+"x": "parler → nous avons parlé (talked). vingt = twenty.",
+"au": "audio/q17-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Elle m'a demandé si j'avais bien mangé.",
+"o": [
+"She told me she had eaten well.",
+"She asked me to cook dinner.",
+"She asked me if I had eaten well."
+],
+"a": 2,
+"x": "demander si = to ask if. elle m'a demandé = she asked me. bien manger = to eat well.",
+"au": "audio/q17-3.mp3"
+},
+{
+"p": "Sentence 4: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai fait du vélo.",
+"o": [
+"I fixed the bike.",
+"I rode a bike.",
+"I bought a bike."
+],
+"a": 1,
+"x": "faire du vélo = to ride a bike.",
+"au": "audio/q17-4.mp3"
+},
+{
+"p": "Word 5: tap 🔊 and listen",
+"pre": true,
+"s": "un banc",
+"o": [
+"A bench.",
+"A bank card.",
+"A bed."
+],
+"a": 0,
+"x": "un banc = a bench (une banque = a bank).",
+"au": "audio/q17-5.mp3"
+},
+{
+"p": "Sentence 6: tap 🔊 and listen",
+"pre": true,
+"s": "Je me suis reposé.",
+"o": [
+"I got up.",
+"I went out.",
+"I rested."
+],
+"a": 2,
+"x": "se reposer = to rest → je me suis reposé.",
+"au": "audio/q17-6.mp3"
+}
+]
 }
 ]
