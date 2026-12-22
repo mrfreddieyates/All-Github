@@ -428,5 +428,48 @@
 "au": "audio/q10-3.mp3"
 }
 ]
+},
+{
+"n": 11,
+"t": "2026-12-22T00:10:37Z",
+"title": "Les amis le soir",
+"qs": [
+{
+"p": "Qui est-ce que j'ai appelé après le travail ?",
+"s": "Qui est-ce que j'ai appelé après le travail ?",
+"pre": true,
+"o": [
+"Who did I call after work?",
+"Who did I see after work?"
+],
+"a": 0,
+"x": "appeler → j'ai appelé (I called). voir → j'ai vu (I saw). le travail = work.",
+"au": "audio/q11-1.mp3"
+},
+{
+"p": "Est-ce que j'aurais dû répondre plus tôt au message de mon ami ?",
+"s": "Est-ce que j'aurais dû répondre plus tôt au message de mon ami ?",
+"pre": true,
+"o": [
+"Should I have read my friend's message earlier?",
+"Should I have answered my friend's message earlier?"
+],
+"a": 1,
+"x": "(B1) j'aurais dû + infinitive = I should have... répondre = to answer, lire = to read. plus tôt = earlier.",
+"au": "audio/q11-2.mp3"
+},
+{
+"p": "Où est-ce que j'ai dîné avec mes amis ?",
+"s": "Où est-ce que j'ai dîné avec mes amis ?",
+"pre": true,
+"o": [
+"When did I have dinner with my friends?",
+"Where did I have dinner with my friends?"
+],
+"a": 1,
+"x": "où = where, quand = when. dîner → j'ai dîné (I had dinner).",
+"au": "audio/q11-3.mp3"
+}
+]
 }
 ]
