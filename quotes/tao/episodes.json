@@ -21,12 +21,25 @@
    {
     "type": "do",
     "text": "When you feel restless or grabby, slow your breathing first, then decide."
+   },
+   {
+    "type": "do",
+    "text": "Write down one thing you think you know about someone, then look for one way it might be wrong."
+   },
+   {
+    "type": "dont",
+    "text": "Don't rush to explain a feeling before you've let yourself feel it."
    }
   ],
   "v": "20261222",
   "photos": [
    "File:Water reflection of Kinkaku-ji Temple a sunny day, Kyoto, Japan.jpg",
    "File:Calm Lake Matheson with mist at sunrise.jpg"
+  ],
+  "chapters": [
+   "Chapter 1: the Tao that can be named",
+   "Chapter 25: “I do not know its name”",
+   "Chapter 56: those who know do not speak"
   ]
  },
  {
@@ -52,11 +65,22 @@
    {
     "type": "dont",
     "text": "Don't stack extra reasons onto a clear answer; it can sound unsure."
+   },
+   {
+    "type": "do",
+    "text": "In your next meeting, make your main point in one sentence, then stop."
+   },
+   {
+    "type": "dont",
+    "text": "Don't share plans before they're ready just to impress people."
    }
   ],
   "v": "20261222",
   "photos": [
    "File:Chess Piece, King MET 40.170.151(2).jpg"
+  ],
+  "chapters": [
+   "Law 4: Always say less than necessary"
   ]
  },
  {
@@ -81,12 +105,24 @@
    {
     "type": "do",
     "text": "Measure progress by what actually gets built, not by how many plans you made."
+   },
+   {
+    "type": "do",
+    "text": "Pick one thing you keep waiting on permission for, and take the first small step today."
+   },
+   {
+    "type": "dont",
+    "text": "Don't treat a no from one gatekeeper as a no from the whole world."
    }
   ],
   "v": "20261222",
   "photos": [
    "File:Tower crane rising at hollywoodHUB construction site, Portland, Oregon.jpg",
    "File:Housing under construction, Marine Parade - geograph.org.uk - 6816837.jpg"
+  ],
+  "chapters": [
+   "Build",
+   "Govern"
   ]
  },
  {
@@ -111,12 +147,23 @@
    {
     "type": "do",
     "text": "Rehearse your pitch out loud until it sounds like someone who expects a yes."
+   },
+   {
+    "type": "do",
+    "text": "Before a pitch, say out loud one result you've already delivered for someone."
+   },
+   {
+    "type": "dont",
+    "text": "Don't let one bad call set the tone for the rest of your day."
    }
   ],
   "v": "20261222",
   "photos": [
    "File:Climber Summit Manaslu 8163m.jpg",
    "File:Business agreement handshake at coffee shop.jpg"
+  ],
+  "chapters": [
+   "Chapter 1: The inner game of selling"
   ]
  },
  {
@@ -141,11 +188,22 @@
    {
     "type": "do",
     "text": "Point your own feet toward the person you're talking to so they feel your full attention."
+   },
+   {
+    "type": "do",
+    "text": "If someone's feet turn toward the door, wrap up and give them an easy exit."
+   },
+   {
+    "type": "dont",
+    "text": "Don't stare at people's feet; just notice in passing."
    }
   ],
   "v": "20261222",
   "photos": [
    "File:Feet of women cycling and walking.jpg"
+  ],
+  "chapters": [
+   "Feet and legs: the most honest part of the body"
   ]
  },
  {
@@ -170,12 +228,24 @@
    {
     "type": "do",
     "text": "Follow every let them with one concrete let me action you can take today."
+   },
+   {
+    "type": "do",
+    "text": "Write down one thing you've been trying to control in someone else, and let it go for a day."
+   },
+   {
+    "type": "dont",
+    "text": "Don't use let them as a reason to stop caring; it's about where your energy goes."
    }
   ],
   "v": "20261222",
   "photos": [
    "File:A calm morning on Lake Superior (45031548041).jpg",
    "File:Sitting on the Dock Watching Aurora (16994121839).jpg"
+  ],
+  "chapters": [
+   "The Let Them section",
+   "The Let Me section"
   ]
  },
  {
@@ -200,12 +270,25 @@
    {
     "type": "do",
     "text": "Help someone today without asking for anything back."
+   },
+   {
+    "type": "do",
+    "text": "In your next disagreement, listen fully before you answer."
+   },
+   {
+    "type": "dont",
+    "text": "Don't mistake being gentle for being weak; water still cuts stone."
    }
   ],
   "v": "20261222",
   "photos": [
    "File:Pebble stones at Kabyiek Tityong Waterfall 5.jpg",
    "File:Under Waterfall Bridge to the stepping stones - geograph.org.uk - 4588777.jpg"
+  ],
+  "chapters": [
+   "Chapter 8: the highest good is like water",
+   "Chapter 66: rivers lead because they stay low",
+   "Chapter 78: nothing is softer than water"
   ]
  }
 ]
