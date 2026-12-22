@@ -1003,5 +1003,117 @@
 "pre": true
 }
 ]
+},
+{
+"n": 10,
+"title": "Les vêtements",
+"t": "2026-12-22T00:47:00Z",
+"qs": [
+{
+"s": "Mets ton manteau.",
+"o": [
+"Put on your coat.",
+"Take off your coat.",
+"Put on your hat."
+],
+"a": 0,
+"x": "mettre → mets (put on). le manteau = the coat, le chapeau = the hat.",
+"au": "audio/q10-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Enlève tes chaussures.",
+"o": [
+"Put on your shoes.",
+"Take off your socks.",
+"Take off your shoes."
+],
+"a": 2,
+"x": "enlever → enlève (take off). les chaussures = shoes, les chaussettes = socks.",
+"au": "audio/q10-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ouvre ton parapluie.",
+"o": [
+"Close your umbrella.",
+"Open your umbrella.",
+"Take your umbrella."
+],
+"a": 1,
+"x": "ouvrir → ouvre (open). le parapluie = the umbrella.",
+"au": "audio/q10-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Cherche tes gants.",
+"o": [
+"Look for your gloves.",
+"Wash your gloves.",
+"Look for your scarf."
+],
+"a": 0,
+"x": "chercher → cherche (look for). les gants = gloves, l'écharpe = the scarf.",
+"au": "audio/q10-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Lave ta chemise.",
+"o": [
+"Iron your shirt.",
+"Wash your trousers.",
+"Wash your shirt."
+],
+"a": 2,
+"x": "laver → lave (wash). la chemise = the shirt, le pantalon = the trousers.",
+"au": "audio/q10-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Porte un pull.",
+"o": [
+"Buy a sweater.",
+"Wear a sweater.",
+"Wear a jacket."
+],
+"a": 1,
+"x": "porter → porte (wear, also carry). un pull = a sweater, une veste = a jacket.",
+"au": "audio/q10-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Change de chaussettes.",
+"o": [
+"Change your socks.",
+"Change your shoes.",
+"Wash your socks."
+],
+"a": 0,
+"x": "changer de = to change. les chaussettes = socks.",
+"au": "audio/q10-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Habille-toi chaudement, il fait froid.",
+"o": [
+"Get dressed quickly, it's late.",
+"Dress warmly, it's cold.",
+"Dress warmly, it's raining."
+],
+"a": 1,
+"lv": "A2",
+"x": "(A2) s'habiller → habille-toi (get dressed). chaudement = warmly. il fait froid = it's cold.",
+"au": "audio/q10-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
