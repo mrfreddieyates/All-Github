@@ -151,9 +151,9 @@ const tau=$('tau'),P=[['1-quote','The quote','quote'],['2-meaning','What it mean
 let eps=[],ep=null,tc=-1,tq=[],whole=false,rate=1.5,book='';
 const bkey=e=>(e.book||'the Tao Te Ching').replace(/^the /i,'The ');
 function tabs(){
-  const books=[...new Set(eps.map(bkey))];
-  $('ttabs').innerHTML=books.map(b=>`<button role="tab" aria-selected="${b===book}" data-b="${esc(b)}">${esc(b)}</button>`).join('');
-  $('teps').innerHTML=eps.filter(e=>bkey(e)===book).slice().reverse().map(e=>`<a href="#ep-${esc(e.id)}" data-id="${esc(e.id)}" class="${e===ep?'cur':''}"><b>${esc(e.title)}</b> · ${esc(/^\d/.test(e.chapter)?'Chapter '+e.chapter:e.chapter)}</a>`).join('');
+  const books=['All lessons',...new Set(eps.map(bkey))];
+  $('ttabs').innerHTML=books.map(b=>`<button role="tab" aria-selected="${b===book}" data-b="${esc(b)}">${esc(b)} (${b==='All lessons'?eps.length:eps.filter(e=>bkey(e)===b).length})</button>`).join('');
+  $('teps').innerHTML=eps.filter(e=>book==='All lessons'||bkey(e)===book).slice().reverse().map(e=>`<a href="#ep-${esc(e.id)}" data-id="${esc(e.id)}" class="${e===ep?'cur':''}"><b>${e===ep?'▶ ':''}${esc(e.title)}</b> · ${book==='All lessons'?esc(bkey(e))+' · ':''}Lesson ${+e.id}</a>`).join('');
 }
 try{const r=parseFloat(localStorage.getItem('tao-rate'));if([1,1.4,1.5,1.6].includes(r))rate=r}catch(e){}
 $('trate').value=String(rate);
@@ -162,14 +162,14 @@ const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(
 const stat=(t,done)=>{$('tprog').hidden=false;$('tprog').classList.toggle('done',!!done);$('tstat').textContent=t};
 const tmark=()=>{for(const li of $('tsteps').children){const on=+li.dataset.n===tc;li.classList.toggle('on',on);li.querySelector('button').innerHTML=on?stop:play}};
 const thalt=()=>{tq=[];tau.pause();if(tc>=0)stat('Paused');tc=-1;tmark()};
-const tstart=n=>{halt();tc=n;tau.src=`tao/audio/${ep.id}/${P[n][0]}.mp3`;setRate();tau.play().catch(()=>{tc=-1;tmark()});tmark()};
+const tstart=n=>{halt();tc=n;tau.src=`tao/audio/${ep.id}/${P[n][0]}.mp3?v=${encodeURIComponent(ep.v||'1')}`;setRate();tau.play().catch(()=>{tc=-1;tmark()});tmark()};
 function tshow(id){
   ep=eps.find(e=>e.id===id)||eps[eps.length-1];if(!ep)return;thalt();whole=false;$('tprog').hidden=true;$('tbar').style.width='0';
   const src=/^\d/.test(ep.chapter)?'Chapter '+ep.chapter:ep.chapter;const bk=(ep.book||'the Tao Te Ching').replace(/^the /,'The ');$('tkick').textContent=`A lesson from ${bk} · Episode ${+ep.id} · ${src}`;
   $('tttl').textContent=ep.title;$('tsum').textContent=ep.summary||'';
   const im=$('timg');if(ep.image&&/^tao\/[\w.-]+$/.test(ep.image)){im.src=ep.image;im.hidden=false}else{im.hidden=true;im.removeAttribute('src')}
   const tp=Array.isArray(ep.tips)?ep.tips:[];$('ttips').hidden=!tp.length;$('tlist').innerHTML=tp.map(t=>{const d=t.type==='do';return `<li class="${d?'do':'dont'}"><b>${d?'Do:':'Don\'t:'}</b> ${esc(t.text||'')}</li>`}).join('');
-  book=bkey(ep);tabs();
+  if(book!=='All lessons')book=bkey(ep);tabs();
   $('tsteps').innerHTML=P.map(([f,l,k],n)=>{const x=esc(ep[k]);const b=k==='quote'?`<p class="q">“${x}”</p>`:`<details><summary>Read along</summary><p class="t">${x}${k==='example'?'\n\nAnd once more: “'+esc(ep.quote)+'”':''}</p></details>`;return `<li data-n="${n}"><div class="acts"><button class="pl" aria-label="Play ${l}">${play}</button></div><div><h3>${n+1}. ${l}</h3>${b}</div></li>`}).join('');
 }
 tau.addEventListener('timeupdate',()=>{if(tc<0)return;const d=tau.duration,t=tau.currentTime;const frac=whole?(tc+(d?t/d:0))/3:(d?t/d:0);$('tbar').style.width=(frac*100)+'%';stat(`${whole?'Part '+(tc+1)+' of 3: ':''}${P[tc][1]} · ${fmt(t/rate)} / ${fmt(d/rate)}`)});
@@ -177,11 +177,15 @@ tau.addEventListener('ended',()=>{const li=$('tsteps').children[tc];li&&li.class
 au.addEventListener('play',thalt);
 $('tsteps').addEventListener('click',e=>{const b=e.target.closest('li button');if(!b)return;const n=+b.closest('li').dataset.n;if(n===tc)thalt();else{whole=false;tq=[];tstart(n)}});
 $('tall').addEventListener('click',()=>{for(const li of $('tsteps').children)li.classList.remove('fin');tq=[1,2];tstart(0);whole=true});
-$('ttabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;book=b.dataset.b;tabs()});
+$('ttabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.b;if(k==='All lessons'){book=k;tabs();return}const l=eps.filter(x=>bkey(x)===k).pop();if(l){tshow(l.id);book=k;tabs()}});
 $('teps').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();tshow(a.dataset.id);$('tao').scrollIntoView({behavior:'smooth'})});
 $('trate').addEventListener('change',e=>{rate=parseFloat(e.target.value)||1.5;try{localStorage.setItem('tao-rate',String(rate))}catch(x){}setRate()});
-fetch('tao/episodes.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(!Array.isArray(d)||!d.length)return;eps=d;
+const load=first=>fetch('tao/episodes.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(!Array.isArray(d)||!d.length)return;
+  if(!first){const had=eps.length;eps=d;if(ep)ep=eps.find(x=>x.id===ep.id)||ep;if(d.length!==had&&tc<0)tshow(null);else tabs();return}eps=d;
   $('tao').hidden=false;tshow(null)}).catch(()=>{});
+load(true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&eps.length)load(false)});
+setInterval(()=>{if(eps.length&&!document.hidden)load(false)},300000);
 }
 }
 </script>

@@ -22,7 +22,8 @@
     "type": "do",
     "text": "When you feel restless or grabby, slow your breathing first, then decide."
    }
-  ]
+  ],
+  "v": "20261222"
  },
  {
   "id": "02",
@@ -48,7 +49,8 @@
     "type": "dont",
     "text": "Don't stack extra reasons onto a clear answer; it can sound unsure."
    }
-  ]
+  ],
+  "v": "20261222"
  },
  {
   "id": "03",
@@ -73,7 +75,8 @@
     "type": "do",
     "text": "Measure progress by what actually gets built, not by how many plans you made."
    }
-  ]
+  ],
+  "v": "20261222"
  },
  {
   "id": "04",
@@ -98,7 +101,8 @@
     "type": "do",
     "text": "Rehearse your pitch out loud until it sounds like someone who expects a yes."
    }
-  ]
+  ],
+  "v": "20261222"
  },
  {
   "id": "05",
@@ -123,7 +127,8 @@
     "type": "do",
     "text": "Point your own feet toward the person you're talking to so they feel your full attention."
    }
-  ]
+  ],
+  "v": "20261222"
  },
  {
   "id": "06",
@@ -148,6 +153,7 @@
     "type": "do",
     "text": "Follow every let them with one concrete let me action you can take today."
    }
-  ]
+  ],
+  "v": "20261222"
  }
 ]
