@@ -1,90 +1,5 @@
 [
 {
-"n": 11,
-"title": "Chez le coiffeur",
-"created": "2026-12-21T15:15:00Z",
-"qs": [
-{
-"p": "Sentence 1: tap 🔊 and listen",
-"pre": true,
-"s": "Lundi matin, je suis allé chez le coiffeur.",
-"o": [
-"On Monday morning, I went to the hairdresser's.",
-"On Monday evening, I went to the doctor's.",
-"On Sunday morning, I went to the hairdresser's."
-],
-"a": 0,
-"x": "lundi = Monday. chez le coiffeur = at/to the hairdresser's. je suis allé = I went.",
-"au": "audio/q11-1.mp3"
-},
-{
-"p": "Sentence 2: tap 🔊 and listen",
-"pre": true,
-"s": "Il m'a coupé les cheveux un peu trop court.",
-"o": [
-"He washed my hair a little too long.",
-"He cut my hair a little too short.",
-"He cut my beard a little too short."
-],
-"a": 1,
-"x": "couper les cheveux = to cut hair. il m'a coupé = he cut (for me). un peu trop court = a little too short (A2)",
-"au": "audio/q11-2.mp3"
-},
-{
-"p": "Sentence 3: tap 🔊 and listen",
-"pre": true,
-"s": "Après, je me suis regardé dans le miroir.",
-"o": [
-"Afterwards, I washed in the sink.",
-"Before, I looked out of the window.",
-"Afterwards, I looked at myself in the mirror."
-],
-"a": 2,
-"x": "se regarder = to look at yourself → je me suis regardé. le miroir = the mirror.",
-"au": "audio/q11-3.mp3"
-},
-{
-"p": "Sentence 4: tap 🔊 and listen",
-"pre": true,
-"s": "J'ai rangé ma chambre.",
-"o": [
-"I painted my bedroom.",
-"I tidied my bedroom.",
-"I left my bedroom."
-],
-"a": 1,
-"x": "ranger = to tidy → j'ai rangé.",
-"au": "audio/q11-4.mp3"
-},
-{
-"p": "Word 5: tap 🔊 and listen",
-"pre": true,
-"s": "les vêtements",
-"o": [
-"The clothes.",
-"The towels.",
-"The shoes."
-],
-"a": 0,
-"x": "les vêtements = clothes, les serviettes = towels, les chaussures = shoes.",
-"au": "audio/q11-5.mp3"
-},
-{
-"p": "Sentence 6: tap 🔊 and listen",
-"pre": true,
-"s": "J'ai lavé.",
-"o": [
-"I left.",
-"I read.",
-"I washed."
-],
-"a": 2,
-"x": "laver = to wash → j'ai lavé.",
-"au": "audio/q11-6.mp3"
-}
-]
-},
-{
 "n": 12,
 "title": "Les bouchons",
 "created": "2026-12-21T17:54:00Z",
@@ -676,6 +591,91 @@
 "a": 2,
 "x": "vingt = twenty, deux = two, douze = twelve.",
 "au": "audio/q18-6.mp3"
+}
+]
+},
+{
+"n": 19,
+"title": "Au cinéma",
+"created": "2026-12-23T16:30:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Mercredi soir, je suis allé au cinéma avec des amis.",
+"o": [
+"On Wednesday evening, I went to the cinema with friends.",
+"On Wednesday evening, I went to the theatre alone.",
+"On Monday evening, I went to the cinema with my family."
+],
+"a": 0,
+"x": "mercredi = Wednesday. le cinéma = the cinema. avec des amis = with friends.",
+"au": "audio/q19-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "Nous avons mangé du pop-corn pendant le film.",
+"o": [
+"We bought popcorn after the film.",
+"We ate popcorn during the film.",
+"We ate sweets before the film."
+],
+"a": 1,
+"x": "manger → nous avons mangé. pendant = during.",
+"au": "audio/q19-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Le film était tellement drôle que j'ai ri tout le temps.",
+"o": [
+"The film was so sad that I cried all the time.",
+"The film was so long that I fell asleep.",
+"The film was so funny that I laughed the whole time."
+],
+"a": 2,
+"x": "tellement ... que = so ... that. drôle = funny. rire → j'ai ri (laughed). tout le temps = the whole time (A2)",
+"au": "audio/q19-3.mp3"
+},
+{
+"p": "Word 4: tap 🔊 and listen",
+"pre": true,
+"s": "la boulangerie",
+"o": [
+"The butcher's.",
+"The bakery.",
+"The bank."
+],
+"a": 1,
+"x": "la boulangerie = the bakery.",
+"au": "audio/q19-4.mp3"
+},
+{
+"p": "Sentence 5: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai payé avec ma carte.",
+"o": [
+"I paid with my card.",
+"I paid in cash.",
+"I lost my card."
+],
+"a": 0,
+"x": "payer → j'ai payé. la carte = the card.",
+"au": "audio/q19-5.mp3"
+},
+{
+"p": "Word 6: tap 🔊 and listen",
+"pre": true,
+"s": "mardi",
+"o": [
+"Monday.",
+"Thursday.",
+"Tuesday."
+],
+"a": 2,
+"x": "mardi = Tuesday, lundi = Monday, jeudi = Thursday.",
+"au": "audio/q19-6.mp3"
 }
 ]
 }
