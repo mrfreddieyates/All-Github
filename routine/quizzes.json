@@ -1656,5 +1656,90 @@
 "au": "audio/q20-6.mp3"
 }
 ]
+},
+{
+"n": 21,
+"title": "Les cadeaux",
+"created": "2026-12-23T23:13:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Cet après-midi, j'ai acheté des cadeaux de Noël.",
+"o": [
+"This afternoon, I bought Christmas presents.",
+"This afternoon, I wrapped birthday presents.",
+"This morning, I opened my Christmas presents."
+],
+"a": 0,
+"x": "acheter → j'ai acheté. les cadeaux = presents. Noël = Christmas.",
+"au": "audio/q21-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "Pour mon frère, j'ai choisi un pull rouge.",
+"o": [
+"For my father, I chose a red hat.",
+"For my brother, I chose a red sweater.",
+"For my brother, I bought a blue sweater."
+],
+"a": 1,
+"x": "choisir → j'ai choisi (chose). un pull = a sweater. rouge = red.",
+"au": "audio/q21-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Le soir, j'ai emballé tous les cadeaux.",
+"o": [
+"In the evening, I hid all the presents.",
+"In the morning, I opened all the presents.",
+"In the evening, I wrapped all the presents."
+],
+"a": 2,
+"x": "emballer → j'ai emballé (wrapped). tous les = all the.",
+"au": "audio/q21-3.mp3"
+},
+{
+"p": "Sentence 4: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai réparé une étagère.",
+"o": [
+"I bought a shelf.",
+"I fixed a shelf.",
+"I painted a shelf."
+],
+"a": 1,
+"x": "réparer = to fix → j'ai réparé. une étagère = a shelf.",
+"au": "audio/q21-4.mp3"
+},
+{
+"p": "Word 5: tap 🔊 and listen",
+"pre": true,
+"s": "un marteau",
+"o": [
+"A hammer.",
+"A nail.",
+"A ladder."
+],
+"a": 0,
+"x": "un marteau = a hammer, un clou = a nail.",
+"au": "audio/q21-5.mp3"
+},
+{
+"p": "Word 6: tap 🔊 and listen",
+"pre": true,
+"s": "le salon",
+"o": [
+"The kitchen.",
+"The garden.",
+"The living room."
+],
+"a": 2,
+"x": "le salon = the living room.",
+"au": "audio/q21-6.mp3"
+}
+]
 }
 ]
