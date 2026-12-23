@@ -763,5 +763,90 @@
 "au": "audio/q13-6.mp3"
 }
 ]
+},
+{
+"n": 14,
+"t": "2026-12-23T17:23:45Z",
+"title": "Les rencontres",
+"qs": [
+{
+"s": "Comment tu t'appelles ?",
+"o": [
+"How do you call him?",
+"What's your name?",
+"When are you calling?"
+],
+"a": 1,
+"x": "s'appeler = to be called. Answer: « Je m'appelle … » (My name is …).",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q14-1.mp3"
+},
+{
+"s": "Quoi de neuf ?",
+"o": [
+"What's new?",
+"What are you doing?",
+"What time is it?"
+],
+"a": 0,
+"x": "neuf = new (also nine). A casual \"what's up?\". Answer: « Pas grand-chose » (not much).",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q14-2.mp3"
+},
+{
+"s": "Ça fait longtemps !",
+"o": [
+"That takes a long time!",
+"It's too long!",
+"Long time no see!"
+],
+"a": 2,
+"x": "longtemps = a long time. Said when you meet someone you haven't seen for a while.",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q14-3.mp3"
+},
+{
+"s": "Tu viens d'où ?",
+"o": [
+"Where are you going?",
+"Where are you from?",
+"When are you coming?"
+],
+"a": 1,
+"x": "venir de = to come from. Answer: « Je viens des États-Unis. »",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q14-4.mp3"
+},
+{
+"s": "Ravi de te voir !",
+"o": [
+"Great to see you!",
+"I want to see you!",
+"Sorry to see you!"
+],
+"a": 0,
+"x": "ravi = delighted. A woman says « Ravie de te voir ! »",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q14-5.mp3"
+},
+{
+"s": "À la prochaine !",
+"o": [
+"Next please!",
+"See you next week!",
+"Until next time!"
+],
+"a": 2,
+"x": "prochain(e) = next. A friendly goodbye when you don't know when you'll meet again.",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q14-6.mp3"
+}
+]
 }
 ]
