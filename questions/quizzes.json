@@ -86,92 +86,6 @@
 ]
 },
 {
-"n": 9,
-"t": "2026-12-21T14:10:38Z",
-"title": "Le trajet",
-"qs": [
-{
-"p": "Combien de temps est-ce que j'ai conduit ce matin ?",
-"s": "Combien de temps est-ce que j'ai conduit ce matin ?",
-"pre": true,
-"o": [
-"How long did I drive this morning?",
-"How long did I walk this morning?"
-],
-"a": 0,
-"x": "combien de temps = how long. conduire → j'ai conduit (I drove). marcher → j'ai marché (I walked).",
-"au": "audio/q9-1.mp3"
-},
-{
-"p": "Pourquoi est-ce que je suis parti si tard de la maison ?",
-"s": "Pourquoi est-ce que je suis parti si tard de la maison ?",
-"pre": true,
-"o": [
-"Why did I come back home so late?",
-"Why did I leave the house so late?"
-],
-"a": 1,
-"x": "(A2) partir uses être: je suis parti = I left. rentrer = to come back. si tard = so late.",
-"au": "audio/q9-2.mp3"
-},
-{
-"p": "Est-ce que j'ai pris le bus ou la voiture pour aller au bureau ?",
-"s": "Est-ce que j'ai pris le bus ou la voiture pour aller au bureau ?",
-"pre": true,
-"o": [
-"Did I take the train or the car to go to the office?",
-"Did I take the bus or the car to go to the office?"
-],
-"a": 1,
-"x": "le bus = the bus, le train = the train. prendre → j'ai pris (I took). aller au bureau = to go to the office.",
-"au": "audio/q9-3.mp3"
-}
-]
-},
-{
-"n": 10,
-"t": "2026-12-21T15:10:29Z",
-"title": "Le montage vidéo",
-"qs": [
-{
-"p": "Avec quel logiciel est-ce que j'ai monté la vidéo ?",
-"s": "Avec quel logiciel est-ce que j'ai monté la vidéo ?",
-"pre": true,
-"o": [
-"Which software did I edit the video with?",
-"Which software did I watch the video with?"
-],
-"a": 0,
-"x": "monter une vidéo = to edit a video. regarder = to watch. le logiciel = software. quel = which.",
-"au": "audio/q10-1.mp3"
-},
-{
-"p": "Pourquoi est-ce que j'ai envoyé le fichier à mon client ?",
-"s": "Pourquoi est-ce que j'ai envoyé le fichier à mon client ?",
-"pre": true,
-"o": [
-"Why did I send the file to my boss?",
-"Why did I send the file to my client?"
-],
-"a": 1,
-"x": "envoyer → j'ai envoyé (I sent). le fichier = the file. le client = client, le patron = boss.",
-"au": "audio/q10-2.mp3"
-},
-{
-"p": "Quand est-ce que j'ai fini le montage ?",
-"s": "Quand est-ce que j'ai fini le montage ?",
-"pre": true,
-"o": [
-"When did I start the edit?",
-"When did I finish the edit?"
-],
-"a": 1,
-"x": "finir → j'ai fini (I finished). commencer = to start. le montage = the edit.",
-"au": "audio/q10-3.mp3"
-}
-]
-},
-{
 "n": 11,
 "t": "2026-12-22T00:10:37Z",
 "title": "Les amis le soir",
@@ -469,6 +383,49 @@
 "s": "À qui est-ce que j'ai écrit après le café ?",
 "pre": true,
 "au": "audio/q17-3.mp3"
+}
+]
+},
+{
+"n": 18,
+"t": "2026-12-23T16:10:33Z",
+"title": "La promenade au parc",
+"qs": [
+{
+"p": "Où est-ce que j'ai marché après le déjeuner ?",
+"o": [
+"Where did I run after lunch?",
+"Where did I walk after lunch?"
+],
+"a": 1,
+"x": "marcher = to walk (courir = to run), le déjeuner = lunch.",
+"s": "Où est-ce que j'ai marché après le déjeuner ?",
+"pre": true,
+"au": "audio/q18-1.mp3"
+},
+{
+"p": "Combien de temps est-ce que je suis resté au parc ?",
+"o": [
+"How long did I stay at the park?",
+"How long did I wait at the park?"
+],
+"a": 0,
+"x": "rester = to stay (uses être: je suis resté), le parc = the park (attendre = to wait).",
+"s": "Combien de temps est-ce que je suis resté au parc ?",
+"pre": true,
+"au": "audio/q18-2.mp3"
+},
+{
+"p": "Pourquoi est-ce que je suis rentré plus tôt que prévu ?",
+"o": [
+"Why did I come home earlier than planned?",
+"Why did I come home later than planned?"
+],
+"a": 0,
+"x": "(A2) plus tôt que prévu = earlier than planned (plus tard = later); rentrer = to come home.",
+"s": "Pourquoi est-ce que je suis rentré plus tôt que prévu ?",
+"pre": true,
+"au": "audio/q18-3.mp3"
 }
 ]
 }
