@@ -525,5 +525,43 @@
   "chapters": [
    "Introduction"
   ]
+ },
+ {
+  "id": "14",
+  "book": "Jab, Jab, Jab, Right Hook",
+  "title": "Give, Give, Give, Then Ask",
+  "chapter": "The jab and the right hook",
+  "quote": "Jab, jab, jab, right hook. (Gary Vaynerchuk)",
+  "passage": "From Jab, Jab, Jab, Right Hook by Gary Vaynerchuk",
+  "meaning": "Imagine a new kid at school who, on the very first day, walks up to everyone and says, will you come to my birthday party and bring me a present? That feels weird, right? Now imagine a different kid. For a few weeks, they share their snacks, help people with homework and tell funny stories at lunch. Then they say, hey, I'm having a party, want to come? Almost everyone says yes. Gary Vaynerchuk uses boxing to explain this. A jab is a small, quick punch, and in his book a jab means giving people something good for free. A funny video, a helpful tip, a story that makes them feel something. A right hook is the big punch, the moment you finally ask for something. Buy this, watch this, sign up. Most people online throw right hooks all day long, and people tune them out. Gary's point is to give and give and give, so that when you finally ask, people want to say yes, because you've already made their day better many times.",
+  "example": "Think about launching your TV show or your platform. If every post says watch my show, people will scroll right past. Instead, throw jabs first. Share a behind-the-scenes moment, a short clip that makes people laugh, a lesson you learned while filming, or a shoutout to a fan. Make each post fit the place it's on, short and visual where people scroll fast. Do that for a while, then throw your right hook. The trailer drops Friday, here's the link. By then, people feel like they know you and they want to show up. Here's a small practice for today. Look at your last five posts and count how many were jabs and how many were asks. Then plan your next three posts as pure jabs. And a question to sit with. What can you give your audience this week that has nothing to do with asking them for something?",
+  "summary": "Give people real value many times before you ask them for anything.",
+  "v": "20261223",
+  "tips": [
+   {
+    "type": "do",
+    "text": "Plan at least three giving posts, like a tip, a story or a laugh, for every one post that asks for something."
+   },
+   {
+    "type": "dont",
+    "text": "Don't post the same thing everywhere; shape each post to fit the platform it's on."
+   },
+   {
+    "type": "do",
+    "text": "Reply to comments and messages; a personal reply is one of the strongest jabs there is."
+   },
+   {
+    "type": "dont",
+    "text": "Don't make your ask hard to act on; when you throw the right hook, give one clear link and one clear step."
+   },
+   {
+    "type": "do",
+    "text": "Share behind-the-scenes moments from making your show; people love seeing how things get made."
+   }
+  ],
+  "chapters": [
+   "The jab and the right hook",
+   "Making content native to each platform"
+  ]
  }
 ]
