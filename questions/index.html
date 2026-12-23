@@ -121,12 +121,13 @@ function showDone(){
   $('when').textContent=at?'✓ Completed '+when(at):ok?'✓ Completed (date not recorded)':'Incomplete';
   $('when').classList.toggle('ok',ok);
 }
-let db=null;
+let db=null,claudeSheet=null; // claudeSheet: which sheet to use inside Claude, kept in the artifact's database
 const noteId=k=>{let a=5381,b=52711;for(const c of k){a=(a*33^c.codePointAt(0))>>>0;b=(b*31^c.codePointAt(0))>>>0}return a.toString(36)+b.toString(36)};
 const dbReady=(async()=>{try{
   db=await window.claude?.use?.('db')||null;if(!db)return;
   saveUI();
-  const [answers,notes]=await Promise.all([db.collection('answered').get(),db.collection('notes').get()]);
+  const [answers,notes,link]=await Promise.all([db.collection('answered').get(),db.collection('notes').get(),db.doc('settings/sheet').get()]);
+  claudeSheet=link.exists?link.data():null;
   const done={};
   answers.docs.map(s=>s.data()).filter(x=>x.done||x.completedAt||x.of&&x.answered===x.of).forEach(x=>{finished.add(x.n);done[x.n]={at:x.completedAt||x.at,score:x.score,of:x.of,unsent:1}});
   merge('done',done);
@@ -160,31 +161,72 @@ function noteBox(card,q,n){
   f.onchange=save;f.onkeydown=e=>{if(e.key==='Enter')f.blur()};b.onclick=save;f.oninput(null);
   const r=document.createElement('div');r.append(f,b);w.append(l,r,s);card.appendChild(w);
 }
-// Google Sheet: the address of Max's own web app is typed in or arrives in the link, and stays in this browser
+// Inside Claude the page writes to the sheet through the viewer's own Google Sheets connector.
+// It takes and returns the same data as the website's script (tools/google-sheet/Code.gs), and leaves the same rows.
+const SETNAME={routine:'French sentences',questions:'French questions',commands:'French commands',expressions:'French expressions'}[SET];
+const eastern=at=>new Date(at).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}).replace(/, (?=\d+:)/,' at ');
+async function throughConnector(req){
+  const mcp=await window.claude.use('mcp');if(!mcp)throw {code:'not_granted'};
+  const read=async tab=>{
+    const p=(await mcp.callTool('Google Sheets','get_values',{spreadsheetId:claudeSheet.id,range:tab+'!A2:G'},{cache:false})).payload,v=p?.values||p?.content?.values||[];
+    if(!p?.range&&!p?.content?.range)throw new Error('Unexpected answer from Google Sheets');
+    return v.map(r=>Array.from({length:7},(_,i)=>String(r[i]??'')));
+  };
+  const [c,n]=await Promise.all([read('Completions'),read('Notes')]),requests=[];
+  const cells=rows=>rows.map(r=>({values:r.map(v=>({userEnteredValue:{stringValue:v}}))})); // stringValue: text only, never a formula
+  const write=(sheetId,rows,had,changed)=>{
+    [...changed].filter(i=>i<had).forEach(i=>requests.push({updateCells:{start:{sheetId,rowIndex:i+1,columnIndex:0},rows:cells([rows[i]]),fields:'userEnteredValue'}}));
+    if(rows.length>had)requests.push({appendCells:{sheetId,rows:cells(rows.slice(had)),fields:'userEnteredValue'}});
+  };
+  const cHad=c.length,nHad=n.length,cNew=new Set(),nNew=new Set(),row=q=>c.findIndex(r=>r[0]===SETNAME&&r[1]===String(q));
+  for(const q of req.quizzes)if(row(q.n)<0)c.push([SETNAME,String(q.n),q.title,'Incomplete','','','']);
+  for(const d of req.done){
+    let i=row(d.n);if(i<0)i=c.push([SETNAME,String(d.n),'','','','',''])-1; // finished earlier, since removed from the page
+    if(c[i][6]>=d.at)continue;
+    c[i]=[SETNAME,c[i][1],c[i][2],'Completed',eastern(d.at),d.of?d.score+' of '+d.of:'',d.at];cNew.add(i);
+  }
+  for(const x of req.notes){
+    let i=n.findIndex(r=>r[0]===SETNAME&&r[6]===x.k);if(i<0)i=n.length;
+    if(n[i]&&n[i][5]>=x.at)continue;
+    n[i]=[SETNAME,String(x.n),x.q,x.note,eastern(x.at),x.at,x.k];nNew.add(i);
+  }
+  write(claudeSheet.completions,c,cHad,cNew);write(claudeSheet.notes,n,nHad,nNew);
+  if(requests.length)await mcp.callTool('Google Sheets','update_spreadsheet',{spreadsheetId:claudeSheet.id,requests},{cache:false});
+  const out={ok:true,done:{},notes:{}};
+  for(const r of c)if(r[0]===SETNAME&&r[6]){const m=r[5].match(/(\d+) of (\d+)/)||[];out.done[r[1]]={at:r[6],score:+m[1]||0,of:+m[2]||0}}
+  for(const r of n)if(r[0]===SETNAME&&r[5])out.notes[r[6]]={n:+r[1],q:r[2],note:r[3],at:r[5]};
+  return out;
+}
+// Google Sheet: the address of the owner's web app is typed in or arrives in the link, and stays in this browser
 let busy=false,again=false,sheetSays='';
 const sheetId=()=>ls(SHEET)||'';
 const codeIn=t=>(t.match(/\/s\/([\w-]{30,})/)||t.match(/^\s*([\w-]{30,})\s*$/)||[])[1]||'';
 async function sync(){
-  const id=sheetId();if(!id||!all.length)return;
+  if(window.claude)await dbReady;
+  const id=sheetId();if(!(claudeSheet||id&&!window.claude)||!all.length)return;
   if(busy){again=true;return}
   busy=true;
   try{
     const pick=kind=>Object.entries(saved[kind]).filter(([,v])=>v.unsent);
     const done=pick('done'),notes=pick('notes');
-    // No content-type header: that keeps it a simple request, which Apps Script needs
-    const r=await fetch('https://script.google.com/macros/s/'+id+'/exec',{method:'POST',body:JSON.stringify({set:SET,
-      quizzes:all.map(q=>({n:q.n,title:q.title})),done:done.map(([n,v])=>({n:+n,at:v.at,score:v.score,of:v.of})),notes:notes.map(([k,v])=>({k,n:v.n,q:v.q,note:v.note,at:v.at}))})}).then(r=>r.json());
+    const req={set:SET,quizzes:all.map(q=>({n:q.n,title:q.title})),done:done.map(([n,v])=>({n:+n,at:v.at,score:v.score,of:v.of})),notes:notes.map(([k,v])=>({k,n:v.n,q:v.q,note:v.note,at:v.at}))};
+    // Website: no content-type header, which keeps it a simple request, as Apps Script needs
+    const r=claudeSheet?await throughConnector(req):await fetch('https://script.google.com/macros/s/'+id+'/exec',{method:'POST',body:JSON.stringify(req)}).then(r=>r.json());
     if(!r.ok)throw new Error(r.error);
     [...done,...notes].forEach(([,v])=>delete v.unsent);
     merge('done',r.done);merge('notes',r.notes);
     sheetSays='Saved to your Google Sheet, last checked '+when(new Date(),true)+'.';
-  }catch(e){sheetSays='Could not reach your Google Sheet. Everything is saved on this device and will be sent next time.'}
+  }catch(e){
+    sheetSays=/^(needs_reauth|server_not_connected)$/.test(e?.code)?'Google Sheets is not connected. Check your connectors in Claude, then reload this page.':
+      /^(approval_required|not_granted|not_in_manifest|blocked_by_policy)$/.test(e?.code)?'This page needs your permission to use Google Sheets. Reload it and allow access.':
+      'Could not reach your Google Sheet. Everything is saved '+(db?'in Claude':'on this device')+' and will be sent next time.';
+  }
   busy=false;saveUI();
   if(again){again=false;sync()}
 }
 function saveUI(){
   const on=!!sheetId();
-  $('saves').textContent=db?'Completion times and notes are saved in Claude.':on?sheetSays||'Connecting to your Google Sheet…':'Completion times and notes are saved on this device only.';
+  $('saves').textContent=db?'Completion times and notes are saved in Claude. '+(claudeSheet?sheetSays||'Checking your Google Sheet…':''):on?sheetSays||'Connecting to your Google Sheet…':'Completion times and notes are saved on this device only.';
   $('sheet').hidden=!!db||on;$('unsheet').hidden=!!db||!on;
 }
 $('sheetgo').addEventListener('click',()=>{

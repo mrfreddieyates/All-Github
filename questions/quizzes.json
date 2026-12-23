@@ -86,49 +86,6 @@
 ]
 },
 {
-"n": 8,
-"t": "2026-12-21T02:10:36Z",
-"title": "La maison",
-"qs": [
-{
-"p": "Quand est-ce que j'ai fait la vaisselle ?",
-"s": "Quand est-ce que j'ai fait la vaisselle ?",
-"pre": true,
-"o": [
-"Why did I do the dishes?",
-"When did I do the dishes?"
-],
-"a": 1,
-"x": "quand = when, pourquoi = why. faire la vaisselle = to do the dishes.",
-"au": "audio/q8-1.mp3"
-},
-{
-"p": "Où est-ce que j'ai trouvé mes clés ?",
-"s": "Où est-ce que j'ai trouvé mes clés ?",
-"pre": true,
-"o": [
-"Where did I find my keys?",
-"Where did I put my keys?"
-],
-"a": 0,
-"x": "trouver → j'ai trouvé (I found). mettre → j'ai mis (I put). les clés = keys.",
-"au": "audio/q8-2.mp3"
-},
-{
-"p": "Pourquoi est-ce que je n'ai pas encore rangé ma chambre ?",
-"s": "Pourquoi est-ce que je n'ai pas encore rangé ma chambre ?",
-"pre": true,
-"o": [
-"Why haven't I tidied my bedroom yet?",
-"Why haven't I tidied my bathroom yet?"
-],
-"a": 0,
-"x": "(A2) Negative passé composé: je n'ai pas encore rangé = I haven't tidied yet. ranger = to tidy. la chambre = bedroom, la salle de bain = bathroom.",
-"au": "audio/q8-3.mp3"
-}
-]
-},
-{
 "n": 9,
 "t": "2026-12-21T14:10:38Z",
 "title": "Le trajet",
@@ -469,6 +426,49 @@
 "s": "Combien de légumes est-ce que j'ai coupés ?",
 "pre": true,
 "au": "audio/q16-3.mp3"
+}
+]
+},
+{
+"n": 17,
+"t": "2026-12-23T14:10:33Z",
+"title": "Les e-mails du matin",
+"qs": [
+{
+"p": "Si j'avais lu mes e-mails plus tôt, est-ce que j'aurais répondu à mon client avant la réunion ?",
+"o": [
+"If I had read my emails earlier, would I have answered my client before the meeting?",
+"If I read my emails earlier, will I answer my client after the meeting?"
+],
+"a": 0,
+"x": "(B1) si + plus-que-parfait (j'avais lu) + conditionnel passé (j'aurais répondu) = if I had… would I have…; la réunion = the meeting.",
+"s": "Si j'avais lu mes e-mails plus tôt, est-ce que j'aurais répondu à mon client avant la réunion ?",
+"pre": true,
+"au": "audio/q17-1.mp3"
+},
+{
+"p": "Combien d'e-mails est-ce que j'ai envoyés ce matin ?",
+"o": [
+"How many emails did I read this morning?",
+"How many emails did I send this morning?"
+],
+"a": 1,
+"x": "envoyer/envoyé = to send (lire/lu = to read), ce matin = this morning.",
+"s": "Combien d'e-mails est-ce que j'ai envoyés ce matin ?",
+"pre": true,
+"au": "audio/q17-2.mp3"
+},
+{
+"p": "À qui est-ce que j'ai écrit après le café ?",
+"o": [
+"Who did I write to after coffee?",
+"Who did I call after coffee?"
+],
+"a": 0,
+"x": "écrire/écrit = to write (appeler = to call), à qui = to whom.",
+"s": "À qui est-ce que j'ai écrit après le café ?",
+"pre": true,
+"au": "audio/q17-3.mp3"
 }
 ]
 }
