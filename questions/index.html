@@ -33,6 +33,9 @@ select{font:16px Inter,sans-serif;padding:8px 10px;border-radius:10px;border:0;m
 .when{margin:4px 0 0;color:#c9d6ef;font-weight:600}
 .when.ok{color:#8ff0b8}
 #pick{max-width:100%}
+.only{display:block;width:100%;min-height:44px;margin:0 0 16px;padding:12px 14px;border:0;border-radius:12px;background:#ffe9a8;color:#3a2a00;font:600 15px/1.4 Inter,sans-serif;text-align:left;cursor:pointer}
+.only[hidden]{display:none}
+.only:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .nb{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .nb label{font-size:14px;font-weight:600;color:var(--mute)}
 .nb div{display:flex;gap:8px;margin-top:4px}
@@ -69,6 +72,7 @@ footer a.all{grid-column:1/-1;justify-content:center;background:transparent;colo
 <main>
 <div class="top"><div><h1>French questions</h1><p class="sub" id="sub">Loading…</p><p class="when" id="when"></p></div>
 <div class="score" id="score">0 / 3<small>this quiz</small></div></div>
+<button class="only" id="only" type="button" hidden>Completions are saved only in this browser. Other devices, Claude and your Google Sheet will show them as incomplete. Tap to connect.</button>
 <label class="sub" for="pick">Quiz </label><select id="pick"></select>
 <div id="qs"></div>
 <div class="end" id="end"></div>
@@ -97,6 +101,10 @@ const SET='questions',DONE='french-done',SAVED='french-saved',SHEET='french-shee
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v));return v}catch(e){return null}};
 const finished=new Set((ls(DONE)||{})[SET]||[]); // also covers quizzes finished before completion times were kept
 const saved={done:{},notes:{},...(ls(SAVED)||{})[SET]};
+// Quizzes finished before dates were kept: "undated", with the time we first noticed. A real date always replaces it.
+for(const n of finished)if(!saved.done[n])saved.done[n]={at:new Date().toISOString(),undated:1,score:0,of:0,unsent:1};
+const doneAt=n=>saved.done[n]?.undated?'':saved.done[n]?.at;
+const newer=(v,old)=>!old||(!!old.undated===!!v.undated?(v.undated?v.at<old.at:v.at>old.at):!v.undated);
 const keyOf=q=>(q.s||q.p).toLowerCase().replace(/\s+/g,' ').trim().slice(0,300);
 const when=(at,short)=>new Date(at).toLocaleString('en-US',short?{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}:{weekday:'short',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});
 function keep(){
@@ -106,17 +114,17 @@ function keep(){
 }
 // The newest version of each entry wins. "unsent" marks what the Google Sheet does not have yet.
 function merge(kind,entries){
-  for(const [k,v] of Object.entries(entries||{}))if(v&&v.at&&!(saved[kind][k]?.at>=v.at)){
+  for(const [k,v] of Object.entries(entries||{}))if(v&&v.at&&newer(v,saved[kind][k])){
     saved[kind][k]=v;
     if(kind==='notes')for(const f of document.querySelectorAll('.nb input'))if(f.dataset.k===k&&f!==document.activeElement){f.value=v.note;f.oninput(null)}
   }
   keep();
 }
 function showDone(){
-  for(const o of $('pick').options){const q=all.find(q=>String(q.n)===o.value),at=saved.done[q.n]?.at;
+  for(const o of $('pick').options){const q=all.find(q=>String(q.n)===o.value),at=doneAt(q.n);
     o.textContent=(finished.has(q.n)?'✓ ':'')+q.n+' · '+q.title+' · '+(at?when(at,true):finished.has(q.n)?'Completed':'Incomplete')}
   if(!cur)return;
-  const at=saved.done[cur.n]?.at,ok=finished.has(cur.n);
+  const at=doneAt(cur.n),ok=finished.has(cur.n);
   $('sub').textContent='Quiz '+cur.n+' · '+cur.title;
   $('when').textContent=at?'✓ Completed '+when(at):ok?'✓ Completed (date not recorded)':'Incomplete';
   $('when').classList.toggle('ok',ok);
@@ -165,6 +173,7 @@ function noteBox(card,q,n){
 // It takes and returns the same data as the website's script (tools/google-sheet/Code.gs), and leaves the same rows.
 const SETNAME={routine:'French sentences',questions:'French questions',commands:'French commands',expressions:'French expressions'}[SET];
 const eastern=at=>new Date(at).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}).replace(/, (?=\d+:)/,' at ');
+const NODATE='Date not recorded';
 async function throughConnector(req){
   const mcp=await window.claude.use('mcp');if(!mcp)throw {code:'not_granted'};
   const read=async tab=>{
@@ -182,8 +191,9 @@ async function throughConnector(req){
   for(const q of req.quizzes)if(row(q.n)<0)c.push([SETNAME,String(q.n),q.title,'Incomplete','','','']);
   for(const d of req.done){
     let i=row(d.n);if(i<0)i=c.push([SETNAME,String(d.n),'','','','',''])-1; // finished earlier, since removed from the page
-    if(c[i][6]>=d.at)continue;
-    c[i]=[SETNAME,c[i][1],c[i][2],'Completed',eastern(d.at),d.of?d.score+' of '+d.of:'',d.at];cNew.add(i);
+    const undated=c[i][4]===NODATE;
+    if(c[i][6]&&(d.undated||!undated&&c[i][6]>=d.at))continue;
+    c[i]=[SETNAME,c[i][1],c[i][2],'Completed',d.undated?NODATE:eastern(d.at),d.of?d.score+' of '+d.of:'',d.at];cNew.add(i);
   }
   for(const x of req.notes){
     let i=n.findIndex(r=>r[0]===SETNAME&&r[6]===x.k);if(i<0)i=n.length;
@@ -193,7 +203,7 @@ async function throughConnector(req){
   write(claudeSheet.completions,c,cHad,cNew);write(claudeSheet.notes,n,nHad,nNew);
   if(requests.length)await mcp.callTool('Google Sheets','update_spreadsheet',{spreadsheetId:claudeSheet.id,requests},{cache:false});
   const out={ok:true,done:{},notes:{}};
-  for(const r of c)if(r[0]===SETNAME&&r[6]){const m=r[5].match(/(\d+) of (\d+)/)||[];out.done[r[1]]={at:r[6],score:+m[1]||0,of:+m[2]||0}}
+  for(const r of c)if(r[0]===SETNAME&&r[6]){const m=r[5].match(/(\d+) of (\d+)/)||[];out.done[r[1]]={at:r[6],score:+m[1]||0,of:+m[2]||0,...(r[4]===NODATE?{undated:1}:{})}}
   for(const r of n)if(r[0]===SETNAME&&r[5])out.notes[r[6]]={n:+r[1],q:r[2],note:r[3],at:r[5]};
   return out;
 }
@@ -209,7 +219,7 @@ async function sync(){
   try{
     const pick=kind=>Object.entries(saved[kind]).filter(([,v])=>v.unsent);
     const done=pick('done'),notes=pick('notes');
-    const req={set:SET,quizzes:all.map(q=>({n:q.n,title:q.title})),done:done.map(([n,v])=>({n:+n,at:v.at,score:v.score,of:v.of})),notes:notes.map(([k,v])=>({k,n:v.n,q:v.q,note:v.note,at:v.at}))};
+    const req={set:SET,quizzes:all.map(q=>({n:q.n,title:q.title})),done:done.map(([n,v])=>({n:+n,at:v.at,score:v.score,of:v.of,undated:!!v.undated})),notes:notes.map(([k,v])=>({k,n:v.n,q:v.q,note:v.note,at:v.at}))};
     // Website: no content-type header, which keeps it a simple request, as Apps Script needs
     const r=claudeSheet?await throughConnector(req):await fetch('https://script.google.com/macros/s/'+id+'/exec',{method:'POST',body:JSON.stringify(req)}).then(r=>r.json());
     if(!r.ok)throw new Error(r.error);
@@ -227,6 +237,7 @@ async function sync(){
 function saveUI(){
   const on=!!sheetId();
   $('saves').textContent=db?'Completion times and notes are saved in Claude. '+(claudeSheet?sheetSays||'Checking your Google Sheet…':''):on?sheetSays||'Connecting to your Google Sheet…':'Completion times and notes are saved on this device only.';
+  $('only').hidden=!!window.claude||on;
   $('sheet').hidden=!!db||on;$('unsheet').hidden=!!db||!on;
 }
 $('sheetgo').addEventListener('click',()=>{
@@ -237,6 +248,7 @@ $('sheetgo').addEventListener('click',()=>{
   const s=ls(SAVED)||{};for(const x of Object.values({...s,[SET]:saved}))for(const kind of ['done','notes'])for(const v of Object.values(x[kind]||{}))v.unsent=1;
   ls(SAVED,{...s,[SET]:saved});saveUI();sync();
 });
+$('only').addEventListener('click',()=>{$('sheet').open=true;$('sheet').scrollIntoView({block:'center'})});
 $('unsheet').addEventListener('click',()=>{try{localStorage.removeItem(SHEET)}catch(e){}saveUI()});
 {const m=location.hash.match(/^#sheet=([\w-]{30,})$/);if(m){$('sheetid').value=m[1];$('sheet').open=true;setTimeout(()=>$('sheet').scrollIntoView({block:'center'}),600)}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});

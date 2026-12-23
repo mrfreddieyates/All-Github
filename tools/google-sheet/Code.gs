@@ -6,6 +6,7 @@ const TABS = {
 };
 const SETS = { routine: 'French sentences', questions: 'French questions', commands: 'French commands', expressions: 'French expressions' };
 const SHEET = 'PASTE_YOUR_SHEET_ID';
+const NODATE = 'Date not recorded'; // finished before the page kept dates
 const SITE = 'https://mrfreddieyates.github.io/All-Github/routine/';
 
 // Run once from the editor: gives Google's permission and prepares the two tabs.
@@ -49,14 +50,17 @@ function sync(req) {
     if (at[q.n] === undefined) { at[q.n] = c.length; cPut(c.length, [name, String(+q.n), text(q.title, 120), 'Incomplete', '', '', '']); }
   });
   (req.done || []).slice(0, 200).forEach(d => {
-    const i = at[d.n], when = iso(d.at);
-    if (i === undefined || !when || c[i][6] >= when) return;
-    cPut(i, [name, c[i][1], c[i][2], 'Completed', eastern(when), d.of ? (+d.score || 0) + ' of ' + (+d.of) : '', when]);
+    const when = iso(d.at);
+    if (!when || !(+d.n > 0)) return;
+    if (at[d.n] === undefined) { at[d.n] = c.length; c[at[d.n]] = [name, String(+d.n), '', '', '', '', '']; } // since removed from the page
+    const i = at[d.n];
+    if (c[i][6] && (d.undated || (c[i][4] !== NODATE && c[i][6] >= when))) return; // a real date always replaces a missing one
+    cPut(i, [name, c[i][1], c[i][2], 'Completed', d.undated ? NODATE : eastern(when), d.of ? (+d.score || 0) + ' of ' + (+d.of) : '', when]);
   });
   c.forEach(r => {
     if (r[0] !== name || !r[6]) return;
     const s = r[5].match(/(\d+) of (\d+)/) || [];
-    done[r[1]] = { at: r[6], score: +s[1] || 0, of: +s[2] || 0 };
+    done[r[1]] = { at: r[6], score: +s[1] || 0, of: +s[2] || 0, undated: r[4] === NODATE };
   });
 
   const ns = tab('Notes'), n = rows(ns), row = {};
