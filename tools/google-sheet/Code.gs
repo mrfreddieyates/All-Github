@@ -1,5 +1,8 @@
 // French quizzes: saves completion times and notes from the website into this Google Sheet.
-// The web app address works like a password: anyone who has it can read and change these two tabs.
+// The web app address is public. Reading or changing anything needs PASSCODE, typed once per browser, or the long key it gives back.
+// To change the passcode: edit it here, then Deploy > Manage deployments > edit > New version. Every browser must then connect again.
+const PASSCODE = 'YOUR_PASSCODE';
+const MAX_WRONG = 10; // wrong passcodes allowed per hour, from everyone together. Connected browsers are never locked out.
 const TABS = {
   Completions: ['Set', 'Quiz', 'Title', 'Status', 'Completed (Eastern time)', 'Score', 'Completed (UTC)'],
   Notes: ['Set', 'Quiz', 'French', 'Note', 'Saved (Eastern time)', 'Saved (UTC)', 'Key'],
@@ -7,22 +10,14 @@ const TABS = {
 const SETS = { routine: 'French sentences', questions: 'French questions', commands: 'French commands', expressions: 'French expressions' };
 const SHEET = 'PASTE_YOUR_SHEET_ID';
 const NODATE = 'Date not recorded'; // finished before the page kept dates
-const SITE = 'https://mrfreddieyates.github.io/All-Github/routine/';
-
 // Run once from the editor: gives Google's permission and prepares the two tabs.
 function setup() {
   Object.keys(TABS).forEach(tab);
 }
 
-// Opening the web app address shows a link that connects the browser you are using.
 function doGet() {
-  const id = (ScriptApp.getService().getUrl().match(/\/s\/([\w-]+)\//) || [])[1] || '';
-  return HtmlService.createHtmlOutput(
-    '<div style="font:20px/1.5 system-ui;max-width:520px;margin:40px auto;padding:0 16px">' +
-    '<h1>French quizzes</h1><p>Open this link on each phone or computer you practice on, then tap Connect.</p>' +
-    '<p><a target="_top" href="' + SITE + '#sheet=' + id + '">Connect my quizzes</a></p>' +
-    '<p>Or paste this code into the quiz page:</p><p style="word-break:break-all"><b>' + id + '</b></p></div>')
-    .setTitle('French quizzes').addMetaTag('viewport', 'width=device-width,initial-scale=1');
+  return HtmlService.createHtmlOutput('<p style="font:20px/1.5 system-ui;margin:40px 16px">The French quiz script is running.</p>')
+    .addMetaTag('viewport', 'width=device-width,initial-scale=1');
 }
 
 // The quiz page sends what changed for one set, and gets back everything saved for that set.
@@ -30,14 +25,36 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   try {
     const req = JSON.parse(e.postData.contents);
-    if (!SETS[req.set]) throw new Error('Unknown quiz set');
     lock.waitLock(20000);
+    if (req.passcode !== undefined) return json(connect(String(req.passcode)));
+    if (!req.key || req.key !== key(false)) return json({ ok: false, error: 'key' });
+    if (!SETS[req.set]) throw new Error('Unknown quiz set');
     return json(sync(req));
   } catch (err) {
     return json({ ok: false, error: String(err.message || err) });
   } finally {
     lock.releaseLock();
   }
+}
+
+function connect(passcode) {
+  const props = PropertiesService.getScriptProperties(), now = Date.now();
+  let wrong = JSON.parse(props.getProperty('wrong') || '{"n":0,"since":0}');
+  if (now - wrong.since > 36e5) wrong = { n: 0, since: now };
+  if (wrong.n >= MAX_WRONG) return { ok: false, error: 'locked' };
+  if (passcode === PASSCODE && PASSCODE !== 'YOUR_PASSCODE') return { ok: true, key: key(true) };
+  wrong.n++;
+  props.setProperty('wrong', JSON.stringify(wrong));
+  return { ok: false, error: 'passcode' };
+}
+// One long random key per passcode, so changing the passcode disconnects every browser
+function key(make) {
+  const props = PropertiesService.getScriptProperties(), saved = JSON.parse(props.getProperty('key') || '{}');
+  if (saved.passcode === PASSCODE) return saved.key;
+  if (!make) return '';
+  const k = Utilities.getUuid() + Utilities.getUuid();
+  props.setProperty('key', JSON.stringify({ passcode: PASSCODE, key: k }));
+  return k;
 }
 
 function sync(req) {

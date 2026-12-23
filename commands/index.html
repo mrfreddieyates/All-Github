@@ -34,6 +34,7 @@ select{font:16px Inter,sans-serif;padding:8px 10px;border-radius:10px;border:0;m
 #pick{max-width:100%}
 .only{display:block;width:100%;min-height:44px;margin:0 0 16px;padding:12px 14px;border:0;border-radius:12px;background:#ffe9a8;color:#3a2a00;font:600 15px/1.4 Inter,sans-serif;text-align:left;cursor:pointer}
 .only[hidden]{display:none}
+.only:disabled{cursor:default}
 .only:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .nb{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .nb label{font-size:14px;font-weight:600;color:var(--mute)}
@@ -46,7 +47,8 @@ select{font:16px Inter,sans-serif;padding:8px 10px;border-radius:10px;border:0;m
 .saves p{margin:0 0 8px}
 .saves [hidden]{display:none}
 .saves summary{min-height:44px;display:flex;align-items:center;text-decoration:underline;cursor:pointer}
-.sheet div{display:flex;gap:8px;background:var(--card);padding:12px;border-radius:12px}
+.sheet p{margin:8px 0 0;min-height:20px}
+.sheet form{display:flex;gap:8px;background:var(--card);padding:12px;border-radius:12px}
 #unsheet{min-height:44px;padding:0;border:0;background:none;color:#c9d6ef;font:14px Inter,sans-serif;text-decoration:underline;cursor:pointer}
 .loop{margin:16px 0 0;background:var(--card);color:var(--ink);border-radius:16px;padding:16px}
 .loop.on{position:sticky;bottom:8px;box-shadow:0 8px 28px #0006}
@@ -71,7 +73,7 @@ footer a.all{grid-column:1/-1;justify-content:center;background:transparent;colo
 <main>
 <div class="top"><div><h1>French commands</h1><p class="sub" id="sub">Loading…</p><p class="when" id="when"></p></div>
 <div class="score" id="score">0 / 8<small>this quiz</small></div></div>
-<button class="only" id="only" type="button" hidden>Completions are saved only in this browser. Other devices, Claude and your Google Sheet will show them as incomplete. Tap to connect.</button>
+<button class="only" id="only" type="button" hidden></button>
 <label class="sub" for="pick">Quiz </label><select id="pick"></select>
 <div id="qs"></div>
 <div class="end" id="end"></div>
@@ -83,7 +85,7 @@ footer a.all{grid-column:1/-1;justify-content:center;background:transparent;colo
 <div class="pn"><button type="button" id="prev">← Previous quiz</button><button type="button" id="next">Next quiz →</button></div>
 <p class="note">Listen first: the French words appear only after you answer. Audio plays only when you tap 🔊. You get two listens: on the third tap the right answer is shown and the question counts as wrong. Voice: Siwis, Kokoro's free open-source French voice. A new quiz arrives 4 times a day.</p>
 <section class="saves" aria-label="Saved progress"><p id="saves" role="status"></p>
-<details class="sheet" id="sheet"><summary>Connect your Google Sheet</summary><div><input id="sheetid" aria-label="Google Sheet code" placeholder="Paste your code" autocomplete="off"><button id="sheetgo" type="button">Connect</button></div></details>
+<details class="sheet" id="sheet"><summary>Enter your passcode</summary><p>Type your passcode once. This browser remembers it for all four quiz sets, then saves your completions and notes to your Google Sheet.</p><form id="sheetform"><input id="sheetpw" type="password" inputmode="numeric" aria-label="Passcode" placeholder="Passcode" autocomplete="current-password"><button id="sheetgo" type="submit">Connect</button></form><p id="pwsays" role="status"></p></details>
 <button id="unsheet" type="button" hidden>Disconnect the Google Sheet on this device</button></section>
 <footer><h2>More French quizzes</h2><nav id="sets"></nav></footer>
 </main>
@@ -206,21 +208,23 @@ async function throughConnector(req){
   for(const r of n)if(r[0]===SETNAME&&r[5])out.notes[r[6]]={n:+r[1],q:r[2],note:r[3],at:r[5]};
   return out;
 }
-// Google Sheet: the address of the owner's web app is typed in or arrives in the link, and stays in this browser
-let busy=false,again=false,sheetSays='';
-const sheetId=()=>ls(SHEET)||'';
-const codeIn=t=>(t.match(/\/s\/([\w-]{30,})/)||t.match(/^\s*([\w-]{30,})\s*$/)||[])[1]||'';
+// Website: ../sheet.json holds the public address of the owner's script. The script asks for a passcode once per browser
+// and answers with a long key, which this browser keeps and sends from then on. The passcode is never stored here.
+let busy=false,again=false,sheetSays='',address='';
+const key=()=>ls(SHEET)||'';
+const ask=body=>fetch('https://script.google.com/macros/s/'+address+'/exec',{method:'POST',body:JSON.stringify(body)}).then(r=>r.json()); // no content-type header: that keeps it a simple request, as Apps Script needs
+const addressReady=window.claude?Promise.resolve():fetch('../sheet.json',{cache:'no-cache'}).then(r=>r.json()).then(x=>{if(/^[\w-]{30,}$/.test(x.address))address=x.address}).catch(()=>{}).then(()=>saveUI());
 async function sync(){
-  if(window.claude)await dbReady;
-  const id=sheetId();if(!(claudeSheet||id&&!window.claude)||!all.length)return;
+  await (window.claude?dbReady:addressReady);
+  if(!(claudeSheet||address&&key())||!all.length)return;
   if(busy){again=true;return}
   busy=true;
   try{
     const pick=kind=>Object.entries(saved[kind]).filter(([,v])=>v.unsent);
     const done=pick('done'),notes=pick('notes');
     const req={set:SET,quizzes:all.map(q=>({n:q.n,title:q.title})),done:done.map(([n,v])=>({n:+n,at:v.at,score:v.score,of:v.of,undated:!!v.undated})),notes:notes.map(([k,v])=>({k,n:v.n,q:v.q,note:v.note,at:v.at}))};
-    // Website: no content-type header, which keeps it a simple request, as Apps Script needs
-    const r=claudeSheet?await throughConnector(req):await fetch('https://script.google.com/macros/s/'+id+'/exec',{method:'POST',body:JSON.stringify(req)}).then(r=>r.json());
+    const r=claudeSheet?await throughConnector(req):await ask({...req,key:key()});
+    if(r.error==='key'){disconnect('The passcode has changed. Enter the new one to connect again.');busy=false;return}
     if(!r.ok)throw new Error(r.error);
     [...done,...notes].forEach(([,v])=>delete v.unsent);
     merge('done',r.done);merge('notes',r.notes);
@@ -234,22 +238,29 @@ async function sync(){
   if(again){again=false;sync()}
 }
 function saveUI(){
-  const on=!!sheetId();
-  $('saves').textContent=db?'Completion times and notes are saved in Claude. '+(claudeSheet?sheetSays||'Checking your Google Sheet…':''):on?sheetSays||'Connecting to your Google Sheet…':'Completion times and notes are saved on this device only.';
-  $('only').hidden=!!window.claude||on;
-  $('sheet').hidden=!!db||on;$('unsheet').hidden=!!db||!on;
+  const on=!!key()&&!!address,can=!!address&&!on&&!window.claude;
+  $('saves').textContent=db?'Completion times and notes are saved in Claude. '+(claudeSheet?sheetSays||'Checking your Google Sheet…':''):on?sheetSays||'Connecting to your Google Sheet…':'Completion times and notes are saved in this browser only.';
+  $('only').hidden=!!window.claude||on;$('only').disabled=!can;
+  $('only').textContent='Completions are saved only in this browser. Other devices, Claude and your Google Sheet will show them as incomplete.'+(can?' Tap to enter your passcode.':'');
+  $('sheet').hidden=!can;$('unsheet').hidden=!on||!!window.claude;
 }
-$('sheetgo').addEventListener('click',()=>{
-  const id=codeIn($('sheetid').value);
-  if(!id){$('saves').textContent='That code does not look right. Copy the whole code from your French quizzes page.';return}
-  ls(SHEET,id);if(location.hash)history.replaceState(null,'',location.pathname);sheetSays='';
-  // Send everything this device already has
-  const s=ls(SAVED)||{};for(const x of Object.values({...s,[SET]:saved}))for(const kind of ['done','notes'])for(const v of Object.values(x[kind]||{}))v.unsent=1;
-  ls(SAVED,{...s,[SET]:saved});saveUI();sync();
+function disconnect(why){try{localStorage.removeItem(SHEET)}catch(e){}sheetSays='';saveUI();if(why){$('sheet').open=true;$('pwsays').textContent=why}}
+$('sheetform').addEventListener('submit',async e=>{
+  e.preventDefault();const f=$('sheetpw'),b=$('sheetgo');if(!f.value.trim()||b.disabled)return;
+  b.disabled=true;$('pwsays').textContent='Connecting…';
+  try{
+    const r=await ask({passcode:f.value.trim()});
+    if(r.ok&&r.key){
+      ls(SHEET,r.key);f.value='';$('pwsays').textContent='';
+      // Send everything this browser already has, for all four sets
+      const s=ls(SAVED)||{};for(const x of Object.values({...s,[SET]:saved}))for(const kind of ['done','notes'])for(const v of Object.values(x[kind]||{}))v.unsent=1;
+      ls(SAVED,{...s,[SET]:saved});saveUI();sync();
+    }else $('pwsays').textContent=r.error==='locked'?'Too many wrong passcodes. Try again in an hour.':r.error==='passcode'?'That passcode is not right.':'Google could not check the passcode. Try again.';
+  }catch(e){$('pwsays').textContent='Could not reach Google. Check your connection and try again.'}
+  b.disabled=false;
 });
-$('only').addEventListener('click',()=>{$('sheet').open=true;$('sheet').scrollIntoView({block:'center'})});
-$('unsheet').addEventListener('click',()=>{try{localStorage.removeItem(SHEET)}catch(e){}saveUI()});
-{const m=location.hash.match(/^#sheet=([\w-]{30,})$/);if(m){$('sheetid').value=m[1];$('sheet').open=true;setTimeout(()=>$('sheet').scrollIntoView({block:'center'}),600)}}
+$('only').addEventListener('click',()=>{$('sheet').open=true;$('sheet').scrollIntoView({block:'center'});$('sheetpw').focus({preventScroll:true})});
+$('unsheet').addEventListener('click',()=>disconnect());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 saveUI();
 try{window.claude?.use?.('tts').then(t=>{tts=t}).catch(()=>{})}catch(e){}
