@@ -428,5 +428,48 @@
 "au": "audio/q18-3.mp3"
 }
 ]
+},
+{
+"n": 19,
+"t": "2026-12-23T22:10:31Z",
+"title": "La nuit",
+"qs": [
+{
+"p": "Pourquoi est-ce que je me suis réveillé au milieu de la nuit ?",
+"o": [
+"Why did I wake up in the middle of the night?",
+"Why did I go to bed in the middle of the night?"
+],
+"a": 0,
+"x": "(A2) se réveiller = to wake up (reflexive, uses être: je me suis réveillé), au milieu de la nuit = in the middle of the night (se coucher = to go to bed).",
+"s": "Pourquoi est-ce que je me suis réveillé au milieu de la nuit ?",
+"pre": true,
+"au": "audio/q19-1.mp3"
+},
+{
+"p": "Qu'est-ce que j'ai lu avant de dormir ?",
+"o": [
+"What did I watch before sleeping?",
+"What did I read before sleeping?"
+],
+"a": 1,
+"x": "lire/lu = to read (regarder = to watch), dormir = to sleep.",
+"s": "Qu'est-ce que j'ai lu avant de dormir ?",
+"pre": true,
+"au": "audio/q19-2.mp3"
+},
+{
+"p": "Combien d'heures est-ce que j'ai dormi ?",
+"o": [
+"How many hours did I sleep?",
+"How many hours did I work?"
+],
+"a": 0,
+"x": "combien d'heures = how many hours, dormir/dormi = to sleep (travailler = to work).",
+"s": "Combien d'heures est-ce que j'ai dormi ?",
+"pre": true,
+"au": "audio/q19-3.mp3"
+}
+]
 }
 ]
