@@ -1004,5 +1004,117 @@
 "pre": true
 }
 ]
+},
+{
+"n": 17,
+"title": "Le sport",
+"t": "2026-12-23T22:32:00Z",
+"qs": [
+{
+"s": "Mets tes baskets.",
+"o": [
+"Take off your sneakers.",
+"Wash your sneakers.",
+"Put on your sneakers."
+],
+"a": 2,
+"x": "mettre → mets (put on). tes baskets = your sneakers. enlever = to take off, laver = to wash.",
+"au": "audio/q17-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Nage avec moi.",
+"o": [
+"Swim with me.",
+"Run with me.",
+"Play with me."
+],
+"a": 0,
+"x": "nager → nage (swim). avec moi = with me. courir = to run, jouer = to play.",
+"au": "audio/q17-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Lève les bras.",
+"o": [
+"Raise your legs.",
+"Raise your arms.",
+"Lower your arms."
+],
+"a": 1,
+"x": "lever → lève (raise). les bras = the arms, les jambes = the legs. baisser = to lower.",
+"au": "audio/q17-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Plie les genoux.",
+"o": [
+"Bend your knees.",
+"Touch your knees.",
+"Bend your arms."
+],
+"a": 0,
+"x": "plier → plie (bend). les genoux = the knees. toucher = to touch.",
+"au": "audio/q17-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Attrape la balle.",
+"o": [
+"Throw the ball.",
+"Kick the ball.",
+"Catch the ball."
+],
+"a": 2,
+"x": "attraper → attrape (catch). la balle = the ball. lancer = to throw.",
+"au": "audio/q17-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Marque un but !",
+"o": [
+"Stop a goal!",
+"Score a goal!",
+"Score a point!"
+],
+"a": 1,
+"x": "marquer → marque (score). un but = a goal, un point = a point.",
+"au": "audio/q17-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Recommence !",
+"o": [
+"Start again!",
+"Stop!",
+"Keep going!"
+],
+"a": 0,
+"x": "recommencer → recommence (start again). arrêter = to stop, continuer = to keep going.",
+"au": "audio/q17-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ne t'arrête pas !",
+"o": [
+"Stop now!",
+"Don't hurry!",
+"Don't stop!"
+],
+"a": 2,
+"lv": "A2",
+"x": "(A2) Negative command with a reflexive verb: ne + te + verb + pas. s'arrêter = to stop. ne t'arrête pas = don't stop.",
+"au": "audio/q17-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
