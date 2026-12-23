@@ -891,5 +891,118 @@
 "pre": true
 }
 ]
+},
+{
+"n": 16,
+"title": "En voyage",
+"t": "2026-12-23T20:05:00Z",
+"qs": [
+{
+"s": "Fais ta valise.",
+"o": [
+"Carry your suitcase.",
+"Pack your suitcase.",
+"Open your suitcase."
+],
+"a": 1,
+"x": "faire sa valise = to pack your suitcase. fais = do, make. porter = to carry, ouvrir = to open.",
+"au": "audio/q16-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Montre ton passeport.",
+"o": [
+"Show your passport.",
+"Give your passport.",
+"Look for your passport."
+],
+"a": 0,
+"x": "montrer → montre (show). ton passeport = your passport. donner = to give, chercher = to look for.",
+"au": "audio/q16-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Attache ta ceinture.",
+"o": [
+"Find your seat belt.",
+"Take off your seat belt.",
+"Fasten your seat belt."
+],
+"a": 2,
+"x": "attacher → attache (fasten). ta ceinture = your seat belt. enlever = to take off.",
+"au": "audio/q16-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Réserve une chambre.",
+"o": [
+"Book a room.",
+"Clean a room.",
+"Book a table."
+],
+"a": 0,
+"x": "réserver → réserve (book). une chambre = a room, une table = a table.",
+"au": "audio/q16-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Demande le prix.",
+"o": [
+"Pay the price.",
+"Ask the price.",
+"Ask the time."
+],
+"a": 1,
+"x": "demander → demande (ask). le prix = the price. l'heure = the time, payer = to pay.",
+"au": "audio/q16-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Prends l'ascenseur.",
+"o": [
+"Take the stairs.",
+"Take the train.",
+"Take the elevator."
+],
+"a": 2,
+"x": "prendre → prends (take). l'ascenseur = the elevator, l'escalier = the stairs.",
+"au": "audio/q16-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ne perds pas ton billet.",
+"o": [
+"Don't lose your ticket.",
+"Don't forget your ticket.",
+"Don't buy your ticket."
+],
+"a": 0,
+"lv": "A2",
+"x": "(A2) Negative command: ne + verb + pas. perdre → ne perds pas = don't lose. ton billet = your ticket.",
+"au": "audio/q16-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Préviens-moi dès que tu arrives.",
+"o": [
+"Call me before you leave.",
+"Let me know as soon as you arrive.",
+"Let me know if you arrive late."
+],
+"a": 1,
+"lv": "B1",
+"x": "(B1) prévenir → préviens-moi = let me know, warn me. dès que = as soon as. tu arrives = you arrive.",
+"au": "audio/q16-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
