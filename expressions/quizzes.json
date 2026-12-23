@@ -848,5 +848,90 @@
 "au": "audio/q14-6.mp3"
 }
 ]
+},
+{
+"n": 15,
+"t": "2026-12-23T20:23:42Z",
+"title": "Petits soucis",
+"qs": [
+{
+"s": "Attention !",
+"o": [
+"Watch out!",
+"Listen to me!",
+"Wait for me!"
+],
+"a": 0,
+"x": "Warning someone of danger: « Attention, la voiture ! » faire attention = to be careful.",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q15-1.mp3"
+},
+{
+"s": "Au secours !",
+"o": [
+"Of course!",
+"Help!",
+"Come back!"
+],
+"a": 1,
+"x": "Shouted when you need help urgently. Don't confuse with « Bien sûr ! » (of course).",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q15-2.mp3"
+},
+{
+"s": "J'ai oublié.",
+"o": [
+"I'm confused.",
+"I lost it.",
+"I forgot."
+],
+"a": 2,
+"x": "oublier = to forget. « J'ai oublié mes clés » = I forgot my keys.",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q15-3.mp3"
+},
+{
+"s": "Ça ne marche pas.",
+"o": [
+"It doesn't work.",
+"I can't walk.",
+"It's not far."
+],
+"a": 0,
+"x": "marcher = to walk, but also to work (for machines). Opposite of « Ça marche ! »",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q15-4.mp3"
+},
+{
+"s": "Il y a un problème.",
+"o": [
+"Here's the problem.",
+"There's a problem.",
+"Is there a problem?"
+],
+"a": 1,
+"x": "il y a = there is / there are. Very useful: « Il y a un café ici ? »",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q15-5.mp3"
+},
+{
+"s": "Ça m'est égal.",
+"o": [
+"It's equal for everyone.",
+"It's not fair.",
+"I don't mind."
+],
+"a": 2,
+"x": "(A2) Literally \"it's equal to me\": you're fine with either choice. « Thé ou café ? — Ça m'est égal. »",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q15-6.mp3"
+}
+]
 }
 ]
