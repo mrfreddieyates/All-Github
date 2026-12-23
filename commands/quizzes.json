@@ -1,227 +1,5 @@
 [
 {
-"n": 4,
-"title": "Au bureau",
-"t": "2026-12-20T20:33:00Z",
-"qs": [
-{
-"s": "Allume l'ordinateur.",
-"o": [
-"Turn on the computer.",
-"Turn off the computer.",
-"Turn on the television."
-],
-"a": 0,
-"x": "allumer → allume (turn on). éteindre = to turn off. l'ordinateur = the computer.",
-"au": "audio/q4-1.mp3",
-"p": "Command 1: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Écris ton nom ici.",
-"o": [
-"Read your name here.",
-"Write your name here.",
-"Write your address here."
-],
-"a": 1,
-"x": "écrire → écris (write). le nom = the name, l'adresse = the address.",
-"au": "audio/q4-2.mp3",
-"p": "Command 2: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Lis ce message.",
-"o": [
-"Send this message.",
-"Write this message.",
-"Read this message."
-],
-"a": 2,
-"x": "lire → lis (read). envoyer = to send.",
-"au": "audio/q4-3.mp3",
-"p": "Command 3: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Écoute-moi, s'il te plaît.",
-"o": [
-"Listen to me, please.",
-"Look at me, please.",
-"Wait for me, please."
-],
-"a": 0,
-"x": "écouter → écoute-moi (listen to me). regarde-moi = look at me, attends-moi = wait for me.",
-"au": "audio/q4-4.mp3",
-"p": "Command 4: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Appelle ton ami.",
-"o": [
-"Help your friend.",
-"Call your friend.",
-"Call your mother."
-],
-"a": 1,
-"x": "appeler → appelle (call). aider = to help. ton ami = your friend.",
-"au": "audio/q4-5.mp3",
-"p": "Command 5: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Répétez, s'il vous plaît.",
-"o": [
-"Answer, please.",
-"Stop, please.",
-"Repeat, please."
-],
-"a": 2,
-"x": "répéter → répétez (polite 'vous' form). répondre = to answer.",
-"au": "audio/q4-6.mp3",
-"p": "Command 6: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Travaille bien !",
-"o": [
-"Sleep well!",
-"Work well!",
-"Eat well!"
-],
-"a": 1,
-"x": "travailler → travaille (work). dors bien = sleep well, mange bien = eat well.",
-"au": "audio/q4-7.mp3",
-"p": "Command 7: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Envoie-moi la photo.",
-"o": [
-"Send me the photo.",
-"Show me the photo.",
-"Send me the address."
-],
-"a": 0,
-"x": "envoyer → envoie-moi (send me). montre-moi = show me.",
-"au": "audio/q4-8.mp3",
-"p": "Command 8: tap 🔊 and listen",
-"pre": true
-}
-]
-},
-{
-"n": 5,
-"title": "Les courses",
-"t": "2026-12-20T23:24:00Z",
-"qs": [
-{
-"s": "Achète du pain.",
-"o": [
-"Cut some bread.",
-"Buy some milk.",
-"Buy some bread."
-],
-"a": 2,
-"x": "acheter → achète (buy). du pain = some bread, du lait = some milk.",
-"au": "audio/q5-1.mp3",
-"p": "Command 1: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Entrez, s'il vous plaît.",
-"o": [
-"Come in, please.",
-"Go out, please.",
-"Sit down, please."
-],
-"a": 0,
-"x": "entrer → entrez (polite 'vous' form). sortir = to go out.",
-"au": "audio/q5-2.mp3",
-"p": "Command 2: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Paie à la caisse.",
-"o": [
-"Wait at the checkout.",
-"Pay at the checkout.",
-"Pay at the door."
-],
-"a": 1,
-"x": "payer → paie (pay). la caisse = the checkout.",
-"au": "audio/q5-3.mp3",
-"p": "Command 3: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Cherche les œufs.",
-"o": [
-"Look for the eggs.",
-"Buy the eggs.",
-"Look for the apples."
-],
-"a": 0,
-"x": "chercher → cherche (look for). les œufs = the eggs, les pommes = the apples.",
-"au": "audio/q5-4.mp3",
-"p": "Command 4: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Porte ce sac.",
-"o": [
-"Open this bag.",
-"Carry this box.",
-"Carry this bag."
-],
-"a": 2,
-"x": "porter → porte (carry). le sac = the bag, la boîte = the box.",
-"au": "audio/q5-5.mp3",
-"p": "Command 5: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Va au marché.",
-"o": [
-"Go to the bank.",
-"Go to the market.",
-"Come to the market."
-],
-"a": 1,
-"x": "aller → va (go). le marché = the market, la banque = the bank.",
-"au": "audio/q5-6.mp3",
-"p": "Command 6: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Choisis un fruit.",
-"o": [
-"Choose a fruit.",
-"Eat a fruit.",
-"Choose a vegetable."
-],
-"a": 0,
-"x": "choisir → choisis (choose). un légume = a vegetable.",
-"au": "audio/q5-7.mp3",
-"p": "Command 7: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Rentre à la maison.",
-"o": [
-"Stay at home.",
-"Leave the house.",
-"Go back home."
-],
-"a": 2,
-"x": "rentrer → rentre (go back home). rester = to stay, quitter = to leave.",
-"au": "audio/q5-8.mp3",
-"p": "Command 8: tap 🔊 and listen",
-"pre": true
-}
-]
-},
-{
 "n": 6,
 "title": "Le soir",
 "t": "2026-12-21T02:38:00Z",
@@ -886,6 +664,341 @@
 "a": 1,
 "x": "apprendre → apprends (learn). ces mots = these words.",
 "au": "audio/q11-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
+},
+{
+"n": 12,
+"title": "Dans le jardin",
+"t": "2026-12-22T16:37:00Z",
+"qs": [
+{
+"s": "Arrose les fleurs.",
+"o": [
+"Water the flowers.",
+"Cut the flowers.",
+"Water the trees."
+],
+"a": 0,
+"x": "arroser → arrose (water). les fleurs = the flowers, les arbres = the trees.",
+"au": "audio/q12-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Promène le chien.",
+"o": [
+"Feed the dog.",
+"Walk the dog.",
+"Wash the dog."
+],
+"a": 1,
+"x": "promener → promène (take for a walk). le chien = the dog.",
+"au": "audio/q12-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Donne à manger au chat.",
+"o": [
+"Call the cat.",
+"Feed the dog.",
+"Feed the cat."
+],
+"a": 2,
+"x": "donner à manger à = to feed. le chat = the cat, le chien = the dog.",
+"au": "audio/q12-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Sors la poubelle.",
+"o": [
+"Take out the trash.",
+"Wash the trash can.",
+"Take out the dog."
+],
+"a": 0,
+"x": "sortir → sors (take out). la poubelle = the trash can.",
+"au": "audio/q12-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ferme le portail.",
+"o": [
+"Open the gate.",
+"Close the gate.",
+"Close the window."
+],
+"a": 1,
+"x": "fermer → ferme (close). le portail = the gate, la fenêtre = the window.",
+"au": "audio/q12-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Joue dehors.",
+"o": [
+"Play inside.",
+"Eat outside.",
+"Play outside."
+],
+"a": 2,
+"x": "jouer → joue (play). dehors = outside, dedans = inside.",
+"au": "audio/q12-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ramasse les feuilles.",
+"o": [
+"Pick up the leaves.",
+"Pick up the toys.",
+"Burn the leaves."
+],
+"a": 0,
+"x": "ramasser → ramasse (pick up). les feuilles = the leaves, les jouets = the toys.",
+"au": "audio/q12-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Rentre le vélo.",
+"o": [
+"Ride the bike.",
+"Bring the bike inside.",
+"Repair the bike."
+],
+"a": 1,
+"x": "rentrer → rentre (bring inside). le vélo = the bike. réparer = to repair.",
+"au": "audio/q12-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
+},
+{
+"n": 13,
+"title": "La fête",
+"t": "2026-12-22T21:31:00Z",
+"qs": [
+{
+"s": "Invite tes amis.",
+"o": [
+"Invite your friends.",
+"Call your friends.",
+"Invite your parents."
+],
+"a": 0,
+"x": "inviter → invite. tes amis = your friends, tes parents = your parents.",
+"au": "audio/q13-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Apporte un gâteau.",
+"o": [
+"Buy a cake.",
+"Bring a present.",
+"Bring a cake."
+],
+"a": 2,
+"x": "apporter → apporte (bring). un gâteau = a cake, un cadeau = a present.",
+"au": "audio/q13-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Chante avec nous.",
+"o": [
+"Dance with us.",
+"Sing with us.",
+"Sing with them."
+],
+"a": 1,
+"x": "chanter → chante (sing). avec nous = with us, avec eux = with them.",
+"au": "audio/q13-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Danse !",
+"o": [
+"Dance!",
+"Sing!",
+"Jump!"
+],
+"a": 0,
+"x": "danser → danse (dance).",
+"au": "audio/q13-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ouvre ton cadeau.",
+"o": [
+"Give your present.",
+"Open your letter.",
+"Open your present."
+],
+"a": 2,
+"x": "ouvrir → ouvre (open). le cadeau = the present, la lettre = the letter.",
+"au": "audio/q13-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Souris !",
+"o": [
+"Laugh!",
+"Smile!",
+"Wait!"
+],
+"a": 1,
+"x": "sourire → souris (smile). rire = to laugh.",
+"au": "audio/q13-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Prenez une photo.",
+"o": [
+"Take a photo.",
+"Look at the photo.",
+"Send a photo."
+],
+"a": 0,
+"x": "prendre → prenez (polite or plural 'vous' form). prendre une photo = to take a photo.",
+"au": "audio/q13-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Amusez-vous bien !",
+"o": [
+"Hurry up!",
+"Have fun!",
+"Sit down!"
+],
+"a": 1,
+"lv": "A2",
+"x": "(A2) s'amuser → amusez-vous (have fun, 'vous' form). To one friend: amuse-toi bien !",
+"au": "audio/q13-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
+},
+{
+"n": 14,
+"title": "Chez le médecin",
+"t": "2026-12-23T01:02:00Z",
+"qs": [
+{
+"s": "Ouvre la bouche.",
+"o": [
+"Open your mouth.",
+"Close your mouth.",
+"Open your eyes."
+],
+"a": 0,
+"x": "ouvrir → ouvre (open). la bouche = the mouth, les yeux = the eyes.",
+"au": "audio/q14-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Respire fort.",
+"o": [
+"Speak loudly.",
+"Breathe deeply.",
+"Breathe slowly."
+],
+"a": 1,
+"x": "respirer → respire (breathe). fort = hard, deeply. lentement = slowly.",
+"au": "audio/q14-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Bois de l'eau.",
+"o": [
+"Drink some tea.",
+"Boil some water.",
+"Drink some water."
+],
+"a": 2,
+"x": "boire → bois (drink). de l'eau = some water, du thé = some tea.",
+"au": "audio/q14-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Repose-toi.",
+"o": [
+"Rest.",
+"Wake up.",
+"Get up."
+],
+"a": 0,
+"x": "se reposer → repose-toi (rest). réveille-toi = wake up, lève-toi = get up.",
+"au": "audio/q14-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Prends ce médicament.",
+"o": [
+"Buy this medicine.",
+"Take this medicine.",
+"Take this glass."
+],
+"a": 1,
+"x": "prendre → prends (take). le médicament = the medicine.",
+"au": "audio/q14-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Reste au lit.",
+"o": [
+"Go to bed.",
+"Get out of bed.",
+"Stay in bed."
+],
+"a": 2,
+"x": "rester → reste (stay). au lit = in bed. va au lit = go to bed.",
+"au": "audio/q14-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Montre-moi ta main.",
+"o": [
+"Show me your hand.",
+"Give me your hand.",
+"Show me your foot."
+],
+"a": 0,
+"x": "montrer → montre-moi (show me). la main = the hand, le pied = the foot.",
+"au": "audio/q14-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ne bouge pas, s'il te plaît.",
+"o": [
+"Don't speak, please.",
+"Don't move, please.",
+"Move a little, please."
+],
+"a": 1,
+"lv": "A2",
+"x": "(A2) Negative command: ne + verb + pas. bouger = to move. ne bouge pas = don't move.",
+"au": "audio/q14-8.mp3",
 "p": "Command 8: tap 🔊 and listen",
 "pre": true
 }

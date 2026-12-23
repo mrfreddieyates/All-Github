@@ -1,260 +1,5 @@
 [
 {
-"n": 8,
-"title": "Les courses",
-"created": "2026-12-20T13:47:00Z",
-"qs": [
-{
-"p": "Sentence 1: tap 🔊 and listen",
-"s": "Ce matin, je suis allé au supermarché.",
-"o": [
-"This morning, I went to the supermarket.",
-"This morning, I went to the bakery.",
-"This evening, I went to the supermarket."
-],
-"a": 0,
-"x": "le supermarché = the supermarket. aller → je suis allé.",
-"au": "audio/q8-1.mp3",
-"pre": true
-},
-{
-"p": "Sentence 2: tap 🔊 and listen",
-"s": "J'ai acheté du pain et beaucoup de fruits.",
-"o": [
-"I bought bread and a little cheese.",
-"I bought bread and a lot of fruit.",
-"I ate bread and a lot of fruit."
-],
-"a": 1,
-"x": "acheter → j'ai acheté. beaucoup de = a lot of.",
-"au": "audio/q8-2.mp3",
-"pre": true
-},
-{
-"p": "Sentence 3: tap 🔊 and listen",
-"s": "Comme il y avait du monde, j'ai attendu longtemps à la caisse.",
-"o": [
-"As it was empty, I paid quickly at the checkout.",
-"As it was late, I ran to the checkout.",
-"As it was crowded, I waited a long time at the checkout."
-],
-"a": 2,
-"x": "attendre → j'ai attendu. il y avait du monde = it was crowded. la caisse = the checkout (A2).",
-"au": "audio/q8-3.mp3",
-"pre": true
-},
-{
-"p": "Word 4: tap 🔊 and listen",
-"s": "vite",
-"o": [
-"Slowly.",
-"Quickly.",
-"Late."
-],
-"a": 1,
-"x": "vite = quickly.",
-"pre": true,
-"au": "audio/q8-4.mp3"
-},
-{
-"p": "Sentence 5: tap 🔊 and listen",
-"s": "J'ai pris une douche.",
-"o": [
-"I took a shower.",
-"I took a bath.",
-"I took a coffee."
-],
-"a": 0,
-"x": "prendre une douche = to take a shower.",
-"au": "audio/q8-5.mp3",
-"pre": true
-},
-{
-"p": "Sentence 6: tap 🔊 and listen",
-"s": "le pantalon",
-"o": [
-"Bread.",
-"The park.",
-"The trousers."
-],
-"a": 2,
-"x": "le pantalon = trousers, le pain = bread, le parc = the park.",
-"au": "audio/q8-6.mp3",
-"pre": true
-}
-]
-},
-{
-"n": 9,
-"title": "Le dîner",
-"created": "2026-12-20T19:08:00Z",
-"qs": [
-{
-"p": "Sentence 1: tap 🔊 and listen",
-"pre": true,
-"s": "Ce soir, j'ai préparé le dîner dans la cuisine.",
-"o": [
-"This evening, I made dinner in the kitchen.",
-"This evening, I ate dinner in the kitchen.",
-"This morning, I made breakfast in the kitchen."
-],
-"a": 0,
-"x": "préparer → j'ai préparé (made). le dîner = dinner, la cuisine = the kitchen.",
-"au": "audio/q9-1.mp3"
-},
-{
-"p": "Sentence 2: tap 🔊 and listen",
-"pre": true,
-"s": "J'ai coupé des légumes et j'ai fait cuire du riz.",
-"o": [
-"I bought vegetables and I ate rice.",
-"I cut vegetables and I cooked rice.",
-"I washed vegetables and I cooked pasta."
-],
-"a": 1,
-"x": "couper → j'ai coupé (cut). les légumes = vegetables. faire cuire = to cook. le riz = rice.",
-"au": "audio/q9-2.mp3"
-},
-{
-"p": "Sentence 3: tap 🔊 and listen",
-"pre": true,
-"s": "Après, j'ai mangé deux grandes assiettes.",
-"o": [
-"Before, I washed two big plates.",
-"Afterwards, I ate two small plates.",
-"Afterwards, I ate two big plates."
-],
-"a": 2,
-"x": "manger → j'ai mangé. une assiette = a plate. grande = big.",
-"au": "audio/q9-3.mp3"
-},
-{
-"p": "Word 4: tap 🔊 and listen",
-"pre": true,
-"s": "la caisse",
-"o": [
-"The box.",
-"The checkout.",
-"The car."
-],
-"a": 1,
-"x": "la caisse = the checkout (in a shop).",
-"au": "audio/q9-4.mp3"
-},
-{
-"p": "Sentence 5: tap 🔊 and listen",
-"pre": true,
-"s": "J'ai attendu longtemps.",
-"o": [
-"I waited a long time.",
-"I ran a long time.",
-"I slept a long time."
-],
-"a": 0,
-"x": "attendre → j'ai attendu (waited). longtemps = a long time.",
-"au": "audio/q9-5.mp3"
-},
-{
-"p": "Word 6: tap 🔊 and listen",
-"pre": true,
-"s": "les fruits",
-"o": [
-"The vegetables.",
-"The bread.",
-"The fruit."
-],
-"a": 2,
-"x": "les fruits = fruit, les légumes = vegetables, le pain = bread.",
-"au": "audio/q9-6.mp3"
-}
-]
-},
-{
-"n": 10,
-"title": "Le ménage",
-"created": "2026-12-20T22:22:00Z",
-"qs": [
-{
-"p": "Sentence 1: tap 🔊 and listen",
-"pre": true,
-"s": "Dimanche, j'ai fait le ménage chez moi.",
-"o": [
-"On Sunday, I cleaned my home.",
-"On Saturday, I cleaned my car.",
-"On Sunday, I visited my home town."
-],
-"a": 0,
-"x": "faire le ménage = to do the cleaning. chez moi = at my home. dimanche = Sunday.",
-"au": "audio/q10-1.mp3"
-},
-{
-"p": "Sentence 2: tap 🔊 and listen",
-"pre": true,
-"s": "J'ai lavé mes vêtements et mes serviettes.",
-"o": [
-"I bought my clothes and my towels.",
-"I washed my clothes and my towels.",
-"I washed my car and my bike."
-],
-"a": 1,
-"x": "laver → j'ai lavé (washed). les vêtements = clothes, les serviettes = towels.",
-"au": "audio/q10-2.mp3"
-},
-{
-"p": "Sentence 3: tap 🔊 and listen",
-"pre": true,
-"s": "Ensuite, j'ai rangé ma chambre.",
-"o": [
-"Then, I painted my bedroom.",
-"Before, I tidied the kitchen.",
-"Then, I tidied my bedroom."
-],
-"a": 2,
-"x": "ranger → j'ai rangé (tidied). la chambre = the bedroom.",
-"au": "audio/q10-3.mp3"
-},
-{
-"p": "Sentence 4: tap 🔊 and listen",
-"pre": true,
-"s": "J'ai préparé le dîner.",
-"o": [
-"I ate dinner.",
-"I made dinner.",
-"I missed dinner."
-],
-"a": 1,
-"x": "préparer = to prepare, to make → j'ai préparé.",
-"au": "audio/q10-4.mp3"
-},
-{
-"p": "Word 5: tap 🔊 and listen",
-"pre": true,
-"s": "les légumes",
-"o": [
-"The vegetables.",
-"The fruit.",
-"The plates."
-],
-"a": 0,
-"x": "les légumes = vegetables, les fruits = fruit, les assiettes = plates.",
-"au": "audio/q10-5.mp3"
-},
-{
-"p": "Word 6: tap 🔊 and listen",
-"pre": true,
-"s": "la cuisine",
-"o": [
-"The bathroom.",
-"The bedroom.",
-"The kitchen."
-],
-"a": 2,
-"x": "la cuisine = the kitchen (also: cooking).",
-"au": "audio/q10-6.mp3"
-}
-]
-},
-{
 "n": 11,
 "title": "Chez le coiffeur",
 "created": "2026-12-21T15:15:00Z",
@@ -676,6 +421,261 @@
 "a": 2,
 "x": "un bouchon = a traffic jam (also: a cork).",
 "au": "audio/q15-6.mp3"
+}
+]
+},
+{
+"n": 16,
+"title": "Le vélo",
+"created": "2026-12-22T16:28:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Cet après-midi, j'ai fait du vélo au bord de la rivière.",
+"o": [
+"This afternoon, I rode my bike along the river.",
+"This afternoon, I went swimming in the river.",
+"This morning, I rode my bike in town."
+],
+"a": 0,
+"x": "faire du vélo = to ride a bike → j'ai fait du vélo. au bord de la rivière = along the river.",
+"au": "audio/q16-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai roulé pendant une heure sans m'arrêter.",
+"o": [
+"I walked for an hour without a break.",
+"I rode for an hour without stopping.",
+"I rode for ten minutes and then stopped."
+],
+"a": 1,
+"x": "rouler → j'ai roulé (rode, drove). sans m'arrêter = without stopping. une heure = an hour.",
+"au": "audio/q16-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Ensuite, je me suis reposé sur un banc.",
+"o": [
+"Then, I fell asleep in my bed.",
+"Then, I ate on a bench.",
+"Then, I rested on a bench."
+],
+"a": 2,
+"x": "se reposer = to rest → je me suis reposé. un banc = a bench.",
+"au": "audio/q16-3.mp3"
+},
+{
+"p": "Word 4: tap 🔊 and listen",
+"pre": true,
+"s": "le chien",
+"o": [
+"The cat.",
+"The dog.",
+"The horse."
+],
+"a": 1,
+"x": "le chien = the dog, le chat = the cat.",
+"au": "audio/q16-4.mp3"
+},
+{
+"p": "Sentence 5: tap 🔊 and listen",
+"pre": true,
+"s": "Il a plu.",
+"o": [
+"It rained.",
+"It snowed.",
+"It was windy."
+],
+"a": 0,
+"x": "pleuvoir → il a plu (it rained).",
+"au": "audio/q16-5.mp3"
+},
+{
+"p": "Word 6: tap 🔊 and listen",
+"pre": true,
+"s": "le voisin",
+"o": [
+"The cousin.",
+"The visitor.",
+"The neighbour."
+],
+"a": 2,
+"x": "le voisin = the neighbour.",
+"au": "audio/q16-6.mp3"
+}
+]
+},
+{
+"n": 17,
+"title": "Au téléphone",
+"created": "2026-12-22T18:47:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Ce midi, j'ai appelé ma mère au téléphone.",
+"o": [
+"At noon today, I called my mother on the phone.",
+"At noon today, I visited my mother.",
+"This evening, I called my sister on the phone."
+],
+"a": 0,
+"x": "appeler → j'ai appelé (called). la mère = mother. au téléphone = on the phone.",
+"au": "audio/q17-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "Nous avons parlé pendant vingt minutes.",
+"o": [
+"We argued for two minutes.",
+"We talked for twenty minutes.",
+"We waited for twenty hours."
+],
+"a": 1,
+"x": "parler → nous avons parlé (talked). vingt = twenty.",
+"au": "audio/q17-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Elle m'a demandé si j'avais bien mangé.",
+"o": [
+"She told me she had eaten well.",
+"She asked me to cook dinner.",
+"She asked me if I had eaten well."
+],
+"a": 2,
+"x": "demander si = to ask if. elle m'a demandé = she asked me. bien manger = to eat well.",
+"au": "audio/q17-3.mp3"
+},
+{
+"p": "Sentence 4: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai fait du vélo.",
+"o": [
+"I fixed the bike.",
+"I rode a bike.",
+"I bought a bike."
+],
+"a": 1,
+"x": "faire du vélo = to ride a bike.",
+"au": "audio/q17-4.mp3"
+},
+{
+"p": "Word 5: tap 🔊 and listen",
+"pre": true,
+"s": "un banc",
+"o": [
+"A bench.",
+"A bank card.",
+"A bed."
+],
+"a": 0,
+"x": "un banc = a bench (une banque = a bank).",
+"au": "audio/q17-5.mp3"
+},
+{
+"p": "Sentence 6: tap 🔊 and listen",
+"pre": true,
+"s": "Je me suis reposé.",
+"o": [
+"I got up.",
+"I went out.",
+"I rested."
+],
+"a": 2,
+"x": "se reposer = to rest → je me suis reposé.",
+"au": "audio/q17-6.mp3"
+}
+]
+},
+{
+"n": 18,
+"title": "La boulangerie",
+"created": "2026-12-23T01:44:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Mardi matin, je suis passé à la boulangerie.",
+"o": [
+"On Tuesday morning, I stopped by the bakery.",
+"On Thursday morning, I worked at the bakery.",
+"On Tuesday evening, I went to the butcher's."
+],
+"a": 0,
+"x": "mardi = Tuesday. passer à = to stop by → je suis passé. la boulangerie = the bakery.",
+"au": "audio/q18-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai acheté une baguette et deux croissants.",
+"o": [
+"I ate a baguette and two croissants.",
+"I bought a baguette and two croissants.",
+"I bought two baguettes and one croissant."
+],
+"a": 1,
+"x": "acheter → j'ai acheté (bought). une baguette, deux croissants.",
+"au": "audio/q18-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai payé avec ma carte.",
+"o": [
+"I paid in cash.",
+"I forgot my card.",
+"I paid with my card."
+],
+"a": 2,
+"x": "payer → j'ai payé (paid). la carte = the (bank) card.",
+"au": "audio/q18-3.mp3"
+},
+{
+"p": "Sentence 4: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai appelé ma mère.",
+"o": [
+"I visited my mother.",
+"I called my mother.",
+"I helped my mother."
+],
+"a": 1,
+"x": "appeler → j'ai appelé (called).",
+"au": "audio/q18-4.mp3"
+},
+{
+"p": "Sentence 5: tap 🔊 and listen",
+"pre": true,
+"s": "Nous avons parlé.",
+"o": [
+"We talked.",
+"We walked.",
+"We played."
+],
+"a": 0,
+"x": "parler → nous avons parlé (talked).",
+"au": "audio/q18-5.mp3"
+},
+{
+"p": "Word 6: tap 🔊 and listen",
+"pre": true,
+"s": "vingt",
+"o": [
+"Two.",
+"Twelve.",
+"Twenty."
+],
+"a": 2,
+"x": "vingt = twenty, deux = two, douze = twelve.",
+"au": "audio/q18-6.mp3"
 }
 ]
 }

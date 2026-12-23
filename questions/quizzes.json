@@ -86,92 +86,6 @@
 ]
 },
 {
-"n": 6,
-"t": "2026-12-20T19:10:29Z",
-"title": "Les courses",
-"qs": [
-{
-"p": "Où est-ce que j'ai acheté du pain ce matin ?",
-"s": "Où est-ce que j'ai acheté du pain ce matin ?",
-"pre": true,
-"o": [
-"Where did I eat bread this morning?",
-"Where did I buy bread this morning?"
-],
-"a": 1,
-"x": "acheter → j'ai acheté (I bought). manger → j'ai mangé (I ate). du pain = some bread.",
-"au": "audio/q6-1.mp3"
-},
-{
-"p": "Combien de fois est-ce que j'ai oublié mes clés cette semaine ?",
-"s": "Combien de fois est-ce que j'ai oublié mes clés cette semaine ?",
-"pre": true,
-"o": [
-"How many times did I forget my keys this week?",
-"How many times did I lose my keys this week?"
-],
-"a": 0,
-"x": "combien de fois = how many times. oublier = to forget, perdre = to lose. les clés = keys.",
-"au": "audio/q6-2.mp3"
-},
-{
-"p": "Si j'avais pris la voiture, est-ce que je serais arrivé à l'heure ?",
-"s": "Si j'avais pris la voiture, est-ce que je serais arrivé à l'heure ?",
-"pre": true,
-"o": [
-"If I had taken the bus, would I have arrived on time?",
-"If I had taken the car, would I have arrived on time?"
-],
-"a": 1,
-"x": "(B1) Si + plus-que-parfait, then conditionnel passé: si j'avais pris = if I had taken, je serais arrivé = I would have arrived. à l'heure = on time.",
-"au": "audio/q6-3.mp3"
-}
-]
-},
-{
-"n": 7,
-"t": "2026-12-20T21:10:32Z",
-"title": "Le soir",
-"qs": [
-{
-"p": "À quelle heure est-ce que je suis rentré à la maison ?",
-"s": "À quelle heure est-ce que je suis rentré à la maison ?",
-"pre": true,
-"o": [
-"What time did I get home?",
-"What time did I leave home?"
-],
-"a": 0,
-"x": "à quelle heure = at what time. rentrer → je suis rentré (I came back home). partir = to leave.",
-"au": "audio/q7-1.mp3"
-},
-{
-"p": "Pourquoi est-ce que je me suis couché si tôt hier soir ?",
-"s": "Pourquoi est-ce que je me suis couché si tôt hier soir ?",
-"pre": true,
-"o": [
-"Why did I go to bed so late last night?",
-"Why did I go to bed so early last night?"
-],
-"a": 1,
-"x": "(A2) se coucher is reflexive and uses être: je me suis couché = I went to bed. tôt = early, tard = late.",
-"au": "audio/q7-2.mp3"
-},
-{
-"p": "Qu'est-ce que j'ai regardé à la télé après le dîner ?",
-"s": "Qu'est-ce que j'ai regardé à la télé après le dîner ?",
-"pre": true,
-"o": [
-"What did I watch on TV after dinner?",
-"What did I watch on TV before dinner?"
-],
-"a": 0,
-"x": "après = after, avant = before. le dîner = dinner. regarder → j'ai regardé.",
-"au": "audio/q7-3.mp3"
-}
-]
-},
-{
 "n": 8,
 "t": "2026-12-21T02:10:36Z",
 "title": "La maison",
@@ -426,6 +340,135 @@
 "a": 0,
 "x": "à quelle heure = what time, prendre une douche = to take a shower.",
 "au": "audio/q13-3.mp3"
+}
+]
+},
+{
+"n": 14,
+"t": "2026-12-22T18:10:34Z",
+"title": "La pause café",
+"qs": [
+{
+"p": "Où est-ce que j'ai pris un café cet après-midi ?",
+"o": [
+"Where did I have a coffee this afternoon?",
+"Where did I have a tea this afternoon?"
+],
+"a": 0,
+"x": "prendre un café = to have a coffee, cet après-midi = this afternoon.",
+"s": "Où est-ce que j'ai pris un café cet après-midi ?",
+"pre": true,
+"au": "audio/q14-1.mp3"
+},
+{
+"p": "Avec qui est-ce que j'ai parlé pendant la pause ?",
+"o": [
+"Who did I eat with during the break?",
+"Who did I talk with during the break?"
+],
+"a": 1,
+"x": "parler = to talk, pendant = during, la pause = the break.",
+"s": "Avec qui est-ce que j'ai parlé pendant la pause ?",
+"pre": true,
+"au": "audio/q14-2.mp3"
+},
+{
+"p": "Combien est-ce que j'ai payé pour le gâteau ?",
+"o": [
+"How much did I pay for the cake?",
+"How much did I pay for the bread?"
+],
+"a": 0,
+"x": "combien = how much, payer = to pay, le gâteau = the cake (le pain = bread).",
+"s": "Combien est-ce que j'ai payé pour le gâteau ?",
+"pre": true,
+"au": "audio/q14-3.mp3"
+}
+]
+},
+{
+"n": 15,
+"t": "2026-12-22T22:10:31Z",
+"title": "La lessive",
+"qs": [
+{
+"p": "Quand est-ce que j'ai fait la lessive ?",
+"o": [
+"When did I do the laundry?",
+"When did I do the dishes?"
+],
+"a": 0,
+"x": "faire la lessive = to do the laundry (faire la vaisselle = to do the dishes).",
+"s": "Quand est-ce que j'ai fait la lessive ?",
+"pre": true,
+"au": "audio/q15-1.mp3"
+},
+{
+"p": "Où est-ce que j'ai mis mes chemises propres ?",
+"o": [
+"Where did I put my dirty shirts?",
+"Where did I put my clean shirts?"
+],
+"a": 1,
+"x": "mettre/mis = to put, la chemise = shirt, propre = clean (sale = dirty).",
+"s": "Où est-ce que j'ai mis mes chemises propres ?",
+"pre": true,
+"au": "audio/q15-2.mp3"
+},
+{
+"p": "Pourquoi est-ce que j'ai lavé mon pantalon à la main ?",
+"o": [
+"Why did I wash my trousers by hand?",
+"Why did I wash my jacket by hand?"
+],
+"a": 0,
+"x": "laver = to wash, le pantalon = trousers, à la main = by hand.",
+"s": "Pourquoi est-ce que j'ai lavé mon pantalon à la main ?",
+"pre": true,
+"au": "audio/q15-3.mp3"
+}
+]
+},
+{
+"n": 16,
+"t": "2026-12-22T23:10:37Z",
+"title": "La cuisine du soir",
+"qs": [
+{
+"p": "Qu'est-ce que j'ai cuisiné pour le dîner ?",
+"o": [
+"What did I cook for dinner?",
+"What did I buy for dinner?"
+],
+"a": 0,
+"x": "cuisiner = to cook, le dîner = dinner.",
+"s": "Qu'est-ce que j'ai cuisiné pour le dîner ?",
+"pre": true,
+"au": "audio/q16-1.mp3"
+},
+{
+"p": "Pourquoi est-ce que je suis allé au supermarché avant de rentrer ?",
+"o": [
+"Why did I go to the supermarket after getting home?",
+"Why did I go to the supermarket before going home?"
+],
+"a": 1,
+"x": "(A2) avant de + infinitive = before doing, rentrer = to go home, aller uses être: je suis allé.",
+"s": "Pourquoi est-ce que je suis allé au supermarché avant de rentrer ?",
+"pre": true,
+"au": "audio/q16-2.mp3"
+},
+{
+"p": "Combien de légumes est-ce que j'ai coupés ?",
+"o": [
+"How many vegetables did I cut?",
+"How many vegetables did I wash?"
+],
+"a": 0,
+"x": "combien de = how many, les légumes = vegetables, couper = to cut (laver = to wash).",
+"s": "Combien de légumes est-ce que j'ai coupés ?",
+"pre": true,
+"au": "audio/q16-3.mp3"
 }
 ]
 }
