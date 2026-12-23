@@ -488,5 +488,42 @@
    "The Let Them section: what other people think of you",
    "The Let Me section"
   ]
+ },
+ {
+  "id": "13",
+  "book": "Working",
+  "title": "Daily Meaning, Daily Bread",
+  "chapter": "Introduction",
+  "quote": "A search, too, for daily meaning as well as daily bread. (Studs Terkel, Working)",
+  "passage": "From the introduction to Working by Studs Terkel",
+  "meaning": "Imagine you have a lemonade stand. One kind of reason to run it is the money, the quarters in your jar. But there's another reason too. The neighbor who smiles and says, this is the best lemonade on the street. That feeling, that what you did mattered to someone, is a different kind of payment. Studs Terkel spent years walking around America with a tape recorder, asking ordinary people about their jobs. Not famous people. People who cleaned floors, drove trucks, answered phones and worked in steel mills. And over and over, he heard the same thing. People need money to live, that's the daily bread. But they also need to feel like their work means something, that someone sees them and that what they do counts. That's the daily meaning. When a job only gives you bread, people feel tired and invisible, even if they're paid well. When it gives meaning too, even hard work can feel like a life, not just a way to get through the week.",
+  "example": "Think about the people who will help you build your show and your platform. An editor, a camera person, the first moderators, the early fans who share your posts. They need to be paid or thanked, that's the bread. But they'll give you their best when they also feel seen, that's the meaning. Tell your editor which cut made you proud. Thank a fan by name. And turn this on yourself too. On days your work feels like a grind, remember why you started, and notice one moment where it mattered to someone. Here's a small practice for today. Send one message to someone who helps you, telling them one specific thing they did that made a difference. And a question to sit with. In your own work right now, where are you getting bread but not meaning, and what would bring the meaning back?",
+  "summary": "People work for daily bread, but they come alive when their work also gives them daily meaning.",
+  "v": "20261222",
+  "tips": [
+   {
+    "type": "do",
+    "text": "Thank one person today for a specific thing they did, not just a general thanks."
+   },
+   {
+    "type": "dont",
+    "text": "Don't treat the people who help you only as a cost; ask what makes the work matter to them."
+   },
+   {
+    "type": "do",
+    "text": "Ask someone with an ordinary job what the best part of their work is, and really listen."
+   },
+   {
+    "type": "dont",
+    "text": "Don't measure a good day only by money; notice where your work mattered to someone."
+   },
+   {
+    "type": "do",
+    "text": "Feature real, non-famous people's stories on your platform; their everyday work is full of meaning."
+   }
+  ],
+  "chapters": [
+   "Introduction"
+  ]
  }
 ]
