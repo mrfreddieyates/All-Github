@@ -85,91 +85,6 @@
 ]
 },
 {
-"n": 4,
-"t": "2026-12-20T20:23:34Z",
-"title": "Le temps qui passe",
-"qs": [
-{
-"s": "On y va !",
-"o": [
-"Let's go!",
-"We're there!",
-"Where are we going?"
-],
-"a": 0,
-"x": "Literally \"we go there\". Said when it's time to leave or to start something.",
-"p": "Expression 1: tap 🔊 and listen",
-"pre": true,
-"au": "audio/q4-1.mp3"
-},
-{
-"s": "Je ne sais pas.",
-"o": [
-"I'm not sure it's true.",
-"I don't know.",
-"I can't do it."
-],
-"a": 1,
-"x": "savoir = to know. In speech you often hear « Je sais pas » or even « Chais pas ».",
-"p": "Expression 2: tap 🔊 and listen",
-"pre": true,
-"au": "audio/q4-2.mp3"
-},
-{
-"s": "Pas encore.",
-"o": [
-"Not again.",
-"Not anymore.",
-"Not yet."
-],
-"a": 2,
-"x": "encore = still/yet/again. « Pas encore » = not yet. « Plus jamais » = never again.",
-"p": "Expression 3: tap 🔊 and listen",
-"pre": true,
-"au": "audio/q4-3.mp3"
-},
-{
-"s": "À bientôt !",
-"o": [
-"See you soon!",
-"Good luck!",
-"Come back here!"
-],
-"a": 0,
-"x": "bientôt = soon. A friendly goodbye when you'll meet again in the near future.",
-"p": "Expression 4: tap 🔊 and listen",
-"pre": true,
-"au": "audio/q4-4.mp3"
-},
-{
-"s": "Il est quelle heure ?",
-"o": [
-"How long is it?",
-"What time is it?",
-"When does it start?"
-],
-"a": 1,
-"x": "l'heure = the hour/time. Answer: « Il est trois heures. » (It's three o'clock.)",
-"p": "Expression 5: tap 🔊 and listen",
-"pre": true,
-"au": "audio/q4-5.mp3"
-},
-{
-"s": "Bonne nuit !",
-"o": [
-"Good evening!",
-"Have a nice day!",
-"Good night!"
-],
-"a": 2,
-"x": "Said only before going to bed. « Bonsoir » = good evening (hello in the evening).",
-"p": "Expression 6: tap 🔊 and listen",
-"pre": true,
-"au": "audio/q4-6.mp3"
-}
-]
-},
-{
 "n": 5,
 "t": "2026-12-21T01:24:01Z",
 "title": "À table !",
@@ -761,6 +676,91 @@
 "p": "Expression 6: tap 🔊 and listen",
 "pre": true,
 "au": "audio/q11-6.mp3"
+}
+]
+},
+{
+"n": 12,
+"t": "2026-12-23T01:23:31Z",
+"title": "Chez moi",
+"qs": [
+{
+"s": "Entrez !",
+"o": [
+"Come in!",
+"Get out!",
+"Sit down!"
+],
+"a": 0,
+"x": "entrer = to come in. Polite/plural form; to a friend: « Entre ! »",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q12-1.mp3"
+},
+{
+"s": "J'arrive !",
+"o": [
+"I'm leaving!",
+"Coming!",
+"I'm here!"
+],
+"a": 1,
+"x": "Literally \"I'm arriving\". Said when someone calls you, like \"coming!\" or \"on my way!\".",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q12-2.mp3"
+},
+{
+"s": "Fais comme chez toi.",
+"o": [
+"Do it your way.",
+"Go back home.",
+"Make yourself at home."
+],
+"a": 2,
+"x": "chez toi = at your place. Said to a guest so they feel relaxed.",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q12-3.mp3"
+},
+{
+"s": "Tu es où ?",
+"o": [
+"Where are you?",
+"Who are you?",
+"How are you?"
+],
+"a": 0,
+"x": "où = where. Spoken word order; more formal: « Où es-tu ? »",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q12-4.mp3"
+},
+{
+"s": "Je rentre à la maison.",
+"o": [
+"I'm entering the house.",
+"I'm going home.",
+"I'm staying home."
+],
+"a": 1,
+"x": "rentrer = to go back home. « Je reste à la maison » = I'm staying home.",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q12-5.mp3"
+},
+{
+"s": "C'est chez moi.",
+"o": [
+"It's my turn.",
+"It's for me.",
+"This is my place."
+],
+"a": 2,
+"x": "chez moi = (at) my home. « Bienvenue chez moi ! » = welcome to my place!",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q12-6.mp3"
 }
 ]
 }
