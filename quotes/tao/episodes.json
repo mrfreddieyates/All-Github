@@ -639,5 +639,43 @@
    "Pacifying behaviors",
    "The limbic brain: freeze, flight and fight"
   ]
+ },
+ {
+  "id": "17",
+  "book": "Spy the Lie",
+  "title": "Look for the Cluster",
+  "chapter": "Timing and clusters",
+  "quote": "The idea that you should look for a cluster of signs, not just one. (Philip Houston, Michael Floyd and Susan Carnicero, Spy the Lie)",
+  "passage": "From Spy the Lie by Philip Houston, Michael Floyd and Susan Carnicero",
+  "meaning": "Imagine you ask your little brother, did you eat the last cookie? He scratches his nose. Does that mean he did it? Not really. Maybe his nose itched. But what if he scratches his nose, says, why would you even ask me that, and then starts talking about how good he's been all week, without ever saying no? Now you've got something. The authors of Spy the Lie spent their careers at the CIA, and they teach a simple method. First, timing. Pay the most attention to what happens right after you ask a question, the first few seconds, because that's when the truth tries to get out. Second, clusters. One odd sign means almost nothing. Everybody fidgets. But two or more signs bunched together, like not answering the question, answering a question with a question, or suddenly sounding very formal, deserve a closer look. Most importantly, notice what's missing. An honest person usually just says no, I didn't. Someone hiding something often talks around it. The goal isn't to catch people. It's to know when to ask one more gentle question.",
+  "example": "Think about the people you'll work with as you build your show and platform. Say you ask a contractor, will this be done by Friday? And instead of yes or no, they say, I've been doing this for fifteen years, I always deliver, you know how busy it gets. They never said yes. That's a cluster worth noticing. You don't have to accuse anyone. Just ask again, calmly. So, is Friday realistic, yes or no? Clear questions get clear answers, and you'll make better decisions about who to trust with your project. Here's a small practice for today. In one conversation, ask a simple yes or no question and listen to whether you actually get a yes or a no. And a question to sit with. When you are asked a hard question, do you answer it directly, or do you talk around it?",
+  "summary": "Watch the first moments after a question and look for several signs together, not just one, before you trust or doubt an answer.",
+  "v": "20261223",
+  "tips": [
+   {
+    "type": "do",
+    "text": "Ask important questions in a clear yes or no form, then listen for an actual yes or no."
+   },
+   {
+    "type": "dont",
+    "text": "Don't judge someone from a single fidget or look away; wait for two or more signs together."
+   },
+   {
+    "type": "do",
+    "text": "Pay the most attention to the first few seconds right after you ask a question."
+   },
+   {
+    "type": "dont",
+    "text": "Don't accuse anyone; when something seems off, just ask the question again calmly."
+   },
+   {
+    "type": "do",
+    "text": "Notice when an answer is mostly about how honest or experienced the person is rather than the question itself."
+   }
+  ],
+  "chapters": [
+   "Timing: the moments right after a question",
+   "Clusters: looking for two or more signs together"
+  ]
  }
 ]
