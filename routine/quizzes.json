@@ -1,90 +1,5 @@
 [
 {
-"n": 12,
-"title": "Les bouchons",
-"created": "2026-12-21T17:54:00Z",
-"qs": [
-{
-"p": "Sentence 1: tap 🔊 and listen",
-"pre": true,
-"s": "Ce matin, j'ai pris la voiture pour aller au travail.",
-"o": [
-"This morning, I took the car to go to work.",
-"This morning, I took the bus to go to work.",
-"This evening, I took the car to go home."
-],
-"a": 0,
-"x": "prendre la voiture = to take the car. aller au travail = to go to work.",
-"au": "audio/q12-1.mp3"
-},
-{
-"p": "Sentence 2: tap 🔊 and listen",
-"pre": true,
-"s": "Il y avait beaucoup de bouchons sur la route.",
-"o": [
-"There were a lot of cars in the car park.",
-"There was a lot of traffic on the road.",
-"There was a lot of snow on the road."
-],
-"a": 1,
-"x": "un bouchon = a traffic jam. il y avait = there was/were. la route = the road.",
-"au": "audio/q12-2.mp3"
-},
-{
-"p": "Sentence 3: tap 🔊 and listen",
-"pre": true,
-"s": "Si j'étais parti plus tôt, je ne serais pas arrivé en retard.",
-"o": [
-"If I leave earlier, I will arrive on time.",
-"I left early, so I arrived on time.",
-"If I had left earlier, I wouldn't have arrived late."
-],
-"a": 2,
-"x": "si + plus-que-parfait (j'étais parti) → conditionnel passé (je ne serais pas arrivé). en retard = late (B1)",
-"au": "audio/q12-3.mp3"
-},
-{
-"p": "Word 4: tap 🔊 and listen",
-"pre": true,
-"s": "le coiffeur",
-"o": [
-"The doctor.",
-"The hairdresser.",
-"The baker."
-],
-"a": 1,
-"x": "le coiffeur = the hairdresser.",
-"au": "audio/q12-4.mp3"
-},
-{
-"p": "Sentence 5: tap 🔊 and listen",
-"pre": true,
-"s": "un peu trop court",
-"o": [
-"A little too short.",
-"A little too long.",
-"Much too slow."
-],
-"a": 0,
-"x": "un peu = a little, trop = too, court = short (long = long).",
-"au": "audio/q12-5.mp3"
-},
-{
-"p": "Word 6: tap 🔊 and listen",
-"pre": true,
-"s": "lundi",
-"o": [
-"Sunday.",
-"Tuesday.",
-"Monday."
-],
-"a": 2,
-"x": "lundi = Monday, mardi = Tuesday, dimanche = Sunday.",
-"au": "audio/q12-6.mp3"
-}
-]
-},
-{
 "n": 13,
 "title": "Au bureau",
 "created": "2026-12-21T21:27:00Z",
@@ -676,6 +591,91 @@
 "a": 2,
 "x": "mardi = Tuesday, lundi = Monday, jeudi = Thursday.",
 "au": "audio/q19-6.mp3"
+}
+]
+},
+{
+"n": 20,
+"title": "Le bricolage",
+"created": "2026-12-23T18:08:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Jeudi, j'ai réparé une étagère dans mon salon.",
+"o": [
+"On Thursday, I fixed a shelf in my living room.",
+"On Thursday, I bought a shelf for my bedroom.",
+"On Tuesday, I painted a wall in my living room."
+],
+"a": 0,
+"x": "jeudi = Thursday. réparer → j'ai réparé (fixed). une étagère = a shelf. le salon = the living room.",
+"au": "audio/q20-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai utilisé un marteau et des clous.",
+"o": [
+"I lost a hammer and some screws.",
+"I used a hammer and some nails.",
+"I used a saw and some nails."
+],
+"a": 1,
+"x": "utiliser → j'ai utilisé (used). un marteau = a hammer. des clous = nails.",
+"au": "audio/q20-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Après, j'ai mis mes livres sur l'étagère.",
+"o": [
+"Before, I took my books off the table.",
+"Afterwards, I read my books on the sofa.",
+"Afterwards, I put my books on the shelf."
+],
+"a": 2,
+"x": "mettre → j'ai mis (put). les livres = books. sur = on.",
+"au": "audio/q20-3.mp3"
+},
+{
+"p": "Word 4: tap 🔊 and listen",
+"pre": true,
+"s": "le cinéma",
+"o": [
+"The theatre.",
+"The cinema.",
+"The café."
+],
+"a": 1,
+"x": "le cinéma = the cinema, le théâtre = the theatre.",
+"au": "audio/q20-4.mp3"
+},
+{
+"p": "Word 5: tap 🔊 and listen",
+"pre": true,
+"s": "drôle",
+"o": [
+"Funny.",
+"Boring.",
+"Sad."
+],
+"a": 0,
+"x": "drôle = funny, ennuyeux = boring, triste = sad.",
+"au": "audio/q20-5.mp3"
+},
+{
+"p": "Word 6: tap 🔊 and listen",
+"pre": true,
+"s": "mercredi",
+"o": [
+"Monday.",
+"Friday.",
+"Wednesday."
+],
+"a": 2,
+"x": "mercredi = Wednesday, vendredi = Friday.",
+"au": "audio/q20-6.mp3"
 }
 ]
 }
