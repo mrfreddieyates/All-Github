@@ -85,91 +85,6 @@
 ]
 },
 {
-"n": 5,
-"t": "2026-12-21T01:24:01Z",
-"title": "À table !",
-"qs": [
-{
-"s": "Santé !",
-"o": [
-"Bless you!",
-"Cheers!",
-"Be careful!"
-],
-"a": 1,
-"x": "Literally \"health!\". Said when clinking glasses. « À tes souhaits ! » = bless you.",
-"p": "Expression 1: tap 🔊 and listen",
-"pre": true,
-"au": "audio/q5-1.mp3"
-},
-{
-"s": "Ça sent bon !",
-"o": [
-"That smells good!",
-"That feels good!",
-"That sounds good!"
-],
-"a": 0,
-"x": "sentir = to smell. « Ça sent mauvais » = it smells bad.",
-"p": "Expression 2: tap 🔊 and listen",
-"pre": true,
-"au": "audio/q5-2.mp3"
-},
-{
-"s": "L'addition, s'il vous plaît.",
-"o": [
-"The menu, please.",
-"One more, please.",
-"The check, please."
-],
-"a": 2,
-"x": "l'addition = the bill in a restaurant (also \"addition\" in maths).",
-"p": "Expression 3: tap 🔊 and listen",
-"pre": true,
-"au": "audio/q5-3.mp3"
-},
-{
-"s": "C'est délicieux !",
-"o": [
-"It's too spicy!",
-"It's delicious!",
-"It's a delicacy!"
-],
-"a": 1,
-"x": "délicieux = delicious. Also: « C'est très bon ! »",
-"p": "Expression 4: tap 🔊 and listen",
-"pre": true,
-"au": "audio/q5-4.mp3"
-},
-{
-"s": "J'ai l'eau à la bouche.",
-"o": [
-"My mouth is watering.",
-"I need some water.",
-"I have a sore mouth."
-],
-"a": 0,
-"x": "(A2) Literally \"I have water in my mouth\": said when food looks or smells very good.",
-"p": "Expression 5: tap 🔊 and listen",
-"pre": true,
-"au": "audio/q5-5.mp3"
-},
-{
-"s": "J'ai trop mangé.",
-"o": [
-"I didn't eat enough.",
-"I ate too late.",
-"I ate too much."
-],
-"a": 2,
-"x": "trop = too much. « J'ai trop mangé » after a big meal. tard = late.",
-"p": "Expression 6: tap 🔊 and listen",
-"pre": true,
-"au": "audio/q5-6.mp3"
-}
-]
-},
-{
 "n": 6,
 "t": "2026-12-21T17:23:32Z",
 "title": "Au boulot",
@@ -761,6 +676,91 @@
 "p": "Expression 6: tap 🔊 and listen",
 "pre": true,
 "au": "audio/q12-6.mp3"
+}
+]
+},
+{
+"n": 13,
+"t": "2026-12-23T02:23:35Z",
+"title": "Les fêtes et les vacances",
+"qs": [
+{
+"s": "Joyeux Noël !",
+"o": [
+"Happy New Year!",
+"Merry Christmas!",
+"Happy birthday!"
+],
+"a": 1,
+"x": "Noël = Christmas. « Bonne année ! » = Happy New Year, « Joyeux anniversaire ! » = Happy birthday.",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q13-1.mp3"
+},
+{
+"s": "Bonnes vacances !",
+"o": [
+"Have a nice holiday!",
+"Good luck at work!",
+"Welcome back!"
+],
+"a": 0,
+"x": "les vacances = holidays/vacation (always plural).",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q13-2.mp3"
+},
+{
+"s": "Bon voyage !",
+"o": [
+"Good choice!",
+"Nice to see you!",
+"Have a good trip!"
+],
+"a": 2,
+"x": "un voyage = a trip. Said to someone who is leaving to travel.",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q13-3.mp3"
+},
+{
+"s": "C'est loin ?",
+"o": [
+"Is it late?",
+"Is it far?",
+"Is it long?"
+],
+"a": 1,
+"x": "loin = far, près = near. « C'est tout près » = it's very close.",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q13-4.mp3"
+},
+{
+"s": "Il fait chaud.",
+"o": [
+"It's hot.",
+"It's cold.",
+"It's cloudy."
+],
+"a": 0,
+"x": "Weather uses « il fait »: il fait chaud (hot), il fait froid (cold), il fait beau (nice).",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q13-5.mp3"
+},
+{
+"s": "Ça vaut le coup !",
+"o": [
+"That's a big hit!",
+"It costs a lot!",
+"It's worth it!"
+],
+"a": 2,
+"x": "(A2) valoir = to be worth. Literally \"it's worth the blow\": « Ce restaurant, ça vaut le coup ! »",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q13-6.mp3"
 }
 ]
 }
