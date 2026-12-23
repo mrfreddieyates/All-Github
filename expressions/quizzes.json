@@ -933,5 +933,90 @@
 "au": "audio/q15-6.mp3"
 }
 ]
+},
+{
+"n": 16,
+"t": "2026-12-23T21:23:38Z",
+"title": "Au bureau",
+"qs": [
+{
+"s": "Je suis occupé.",
+"o": [
+"I'm busy.",
+"I'm bored.",
+"I'm free."
+],
+"a": 0,
+"x": "occupé = busy (also \"taken\" for a seat). A woman says « occupée ». libre = free.",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q16-1.mp3"
+},
+{
+"s": "Une seconde !",
+"o": [
+"Second place!",
+"Just a second!",
+"One more time!"
+],
+"a": 1,
+"x": "Asking someone to wait a moment. Also: « Un instant ! » or « Une minute ! »",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q16-2.mp3"
+},
+{
+"s": "J'ai fini !",
+"o": [
+"I'm finished eating!",
+"I'm fine!",
+"I'm done!"
+],
+"a": 2,
+"x": "finir = to finish. « J'ai fini mon travail » = I finished my work.",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q16-3.mp3"
+},
+{
+"s": "Je reviens.",
+"o": [
+"I'll be right back.",
+"I'm coming with you.",
+"I'm going away."
+],
+"a": 0,
+"x": "revenir = to come back. Said when you step away for a moment.",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q16-4.mp3"
+},
+{
+"s": "C'est facile.",
+"o": [
+"It's fast.",
+"It's easy.",
+"It's fun."
+],
+"a": 1,
+"x": "facile = easy, difficile = hard. « C'est pas facile ! » = it's not easy!",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q16-5.mp3"
+},
+{
+"s": "Ça suffit !",
+"o": [
+"That's perfect!",
+"That's fine!",
+"That's enough!"
+],
+"a": 2,
+"x": "suffire = to be enough. Said firmly to stop something: « Ça suffit, on arrête ! »",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q16-6.mp3"
+}
+]
 }
 ]
