@@ -1,91 +1,5 @@
 [
 {
-"n": 4,
-"t": "2026-12-20T05:16:13Z",
-"title": "Le travail sur l'ordinateur",
-"qs": [
-{
-"p": "Combien d'heures est-ce que j'ai travaillé sur l'ordinateur ?",
-"s": "Combien d'heures est-ce que j'ai travaillé sur l'ordinateur ?",
-"pre": true,
-"o": [
-"How many days did I work on the computer?",
-"How many hours did I work on the computer?"
-],
-"a": 1,
-"x": "combien de = how many. une heure = an hour, un jour = a day. travailler → j'ai travaillé.",
-"au": "audio/q4-1.mp3"
-},
-{
-"p": "Pourquoi est-ce que j'ai regardé la vidéo deux fois ?",
-"s": "Pourquoi est-ce que j'ai regardé la vidéo deux fois ?",
-"pre": true,
-"o": [
-"Why did I watch the video twice?",
-"Why did I watch the video three times?"
-],
-"a": 0,
-"x": "deux fois = twice (two times), trois fois = three times. regarder → j'ai regardé.",
-"au": "audio/q4-2.mp3"
-},
-{
-"p": "Où est-ce que j'ai mis mon téléphone ce matin ?",
-"s": "Où est-ce que j'ai mis mon téléphone ce matin ?",
-"pre": true,
-"o": [
-"Where did I find my phone this morning?",
-"Where did I put my phone this morning?"
-],
-"a": 1,
-"x": "mettre → j'ai mis (I put). trouver → j'ai trouvé (I found).",
-"au": "audio/q4-3.mp3"
-}
-]
-},
-{
-"n": 5,
-"t": "2026-12-20T12:10:35Z",
-"title": "Les amis",
-"qs": [
-{
-"p": "Où est-ce que j'ai vu mes amis samedi ?",
-"s": "Où est-ce que j'ai vu mes amis samedi ?",
-"pre": true,
-"o": [
-"When did I see my friends on Saturday?",
-"Where did I see my friends on Saturday?"
-],
-"a": 1,
-"x": "où = where, quand = when. voir → j'ai vu (I saw). samedi = Saturday.",
-"au": "audio/q5-1.mp3"
-},
-{
-"p": "Pourquoi est-ce que je n'avais pas encore répondu à leur message quand ils sont arrivés ?",
-"s": "Pourquoi est-ce que je n'avais pas encore répondu à leur message quand ils sont arrivés ?",
-"pre": true,
-"o": [
-"Why hadn't I answered their message yet when they arrived?",
-"Why hadn't I answered their message yet when they left?"
-],
-"a": 0,
-"x": "(B1) Plus-que-parfait: je n'avais pas répondu = I hadn't answered. pas encore = not yet. ils sont arrivés = they arrived (partir = to leave).",
-"au": "audio/q5-2.mp3"
-},
-{
-"p": "Qu'est-ce que j'ai commandé au café avec mes amis ?",
-"s": "Qu'est-ce que j'ai commandé au café avec mes amis ?",
-"pre": true,
-"o": [
-"What did I order at the café with my friends?",
-"What did I drink at the café with my friends?"
-],
-"a": 0,
-"x": "commander → j'ai commandé (I ordered). boire → j'ai bu (I drank).",
-"au": "audio/q5-3.mp3"
-}
-]
-},
-{
 "n": 11,
 "t": "2026-12-22T00:10:37Z",
 "title": "Les amis le soir",
@@ -555,6 +469,49 @@
 "s": "Avec qui est-ce que j'ai emballé les cadeaux ?",
 "pre": true,
 "au": "audio/q21-3.mp3"
+}
+]
+},
+{
+"n": 22,
+"t": "2026-12-24T18:10:34Z",
+"title": "Le repas de famille",
+"qs": [
+{
+"p": "Pendant que je mettais la table, qui est-ce qui est arrivé en premier ?",
+"o": [
+"While I was setting the table, who arrived first?",
+"After I set the table, who left first?"
+],
+"a": 0,
+"x": "(B1) pendant que + imparfait (je mettais) for the background action, passé composé (est arrivé) for the event; mettre la table = to set the table, en premier = first.",
+"s": "Pendant que je mettais la table, qui est-ce qui est arrivé en premier ?",
+"pre": true,
+"au": "audio/q22-1.mp3"
+},
+{
+"p": "Qu'est-ce que j'ai apporté chez mes parents ?",
+"o": [
+"What did I bring to my parents' house?",
+"What did I buy at my parents' house?"
+],
+"a": 0,
+"x": "apporter = to bring (acheter = to buy), chez mes parents = at my parents' house.",
+"s": "Qu'est-ce que j'ai apporté chez mes parents ?",
+"pre": true,
+"au": "audio/q22-2.mp3"
+},
+{
+"p": "Combien de personnes est-ce que j'ai invitées au dîner ?",
+"o": [
+"How many people did I see at dinner?",
+"How many people did I invite to dinner?"
+],
+"a": 1,
+"x": "inviter = to invite (voir = to see), combien de personnes = how many people, le dîner = dinner.",
+"s": "Combien de personnes est-ce que j'ai invitées au dîner ?",
+"pre": true,
+"au": "audio/q22-3.mp3"
 }
 ]
 }
