@@ -1453,5 +1453,116 @@
 "pre": true
 }
 ]
+},
+{
+"n": 21,
+"title": "En voiture",
+"t": "2026-12-24T20:21:00Z",
+"qs": [
+{
+"s": "Démarre la voiture.",
+"o": [
+"Stop the car.",
+"Start the car.",
+"Wash the car."
+],
+"a": 1,
+"x": "démarrer → démarre (start an engine). la voiture = the car. arrêter = to stop.",
+"au": "audio/q21-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ralentis !",
+"o": [
+"Slow down!",
+"Speed up!",
+"Stop!"
+],
+"a": 0,
+"x": "ralentir → ralentis (slow down). accélérer = to speed up.",
+"au": "audio/q21-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Gare la voiture ici.",
+"o": [
+"Wash the car here.",
+"Park the car over there.",
+"Park the car here."
+],
+"a": 2,
+"x": "garer → gare (park). ici = here, là-bas = over there.",
+"au": "audio/q21-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ouvre le coffre.",
+"o": [
+"Open the trunk.",
+"Close the trunk.",
+"Open the door."
+],
+"a": 0,
+"x": "ouvrir → ouvre (open). le coffre = the trunk, la porte = the door. fermer = to close.",
+"au": "audio/q21-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Allume les phares.",
+"o": [
+"Turn off the headlights.",
+"Turn on the headlights.",
+"Turn on the radio."
+],
+"a": 1,
+"x": "allumer → allume (turn on). les phares = the headlights. éteindre = to turn off.",
+"au": "audio/q21-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Regarde la route.",
+"o": [
+"Cross the road.",
+"Look at the map.",
+"Watch the road."
+],
+"a": 2,
+"x": "regarder → regarde (look at, watch). la route = the road. la carte = the map.",
+"au": "audio/q21-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Continue tout droit.",
+"o": [
+"Keep going straight.",
+"Turn right.",
+"Go back."
+],
+"a": 0,
+"x": "continuer → continue (keep going). tout droit = straight ahead. à droite = to the right.",
+"au": "audio/q21-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Mets de l'essence.",
+"o": [
+"Pay for the gas.",
+"Put in some gas.",
+"Put in some water."
+],
+"a": 1,
+"x": "mettre → mets (put). de l'essence = some gas. de l'eau = some water.",
+"au": "audio/q21-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
