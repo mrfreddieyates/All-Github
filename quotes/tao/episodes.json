@@ -792,5 +792,43 @@
    "Vulnerability",
    "Honesty"
   ]
+ },
+ {
+  "id": "21",
+  "book": "SPIN Selling",
+  "title": "Ask for the Next Step",
+  "chapter": "Obtaining commitment",
+  "quote": "The idea of advances: a meeting only counts if it moves things forward. (Neil Rackham, SPIN Selling)",
+  "passage": "From SPIN Selling by Neil Rackham",
+  "meaning": "Imagine you ask a friend to help you build a treehouse. They say, sounds fun, let's talk about it sometime. Did anything actually happen? Not really. Now imagine they say, I'll bring my hammer on Saturday at ten. That's real progress. Neil Rackham studied big sales and noticed something. Many people leave a meeting feeling great because the other person was nice and said, this is interesting, let's stay in touch. But nothing actually moved. Rackham calls that a continuation. The talk keeps going, but nobody has agreed to do anything. What you want instead is an advance. An advance is when the other person agrees to a real next step. They'll try a demo, introduce you to their boss, or meet again on a set date. Rackham's big point is simple. Before every important conversation, decide what advance you're hoping for. Then, near the end, ask for it clearly. A friendly meeting with no next step feels good, but it often quietly goes nowhere.",
+  "example": "Say you meet someone who could help your show, maybe a producer or a sponsor. The talk goes well, and they say, love it, let's keep in touch. That's a continuation. Before you leave, ask for an advance. Could I send you the trailer tomorrow, and could we talk again next Thursday? Now there's a real step with a real date. Do the same with partners for your platform. Plan the one next step you want before the meeting even starts, and write it down. Here's a small practice for today. Look at your last three good conversations about your work. For each one, ask, was there a clear next step, or just good vibes? Then reach out to one person and suggest a specific next step. And a question to sit with. Where in your life are you mistaking friendly talk for real progress?",
+  "summary": "A friendly meeting with no next step usually goes nowhere, so plan and ask for a clear advance every time.",
+  "v": "20261224",
+  "tips": [
+   {
+    "type": "do",
+    "text": "Before each important meeting, write down the one next step you want the other person to agree to."
+   },
+   {
+    "type": "dont",
+    "text": "Don't leave a good conversation without a specific next step and a date."
+   },
+   {
+    "type": "do",
+    "text": "Ask for small, easy advances, like a short call or a demo, rather than a huge yes all at once."
+   },
+   {
+    "type": "dont",
+    "text": "Don't mistake polite compliments like this is interesting for real progress."
+   },
+   {
+    "type": "do",
+    "text": "Follow up within a day with a short note that confirms the next step you agreed on."
+   }
+  ],
+  "chapters": [
+   "Obtaining commitment",
+   "Advances and continuations"
+  ]
  }
 ]
