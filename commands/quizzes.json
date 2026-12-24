@@ -1341,5 +1341,117 @@
 "pre": true
 }
 ]
+},
+{
+"n": 20,
+"title": "Le téléphone",
+"t": "2026-12-24T15:53:00Z",
+"qs": [
+{
+"s": "Charge ton téléphone.",
+"o": [
+"Charge your phone.",
+"Turn off your phone.",
+"Find your phone."
+],
+"a": 0,
+"x": "charger → charge (charge). ton téléphone = your phone. éteindre = to turn off, trouver = to find.",
+"au": "audio/q20-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Réponds au téléphone.",
+"o": [
+"Look at the phone.",
+"Answer the phone.",
+"Hang up the phone."
+],
+"a": 1,
+"x": "répondre → réponds (answer). au téléphone = (to) the phone. raccrocher = to hang up.",
+"au": "audio/q20-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Baisse le volume.",
+"o": [
+"Turn up the volume.",
+"Turn off the music.",
+"Turn down the volume."
+],
+"a": 2,
+"x": "baisser → baisse (lower, turn down). le volume = the volume. monter = to turn up.",
+"au": "audio/q20-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Envoie un message.",
+"o": [
+"Send a message.",
+"Read a message.",
+"Delete a message."
+],
+"a": 0,
+"x": "envoyer → envoie (send). un message = a message. lire = to read, effacer = to delete.",
+"au": "audio/q20-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Regarde cette vidéo.",
+"o": [
+"Send this video.",
+"Watch this video.",
+"Watch this movie."
+],
+"a": 1,
+"x": "regarder → regarde (watch). cette vidéo = this video, ce film = this movie.",
+"au": "audio/q20-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Clique ici.",
+"o": [
+"Write here.",
+"Look here.",
+"Click here."
+],
+"a": 2,
+"x": "cliquer → clique (click). ici = here. écrire = to write.",
+"au": "audio/q20-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Rappelle-moi ce soir.",
+"o": [
+"Call me back tonight.",
+"Call me back tomorrow.",
+"Write to me tonight."
+],
+"a": 0,
+"x": "rappeler → rappelle-moi (call me back). ce soir = tonight, demain = tomorrow.",
+"au": "audio/q20-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "N'éteins pas l'ordinateur.",
+"o": [
+"Turn off the computer.",
+"Don't turn off the computer.",
+"Don't touch the computer."
+],
+"a": 1,
+"lv": "A2",
+"x": "(A2) Negative command: ne + verb + pas (n' before a vowel). éteindre → n'éteins pas = don't turn off. l'ordinateur = the computer.",
+"au": "audio/q20-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
