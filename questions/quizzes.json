@@ -471,5 +471,48 @@
 "au": "audio/q19-3.mp3"
 }
 ]
+},
+{
+"n": 20,
+"t": "2026-12-24T02:10:35Z",
+"title": "Avant de dormir",
+"qs": [
+{
+"p": "Pourquoi est-ce que je n'ai pas encore préparé mes vêtements pour demain ?",
+"o": [
+"Why haven't I prepared my clothes for tomorrow yet?",
+"Why haven't I washed my clothes for tomorrow yet?"
+],
+"a": 0,
+"x": "(A2) ne… pas encore = not yet, préparer = to prepare, les vêtements = clothes, demain = tomorrow.",
+"s": "Pourquoi est-ce que je n'ai pas encore préparé mes vêtements pour demain ?",
+"pre": true,
+"au": "audio/q20-1.mp3"
+},
+{
+"p": "À quelle heure est-ce que j'ai éteint la lumière ?",
+"o": [
+"What time did I turn on the light?",
+"What time did I turn off the light?"
+],
+"a": 1,
+"x": "éteindre/éteint = to turn off (allumer = to turn on), la lumière = the light.",
+"s": "À quelle heure est-ce que j'ai éteint la lumière ?",
+"pre": true,
+"au": "audio/q20-2.mp3"
+},
+{
+"p": "Avec qui est-ce que j'ai parlé au téléphone ce soir ?",
+"o": [
+"Who did I talk to on the phone this evening?",
+"Who did I eat with this evening?"
+],
+"a": 0,
+"x": "parler au téléphone = to talk on the phone, ce soir = this evening.",
+"s": "Avec qui est-ce que j'ai parlé au téléphone ce soir ?",
+"pre": true,
+"au": "audio/q20-3.mp3"
+}
+]
 }
 ]
