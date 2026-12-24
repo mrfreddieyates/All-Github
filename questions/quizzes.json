@@ -514,5 +514,48 @@
 "au": "audio/q20-3.mp3"
 }
 ]
+},
+{
+"n": 21,
+"t": "2026-12-24T15:10:37Z",
+"title": "La veille de Noël",
+"qs": [
+{
+"p": "Est-ce que j'aurais dû acheter les cadeaux de Noël plus tôt ?",
+"o": [
+"Should I have bought the Christmas presents earlier?",
+"Did I buy the Christmas presents earlier?"
+],
+"a": 0,
+"x": "(B1) j'aurais dû + infinitive = I should have…; les cadeaux de Noël = Christmas presents, plus tôt = earlier.",
+"s": "Est-ce que j'aurais dû acheter les cadeaux de Noël plus tôt ?",
+"pre": true,
+"au": "audio/q21-1.mp3"
+},
+{
+"p": "Où est-ce que j'ai acheté le sapin ?",
+"o": [
+"Where did I buy the cake?",
+"Where did I buy the Christmas tree?"
+],
+"a": 1,
+"x": "acheter/acheté = to buy, le sapin = the Christmas tree (le gâteau = cake).",
+"s": "Où est-ce que j'ai acheté le sapin ?",
+"pre": true,
+"au": "audio/q21-2.mp3"
+},
+{
+"p": "Avec qui est-ce que j'ai emballé les cadeaux ?",
+"o": [
+"Who did I wrap the presents with?",
+"Who did I open the presents with?"
+],
+"a": 0,
+"x": "emballer = to wrap (ouvrir = to open), les cadeaux = presents.",
+"s": "Avec qui est-ce que j'ai emballé les cadeaux ?",
+"pre": true,
+"au": "audio/q21-3.mp3"
+}
+]
 }
 ]
