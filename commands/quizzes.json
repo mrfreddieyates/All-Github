@@ -1228,5 +1228,118 @@
 "pre": true
 }
 ]
+},
+{
+"n": 19,
+"title": "Le petit-déjeuner",
+"t": "2026-12-24T12:14:00Z",
+"qs": [
+{
+"s": "Prépare le café.",
+"o": [
+"Drink the coffee.",
+"Make the tea.",
+"Make the coffee."
+],
+"a": 2,
+"x": "préparer → prépare (make, prepare). le café = the coffee, le thé = the tea. boire = to drink.",
+"au": "audio/q19-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Coupe la baguette.",
+"o": [
+"Cut the baguette.",
+"Buy the baguette.",
+"Eat the baguette."
+],
+"a": 0,
+"x": "couper → coupe (cut). la baguette = the baguette. acheter = to buy, manger = to eat.",
+"au": "audio/q19-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Passe-moi le beurre.",
+"o": [
+"Pass me the jam.",
+"Pass me the butter.",
+"Pass me the bread."
+],
+"a": 1,
+"x": "passer → passe-moi (pass me). le beurre = the butter, la confiture = the jam, le pain = the bread.",
+"au": "audio/q19-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Verse le jus d'orange.",
+"o": [
+"Pour the orange juice.",
+"Drink the orange juice.",
+"Buy the orange juice."
+],
+"a": 0,
+"x": "verser → verse (pour). le jus d'orange = the orange juice.",
+"au": "audio/q19-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ajoute du sucre.",
+"o": [
+"Add some milk.",
+"Add some salt.",
+"Add some sugar."
+],
+"a": 2,
+"x": "ajouter → ajoute (add). du sucre = some sugar, du lait = some milk, du sel = some salt.",
+"au": "audio/q19-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Mange une tartine.",
+"o": [
+"Eat a slice of bread.",
+"Eat an apple.",
+"Make a slice of bread."
+],
+"a": 0,
+"x": "manger → mange (eat). une tartine = a slice of bread with butter or jam. une pomme = an apple.",
+"au": "audio/q19-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ne renverse pas le lait.",
+"o": [
+"Don't drink the milk.",
+"Don't spill the milk.",
+"Don't forget the milk."
+],
+"a": 1,
+"lv": "A2",
+"x": "(A2) Negative command: ne + verb + pas. renverser = to spill. le lait = the milk.",
+"au": "audio/q19-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Dépêche-toi, sinon ton café va refroidir.",
+"o": [
+"Take your time, your coffee is still hot.",
+"Hurry up, otherwise you'll be late for work.",
+"Hurry up, otherwise your coffee will get cold."
+],
+"a": 2,
+"lv": "B1",
+"x": "(B1) dépêche-toi = hurry up. sinon = otherwise. va refroidir = is going to get cold (refroidir = to cool down).",
+"au": "audio/q19-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
