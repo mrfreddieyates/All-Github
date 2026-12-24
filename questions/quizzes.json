@@ -557,5 +557,48 @@
 "au": "audio/q23-3.mp3"
 }
 ]
+},
+{
+"n": 24,
+"t": "2026-12-24T22:10:28Z",
+"title": "Le soir de Noël",
+"qs": [
+{
+"p": "Qu'est-ce que j'ai bu avec le dessert ?",
+"o": [
+"What did I drink with dessert?",
+"What did I eat with dessert?"
+],
+"a": 0,
+"x": "boire/bu = to drink (manger = to eat), le dessert = dessert.",
+"s": "Qu'est-ce que j'ai bu avec le dessert ?",
+"pre": true,
+"au": "audio/q24-1.mp3"
+},
+{
+"p": "À qui est-ce que j'ai donné mon cadeau ?",
+"o": [
+"Who did I give my present to?",
+"Who did I get my present from?"
+],
+"a": 0,
+"x": "donner = to give (recevoir = to receive), le cadeau = the present, à qui = to whom.",
+"s": "À qui est-ce que j'ai donné mon cadeau ?",
+"pre": true,
+"au": "audio/q24-2.mp3"
+},
+{
+"p": "Quand est-ce que je suis rentré chez moi ?",
+"o": [
+"When did I leave my house?",
+"When did I go back home?"
+],
+"a": 1,
+"x": "rentrer chez moi = to go back home (partir = to leave), quand = when.",
+"s": "Quand est-ce que je suis rentré chez moi ?",
+"pre": true,
+"au": "audio/q24-3.mp3"
+}
+]
 }
 ]
