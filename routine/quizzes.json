@@ -1741,5 +1741,90 @@
 "au": "audio/q21-6.mp3"
 }
 ]
+},
+{
+"n": 22,
+"title": "Le réveillon",
+"created": "2026-12-24T01:23:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Ce soir, j'ai décoré le sapin avec ma sœur.",
+"o": [
+"This evening, I decorated the tree with my sister.",
+"This evening, I bought the tree with my brother.",
+"This morning, I decorated the house with my sister."
+],
+"a": 0,
+"x": "décorer → j'ai décoré (decorated). le sapin = the (Christmas) tree. la sœur = sister.",
+"au": "audio/q22-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "Pendant que je cuisinais, ma sœur mettait la table.",
+"o": [
+"After I cooked, my sister washed the dishes.",
+"While I was cooking, my sister was setting the table.",
+"While my sister was cooking, I was setting the table."
+],
+"a": 1,
+"x": "pendant que = while. imparfait for ongoing actions: je cuisinais, elle mettait. mettre la table = to set the table (A2)",
+"au": "audio/q22-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "À minuit, nous avons ouvert une bouteille de champagne.",
+"o": [
+"At noon, we drank a glass of wine.",
+"At midnight, we bought a bottle of champagne.",
+"At midnight, we opened a bottle of champagne."
+],
+"a": 2,
+"x": "ouvrir → nous avons ouvert (opened). une bouteille = a bottle. minuit = midnight.",
+"au": "audio/q22-3.mp3"
+},
+{
+"p": "Word 4: tap 🔊 and listen",
+"pre": true,
+"s": "les cadeaux",
+"o": [
+"The cakes.",
+"The presents.",
+"The candles."
+],
+"a": 1,
+"x": "les cadeaux = presents, les gâteaux = cakes.",
+"au": "audio/q22-4.mp3"
+},
+{
+"p": "Sentence 5: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai choisi un pull rouge.",
+"o": [
+"I chose a red sweater.",
+"I bought a red hat.",
+"I chose a blue sweater."
+],
+"a": 0,
+"x": "choisir → j'ai choisi (chose). un pull = a sweater. rouge = red.",
+"au": "audio/q22-5.mp3"
+},
+{
+"p": "Sentence 6: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai emballé les cadeaux.",
+"o": [
+"I opened the presents.",
+"I hid the presents.",
+"I wrapped the presents."
+],
+"a": 2,
+"x": "emballer → j'ai emballé (wrapped).",
+"au": "audio/q22-6.mp3"
+}
+]
 }
 ]
