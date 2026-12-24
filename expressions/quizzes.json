@@ -1188,5 +1188,90 @@
 "au": "audio/q18-6.mp3"
 }
 ]
+},
+{
+"n": 19,
+"t": "2026-12-24T15:23:40Z",
+"title": "En ville",
+"qs": [
+{
+"s": "Je prends le métro.",
+"o": [
+"I'm taking the subway.",
+"I'm taking a taxi.",
+"I'm taking the bus."
+],
+"a": 0,
+"x": "prendre = to take, used for any transport. le métro = the subway.",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q19-1.mp3"
+},
+{
+"s": "C'est à gauche.",
+"o": [
+"It's straight ahead.",
+"It's on the left.",
+"It's on the right."
+],
+"a": 1,
+"x": "à gauche = on the left, à droite = on the right.",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q19-2.mp3"
+},
+{
+"s": "Tout droit !",
+"o": [
+"Turn around!",
+"Stop here!",
+"Straight ahead!"
+],
+"a": 2,
+"x": "Careful: tout droit = straight ahead, but à droite = on the right.",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q19-3.mp3"
+},
+{
+"s": "Un billet, s'il vous plaît.",
+"o": [
+"A ticket, please.",
+"A seat, please.",
+"A map, please."
+],
+"a": 0,
+"x": "un billet = a ticket (train, bus, cinema). It also means a banknote.",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q19-4.mp3"
+},
+{
+"s": "On descend ici.",
+"o": [
+"We're going up here.",
+"We get off here.",
+"We wait here."
+],
+"a": 1,
+"x": "descendre = to get off (a bus or train), or to go down. ici = here.",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q19-5.mp3"
+},
+{
+"s": "J'ai raté le bus.",
+"o": [
+"I took the wrong bus.",
+"I'm waiting for the bus.",
+"I missed the bus."
+],
+"a": 2,
+"x": "(A2) rater = to miss, in everyday speech. You can also say « J'ai manqué le bus ».",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q19-6.mp3"
+}
+]
 }
 ]
