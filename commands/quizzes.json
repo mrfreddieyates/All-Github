@@ -1116,5 +1116,117 @@
 "pre": true
 }
 ]
+},
+{
+"n": 18,
+"title": "Le ménage",
+"t": "2026-12-24T01:33:00Z",
+"qs": [
+{
+"s": "Passe l'aspirateur.",
+"o": [
+"Fix the vacuum.",
+"Run the vacuum.",
+"Put away the vacuum."
+],
+"a": 1,
+"x": "passer l'aspirateur = to vacuum, to run the vacuum. l'aspirateur = the vacuum cleaner. ranger = to put away.",
+"au": "audio/q18-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Fais ton lit.",
+"o": [
+"Make your bed.",
+"Go to bed.",
+"Change your bed."
+],
+"a": 0,
+"x": "faire son lit = to make your bed. fais = do, make. ton lit = your bed. va au lit = go to bed.",
+"au": "audio/q18-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Lave les fenêtres.",
+"o": [
+"Open the windows.",
+"Wash the doors.",
+"Wash the windows."
+],
+"a": 2,
+"x": "laver → lave (wash). les fenêtres = the windows, les portes = the doors.",
+"au": "audio/q18-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Vide la poubelle.",
+"o": [
+"Empty the trash can.",
+"Wash the trash can.",
+"Empty the bag."
+],
+"a": 0,
+"x": "vider → vide (empty). la poubelle = the trash can. le sac = the bag.",
+"au": "audio/q18-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Plie le linge.",
+"o": [
+"Wash the laundry.",
+"Fold the laundry.",
+"Dry the laundry."
+],
+"a": 1,
+"x": "plier → plie (fold, bend). le linge = the laundry. sécher = to dry.",
+"au": "audio/q18-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Essuie la table.",
+"o": [
+"Set the table.",
+"Wipe the chair.",
+"Wipe the table."
+],
+"a": 2,
+"x": "essuyer → essuie (wipe). la table = the table, la chaise = the chair. mets la table = set the table.",
+"au": "audio/q18-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Nettoie la salle de bain.",
+"o": [
+"Clean the bathroom.",
+"Clean the kitchen.",
+"Paint the bathroom."
+],
+"a": 0,
+"x": "nettoyer → nettoie (clean). la salle de bain = the bathroom, la cuisine = the kitchen.",
+"au": "audio/q18-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ne laisse pas tes affaires par terre.",
+"o": [
+"Put your things on the floor.",
+"Don't leave your things on the floor.",
+"Don't leave your things on the bed."
+],
+"a": 1,
+"lv": "A2",
+"x": "(A2) Negative command: ne + verb + pas. laisser = to leave. tes affaires = your things. par terre = on the floor.",
+"au": "audio/q18-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
