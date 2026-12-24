@@ -1996,5 +1996,90 @@
 "au": "audio/q24-6.mp3"
 }
 ]
+},
+{
+"n": 25,
+"title": "En famille",
+"created": "2026-12-24T22:29:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Ce soir, j'ai dîné avec toute ma famille.",
+"o": [
+"This evening, I had dinner with my whole family.",
+"This evening, I had lunch with my friends.",
+"This morning, I had breakfast with my whole family."
+],
+"a": 0,
+"x": "dîner → j'ai dîné (had dinner). toute ma famille = my whole family.",
+"au": "audio/q25-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "Ma grand-mère a préparé une dinde délicieuse.",
+"o": [
+"My aunt bought a delicious cake.",
+"My grandmother made a delicious turkey.",
+"My grandmother made a small chicken."
+],
+"a": 1,
+"x": "la grand-mère = grandmother. préparer → elle a préparé. une dinde = a turkey. délicieuse = delicious.",
+"au": "audio/q25-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Après le repas, nous avons chanté ensemble.",
+"o": [
+"Before the meal, we danced together.",
+"After the meal, we slept on the sofa.",
+"After the meal, we sang together."
+],
+"a": 2,
+"x": "le repas = the meal. chanter → nous avons chanté (sang). ensemble = together.",
+"au": "audio/q25-3.mp3"
+},
+{
+"p": "Sentence 4: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai écouté de la musique.",
+"o": [
+"I made music.",
+"I listened to music.",
+"I turned off the music."
+],
+"a": 1,
+"x": "écouter → j'ai écouté (listened to).",
+"au": "audio/q25-4.mp3"
+},
+{
+"p": "Word 5: tap 🔊 and listen",
+"pre": true,
+"s": "la fenêtre",
+"o": [
+"The window.",
+"The door.",
+"The wall."
+],
+"a": 0,
+"x": "la fenêtre = the window, la porte = the door.",
+"au": "audio/q25-5.mp3"
+},
+{
+"p": "Word 6: tap 🔊 and listen",
+"pre": true,
+"s": "le voyage",
+"o": [
+"The ticket.",
+"The station.",
+"The trip."
+],
+"a": 2,
+"x": "le voyage = the trip, le billet = the ticket, la gare = the station.",
+"au": "audio/q25-6.mp3"
+}
+]
 }
 ]
