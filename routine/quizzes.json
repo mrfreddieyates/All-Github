@@ -1826,5 +1826,90 @@
 "au": "audio/q22-6.mp3"
 }
 ]
+},
+{
+"n": 23,
+"title": "La valise",
+"created": "2026-12-24T13:15:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Ce matin, j'ai fait ma valise pour aller chez mes parents.",
+"o": [
+"This morning, I packed my suitcase to go to my parents' house.",
+"This morning, I unpacked my suitcase at my parents' house.",
+"This evening, I packed my bag to go to work."
+],
+"a": 0,
+"x": "faire sa valise = to pack your suitcase. chez mes parents = at/to my parents' house.",
+"au": "audio/q23-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai mis trois chemises et une brosse à dents.",
+"o": [
+"I bought three shirts and a hairbrush.",
+"I put in three shirts and a toothbrush.",
+"I put in two jackets and a toothbrush."
+],
+"a": 1,
+"x": "mettre → j'ai mis. une chemise = a shirt. une brosse à dents = a toothbrush.",
+"au": "audio/q23-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Ensuite, j'ai pris le train à la gare.",
+"o": [
+"Then, I missed the train at the station.",
+"Then, I took the bus at the airport.",
+"Then, I took the train at the station."
+],
+"a": 2,
+"x": "prendre → j'ai pris. le train = the train. la gare = the (train) station.",
+"au": "audio/q23-3.mp3"
+},
+{
+"p": "Word 4: tap 🔊 and listen",
+"pre": true,
+"s": "le sapin",
+"o": [
+"The candle.",
+"The Christmas tree.",
+"The star."
+],
+"a": 1,
+"x": "le sapin = the fir / Christmas tree.",
+"au": "audio/q23-4.mp3"
+},
+{
+"p": "Word 5: tap 🔊 and listen",
+"pre": true,
+"s": "une bouteille",
+"o": [
+"A bottle.",
+"A glass.",
+"A plate."
+],
+"a": 0,
+"x": "une bouteille = a bottle, un verre = a glass, une assiette = a plate.",
+"au": "audio/q23-5.mp3"
+},
+{
+"p": "Sentence 6: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai décoré le sapin.",
+"o": [
+"I bought the tree.",
+"I cut the tree.",
+"I decorated the tree."
+],
+"a": 2,
+"x": "décorer → j'ai décoré (decorated).",
+"au": "audio/q23-6.mp3"
+}
+]
 }
 ]
