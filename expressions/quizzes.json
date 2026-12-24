@@ -1018,5 +1018,90 @@
 "au": "audio/q16-6.mp3"
 }
 ]
+},
+{
+"n": 17,
+"t": "2026-12-24T02:23:53Z",
+"title": "Le soir",
+"qs": [
+{
+"s": "Bonsoir !",
+"o": [
+"Good evening!",
+"Good night!",
+"Good afternoon!"
+],
+"a": 0,
+"x": "Said as a hello in the evening. « Bonne nuit » is only for going to bed.",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q17-1.mp3"
+},
+{
+"s": "On mange quoi ?",
+"o": [
+"Where are we eating?",
+"What are we eating?",
+"When are we eating?"
+],
+"a": 1,
+"x": "on = we (casual). quoi = what. A very common question at dinner time.",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q17-2.mp3"
+},
+{
+"s": "Il est tard.",
+"o": [
+"It's early.",
+"It's dark.",
+"It's late."
+],
+"a": 2,
+"x": "tard = late, tôt = early. « Il fait nuit » = it's dark (night).",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q17-3.mp3"
+},
+{
+"s": "Je vais me coucher.",
+"o": [
+"I'm going to bed.",
+"I'm going to cook.",
+"I'm going to shower."
+],
+"a": 0,
+"x": "se coucher = to go to bed. « Je vais » + verb = I'm going to…",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q17-4.mp3"
+},
+{
+"s": "Fais de beaux rêves !",
+"o": [
+"Do your best!",
+"Sweet dreams!",
+"Have a nice trip!"
+],
+"a": 1,
+"x": "un rêve = a dream. Said at bedtime, often with « Bonne nuit ! »",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q17-5.mp3"
+},
+{
+"s": "À demain !",
+"o": [
+"See you later today!",
+"See you next week!",
+"See you tomorrow!"
+],
+"a": 2,
+"x": "demain = tomorrow. « À tout à l'heure » = later today, « À la semaine prochaine » = next week.",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q17-6.mp3"
+}
+]
 }
 ]
