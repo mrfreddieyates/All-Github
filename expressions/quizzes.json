@@ -1,90 +1,5 @@
 [
 {
-"n": 2,
-"t": "2026-12-20T14:23:51Z",
-"title": "Poli et sympa",
-"qs": [
-{
-"p": "Expression 1: tap 🔊 and listen",
-"s": "Enchanté !",
-"o": [
-"Nice to meet you!",
-"How enchanting!",
-"Welcome home!"
-],
-"a": 0,
-"x": "Literally \"enchanted\". Said when you meet someone for the first time. A woman writes « Enchantée ».",
-"pre": true,
-"au": "audio/q2-1.mp3"
-},
-{
-"p": "Expression 2: tap 🔊 and listen",
-"s": "Bien sûr !",
-"o": [
-"Very good!",
-"Of course!",
-"Are you sure?"
-],
-"a": 1,
-"x": "sûr = sure. The everyday \"of course!\" when you agree or say yes to a request.",
-"pre": true,
-"au": "audio/q2-2.mp3"
-},
-{
-"p": "Expression 3: tap 🔊 and listen",
-"s": "Avec plaisir !",
-"o": [
-"Have fun!",
-"Please, go ahead!",
-"With pleasure!"
-],
-"a": 2,
-"x": "A warm yes to an invitation: « Un café ? — Avec plaisir ! »",
-"pre": true,
-"au": "audio/q2-3.mp3"
-},
-{
-"p": "Expression 4: tap 🔊 and listen",
-"s": "Il fait beau.",
-"o": [
-"The weather is nice.",
-"He looks handsome.",
-"It's getting late."
-],
-"a": 0,
-"x": "Weather uses « il fait »: il fait beau (nice), il fait froid (cold), il fait chaud (hot).",
-"pre": true,
-"au": "audio/q2-4.mp3"
-},
-{
-"p": "Expression 5: tap 🔊 and listen",
-"s": "Ça dépend.",
-"o": [
-"That's enough.",
-"It depends.",
-"It's my turn."
-],
-"a": 1,
-"x": "A handy answer when you're not sure: « Tu viens ce soir ? — Ça dépend. »",
-"pre": true,
-"au": "audio/q2-5.mp3"
-},
-{
-"p": "Expression 6: tap 🔊 and listen",
-"s": "Bonne journée !",
-"o": [
-"Good night!",
-"Good morning!",
-"Have a nice day!"
-],
-"a": 2,
-"x": "Said when leaving a shop or a person during the day. In the evening: « Bonne soirée ! »",
-"pre": true,
-"au": "audio/q2-6.mp3"
-}
-]
-},
-{
 "n": 6,
 "t": "2026-12-21T17:23:32Z",
 "title": "Au boulot",
@@ -1271,6 +1186,91 @@
 "p": "Expression 6: tap 🔊 and listen",
 "pre": true,
 "au": "audio/q19-6.mp3"
+}
+]
+},
+{
+"n": 20,
+"t": "2026-12-24T16:23:45Z",
+"title": "En famille",
+"qs": [
+{
+"s": "Je te présente ma sœur.",
+"o": [
+"This is my sister.",
+"I miss my sister.",
+"I'm visiting my sister."
+],
+"a": 0,
+"x": "présenter = to introduce. « Je te présente… » = let me introduce you to…",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q20-1.mp3"
+},
+{
+"s": "C'est mon frère.",
+"o": [
+"He's my cousin.",
+"He's my brother.",
+"He's my friend."
+],
+"a": 1,
+"x": "mon frère = my brother, ma sœur = my sister.",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q20-2.mp3"
+},
+{
+"s": "Tu as des frères et sœurs ?",
+"o": [
+"Do you have kids?",
+"Are your parents here?",
+"Do you have brothers and sisters?"
+],
+"a": 2,
+"x": "Literally 'you have brothers and sisters?'. A very common question when meeting people.",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q20-3.mp3"
+},
+{
+"s": "Il a quel âge ?",
+"o": [
+"How old is he?",
+"What's his name?",
+"Where does he live?"
+],
+"a": 0,
+"x": "In French you HAVE an age: « Il a dix ans » = he is ten.",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q20-4.mp3"
+},
+{
+"s": "J'ai deux enfants.",
+"o": [
+"I have two brothers.",
+"I have two children.",
+"I have two dogs."
+],
+"a": 1,
+"x": "un enfant = a child. « Je n'ai pas d'enfants » = I don't have children.",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q20-5.mp3"
+},
+{
+"s": "Comment va ta mère ?",
+"o": [
+"Where is your mother?",
+"What does your mother do?",
+"How is your mother?"
+],
+"a": 2,
+"x": "Like « Ça va ? » for someone else. ta mère = your mother, ton père = your father.",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q20-6.mp3"
 }
 ]
 }
