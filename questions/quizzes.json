@@ -514,5 +514,48 @@
 "au": "audio/q22-3.mp3"
 }
 ]
+},
+{
+"n": 23,
+"t": "2026-12-24T21:10:26Z",
+"title": "La voiture",
+"qs": [
+{
+"p": "Où est-ce que j'ai garé la voiture ?",
+"o": [
+"Where did I park the car?",
+"Where did I wash the car?"
+],
+"a": 0,
+"x": "garer = to park (laver = to wash), la voiture = the car.",
+"s": "Où est-ce que j'ai garé la voiture ?",
+"pre": true,
+"au": "audio/q23-1.mp3"
+},
+{
+"p": "Combien d'essence est-ce que j'ai achetée ?",
+"o": [
+"How much water did I buy?",
+"How much gas did I buy?"
+],
+"a": 1,
+"x": "l'essence = gas/petrol (l'eau = water), acheter/achetée = to buy.",
+"s": "Combien d'essence est-ce que j'ai achetée ?",
+"pre": true,
+"au": "audio/q23-2.mp3"
+},
+{
+"p": "Pourquoi est-ce que j'ai pris l'autoroute ?",
+"o": [
+"Why did I take the highway?",
+"Why did I take the train?"
+],
+"a": 0,
+"x": "prendre/pris = to take, l'autoroute = the highway (le train = train).",
+"s": "Pourquoi est-ce que j'ai pris l'autoroute ?",
+"pre": true,
+"au": "audio/q23-3.mp3"
+}
+]
 }
 ]
