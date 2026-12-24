@@ -1911,5 +1911,90 @@
 "au": "audio/q23-6.mp3"
 }
 ]
+},
+{
+"n": 24,
+"title": "Dans le train",
+"created": "2026-12-24T15:33:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Dans le train, j'ai trouvé une place près de la fenêtre.",
+"o": [
+"On the train, I found a seat by the window.",
+"On the bus, I found a seat by the door.",
+"On the train, I lost my seat by the window."
+],
+"a": 0,
+"x": "trouver → j'ai trouvé (found). une place = a seat. près de la fenêtre = by the window.",
+"au": "audio/q24-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "Pendant le voyage, j'ai écouté de la musique.",
+"o": [
+"During the trip, I read a book.",
+"During the trip, I listened to music.",
+"After the trip, I listened to the radio."
+],
+"a": 1,
+"x": "écouter → j'ai écouté (listened to). le voyage = the trip. la musique = music.",
+"au": "audio/q24-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Mon père m'a attendu à la gare.",
+"o": [
+"My mother called me at the station.",
+"My father met me at the airport.",
+"My father waited for me at the station."
+],
+"a": 2,
+"x": "attendre → il m'a attendu (waited for me). le père = father. la gare = the station.",
+"au": "audio/q24-3.mp3"
+},
+{
+"p": "Sentence 4: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai fait ma valise.",
+"o": [
+"I opened my suitcase.",
+"I packed my suitcase.",
+"I lost my suitcase."
+],
+"a": 1,
+"x": "faire sa valise = to pack your suitcase.",
+"au": "audio/q24-4.mp3"
+},
+{
+"p": "Word 5: tap 🔊 and listen",
+"pre": true,
+"s": "une chemise",
+"o": [
+"A shirt.",
+"A shoe.",
+"A skirt."
+],
+"a": 0,
+"x": "une chemise = a shirt, une chaussure = a shoe, une jupe = a skirt.",
+"au": "audio/q24-5.mp3"
+},
+{
+"p": "Word 6: tap 🔊 and listen",
+"pre": true,
+"s": "une brosse à dents",
+"o": [
+"A hairbrush.",
+"A towel.",
+"A toothbrush."
+],
+"a": 2,
+"x": "une brosse à dents = a toothbrush.",
+"au": "audio/q24-6.mp3"
+}
+]
 }
 ]
