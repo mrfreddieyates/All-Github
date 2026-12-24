@@ -716,5 +716,43 @@
    "Polarization",
    "Honesty and vulnerability"
   ]
+ },
+ {
+  "id": "19",
+  "book": "Contagious",
+  "title": "Make People Look Good Sharing",
+  "chapter": "Social Currency",
+  "quote": "Social Currency, Triggers, Emotion, Public, Practical Value, Stories. (Jonah Berger's STEPPS, Contagious)",
+  "passage": "From Contagious by Jonah Berger",
+  "meaning": "Imagine you find out about a secret menu item at an ice cream shop. What's the first thing you want to do? Tell your friends! Not because the shop paid you, but because knowing the secret makes you look cool and in the know. Jonah Berger studied why some things spread like wildfire while others disappear. He found six things that help ideas catch on, and he spells them STEPPS. Social currency, triggers, emotion, public, practical value and stories. Today we're looking at the first one, social currency. Just like money buys things, the stuff we share buys us something too. It shapes how other people see us. We love sharing things that make us look smart, funny, early or special. We avoid sharing things that make us look silly or boring. So if you want people to talk about what you make, don't just ask them to share it. Give them something that makes them look good when they do. A secret, a surprise, an inside look or a way to feel like an insider.",
+  "example": "For your TV show and platform, think, what could my audience share that would make them look good? Maybe early fans get a secret behind-the-scenes clip before anyone else. Maybe you give a little badge or title to your first hundred members, like founding member. Maybe you hide a fun detail in each episode that only real fans will spot and talk about. When people share these things, they're not doing you a favor. They're showing off a little, and that's exactly what makes it spread. Here's a small practice for today. Write down one thing you could give your audience that would make them feel like insiders. And a question to sit with. Think of the last thing you shared with a friend. What did sharing it say about you?",
+  "summary": "People share what makes them look good, so give your audience something that makes them feel like insiders.",
+  "v": "20261223",
+  "tips": [
+   {
+    "type": "do",
+    "text": "Give early fans something exclusive, like a sneak peek or a founding member badge."
+   },
+   {
+    "type": "dont",
+    "text": "Don't just ask people to share; give them a reason that makes them look good for sharing."
+   },
+   {
+    "type": "do",
+    "text": "Hide small surprises or details in your content that true fans will love pointing out."
+   },
+   {
+    "type": "dont",
+    "text": "Don't make insider perks so hard to get that nobody ever feels like an insider."
+   },
+   {
+    "type": "do",
+    "text": "Notice what you share yourself, and ask what it said about you."
+   }
+  ],
+  "chapters": [
+   "Chapter 1: Social Currency",
+   "The STEPPS framework"
+  ]
  }
 ]
