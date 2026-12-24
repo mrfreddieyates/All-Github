@@ -1103,5 +1103,90 @@
 "au": "audio/q17-6.mp3"
 }
 ]
+},
+{
+"n": 18,
+"t": "2026-12-24T13:24:30Z",
+"title": "Au café",
+"qs": [
+{
+"s": "Un café, s'il vous plaît.",
+"o": [
+"A coffee, please.",
+"A table, please.",
+"The menu, please."
+],
+"a": 0,
+"x": "un café = a coffee (and also a café). Add « s'il vous plaît » to be polite.",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q18-1.mp3"
+},
+{
+"s": "Une table pour deux ?",
+"o": [
+"Two coffees?",
+"A table for two?",
+"Two tickets?"
+],
+"a": 1,
+"x": "Said by you or the waiter when you arrive. une table = a table, deux = two.",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q18-2.mp3"
+},
+{
+"s": "Je voudrais un thé.",
+"o": [
+"I like tea.",
+"I made some tea.",
+"I would like a tea."
+],
+"a": 2,
+"x": "je voudrais = I would like. The polite way to order.",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q18-3.mp3"
+},
+{
+"s": "Sur place ou à emporter ?",
+"o": [
+"For here or to go?",
+"Inside or outside?",
+"Hot or cold?"
+],
+"a": 0,
+"x": "sur place = here, à emporter = to take away. Heard at cafés and bakeries.",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q18-4.mp3"
+},
+{
+"s": "C'est pour moi.",
+"o": [
+"It's not mine.",
+"It's on me.",
+"It's for later."
+],
+"a": 1,
+"x": "Said when you offer to pay for everyone. moi = me.",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q18-5.mp3"
+},
+{
+"s": "Gardez la monnaie.",
+"o": [
+"Give me a receipt.",
+"Count the money.",
+"Keep the change."
+],
+"a": 2,
+"x": "garder = to keep, la monnaie = the change (coins).",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q18-6.mp3"
+}
+]
 }
 ]
