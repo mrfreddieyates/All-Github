@@ -1787,5 +1787,117 @@
 "pre": true
 }
 ]
+},
+{
+"n": 24,
+"title": "Les loisirs",
+"t": "2026-12-25T20:21:00Z",
+"qs": [
+{
+"s": "Joue de la guitare.",
+"o": [
+"Play the guitar.",
+"Play the piano.",
+"Listen to the guitar."
+],
+"a": 0,
+"x": "jouer de + instrument → joue de la guitare (play the guitar). du piano = the piano. écouter = to listen to.",
+"au": "audio/q24-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Écoute cette chanson.",
+"o": [
+"Sing this song.",
+"Listen to this song.",
+"Listen to this story."
+],
+"a": 1,
+"x": "écouter → écoute (listen to). cette chanson = this song, cette histoire = this story. chanter = to sing.",
+"au": "audio/q24-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Monte le son.",
+"o": [
+"Turn down the sound.",
+"Turn off the sound.",
+"Turn up the sound."
+],
+"a": 2,
+"x": "monter → monte (turn up). le son = the sound. baisser = to turn down, couper = to turn off.",
+"au": "audio/q24-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Lis ce livre.",
+"o": [
+"Read this book.",
+"Buy this book.",
+"Read this letter."
+],
+"a": 0,
+"x": "lire → lis (read). ce livre = this book, cette lettre = this letter.",
+"au": "audio/q24-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Peins un tableau.",
+"o": [
+"Look at a painting.",
+"Paint a picture.",
+"Paint a wall."
+],
+"a": 1,
+"x": "peindre → peins (paint). un tableau = a painting, a picture. un mur = a wall.",
+"au": "audio/q24-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Prends ton appareil photo.",
+"o": [
+"Charge your camera.",
+"Take your phone.",
+"Take your camera."
+],
+"a": 2,
+"x": "prendre → prends (take). ton appareil photo = your camera. ton téléphone = your phone.",
+"au": "audio/q24-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Jouons aux cartes.",
+"o": [
+"Let's play cards.",
+"Let's play soccer.",
+"Let's buy cards."
+],
+"a": 0,
+"x": "jouons = let's play (the \"nous\" command). jouer aux cartes = to play cards, au foot = soccer.",
+"au": "audio/q24-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Apprends-moi à danser.",
+"o": [
+"Teach me to sing.",
+"Teach me to dance.",
+"Dance with me."
+],
+"a": 1,
+"lv": "A2",
+"x": "(A2) apprendre à quelqu'un = to teach someone. apprends-moi à danser = teach me to dance. chanter = to sing.",
+"au": "audio/q24-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
