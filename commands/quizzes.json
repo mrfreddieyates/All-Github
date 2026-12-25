@@ -1,117 +1,5 @@
 [
 {
-"n": 8,
-"title": "À table",
-"t": "2026-12-21T17:07:00Z",
-"qs": [
-{
-"s": "Passe-moi le sel.",
-"o": [
-"Pass me the pepper.",
-"Pass me the salt.",
-"Give me the sugar."
-],
-"a": 1,
-"x": "passer → passe-moi (pass me). le sel = salt, le poivre = pepper, le sucre = sugar.",
-"au": "audio/q8-1.mp3",
-"p": "Command 1: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Goûte ce fromage.",
-"o": [
-"Taste this cheese.",
-"Cut this cheese.",
-"Taste this cake."
-],
-"a": 0,
-"x": "goûter → goûte (taste). le fromage = cheese, le gâteau = cake.",
-"au": "audio/q8-2.mp3",
-"p": "Command 2: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Commande une pizza.",
-"o": [
-"Eat a pizza.",
-"Order a salad.",
-"Order a pizza."
-],
-"a": 2,
-"x": "commander → commande (order). une salade = a salad.",
-"au": "audio/q8-3.mp3",
-"p": "Command 3: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Apportez l'addition, s'il vous plaît.",
-"o": [
-"Bring the bill, please.",
-"Bring the menu, please.",
-"Pay the bill, please."
-],
-"a": 0,
-"x": "apporter → apportez (polite 'vous' form: bring). l'addition = the bill, la carte = the menu.",
-"au": "audio/q8-4.mp3",
-"p": "Command 4: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Finis ton assiette.",
-"o": [
-"Wash your plate.",
-"Finish your plate.",
-"Finish your glass."
-],
-"a": 1,
-"x": "finir → finis (finish). l'assiette = the plate, le verre = the glass.",
-"au": "audio/q8-5.mp3",
-"p": "Command 5: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Attends une minute.",
-"o": [
-"Wait an hour.",
-"Come back in a minute.",
-"Wait a minute."
-],
-"a": 2,
-"x": "attendre → attends (wait). une minute = a minute, une heure = an hour.",
-"au": "audio/q8-6.mp3",
-"p": "Command 6: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Lave les tasses.",
-"o": [
-"Wash the cups.",
-"Wash the plates.",
-"Dry the cups."
-],
-"a": 0,
-"x": "laver → lave (wash). les tasses = the cups. essuyer = to dry.",
-"au": "audio/q8-7.mp3",
-"p": "Command 7: tap 🔊 and listen",
-"pre": true
-},
-{
-"s": "Sers-toi, je t'en prie.",
-"o": [
-"Sit down, please.",
-"Help yourself, please.",
-"Serve me, please."
-],
-"a": 1,
-"lv": "A2",
-"x": "(A2) se servir → sers-toi (help yourself). je t'en prie = please, go ahead.",
-"au": "audio/q8-8.mp3",
-"p": "Command 8: tap 🔊 and listen",
-"pre": true
-}
-]
-},
-{
 "n": 9,
 "title": "En ville",
 "t": "2026-12-21T22:26:00Z",
@@ -1895,6 +1783,119 @@
 "lv": "A2",
 "x": "(A2) apprendre à quelqu'un = to teach someone. apprends-moi à danser = teach me to dance. chanter = to sing.",
 "au": "audio/q24-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
+},
+{
+"n": 25,
+"title": "À la plage",
+"t": "2026-12-25T23:03:00Z",
+"qs": [
+{
+"s": "Mets de la crème solaire.",
+"o": [
+"Put on sunscreen.",
+"Buy sunscreen.",
+"Put on your sunglasses."
+],
+"a": 0,
+"x": "mettre → mets (put on). de la crème solaire = sunscreen. tes lunettes de soleil = your sunglasses.",
+"au": "audio/q25-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Enlève tes sandales.",
+"o": [
+"Put on your sandals.",
+"Take off your shoes.",
+"Take off your sandals."
+],
+"a": 2,
+"x": "enlever → enlève (take off). tes sandales = your sandals, tes chaussures = your shoes.",
+"au": "audio/q25-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Cours dans l'eau.",
+"o": [
+"Jump into the water.",
+"Run into the water.",
+"Run on the sand."
+],
+"a": 1,
+"x": "courir → cours (run). dans l'eau = into the water. sauter = to jump, sur le sable = on the sand.",
+"au": "audio/q25-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Construis un château de sable.",
+"o": [
+"Build a sandcastle.",
+"Break the sandcastle.",
+"Draw a castle."
+],
+"a": 0,
+"x": "construire → construis (build). un château de sable = a sandcastle. casser = to break, dessiner = to draw.",
+"au": "audio/q25-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ramasse des coquillages.",
+"o": [
+"Look for shells.",
+"Pick up stones.",
+"Pick up shells."
+],
+"a": 2,
+"x": "ramasser → ramasse (pick up). des coquillages = shells. des pierres = stones, chercher = to look for.",
+"au": "audio/q25-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Reste à l'ombre.",
+"o": [
+"Stay in the sun.",
+"Stay in the shade.",
+"Sit in the shade."
+],
+"a": 1,
+"x": "rester → reste (stay). à l'ombre = in the shade, au soleil = in the sun.",
+"au": "audio/q25-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ne nage pas trop loin.",
+"o": [
+"Don't swim too far.",
+"Don't swim too fast.",
+"Swim far away."
+],
+"a": 0,
+"lv": "A2",
+"x": "(A2) Negative command: ne + verb + pas. nager = to swim. trop loin = too far, trop vite = too fast.",
+"au": "audio/q25-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Il faut que tu boives beaucoup d'eau.",
+"o": [
+"You need to bring a lot of water.",
+"You shouldn't drink the water.",
+"You need to drink a lot of water."
+],
+"a": 2,
+"lv": "B1",
+"x": "(B1) il faut que tu + subjunctive = you need to. boire → que tu boives. beaucoup d'eau = a lot of water.",
+"au": "audio/q25-8.mp3",
 "p": "Command 8: tap 🔊 and listen",
 "pre": true
 }
