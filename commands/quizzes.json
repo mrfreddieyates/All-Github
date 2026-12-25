@@ -1564,5 +1564,117 @@
 "pre": true
 }
 ]
+},
+{
+"n": 22,
+"title": "Avec les enfants",
+"t": "2026-12-25T00:38:00Z",
+"qs": [
+{
+"s": "Range tes jouets.",
+"o": [
+"Put away your toys.",
+"Share your toys.",
+"Bring your toys."
+],
+"a": 0,
+"x": "ranger → range (put away, tidy). tes jouets = your toys. partager = to share, apporter = to bring.",
+"au": "audio/q22-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Partage avec ta sœur.",
+"o": [
+"Play with your sister.",
+"Share with your brother.",
+"Share with your sister."
+],
+"a": 2,
+"x": "partager → partage (share). avec ta sœur = with your sister, ton frère = your brother.",
+"au": "audio/q22-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Dis merci.",
+"o": [
+"Say sorry.",
+"Say thank you.",
+"Say hello."
+],
+"a": 1,
+"x": "dire → dis (say). merci = thank you, pardon = sorry, bonjour = hello.",
+"au": "audio/q22-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Parle doucement.",
+"o": [
+"Speak softly.",
+"Speak loudly.",
+"Walk softly."
+],
+"a": 0,
+"x": "parler → parle (speak). doucement = softly, quietly. fort = loudly.",
+"au": "audio/q22-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Donne-moi la main.",
+"o": [
+"Show me your hand.",
+"Wash your hands.",
+"Give me your hand."
+],
+"a": 2,
+"x": "donner → donne-moi (give me). la main = the hand. montrer = to show.",
+"au": "audio/q22-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Lis une histoire.",
+"o": [
+"Write a story.",
+"Read a story.",
+"Listen to a story."
+],
+"a": 1,
+"x": "lire → lis (read). une histoire = a story. écrire = to write, écouter = to listen to.",
+"au": "audio/q22-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Fais un câlin à papa.",
+"o": [
+"Give Dad a hug.",
+"Give Dad a kiss.",
+"Give Mom a hug."
+],
+"a": 0,
+"x": "faire un câlin = to give a hug. à papa = to Dad, à maman = to Mom. un bisou = a kiss.",
+"au": "audio/q22-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ne pleure pas, ça va aller.",
+"o": [
+"Don't shout, it's going to be okay.",
+"Don't cry, it's time to go.",
+"Don't cry, it's going to be okay."
+],
+"a": 2,
+"lv": "A2",
+"x": "(A2) Negative command: ne + verb + pas. pleurer = to cry. ça va aller = it's going to be okay.",
+"au": "audio/q22-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
