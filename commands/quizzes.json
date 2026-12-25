@@ -1676,5 +1676,116 @@
 "pre": true
 }
 ]
+},
+{
+"n": 23,
+"title": "L'hiver",
+"t": "2026-12-25T14:05:00Z",
+"qs": [
+{
+"s": "Mets ton bonnet.",
+"o": [
+"Put on your scarf.",
+"Put on your hat.",
+"Take off your hat."
+],
+"a": 1,
+"x": "mettre → mets (put on). ton bonnet = your winter hat, ton écharpe = your scarf. enlever = to take off.",
+"au": "audio/q23-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Fais un bonhomme de neige.",
+"o": [
+"Make a snowman.",
+"Make a snowball.",
+"Look at the snowman."
+],
+"a": 0,
+"x": "faire → fais (make). un bonhomme de neige = a snowman, une boule de neige = a snowball.",
+"au": "audio/q23-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ferme ta veste.",
+"o": [
+"Take off your jacket.",
+"Close your bag.",
+"Close your jacket."
+],
+"a": 2,
+"x": "fermer → ferme (close, zip up). ta veste = your jacket, ton sac = your bag.",
+"au": "audio/q23-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Bois un chocolat chaud.",
+"o": [
+"Make a hot chocolate.",
+"Drink a hot chocolate.",
+"Drink a hot tea."
+],
+"a": 1,
+"x": "boire → bois (drink). un chocolat chaud = a hot chocolate, un thé chaud = a hot tea.",
+"au": "audio/q23-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Rentre vite !",
+"o": [
+"Come inside quickly!",
+"Go outside quickly!",
+"Come inside slowly!"
+],
+"a": 0,
+"x": "rentrer → rentre (come back inside). vite = quickly, lentement = slowly. sortir = to go out.",
+"au": "audio/q23-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Allume le feu.",
+"o": [
+"Put out the fire.",
+"Look at the fire.",
+"Light the fire."
+],
+"a": 2,
+"x": "allumer → allume (light, turn on). le feu = the fire. éteindre = to put out.",
+"au": "audio/q23-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Prends une couverture.",
+"o": [
+"Take a blanket.",
+"Take a pillow.",
+"Fold a blanket."
+],
+"a": 0,
+"x": "prendre → prends (take). une couverture = a blanket, un oreiller = a pillow. plier = to fold.",
+"au": "audio/q23-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Reste au chaud.",
+"o": [
+"Stay in bed.",
+"Stay warm.",
+"Stay outside."
+],
+"a": 1,
+"x": "rester → reste (stay). au chaud = in the warm. au lit = in bed, dehors = outside.",
+"au": "audio/q23-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
