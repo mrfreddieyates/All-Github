@@ -643,5 +643,48 @@
 "au": "audio/q25-3.mp3"
 }
 ]
+},
+{
+"n": 26,
+"t": "2026-12-25T20:10:56Z",
+"title": "La sieste",
+"qs": [
+{
+"p": "Combien de temps est-ce que j'ai dormi cet après-midi ?",
+"s": "Combien de temps est-ce que j'ai dormi cet après-midi ?",
+"pre": true,
+"o": [
+"How long did I sleep this afternoon?",
+"How long did I work this afternoon?"
+],
+"a": 0,
+"x": "dormi = slept (dormir); cet après-midi = this afternoon; combien de temps = how long.",
+"au": "audio/q26-1.mp3"
+},
+{
+"p": "Où est-ce que je me suis allongé après le déjeuner ?",
+"s": "Où est-ce que je me suis allongé après le déjeuner ?",
+"pre": true,
+"o": [
+"Where did I sit down before lunch?",
+"Where did I lie down after lunch?"
+],
+"a": 1,
+"x": "je me suis allongé = I lay down (s'allonger); après le déjeuner = after lunch.",
+"au": "audio/q26-2.mp3"
+},
+{
+"p": "Pourquoi est-ce que j'ai éteint mon téléphone ?",
+"s": "Pourquoi est-ce que j'ai éteint mon téléphone ?",
+"pre": true,
+"o": [
+"Why did I turn off my phone?",
+"Why did I charge my phone?"
+],
+"a": 0,
+"x": "éteint = turned off (éteindre); mon téléphone = my phone.",
+"au": "audio/q26-3.mp3"
+}
+]
 }
 ]
