@@ -943,5 +943,42 @@
    "Facing rejection",
    "Taking action despite anxiety"
   ]
+ },
+ {
+  "id": "25",
+  "book": "Abundance",
+  "title": "Make Room for Bold Bets",
+  "chapter": "Invent",
+  "quote": "The idea that progress needs room for big, risky bets, and for some of them to fail. (Ezra Klein and Derek Thompson, Abundance)",
+  "passage": "From Abundance by Ezra Klein and Derek Thompson",
+  "meaning": "Imagine your class is building paper airplanes, and the teacher says, every plane must fly perfectly on the first try, or you lose points. What happens? Everyone folds the same safe, boring plane. Nobody tries a wild new design, because a failure would cost too much. Now imagine the teacher says, try anything, and the best idea wins, even if most crash. Suddenly kids invent planes nobody has ever seen. Ezra Klein and Derek Thompson argue that big breakthroughs, like new medicines or new kinds of energy, come from the second kind of classroom. When people who fund and approve new ideas are too afraid of failure, too slow and too focused on filling out forms, they end up choosing only safe, small ideas. The book says we need to make room for bold bets, move faster and accept that some will fail, because the few that work can change everything. The cost of never trying is invisible, but it's huge. It's all the cures and inventions we never got.",
+  "example": "Apply this to your show and your platform. It's tempting to play it safe and copy what already works. But your biggest win might come from an idea that feels a little risky. A new format, a surprising guest or a feature no other platform has. Set aside a small part of your time and budget, say one in every ten ideas, as your bold bets. Expect most of them not to work, and that's the point. Learn quickly, keep what works, and drop the rest without beating yourself up. And watch out for slowing yourself down with too many approvals or too much planning before you test anything. Here's a small practice for today. Write down one bold idea you've been afraid to try, and one small, cheap way to test it this week. And a question to sit with. What great idea have you not tried, just because it might fail?",
+  "summary": "Breakthroughs need room for big, risky bets, so test bold ideas quickly and accept that some will fail.",
+  "v": "20261224",
+  "tips": [
+   {
+    "type": "do",
+    "text": "Set aside one in every ten ideas as a bold bet you're allowed to fail at."
+   },
+   {
+    "type": "dont",
+    "text": "Don't add so many approval steps to a new idea that it never gets tested."
+   },
+   {
+    "type": "do",
+    "text": "Test bold ideas small and cheap first, like a short clip or a quick poll."
+   },
+   {
+    "type": "dont",
+    "text": "Don't judge yourself by how many ideas failed; judge by what you learned and kept."
+   },
+   {
+    "type": "do",
+    "text": "Keep a list of risky ideas and pick one to try each month."
+   }
+  ],
+  "chapters": [
+   "Invent"
+  ]
  }
 ]
