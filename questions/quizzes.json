@@ -600,5 +600,48 @@
 "au": "audio/q24-3.mp3"
 }
 ]
+},
+{
+"n": 25,
+"t": "2026-12-25T13:10:35Z",
+"title": "Le matin de Noël",
+"qs": [
+{
+"p": "Qu'est-ce que j'ai ouvert ce matin ?",
+"o": [
+"What did I open this morning?",
+"What did I wrap this morning?"
+],
+"a": 0,
+"x": "ouvrir/ouvert = to open (emballer = to wrap), ce matin = this morning.",
+"s": "Qu'est-ce que j'ai ouvert ce matin ?",
+"pre": true,
+"au": "audio/q25-1.mp3"
+},
+{
+"p": "À qui est-ce que j'ai téléphoné pour dire joyeux Noël ?",
+"o": [
+"Who did I write to to say merry Christmas?",
+"Who did I call to say merry Christmas?"
+],
+"a": 1,
+"x": "téléphoner à = to call (écrire à = to write to), joyeux Noël = merry Christmas.",
+"s": "À qui est-ce que j'ai téléphoné pour dire joyeux Noël ?",
+"pre": true,
+"au": "audio/q25-2.mp3"
+},
+{
+"p": "Qu'est-ce que j'ai mangé au petit-déjeuner ?",
+"o": [
+"What did I eat for breakfast?",
+"What did I cook for dinner?"
+],
+"a": 0,
+"x": "manger/mangé = to eat, le petit-déjeuner = breakfast.",
+"s": "Qu'est-ce que j'ai mangé au petit-déjeuner ?",
+"pre": true,
+"au": "audio/q25-3.mp3"
+}
+]
 }
 ]
