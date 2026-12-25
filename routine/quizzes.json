@@ -2336,5 +2336,90 @@
 "au": "audio/q28-6.mp3"
 }
 ]
+},
+{
+"n": 29,
+"title": "Les restes",
+"created": "2026-12-25T20:58:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Ce soir, j'ai mangé les restes du repas de Noël.",
+"o": [
+"This evening, I ate the leftovers from Christmas dinner.",
+"This evening, I cooked a new Christmas dinner.",
+"This morning, I threw away the leftovers."
+],
+"a": 0,
+"x": "manger → j'ai mangé. les restes = the leftovers. le repas de Noël = Christmas dinner.",
+"au": "audio/q29-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai réchauffé la dinde au micro-ondes.",
+"o": [
+"I cooked the turkey in the oven.",
+"I heated up the turkey in the microwave.",
+"I cut the turkey on the table."
+],
+"a": 1,
+"x": "réchauffer → j'ai réchauffé (heated up). le micro-ondes = the microwave. la dinde = the turkey.",
+"au": "audio/q29-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Après, j'ai fait la vaisselle tout seul.",
+"o": [
+"Afterwards, I dried the dishes with my sister.",
+"Before, I set the table on my own.",
+"Afterwards, I did the dishes all by myself."
+],
+"a": 2,
+"x": "faire la vaisselle = to do the dishes → j'ai fait la vaisselle. tout seul = all by myself.",
+"au": "audio/q29-3.mp3"
+},
+{
+"p": "Sentence 4: tap 🔊 and listen",
+"pre": true,
+"s": "Nous avons joué aux cartes.",
+"o": [
+"We played chess.",
+"We played cards.",
+"We bought cards."
+],
+"a": 1,
+"x": "jouer aux cartes = to play cards.",
+"au": "audio/q29-4.mp3"
+},
+{
+"p": "Word 5: tap 🔊 and listen",
+"pre": true,
+"s": "l'oncle",
+"o": [
+"The uncle.",
+"The cousin.",
+"The grandfather."
+],
+"a": 0,
+"x": "l'oncle = the uncle, le cousin = the cousin, le grand-père = the grandfather.",
+"au": "audio/q29-5.mp3"
+},
+{
+"p": "Word 6: tap 🔊 and listen",
+"pre": true,
+"s": "les règles",
+"o": [
+"The cards.",
+"The points.",
+"The rules."
+],
+"a": 2,
+"x": "les règles = the rules.",
+"au": "audio/q29-6.mp3"
+}
+]
 }
 ]
