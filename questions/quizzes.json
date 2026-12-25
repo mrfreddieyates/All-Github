@@ -686,5 +686,48 @@
 "au": "audio/q26-3.mp3"
 }
 ]
+},
+{
+"n": 27,
+"t": "2026-12-25T23:10:57Z",
+"title": "Le film du soir",
+"qs": [
+{
+"p": "Quel film est-ce que j'ai regardé ce soir ?",
+"s": "Quel film est-ce que j'ai regardé ce soir ?",
+"pre": true,
+"o": [
+"What movie did I watch this morning?",
+"What movie did I watch this evening?"
+],
+"a": 1,
+"x": "quel film = which/what movie; regardé = watched (regarder); ce soir = this evening.",
+"au": "audio/q27-1.mp3"
+},
+{
+"p": "Avec qui est-ce que j'ai partagé le popcorn ?",
+"s": "Avec qui est-ce que j'ai partagé le popcorn ?",
+"pre": true,
+"o": [
+"Who did I share the popcorn with?",
+"Who did I buy the popcorn with?"
+],
+"a": 0,
+"x": "avec qui = with whom; partagé = shared (partager).",
+"au": "audio/q27-2.mp3"
+},
+{
+"p": "Pourquoi est-ce que je me suis endormi avant la fin ?",
+"s": "Pourquoi est-ce que je me suis endormi avant la fin ?",
+"pre": true,
+"o": [
+"Why did I fall asleep after the end?",
+"Why did I fall asleep before the end?"
+],
+"a": 1,
+"x": "je me suis endormi = I fell asleep (s'endormir); avant la fin = before the end.",
+"au": "audio/q27-3.mp3"
+}
+]
 }
 ]
