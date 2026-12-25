@@ -1358,5 +1358,90 @@
 "au": "audio/q21-6.mp3"
 }
 ]
+},
+{
+"n": 22,
+"t": "2026-12-25T13:23:42Z",
+"title": "Le matin",
+"qs": [
+{
+"s": "Tu es réveillé ?",
+"o": [
+"Are you awake?",
+"Are you ready?",
+"Are you tired?"
+],
+"a": 0,
+"x": "réveillé = awake. Add an e for a woman: réveillée (same sound).",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q22-1.mp3"
+},
+{
+"s": "Je me lève.",
+"o": [
+"I'm going to bed.",
+"I'm getting up.",
+"I'm getting dressed."
+],
+"a": 1,
+"x": "se lever = to get up. « Lève-toi ! » = get up!",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q22-2.mp3"
+},
+{
+"s": "Bonjour tout le monde !",
+"o": [
+"Good morning, my friend!",
+"Hello again!",
+"Hello, everyone!"
+],
+"a": 2,
+"x": "tout le monde = everyone (literally 'all the world').",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q22-3.mp3"
+},
+{
+"s": "Le petit-déjeuner est prêt.",
+"o": [
+"Breakfast is ready.",
+"Lunch is ready.",
+"Coffee is ready."
+],
+"a": 0,
+"x": "le petit-déjeuner = breakfast, le déjeuner = lunch, le dîner = dinner.",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q22-4.mp3"
+},
+{
+"s": "Je prends une douche.",
+"o": [
+"I'm taking a bath.",
+"I'm taking a shower.",
+"I'm brushing my teeth."
+],
+"a": 1,
+"x": "une douche = a shower, un bain = a bath. prendre = to take.",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q22-5.mp3"
+},
+{
+"s": "Dépêche-toi !",
+"o": [
+"Calm down!",
+"Wake up!",
+"Hurry up!"
+],
+"a": 2,
+"x": "se dépêcher = to hurry. Polite or plural: « Dépêchez-vous ! »",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q22-6.mp3"
+}
+]
 }
 ]
