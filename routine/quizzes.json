@@ -2251,5 +2251,90 @@
 "au": "audio/q27-6.mp3"
 }
 ]
+},
+{
+"n": 28,
+"title": "Les jeux de société",
+"created": "2026-12-25T18:46:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Après le déjeuner, nous avons joué aux cartes.",
+"o": [
+"After lunch, we played cards.",
+"Before lunch, we played chess.",
+"After dinner, we watched a film."
+],
+"a": 0,
+"x": "jouer aux cartes = to play cards → nous avons joué. le déjeuner = lunch.",
+"au": "audio/q28-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "Mon oncle a gagné trois fois de suite.",
+"o": [
+"My uncle lost three times in a row.",
+"My uncle won three times in a row.",
+"My cousin won two times in a row."
+],
+"a": 1,
+"x": "l'oncle = the uncle. gagner → il a gagné (won). trois fois de suite = three times in a row.",
+"au": "audio/q28-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Si j'avais mieux compris les règles, j'aurais peut-être gagné.",
+"o": [
+"I understood the rules, so I won easily.",
+"If I understand the rules, I will win next time.",
+"If I had understood the rules better, I might have won."
+],
+"a": 2,
+"x": "si + plus-que-parfait (j'avais compris) → conditionnel passé (j'aurais gagné). les règles = the rules. peut-être = maybe (B1)",
+"au": "audio/q28-3.mp3"
+},
+{
+"p": "Word 4: tap 🔊 and listen",
+"pre": true,
+"s": "le manteau",
+"o": [
+"The hat.",
+"The coat.",
+"The scarf."
+],
+"a": 1,
+"x": "le manteau = the coat, le chapeau = the hat, l'écharpe = the scarf.",
+"au": "audio/q28-4.mp3"
+},
+{
+"p": "Sentence 5: tap 🔊 and listen",
+"pre": true,
+"s": "Il a neigé.",
+"o": [
+"It snowed.",
+"It rained.",
+"It was cold."
+],
+"a": 0,
+"x": "neiger → il a neigé (it snowed).",
+"au": "audio/q28-5.mp3"
+},
+{
+"p": "Word 6: tap 🔊 and listen",
+"pre": true,
+"s": "les gants",
+"o": [
+"The boots.",
+"The socks.",
+"The gloves."
+],
+"a": 2,
+"x": "les gants = gloves, les bottes = boots, les chaussettes = socks.",
+"au": "audio/q28-6.mp3"
+}
+]
 }
 ]
