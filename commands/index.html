@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>French commands</title>
-<meta name="claude:search" content="A French listening quiz of everyday commands: you hear a spoken French instruction, without seeing the words, and tap its English meaning out of three choices. The French text appears only after you answer. A new set of eight commands arrives four times a day. Like a flashcard or Duolingo-style drill, on a deep blue page with white question cards. A loop button replays the correct answers with pauses to repeat them. Shows when each quiz was completed, and keeps a short note under each question.">
+<meta name="claude:search" content="A French listening quiz of everyday commands: you hear a spoken French instruction, without seeing the words, and tap its English meaning out of three choices. The French text appears only after you answer. A new set of eight commands arrives four times a day. Like a flashcard or Duolingo-style drill, on a deep blue page with white question cards. A loop button replays the correct answers with pauses to repeat them. Shows when each quiz was completed, and keeps a short note under each question. A two-person conversation at the bottom acts out the quiz sentences.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#0b2a5b,#071a38);--card:light-dark(#fff,#12284a);--ink:light-dark(#14213d,#eef2fa);--mute:light-dark(#5b6782,#a7b3cc);--line:light-dark(#dfe5f0,#2a426b);--ok:light-dark(#1a8a4a,#4fd18b);--no:light-dark(#c8283c,#ff7085);--acc:#ef4155}
@@ -66,6 +66,7 @@ select{font:16px Inter,sans-serif;padding:8px 10px;border-radius:10px;border:0;m
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .pn button{min-height:52px;padding:8px 12px;border:1.5px solid #c9d6ef;border-radius:12px;background:transparent;color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
 .pn button:disabled{opacity:.4;cursor:default}
+#talk{margin-top:28px;padding-top:18px;border-top:1px solid #ffffff40}
 footer{margin-top:28px;padding-top:18px;border-top:1px solid #ffffff40}
 footer h2{font:600 22px/1.1 Fraunces,Georgia,serif;margin:0 0 10px}
 footer nav{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -91,6 +92,7 @@ footer a.all{grid-column:1/-1;justify-content:center;background:transparent;colo
 <section class="saves" aria-label="Saved progress"><p id="saves" role="status"></p>
 <details class="sheet" id="sheet"><summary>Enter your passcode</summary><p>Type your passcode once. This browser remembers it for all four quiz sets, then saves your completions and notes to your Google Sheet.</p><form id="sheetform"><input id="sheetpw" type="password" inputmode="numeric" aria-label="Passcode" placeholder="Passcode" autocomplete="current-password"><button id="sheetgo" type="submit">Connect</button></form><p id="pwsays" role="status"></p></details>
 <button id="unsheet" type="button" hidden>Disconnect the Google Sheet on this device</button></section>
+<section id="talk" aria-label="French conversation"></section>
 <footer><h2>More French quizzes</h2><nav id="sets"></nav></footer>
 </main>
 <script>
@@ -277,7 +279,7 @@ function play(q){
   browserSay(q.s);
 }
 function render(qz){
-  stopLoop();cur=qz;const at=all.indexOf(qz);$('prev').disabled=at<=0;$('next').disabled=at>=all.length-1;
+  stopLoop();cur=qz;$('talk').dataset.quiz=SET+' '+qz.n;window.frenchTalk?.open();const at=all.indexOf(qz);$('prev').disabled=at<=0;$('next').disabled=at>=all.length-1;
   let score=0,done=0;const n=qz.qs.length;
   showDone();
   const upd=()=>{$('score').firstChild.textContent=score+' / '+n};upd();
@@ -324,6 +326,7 @@ function loopUI(on){
   $('loopb').innerHTML=(on?icoStop:icoPlay)+'<span>'+(on?'Stop the loop':'Loop the correct answers')+'</span>';
 }
 function stopLoop(){
+  window.frenchTalk?.stop();
   run++;clearTimeout(lt);
   if(lp){lp.onended=lp.onerror=lp.ontimeupdate=null;lp.pause()}
   if(looping){try{speechSynthesis.cancel()}catch(e){}}
@@ -353,6 +356,7 @@ function loopStep(i,id){
 }
 function startLoop(){
   if(!cur)return;
+  window.frenchTalk?.stop();
   if(player){player.pause();player=null}
   try{tts?.stop()}catch(e){}
   lp=lp||new Audio();loopUI(true);loopStep(0,++run);
@@ -375,6 +379,18 @@ const HERE=SET,web=/github\.io$|^localhost$/.test(location.hostname);
   $('sets').appendChild(a);
 });
 if(web){const a=document.createElement('a');a.className='all';a.href='../';a.textContent='All French practice';$('sets').appendChild(a)}
+
+// The two-person conversation at the bottom: one copy for all four pages on the website, its own copy inside Claude.
+// Only one voice at a time: it stops when a quiz sound starts, and the quiz stops when it starts.
+function hush(){
+  run++;clearTimeout(lt);
+  if(lp){lp.onended=lp.onerror=lp.ontimeupdate=null;lp.pause()}
+  if(player){player.pause();player=null}
+  try{tts?.stop();speechSynthesis.cancel()}catch(e){}
+  if(looping)loopUI(false);
+}
+document.addEventListener('conversation-start',hush);
+{const s=document.createElement('script');s.src=(web?'../':'')+'conversation/player.js';document.body.append(s)}
 
 fetch('quizzes.json').then(r=>r.json()).then(list=>{
   all=list;const pick=$('pick');
