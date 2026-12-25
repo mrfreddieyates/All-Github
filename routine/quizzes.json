@@ -2081,5 +2081,90 @@
 "au": "audio/q25-6.mp3"
 }
 ]
+},
+{
+"n": 26,
+"title": "Le matin de Noël",
+"created": "2026-12-25T01:00:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Le matin de Noël, je me suis levé très tôt.",
+"o": [
+"On Christmas morning, I got up very early.",
+"On Christmas Eve, I went to bed very late.",
+"On Christmas morning, I got up very late."
+],
+"a": 0,
+"x": "se lever → je me suis levé (got up). très tôt = very early.",
+"au": "audio/q26-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai ouvert mes cadeaux sous le sapin.",
+"o": [
+"I wrapped my presents on the table.",
+"I opened my presents under the tree.",
+"I hid my presents under the bed."
+],
+"a": 1,
+"x": "ouvrir → j'ai ouvert (opened). sous = under. le sapin = the Christmas tree.",
+"au": "audio/q26-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai reçu une montre et un livre.",
+"o": [
+"I gave a watch and a book.",
+"I lost a watch and a pen.",
+"I received a watch and a book."
+],
+"a": 2,
+"x": "recevoir → j'ai reçu (received). une montre = a watch. un livre = a book.",
+"au": "audio/q26-3.mp3"
+},
+{
+"p": "Sentence 4: tap 🔊 and listen",
+"pre": true,
+"s": "Nous avons chanté ensemble.",
+"o": [
+"We danced together.",
+"We sang together.",
+"We ate together."
+],
+"a": 1,
+"x": "chanter → nous avons chanté (sang).",
+"au": "audio/q26-4.mp3"
+},
+{
+"p": "Word 5: tap 🔊 and listen",
+"pre": true,
+"s": "la grand-mère",
+"o": [
+"The grandmother.",
+"The aunt.",
+"The mother."
+],
+"a": 0,
+"x": "la grand-mère = grandmother, la tante = aunt, la mère = mother.",
+"au": "audio/q26-5.mp3"
+},
+{
+"p": "Word 6: tap 🔊 and listen",
+"pre": true,
+"s": "le repas",
+"o": [
+"The dessert.",
+"The table.",
+"The meal."
+],
+"a": 2,
+"x": "le repas = the meal.",
+"au": "audio/q26-6.mp3"
+}
+]
 }
 ]
