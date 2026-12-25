@@ -2166,5 +2166,90 @@
 "au": "audio/q26-6.mp3"
 }
 ]
+},
+{
+"n": 27,
+"title": "La neige",
+"created": "2026-12-25T15:31:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Cet après-midi, il a neigé dans le village.",
+"o": [
+"This afternoon, it snowed in the village.",
+"This afternoon, it rained in the city.",
+"This morning, it snowed in the mountains."
+],
+"a": 0,
+"x": "neiger → il a neigé (it snowed). le village = the village.",
+"au": "audio/q27-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai mis mon manteau et mes gants.",
+"o": [
+"I took off my coat and my hat.",
+"I put on my coat and my gloves.",
+"I bought a coat and some gloves."
+],
+"a": 1,
+"x": "mettre → j'ai mis (put on). le manteau = the coat. les gants = gloves.",
+"au": "audio/q27-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Nous nous sommes promenés jusqu'à ce qu'il fasse nuit.",
+"o": [
+"We stayed inside until midnight.",
+"We went for a walk after dinner.",
+"We walked until it got dark."
+],
+"a": 2,
+"x": "se promener → nous nous sommes promenés (walked). jusqu'à ce qu'il fasse nuit = until it got dark (A2)",
+"au": "audio/q27-3.mp3"
+},
+{
+"p": "Sentence 4: tap 🔊 and listen",
+"pre": true,
+"s": "Je me suis levé très tôt.",
+"o": [
+"I went to bed very early.",
+"I got up very early.",
+"I got up very late."
+],
+"a": 1,
+"x": "se lever → je me suis levé (got up). très tôt = very early.",
+"au": "audio/q27-4.mp3"
+},
+{
+"p": "Word 5: tap 🔊 and listen",
+"pre": true,
+"s": "une montre",
+"o": [
+"A watch.",
+"A mountain.",
+"A wallet."
+],
+"a": 0,
+"x": "une montre = a watch (une montagne = a mountain).",
+"au": "audio/q27-5.mp3"
+},
+{
+"p": "Sentence 6: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai reçu un livre.",
+"o": [
+"I lent a book.",
+"I wrote a book.",
+"I received a book."
+],
+"a": 2,
+"x": "recevoir → j'ai reçu (received).",
+"au": "audio/q27-6.mp3"
+}
+]
 }
 ]
