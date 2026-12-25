@@ -1273,5 +1273,90 @@
 "au": "audio/q20-6.mp3"
 }
 ]
+},
+{
+"n": 21,
+"t": "2026-12-25T02:23:43Z",
+"title": "Joyeuses fêtes",
+"qs": [
+{
+"s": "Joyeuses fêtes !",
+"o": [
+"Happy birthday!",
+"Happy holidays!",
+"Have a good party!"
+],
+"a": 1,
+"x": "les fêtes = the holidays (Christmas and New Year). Use it with anyone in late December.",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q21-1.mp3"
+},
+{
+"s": "C'est un cadeau pour toi.",
+"o": [
+"It's a present for you.",
+"It's a card for you.",
+"It's a cake for you."
+],
+"a": 0,
+"x": "un cadeau = a present. pour toi = for you.",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q21-2.mp3"
+},
+{
+"s": "Tu n'aurais pas dû !",
+"o": [
+"You didn't have to come!",
+"You forgot!",
+"You shouldn't have!"
+],
+"a": 2,
+"x": "(B1) Said when you get a present. Literally 'you would not have had to'.",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q21-3.mp3"
+},
+{
+"s": "On fait la fête !",
+"o": [
+"We're cooking!",
+"We're partying!",
+"We're celebrating Christmas!"
+],
+"a": 1,
+"x": "faire la fête = to party. une fête = a party or a holiday.",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q21-4.mp3"
+},
+{
+"s": "Meilleurs vœux !",
+"o": [
+"Best wishes!",
+"Well done!",
+"See you next year!"
+],
+"a": 0,
+"x": "un vœu = a wish. Written on cards and said around New Year.",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q21-5.mp3"
+},
+{
+"s": "Bonne année !",
+"o": [
+"Merry Christmas!",
+"Good evening!",
+"Happy New Year!"
+],
+"a": 2,
+"x": "une année = a year. Often with « et bonne santé ! » = and good health!",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q21-6.mp3"
+}
+]
 }
 ]
