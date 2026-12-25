@@ -105,7 +105,7 @@ let player=null,tts=null,last='';
 // It is kept in this browser, in the artifact's database inside Claude, and in the Google Sheet once connected.
 // Notes are stored by the French text, so a note comes back whenever the same sentence is used again.
 let all=[],cur=null;
-const SET='questions',DONE='french-done',SAVED='french-saved',SHEET='french-sheet';
+const SET='questions',DONE='french-done',SAVED='french-saved',SHEET='french-sheet',PROGRESS='french-progress';
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v));return v}catch(e){return null}};
 const finished=new Set((ls(DONE)||{})[SET]||[]); // also covers quizzes finished before completion times were kept
 const saved={done:{},notes:{},...(ls(SAVED)||{})[SET]};
@@ -128,13 +128,17 @@ function merge(kind,entries){
   }
   keep();
 }
+// Answers of a quiz left halfway, {question: option}, -1 when three listens gave the answer away. Kept in this browser until the quiz is finished.
+let picks={},restoring=false;
+const progress=n=>ls(PROGRESS)?.[SET]?.[n]||{};
+function keepPicks(n,full){const p=ls(PROGRESS)||{},mine={...p[SET],[n]:picks};if(full)delete mine[n];ls(PROGRESS,{...p,[SET]:mine})}
 function showDone(){
   for(const o of $('pick').options){const q=all.find(q=>String(q.n)===o.value),at=doneAt(q.n);
     o.textContent=(finished.has(q.n)?'✓ ':'')+q.n+' · '+q.title+' · '+(at?when(at,true):finished.has(q.n)?'Completed':'Incomplete')}
   if(!cur)return;
-  const at=doneAt(cur.n),ok=finished.has(cur.n);
+  const at=doneAt(cur.n),ok=finished.has(cur.n),part=Object.keys(progress(cur.n)).length;
   $('sub').textContent='Quiz '+cur.n+' · '+cur.title;
-  $('when').textContent=at?'✓ Completed '+when(at):ok?'✓ Completed (date not recorded)':'Incomplete';
+  $('when').textContent=at?'✓ Completed '+when(at):ok?'✓ Completed (date not recorded)':'Incomplete'+(part?' · '+part+' of '+cur.qs.length+' answered':'');
   $('when').classList.toggle('ok',ok);
 }
 let db=null,claudeSheet=null; // claudeSheet: which sheet to use inside Claude, kept in the artifact's database
@@ -151,7 +155,9 @@ const dbReady=(async()=>{try{
 }catch(e){}})();
 // The scheduled cleanup reads these records: completedAt starts the clock for deleting a finished quiz
 function mark(qz,score,done){
+  if(restoring)return;
   const n=qz.n,of=qz.qs.length,at=new Date().toISOString(),full=done===of;
+  keepPicks(n,full);showDone();
   if(full){finished.add(n);merge('done',{[n]:{at,score,of,unsent:1}});sync()}
   dbReady.then(()=>{
     if(!full&&finished.has(n))return; // a retake in progress must not replace the finished record
@@ -273,6 +279,7 @@ saveUI();
 try{window.claude?.use?.('tts').then(t=>{tts=t}).catch(()=>{})}catch(e){}
 function browserSay(txt,speed=1){try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=.9*speed;s.speak(u)}catch(e){}}
 function play(q){
+  if(restoring)return;
   stopLoop();
   if(player){player.pause();player=null}
   if(q.au){try{const l=[].concat(q.au);let j=Math.floor(Math.random()*l.length);if(l.length>1&&l[j]===last)j=(j+1)%l.length;last=l[j];player=new Audio(l[j]);player.play().catch(()=>{});return}catch(e){}}
@@ -285,7 +292,7 @@ function render(qz){
   showDone();
   const upd=()=>{$('score').firstChild.textContent=score+' / '+n};upd();
   $('end').style.display='none';
-  const box=$('qs');box.textContent='';
+  const box=$('qs'),redo=[];box.textContent='';
   qz.qs.forEach((q,qi)=>{
     const d=document.createElement('div');d.className='q';
     const p=document.createElement('div');p.className='p';
@@ -295,7 +302,7 @@ function render(qz){
     let plays=0;sp.addEventListener('click',()=>{play(q);if(++plays>=3&&!d.dataset.a)answer(-1)});p.appendChild(sp);d.appendChild(p);
     const bs=[];
     function answer(i){
-        if(d.dataset.a)return;d.dataset.a=1;done++;
+        if(d.dataset.a)return;d.dataset.a=1;done++;picks[qz.qs.indexOf(q)]=i;
         if(i===q.a){score++;bs[i].classList.add('ok');bs[i].textContent='✓ '+q.o[i]}
         else{if(i>=0)bs[i].classList.add('no');bs[q.a].classList.add('ok');bs[q.a].textContent='✓ '+q.o[q.a];if(i<0)x.textContent='Marked wrong after 3 listens. '+(q.x||'')}
         x.style.display='block';fr.style.display='block';
@@ -307,8 +314,12 @@ function render(qz){
     d.appendChild(fr);
     const x=document.createElement('div');x.className='x';x.textContent=q.x||'';d.appendChild(x);
     noteBox(d,q,qz.n);
-    box.appendChild(d);
+    box.appendChild(d);redo.push(answer);
   });
+  // Put back the answers given before leaving this quiz, without playing audio
+  const before=progress(qz.n);picks={};restoring=true;
+  for(const [i,o] of Object.entries(before))if(o<qz.qs[i]?.o.length)redo[i](o);
+  restoring=false;
 }
 // Loop: plays each correct answer, at SPEED, then GAP seconds of silence, round and round until stopped.
 // The pause is a silent clip on the same player, which helps phones keep going when the screen locks.
