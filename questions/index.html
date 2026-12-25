@@ -51,12 +51,16 @@ select{font:16px Inter,sans-serif;padding:8px 10px;border-radius:10px;border:0;m
 .sheet p{margin:8px 0 0;min-height:20px}
 .sheet form{display:flex;gap:8px;background:var(--card);padding:12px;border-radius:12px}
 #unsheet{min-height:44px;padding:0;border:0;background:none;color:#c9d6ef;font:14px Inter,sans-serif;text-decoration:underline;cursor:pointer}
-.loop{margin:16px 0 0;background:var(--card);color:var(--ink);border-radius:16px;padding:16px}
-.loop.on{position:sticky;bottom:8px;box-shadow:0 8px 28px #0006}
-.loopb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:10px 14px;border:0;border-radius:12px;background:#c8283c;color:#fff;font:600 17px Inter,sans-serif;cursor:pointer}
+/* The loop is a tab on the top right of the first question card. While it plays, it opens a panel and stays in view. */
+.loop{display:flex;flex-direction:column;align-items:flex-end;margin-top:14px}
+.loop+#qs .q:first-child{margin-top:0;border-top-right-radius:0}
+.loop.on{position:sticky;top:0;z-index:2;margin-bottom:12px;padding-top:8px;background:var(--bg)}
+.loop.on+#qs .q:first-child{border-top-right-radius:16px}
+.loopb{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:0;border-radius:14px 14px 0 0;background:#c8283c;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
 .loopb svg{width:20px;height:20px;fill:currentColor;flex:none}
-.loop p{margin:10px 0 0;color:var(--mute);font-size:14px}
-.loop .now{color:var(--ink);font-size:18px;font-weight:600}
+#loopnow{width:100%;padding:14px 16px;background:var(--card);color:var(--ink);border-radius:16px 0 16px 16px;box-shadow:0 8px 28px #0006}
+.loop p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.loop .now{margin:0;color:var(--ink);font-size:18px;font-weight:600}
 .loop .bar{height:6px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden}
 .loop .bar i{display:block;height:100%;width:0;background:var(--acc)}
 .loop [hidden]{display:none}
@@ -76,14 +80,14 @@ footer a.all{grid-column:1/-1;justify-content:center;background:transparent;colo
 <div class="score" id="score">0 / 3<small>this quiz</small></div></div>
 <button class="only" id="only" type="button" hidden></button>
 <label class="sub" for="pick">Quiz </label><select id="pick"></select>
-<div id="qs"></div>
-<div class="end" id="end"></div>
 <section class="loop" id="loop" aria-label="Loop the correct answers">
 <button class="loopb" id="loopb" type="button"></button>
 <div id="loopnow" hidden><p class="now" id="loopt"></p><p id="loops"></p><div class="bar"><i id="loopbar"></i></div></div>
-<p id="loophint">Plays every correct answer in French, at 1.5x speed, with a 6-second pause after each so you can repeat it. It starts over at the end until you press stop.</p>
 </section>
+<div id="qs"></div>
+<div class="end" id="end"></div>
 <div class="pn"><button type="button" id="prev">← Previous quiz</button><button type="button" id="next">Next quiz →</button></div>
+<p class="note">Loop the correct answers plays every correct answer in French, at 1.5x speed, with a 6-second pause after each so you can repeat it. It starts over at the end until you press stop.</p>
 <p class="note">Listen first: tap 🔊 to hear the French question, then pick the English meaning. The French words appear after you answer. On the third listen the answer is shown and counts as wrong. Voice: Siwis, Kokoro's free open-source French voice. Four new quizzes a day, at random times.</p>
 <section class="saves" aria-label="Saved progress"><p id="saves" role="status"></p>
 <details class="sheet" id="sheet"><summary>Enter your passcode</summary><p>Type your passcode once. This browser remembers it for all four quiz sets, then saves your completions and notes to your Google Sheet.</p><form id="sheetform"><input id="sheetpw" type="password" inputmode="numeric" aria-label="Passcode" placeholder="Passcode" autocomplete="current-password"><button id="sheetgo" type="submit">Connect</button></form><p id="pwsays" role="status"></p></details>
@@ -316,7 +320,7 @@ function silence(){
   return quiet=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));
 }
 function loopUI(on){
-  looping=on;$('loop').classList.toggle('on',on);$('loopnow').hidden=!on;$('loophint').hidden=on;
+  looping=on;$('loop').classList.toggle('on',on);$('loopnow').hidden=!on;
   $('loopb').innerHTML=(on?icoStop:icoPlay)+'<span>'+(on?'Stop the loop':'Loop the correct answers')+'</span>';
 }
 function stopLoop(){
