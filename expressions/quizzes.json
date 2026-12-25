@@ -1443,5 +1443,90 @@
 "au": "audio/q22-6.mp3"
 }
 ]
+},
+{
+"n": 23,
+"t": "2026-12-25T18:23:34Z",
+"title": "Le temps libre",
+"qs": [
+{
+"s": "Tu fais quoi ce week-end ?",
+"o": [
+"What did you do this weekend?",
+"What are you doing this weekend?",
+"Are you free this weekend?"
+],
+"a": 1,
+"x": "faire = to do. ce week-end = this weekend. Casual word order: quoi at the end.",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q23-1.mp3"
+},
+{
+"s": "On va au cinéma ?",
+"o": [
+"Shall we go to the movies?",
+"Is the cinema open?",
+"Did you go to the movies?"
+],
+"a": 0,
+"x": "on = we (casual). With a rising voice, « On va… ? » means 'shall we go…?'",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q23-2.mp3"
+},
+{
+"s": "Tu veux venir ?",
+"o": [
+"Do you want to eat?",
+"Can you come back?",
+"Do you want to come?"
+],
+"a": 2,
+"x": "vouloir = to want, venir = to come. A friendly invitation.",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q23-3.mp3"
+},
+{
+"s": "J'adore lire.",
+"o": [
+"I hate reading.",
+"I love reading.",
+"I'm learning to read."
+],
+"a": 1,
+"x": "adorer = to love (things and activities). lire = to read.",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q23-4.mp3"
+},
+{
+"s": "Je fais du sport.",
+"o": [
+"I do sports.",
+"I watch sports.",
+"I'm going to the gym."
+],
+"a": 0,
+"x": "faire du sport = to exercise or play sports.",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q23-5.mp3"
+},
+{
+"s": "J'aime bien la musique.",
+"o": [
+"I don't like music.",
+"I play music.",
+"I really like music."
+],
+"a": 2,
+"x": "« J'aime bien » = I like / I quite like. For people, « J'aime » alone can mean love.",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q23-6.mp3"
+}
+]
 }
 ]
