@@ -86,7 +86,7 @@ footer a.all{grid-column:1/-1;justify-content:center;background:transparent;colo
 <div id="qs"></div>
 <div class="end" id="end"></div>
 <div class="pn"><button type="button" id="prev">← Previous quiz</button><button type="button" id="next">Next quiz →</button></div>
-<p class="note">Loop the correct answers plays every correct answer in French, at 1.5x speed, with a 6-second pause after each so you can repeat it. It starts over at the end until you press stop.</p>
+<p class="note">Loop the correct answers plays every correct answer in French, at 1.2x speed, with a 6-second pause after each so you can repeat it. It starts over at the end until you press stop.</p>
 <p class="note">Listen first: the French words appear only after you answer. On your 3rd listen, the answer is shown and counted as wrong. Audio plays only when you tap 🔊. Voice: Siwis, Kokoro's free open-source French voice. A new quiz arrives 4 times a day.</p>
 <section class="saves" aria-label="Saved progress"><p id="saves" role="status"></p>
 <details class="sheet" id="sheet"><summary>Enter your passcode</summary><p>Type your passcode once. This browser remembers it for all four quiz sets, then saves your completions and notes to your Google Sheet.</p><form id="sheetform"><input id="sheetpw" type="password" inputmode="numeric" aria-label="Passcode" placeholder="Passcode" autocomplete="current-password"><button id="sheetgo" type="submit">Connect</button></form><p id="pwsays" role="status"></p></details>
@@ -308,7 +308,7 @@ function render(qz){
 }
 // Loop: plays each correct answer, at SPEED, then GAP seconds of silence, round and round until stopped.
 // The pause is a silent clip on the same player, which helps phones keep going when the screen locks.
-const GAP=6,SPEED=1.5,icoPlay='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>',icoStop='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>';
+const GAP=6,SPEED=1.2,icoPlay='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>',icoStop='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>';
 let lp=null,lt=0,run=0,looping=false,quiet='';
 function silence(){
   if(quiet)return quiet;
