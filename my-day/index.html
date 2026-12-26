@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My day</title>
+<link rel="icon" href="img/sun.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="sky" aria-hidden="true"><b id="sun"></b>
+<svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
+<path class="far" d="M0 130Q150 60 330 110T700 80T1200 120V260H0Z"/>
+<g class="town"><path d="M420 180v-52l26-22 26 22v52zM480 180v-40l22-18 22 18v40zM532 180v-74l14-46 14 46v74zM568 180v-46l28-22 28 22v46zM636 180v-34l20-18 20 18v34zM690 180v-58l24-20 24 20v58zM748 180v-36l22-18 22 18v36z"/><path class="lit" d="M440 140h12v14h-12zM496 148h12v12h-12zM541 116h10v16h-10zM590 142h12v14h-12zM650 152h12v11h-12zM708 130h12v14h-12zM764 150h12v12h-12z"/></g>
+<path class="near" d="M0 190Q220 130 480 176T900 166T1200 186V260H0Z"/>
+<g class="tree"><ellipse cx="250" cy="142" rx="13" ry="42"/><ellipse cx="282" cy="150" rx="11" ry="34"/><ellipse cx="880" cy="140" rx="13" ry="42"/><ellipse cx="910" cy="150" rx="10" ry="32"/><ellipse cx="850" cy="152" rx="10" ry="30"/></g></svg></div>
+<header><a href="../" aria-label="Back to French practice">←</a><h1>My day</h1><p id="count"></p></header>
+<main id="web" aria-label="Verb web"><svg id="strings" aria-hidden="true"></svg></main>
+<p id="say" aria-live="polite"></p>
+<footer>
+<div id="mode" role="group" aria-label="What a tap does"><button data-m="tap">Tap and hear</button><button data-m="listen">Listen first</button><button data-m="speak">Say it yourself</button></div>
+<div id="more"><button id="slow">Slow</button><button id="tell">My day story</button><button id="slang" aria-pressed="false">Slang</button></div>
+</footer>
+<dialog id="story" aria-labelledby="st"><div><h2 id="st">My day story</h2><button id="shut" aria-label="Close">✕</button></div>
+<ol id="lines" lang="fr"></ol><div><button id="play">Play my day</button><button id="fresh">Start a new day</button></div></dialog>
+<script src="sound.js"></script><script src="app.js"></script></body></html>

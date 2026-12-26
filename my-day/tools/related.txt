@@ -1,0 +1,201 @@
+# verb: what a person would naturally do next, or the same topic
+se réveiller: se lever, bâiller, se doucher, éteindre, respirer
+conduire: garer, s'arrêter, tourner, arriver, traverser
+marcher: courir, se promener, traverser, s'arrêter, suivre
+lire: écrire, étudier, apprendre, comprendre, imaginer
+partir: arriver, voyager, conduire, revenir, quitter
+se lever: se doucher, s'habiller, ouvrir, se laver, déjeuner
+se laver: se brosser, se raser, s'habiller, se doucher
+se doucher: se raser, s'habiller, chanter, se brosser, se laver
+se brosser: se laver, se raser, se coucher, s'habiller
+se raser: se laver, se préparer, s'habiller, se brosser
+s'habiller: se préparer, mettre, sortir, repasser, porter
+se préparer: se dépêcher, sortir, partir, s'habiller, prendre
+se dépêcher: courir, arriver, partir, attraper, finir
+s'asseoir: se reposer, commander, attendre, lire, manger
+se reposer: dormir, lire, regarder, écouter, s'asseoir
+se promener: marcher, photographier, respirer, découvrir, rencontrer
+se coucher: s'endormir, lire, rêver, éteindre, dormir
+s'endormir: rêver, dormir, se réveiller, se reposer
+s'amuser: jouer, danser, rire, fêter, chanter
+s'arrêter: attendre, regarder, continuer, garer, demander
+se souvenir: oublier, penser, raconter, sourire, téléphoner
+être: avoir, vivre, devoir, sourire, penser
+avoir: être, vouloir, garder, perdre, partager
+faire: finir, commencer, créer, préparer, essayer
+dire: répondre, parler, expliquer, raconter, promettre
+aller: revenir, arriver, visiter, entrer, acheter
+voir: regarder, remarquer, entendre, découvrir
+savoir: apprendre, comprendre, répondre, dire, croire
+pouvoir: réussir, essayer, vouloir, devoir, aider
+vouloir: demander, choisir, espérer, pouvoir, essayer
+devoir: travailler, payer, attendre, pouvoir, se dépêcher
+venir: arriver, entrer, rester, apporter
+prendre: donner, tenir, porter, boire, mettre
+mettre: porter, ajouter, ranger, prendre
+parler: écouter, discuter, répondre, dire, comprendre
+trouver: chercher, perdre, garder, découvrir, prendre
+donner: recevoir, offrir, prêter, partager, remercier
+manger: boire, goûter, cuisiner, payer, partager
+boire: manger, servir, remplir, commander, chauffer
+déjeuner: boire, payer, discuter, travailler, manger
+dîner: discuter, servir, nettoyer, inviter, manger
+dormir: rêver, se réveiller, bâiller, se lever, se reposer
+rêver: se réveiller, imaginer, se souvenir, espérer, dormir
+travailler: finir, taper, organiser, présenter, gagner
+écrire: envoyer, signer, lire, dessiner, taper
+écouter: entendre, comprendre, chanter, danser, répondre
+regarder: voir, rire, remarquer, écouter, filmer
+entendre: écouter, crier, répondre, remarquer, ouvrir
+sentir: goûter, respirer, toucher, offrir, cuisiner
+goûter: ajouter, adorer, détester, manger, sentir
+toucher: sentir, caresser, pousser, tenir, prendre
+sortir: entrer, se promener, fermer, danser, rencontrer
+entrer: s'asseoir, sortir, frapper, dire, commander
+arriver: entrer, partir, dire, garer, attendre
+rentrer: se reposer, cuisiner, allumer, ouvrir, dîner
+rester: attendre, quitter, partir, se reposer, regarder
+monter: descendre, grimper, tomber, entrer, photographier
+descendre: monter, sortir, tomber, marcher, traverser
+tomber: se lever, pleurer, casser, soigner, crier
+passer: s'amuser, visiter, rester, quitter, étudier
+revenir: retourner, rester, partir, raconter, rentrer
+retourner: revenir, chercher, visiter, rentrer, oublier
+courir: marcher, sauter, nager, respirer, attraper
+nager: courir, sauter, se reposer, pêcher, se doucher
+danser: chanter, s'amuser, sauter, écouter, sourire
+chanter: danser, écouter, enregistrer, jouer, adorer
+jouer: gagner, perdre, s'amuser, lancer, rire
+sauter: courir, tomber, grimper, danser, nager
+voyager: visiter, découvrir, photographier, réserver, partir
+visiter: photographier, découvrir, marcher, voyager, adorer
+acheter: payer, choisir, dépenser, offrir, porter
+vendre: acheter, gagner, compter, montrer, présenter
+payer: dépenser, signer, économiser, compter, quitter
+commander: manger, boire, attendre, payer, choisir
+choisir: acheter, préférer, décider, essayer, commander
+cuisiner: manger, couper, mélanger, goûter, servir
+préparer: servir, cuisiner, manger, couper, organiser
+couper: mélanger, ajouter, cuisiner, partager, plier
+laver: nettoyer, repasser, plier, ranger, balayer
+nettoyer: ranger, balayer, laver, vider, jeter
+ranger: trouver, plier, nettoyer, jeter, organiser
+balayer: nettoyer, ranger, vider, laver, jeter
+ouvrir: entrer, fermer, regarder, respirer, recevoir
+fermer: ouvrir, sortir, éteindre, partir, quitter
+allumer: éteindre, chauffer, regarder, brûler, lire
+éteindre: allumer, se coucher, fermer, s'endormir, dormir
+commencer: continuer, finir, arrêter, essayer, apprendre
+finir: commencer, se reposer, rentrer, fêter, arrêter
+continuer: arrêter, finir, marcher, suivre, réussir
+arrêter: continuer, commencer, se reposer, décider, quitter
+essayer: réussir, acheter, choisir, continuer, apprendre
+apprendre: étudier, comprendre, savoir, expliquer, réussir
+étudier: apprendre, lire, réussir, réfléchir, écrire
+comprendre: expliquer, apprendre, savoir, répondre, demander
+expliquer: comprendre, montrer, parler, demander, présenter
+demander: répondre, remercier, expliquer, recevoir, attendre
+répondre: demander, écouter, dire, parler, envoyer
+penser: réfléchir, décider, imaginer, écrire, se souvenir
+réfléchir: décider, penser, comprendre, choisir, répondre
+croire: penser, espérer, savoir, imaginer, promettre
+oublier: se souvenir, chercher, perdre, retourner, laisser
+chercher: trouver, perdre, demander, vérifier, regarder
+perdre: chercher, trouver, gagner, oublier, pleurer
+gagner: fêter, perdre, crier, jouer, dépenser
+attendre: arriver, s'asseoir, regarder, espérer, prendre
+aider: remercier, porter, réparer, soigner, expliquer
+appeler: parler, répondre, inviter, réserver, attendre
+téléphoner: parler, appeler, réserver, inviter, répondre
+envoyer: recevoir, écrire, répondre, imprimer, télécharger
+recevoir: ouvrir, remercier, envoyer, lire, inviter
+rencontrer: discuter, sourire, embrasser, inviter, parler
+inviter: accepter, refuser, cuisiner, recevoir, organiser
+montrer: regarder, expliquer, présenter, voir, partager
+raconter: écouter, rire, imaginer, se souvenir, dire
+discuter: écouter, rire, parler, décider, expliquer
+rire: sourire, s'amuser, pleurer, raconter, adorer
+sourire: rire, embrasser, remercier, rencontrer, photographier
+pleurer: rire, soigner, embrasser, crier, sourire
+crier: chanter, pleurer, appeler, gagner, entendre
+aimer: adorer, préférer, détester, embrasser, choisir
+adorer: aimer, préférer, détester, sourire, partager
+détester: adorer, préférer, refuser, jeter, arrêter
+préférer: choisir, aimer, adorer, refuser, acheter
+embrasser: aimer, sourire, dire, quitter, caresser
+porter: soulever, apporter, mettre, tenir, aider
+apporter: offrir, donner, servir, partager, inviter
+garder: économiser, jeter, donner, ranger, promettre
+jeter: vider, nettoyer, garder, ranger, lancer
+tenir: porter, lancer, garder, marcher, ouvrir
+laisser: quitter, oublier, prendre, écrire, partir
+rendre: emprunter, prêter, remercier, donner, payer
+prêter: emprunter, rendre, donner, aider, partager
+utiliser: réparer, essayer, taper, chercher, construire
+réparer: casser, bricoler, utiliser, construire, vérifier
+casser: réparer, nettoyer, jeter, tomber, crier
+construire: bricoler, peindre, réparer, créer, dessiner
+créer: dessiner, peindre, imaginer, présenter, construire
+dessiner: peindre, créer, écrire, montrer, imaginer
+peindre: dessiner, créer, bricoler, mélanger, nettoyer
+changer: choisir, essayer, décider, s'habiller, continuer
+tourner: conduire, continuer, s'arrêter, suivre, ouvrir
+pousser: tirer, ouvrir, porter, entrer, soulever
+tirer: pousser, ouvrir, soulever, fermer, tenir
+remplir: vider, boire, signer, arroser, ajouter
+vider: remplir, jeter, nettoyer, balayer, ranger
+servir: manger, boire, apporter, remercier, partager
+remercier: offrir, sourire, embrasser, dire, recevoir
+suivre: marcher, continuer, tourner, apprendre, perdre
+quitter: partir, rentrer, fermer, embrasser, laisser
+traverser: marcher, regarder, continuer, tourner, arriver
+garer: conduire, marcher, payer, arriver, sortir
+réserver: voyager, appeler, payer, dîner, vérifier
+compter: payer, vérifier, économiser, perdre, dépenser
+signer: lire, écrire, accepter, envoyer, vérifier
+vérifier: compter, remarquer, fermer, signer
+décider: choisir, changer, accepter, refuser, commencer
+accepter: refuser, remercier, signer, décider, sourire
+refuser: accepter, dire, préférer, partir, détester
+promettre: tenir, garder, espérer, dire
+espérer: croire, attendre, rêver, réussir, vouloir
+découvrir: visiter, voyager, remarquer, goûter, photographier
+remarquer: voir, regarder, vérifier, dire, découvrir
+imaginer: rêver, créer, dessiner, penser, raconter
+partager: offrir, donner, couper, manger, inviter
+ajouter: mélanger, goûter, chauffer, mettre, cuisiner
+mélanger: ajouter, chauffer, goûter, cuisiner, servir
+chauffer: servir, boire, brûler, mélanger, manger
+brûler: éteindre, jeter, crier, chauffer, commander
+planter: arroser, bricoler, couper, sentir, photographier
+arroser: planter, nourrir, remplir, respirer, soigner
+nourrir: caresser, soigner, arroser, manger, jouer
+caresser: nourrir, jouer, embrasser, se promener, sourire
+repasser: plier, laver, s'habiller, brûler, ranger
+plier: ranger, repasser, laver, envoyer, couper
+bricoler: réparer, construire, peindre, casser, utiliser
+photographier: filmer, montrer, imprimer, sourire, envoyer
+filmer: photographier, enregistrer, regarder, télécharger, montrer
+enregistrer: écouter, filmer, envoyer, télécharger, chanter
+télécharger: regarder, imprimer, enregistrer, utiliser, envoyer
+imprimer: signer, télécharger, lire, envoyer, plier
+taper: écrire, envoyer, imprimer, utiliser, vérifier
+présenter: expliquer, rencontrer, montrer, répondre, organiser
+organiser: préparer, inviter, fêter, réserver, décider
+fêter: danser, boire, offrir, chanter, s'amuser
+offrir: remercier, donner, acheter, recevoir, embrasser
+emprunter: rendre, prêter, utiliser, demander, remercier
+économiser: dépenser, compter, garder, acheter, voyager
+dépenser: économiser, payer, acheter, gagner, compter
+soulever: porter, pousser, tirer, respirer, lancer
+lancer: attraper, jouer, jeter, courir, casser
+attraper: lancer, tenir, courir, tomber, jouer
+frapper: entrer, ouvrir, attendre, crier, appeler
+grimper: monter, descendre, tomber, sauter, photographier
+pêcher: nager, attendre, cuisiner, attraper, se reposer
+skier: tomber, descendre, se reposer, s'amuser, monter
+respirer: se reposer, courir, sentir, bâiller, se promener
+bâiller: se coucher, dormir, se lever, s'endormir, se reposer
+soigner: aider, nourrir, se reposer, caresser, pleurer
+vivre: voyager, être, travailler, apprendre, rêver
+réussir: fêter, essayer, finir, gagner, sourire
