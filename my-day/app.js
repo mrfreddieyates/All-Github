@@ -10,10 +10,12 @@ let verbs, byId, nodes = [], B = 160, size = {}, busy = false, last = null, turn
 // What this browser remembers. seen: the web in which a verb was last tapped. learned: verbs tapped four times.
 let me = { now: FIRST, trail: [], four: [], story: [], seen: {}, learned: [], webs: 0, mode: 'tap', slang: false, tense: 'past', who: 'je', kids: false,
   // coins: the running total. midPaid: the middle bubble of this web has paid its coins. run: quizzes right in a row. quizIn: taps until the next quiz. pics: emojis chosen by hand.
-  // day: the timed day, in milliseconds, with what it earned.
+  // day: the timed day, in milliseconds, with what it earned. ready: it is set but starts with the next tap. length: minutes of the last one finished.
   coins: 0, run: 0, quizIn: 0, pics: {}, day: null, midPaid: false,
   // missed: verbs to ask again. row: timed days finished in a row. best: the top timed days. days: coins of each real day.
-  missed: [], row: 0, bestRow: 0, best: [], days: {} };
+  length: 0, missed: [], row: 0, bestRow: 0, best: [], days: {} };
+const running = () => me.day?.left > 0 && !me.day.ready;
+const dayOf = minutes => ({ left: minutes * 60000, all: minutes * 60000, coins: 0, verbs: [] });
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)) } catch (e) {} };
 
 // A sentence to show or play, in the tense and form chosen in the menu
@@ -216,7 +218,7 @@ function pay(n) {
   const fourth = n.role === 'kid' && n.taps === TAPS - 1;
   earn(me.run > 5 ? fourth ? 10 : 5 : between(1, 2) + (me.run ? 1 : 0), n.x, n.y - size.d / 2);
   me.quizIn--;
-  if (me.day?.left > 0 && !me.day.verbs.includes(n.v.id)) me.day.verbs.push(n.v.id);
+  if (running() && !me.day.verbs.includes(n.v.id)) me.day.verbs.push(n.v.id);
   Sound.coin();
 }
 // A real day runs from 5:00 AM to 4:59 AM, on this device's clock
@@ -231,7 +233,7 @@ function earn(coins, x, y) { // a wrong answer earns less than zero, but no tota
   if (!(day in me.days)) me.days = { ...Object.fromEntries(bestDays()), [day]: 0 };
   me.days[day] = Math.max(0, me.days[day] + coins);
   me.coins = Math.max(0, me.coins + coins);
-  if (me.day?.left > 0) me.day.coins = Math.max(0, me.day.coins + coins);
+  if (running()) me.day.coins = Math.max(0, me.day.coins + coins);
   $('coins').textContent = me.coins.toLocaleString('en');
   save();
   if (x === undefined) return;
@@ -254,7 +256,7 @@ function questions(count) { // pronoun and verb only, from bubbles tapped before
   const older = verbs.filter(v => v.id in me.seen && !known.some(k => k.v === v)).map(v => ({ v, i: -1, tense: me.tense, who: me.who }));
   // A verb that was missed in an earlier quiz is asked first
   const again = me.missed.slice(0, 1).map(([id, tense, who]) => ({ v: byId[id], i: -1, tense, who, again: true }));
-  return [...again, ...shuffle(known.filter(k => k.v !== again[0]?.v))].slice(0, count).map(right => {
+  return [...again, ...shuffle((known.length < 4 ? [...known, ...older] : known).filter(k => k.v !== again[0]?.v))].slice(0, count).map(right => {
     const a = words(right), differs = l => { const b = words(l); return b.text !== a.text && b.en !== a.en && l.v.onlybase !== right.v.onlybase && (l.v.usual || l.v.id) !== (right.v.usual || right.v.id) };
     const same = l => ({ ...l, tense: right.tense, who: right.who });
     const wrong = [...shuffle([...known, ...older]), ...shuffle(verbs.map(v => ({ v, i: -1 })))].map(same).find(differs);
@@ -348,6 +350,7 @@ async function tap(n) {
   if (speaking) { const s = speaking; s.go(); if (s.n === n) return } // tapped again: play it now
   if (busy || n.role === 'gone') return;
   const mine = ++turn;
+  if (me.day?.ready) { me.day.ready = false; me.story = [] } // the first tap starts the next timed day, in the same web
   pay(n);
   const l = now(n.v, n.role === 'kid' ? n.taps + 1 : 0);
   if (n.role !== 'kid') { // the middle, or a verb from earlier today
@@ -568,7 +571,7 @@ for (const d of [$('story'), $('menu'), $('time'), $('edit'), $('done'), $('boar
 $('story').addEventListener('close', hushStory);
 $('fresh').addEventListener('click', () => { $('story').close(); askTime() });
 // Leaving a timed day before it ends starts the count of days in a row again
-const leave = () => { if (me.day?.left > 0) me.row = 0 };
+const leave = () => { if (running()) me.row = 0 };
 function newDay(minutes) { // the verbs learned and the coins stay
   leave();
   $('time').close();
@@ -576,7 +579,7 @@ function newDay(minutes) { // the verbs learned and the coins stay
   Object.assign(me, { now: FIRST, midPaid: false, trail: [], story: [[FIRST, 0, me.tense, me.who]] });
   me.four = pickFour(FIRST).map(id => ({ id, taps: 0 }));
   last = null;
-  me.day = { left: minutes * 60000, all: minutes * 60000, coins: 0, verbs: [] };
+  me.day = dayOf(minutes);
   save();
   restart();
   clock();
@@ -595,28 +598,30 @@ function clock() {
 setInterval(() => { // stands still while a box is open or the page is hidden
   const t = performance.now(), passed = Math.min(t - ticked, 1000), d = me.day;
   ticked = t;
-  if (!verbs || !d || d.left <= 0 || document.hidden || anyOpen()) return;
+  if (!verbs || !running() || document.hidden || anyOpen()) return;
   if (d.left - passed > 0) d.left -= passed;
   else if (!busy && !speaking && Sound.free()) dayOver() // let the last sentence finish
   if (Math.floor(d.left / 5000) !== Math.floor((d.left + passed) / 5000)) save();
   clock();
 }, 250);
 function askTime() {
-  const on = me.day?.left > 0;
+  const on = running();
   quiet();
   $('streak').textContent = !me.row ? '' : on ? `You have finished ${me.row} in a row. Leaving this day early starts the count again.` : `You have finished ${me.row} in a row. Keep it going!`;
   $('time').showModal();
 }
 $('clock').addEventListener('click', () => { if (!busy) askTime() });
 $('long').addEventListener('click', e => { const m = e.target.closest('button')?.dataset.min; if (m) newDay(+m) });
-$('stay').addEventListener('click', () => { if (me.day?.left > 0) { leave(); me.day = null } $('time').close(); clock(); save() });
+$('stay').addEventListener('click', () => { leave(); me.day = null; $('time').close(); clock(); save() });
 
-// ---- The results: they show for a few seconds, then the same web carries on without a timer ----
+// ---- The results: they show for a few seconds. The timer is set to the same length again and starts with the next tap ----
 let closing;
 function dayOver() {
   const d = me.day, mine = { coins: d.coins, min: d.all / 60000, on: today() };
   quiet();
-  d.left = 0;
+  me.length = d.all / 60000;
+  me.day = { ...dayOf(me.length), ready: true };
+  clock();
   me.row++;
   me.bestRow = Math.max(me.bestRow, me.row);
   const top = d.coins > 0 && !me.best.some(b => b.coins >= d.coins);
@@ -632,7 +637,7 @@ function dayOver() {
   $('fuse').animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: RESULTS_SECONDS * 1000, fill: 'forwards' });
   closing = setTimeout(() => $('done').close(), RESULTS_SECONDS * 1000);
 }
-$('done').addEventListener('close', () => { clearTimeout(closing); if (!anyOpen()) tip('Keep going, or tap Set time for a new day') });
+$('done').addEventListener('close', () => { clearTimeout(closing); if (!anyOpen()) tip(`Tap a bubble to start the next ${me.length} minutes`) });
 $('hear').addEventListener('click', () => { $('done').close(); $('tell').click(); $('play').click() });
 
 // ---- The leaderboard: this browser's best timed days and best real days ----
@@ -698,6 +703,8 @@ Promise.all(['verbs', 'links'].map(f => fetch(f + '.json?v=4').then(r => r.json(
   me.learned = me.learned.filter(i => byId[i]);
   me.missed = me.missed.filter(([i]) => byId[i]);
   if (me.day) me.day.verbs ||= [];
+  if (me.day?.left <= 0) me.length ||= me.day.all / 60000; // finished in an older version of the page
+  if (me.length && !(me.day?.left > 0)) me.day = { ...dayOf(me.length), ready: true };
   if (!me.four.length) { me.four = FIRST_FOUR.map(id => ({ id, taps: 0 })); me.story = [[FIRST, 0, me.tense, me.who]] }
   restart();
   const ro = new ResizeObserver(measure);
@@ -706,6 +713,7 @@ Promise.all(['verbs', 'links'].map(f => fetch(f + '.json?v=4').then(r => r.json(
   requestAnimationFrame(frame);
   me.quizIn = Math.min(me.quizIn, QUIZ_AFTER[1]) || nextQuiz();
   clock();
-  if (!(me.day?.left > 0)) askTime();
+  if (!me.day) askTime();
+  else if (me.day.ready) tip(`Tap a bubble to start your ${me.length} minutes`);
 }).catch(() => tip('The verbs did not load. Check your connection and refresh.'));
 }
