@@ -9,9 +9,9 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 let verbs, byId, nodes = [], B = 160, size = {}, busy = false, last = null, turn = 0;
 // What this browser remembers. seen: the web in which a verb was last tapped. learned: verbs tapped four times.
 let me = { now: FIRST, trail: [], four: [], story: [], seen: {}, learned: [], webs: 0, mode: 'tap', slang: false, tense: 'past', who: 'je', kids: false,
-  // coins: the running total. midPaid: the middle bubble of this web has paid its coins. run: quizzes right in a row. quizIn: taps until the next quiz. pics: emojis chosen by hand.
+  // coins: the running total. midPaid: the middle bubble of this web has paid its coins. run: quizzes right in a row. extra: bonus coins for each tap. quizIn: taps until the next quiz. pics: emojis chosen by hand.
   // day: the timed day, in milliseconds, with what it earned. ready: it is set but starts with the next tap. length: minutes of the last one finished.
-  coins: 0, run: 0, quizIn: 0, pics: {}, day: null, midPaid: false,
+  coins: 0, run: 0, extra: 0, quizIn: 0, pics: {}, day: null, midPaid: false,
   // missed: verbs to ask again. row: timed days finished in a row. best: the top timed days. days: coins of each real day.
   length: 0, missed: [], row: 0, bestRow: 0, best: [], days: {} };
 const running = () => me.day?.left > 0 && !me.day.ready;
@@ -210,13 +210,13 @@ function coins(n) {
 }
 
 // ---- Coins ----
-// 1 or 2 a tap. After a right quiz 1 more; after more than 5 right quizzes in a row, 5 a tap and 10 for the fourth.
+// 1 or 2 a tap. After a right quiz 1 more, and a failed quiz brings any higher bonus back to that 1; after more than 5 right quizzes in a row, 5 a tap and 10 for the fourth.
 // The middle bubble pays once in each web, and going back to an earlier web pays nothing.
 function pay(n) {
   if (n.role === 'old' || n.role === 'mid' && me.midPaid) return;
   if (n.role === 'mid') me.midPaid = true;
   const fourth = n.role === 'kid' && n.taps === TAPS - 1;
-  earn(me.run > 5 ? fourth ? 10 : 5 : between(1, 2) + (me.run ? 1 : 0), n.x, n.y - size.d / 2);
+  earn(me.run > 5 ? fourth ? 10 : 5 : between(1, 2) + me.extra, n.x, n.y - size.d / 2);
   me.quizIn--;
   if (running() && !me.day.verbs.includes(n.v.id)) me.day.verbs.push(n.v.id);
   Sound.coin();
@@ -322,8 +322,10 @@ async function quiz() {
     if (pick === q.right) { good++; earn(prize); Sound.jackpot() } else { me.missed.push([v.id, tense, who]); earn(-LOSS); Sound.wrong() }
     let line = pick === q.right ? `Right! +${prize} coins.` : (tooFar ? `The first one was right: “${s.text}”.` : `It was “${s.text}”.`) + (lost ? ` You lost ${lost} coin${lost === 1 ? '' : 's'}.` : '');
     if (k === list.length - 1) {
-      me.run = good === list.length ? me.run + 1 : 0;
-      line += me.run > 5 ? ` ${me.run} quizzes in a row: 5 coins a tap, 10 for the fourth!` : me.run ? ` Bonus: 1 extra coin for every tap until the next quiz.` : '';
+      const passed = good === list.length;
+      me.run = passed ? me.run + 1 : 0;
+      if (passed) me.extra = 1;
+      line += me.run > 5 ? ` ${me.run} quizzes in a row: 5 coins a tap, 10 for the fourth!` : passed ? ' Bonus: 1 extra coin for every tap.' : me.extra ? ' Your bonus is back to 1 extra coin a tap.' : '';
       $('onward').textContent = 'Back to my day';
     } else $('onward').textContent = 'Next question';
     $('verdict').textContent = line;
@@ -714,6 +716,7 @@ Promise.all(['verbs', 'links'].map(f => fetch(f + '.json?v=4').then(r => r.json(
   ro.observe(web);
   tip(me.webs ? 'Hold a bubble to see the English' : 'Tap a bubble 4 times, hold for English');
   requestAnimationFrame(frame);
+  if (me.run) me.extra = 1;
   me.quizIn = Math.min(me.quizIn, QUIZ_AFTER[1]) || nextQuiz();
   clock();
   if (!me.day) askTime();
