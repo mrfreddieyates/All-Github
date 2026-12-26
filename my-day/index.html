@@ -4,7 +4,7 @@
 <link rel="icon" href="img/sun.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=18"></head><body>
+<link rel="stylesheet" href="style.css?v=19"></head><body>
 <div id="sky" aria-hidden="true"><b id="sun"></b>
 <svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
 <path class="far" d="M0 130Q150 60 330 110T700 80T1200 120V260H0Z"/>
@@ -25,7 +25,8 @@
 <section><h3>Form</h3><div id="who" class="pick"></div><p id="note"></p></section>
 <section><h3>When you tap a bubble</h3><div id="mode" class="pick"><button data-m="tap">Tap and hear</button><button data-m="listen">Listen first</button><button data-m="speak">Say it yourself</button></div></section>
 <section><label class="row"><span><b>Kids mode</b><br>Every tap says only the pronoun and verb</span><input type="checkbox" role="switch" id="kids"></label></section>
-<section><h3>Bubble colors</h3><ul id="colors"></ul></section></dialog>
+<section><h3>Bubble colors</h3><ul id="colors"></ul></section>
+<section><p>Voices: Tom, Siwis, Pierre and Jessica, made with <a href="https://github.com/rhasspy/piper">Piper</a> from <a href="https://git.bksp.space/Tjiho/French-tts-model-piper">Tom</a> (AGPL 3.0), <a href="https://datashare.is.ed.ac.uk/handle/10283/2353">Siwis</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), <a href="https://github.com/marytts/upmc-pierre-data">UPMC Pierre</a> and <a href="https://github.com/marytts/upmc-jessica-data">UPMC Jessica</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</p></section></dialog>
 <dialog id="time" aria-labelledby="tt"><div class="row"><h2 id="tt">How long is your day?</h2><button class="x" aria-label="Close">✕</button></div>
 <p id="streak"></p><div id="long" class="pick"><button data-min="1">1 minute</button><button data-min="2">2 minutes</button><button data-min="3">3 minutes</button><button data-min="4">4 minutes</button><button data-min="5">5 minutes</button></div>
 <button id="stay">Play without a timer</button></dialog>
@@ -49,4 +50,4 @@
 <div id="stage" role="group" aria-label="Pick the picture that fits"></div>
 <div id="status"><span id="sofar"></span><div id="bar" role="progressbar" aria-label="How far along the story is" aria-valuemin="0" aria-valuemax="100"><i></i></div><span id="whole"></span></div>
 <ol id="lines" lang="fr"></ol><div class="row"><button id="play">Play my day</button><button id="fresh">Start a new day</button></div></dialog>
-<script src="grammar.js?v=18"></script><script src="sound.js?v=18"></script><script src="app.js?v=18"></script></body></html>
+<script src="grammar.js?v=19"></script><script src="sound.js?v=19"></script><script src="app.js?v=19"></script></body></html>

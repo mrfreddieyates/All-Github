@@ -96,8 +96,21 @@ const Grammar = (() => {
     }
     return { start, rest, text: `${start} ${rest}`.trim(), en: `${en} ${tail}`.trim() };
   }
-  // Which recording has a sentence: [folder, place in the recording]. The woman's voice is in the folder w
-  const clip = (v, i, tense, woman) => { const f = (woman ? 'w/' : '') + tense; return i >= 0 ? [f, i] : v.rest[0] ? [f + '/only', 0] : [f, 0] };
-  return { clip, TENSES, FORMS, form, say };
+  // The four voices. "I" (and "tu" commands) has a recording by each of them, in audio/<voice>/. Every other
+  // form has one recording, in audio/forms/<form>/, and each verb keeps the same speaker in all of them.
+  const VOICES = { tom: false, jessica: true, pierre: false, siwis: true }; // true: a woman
+  const byAll = (tense, who) => who === 'je' || tense === 'command' && form(tense, who) === 'tu';
+  const allowed = v => Object.keys(VOICES).filter(k => !(v.man && VOICES[k]));
+  function speaker(v, tense, who, wish) {
+    const can = allowed(v);
+    if (byAll(tense, who)) return can.includes(wish) ? wish : can[0];
+    return can[[...v.id].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % can.length];
+  }
+  // Where a sentence is recorded: [voice or "forms", folder, place in the recording]
+  function clip(v, i, tense, who, voice) {
+    const all = byAll(tense, who), folder = (all ? '' : form(tense, who) + '/') + tense, only = i < 0 && v.rest[0];
+    return [all ? voice : 'forms', only ? folder + '/only' : folder, Math.max(i, 0)];
+  }
+  return { VOICES, allowed, byAll, speaker, clip, TENSES, FORMS, form, say };
 })();
 if (typeof module === 'object') module.exports = Grammar;

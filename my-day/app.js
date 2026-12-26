@@ -17,8 +17,8 @@ let me = { now: FIRST, trail: [], four: [], story: [], seen: {}, learned: [], we
   // For each length in minutes: the high score, the score of the last time and how many timed days were finished
   high: {}, lastTime: {}, played: {},
   picked: [], // verbs of this story whose picture was already asked: they pay once
-  // women: the verbs that the woman's voice says now. saySelf: the story waits for the person to speak
-  women: {}, saySelf: false,
+  // voices: who says each verb now, for "I". saySelf: the story waits for the person to speak
+  voices: {}, saySelf: false,
   ended: 0 }; // when the last timed day ended, until the next tap: its story can still win coins
 const running = () => me.day?.left > 0 && !me.day.ready;
 const inMinutes = n => `${n} minute${n === 1 ? '' : 's'}`;
@@ -27,8 +27,9 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)) } catch
 
 // A sentence to show or play, in the tense and form chosen in the menu
 // (-1 is the pronoun and verb alone: all of Kids mode)
-const now = (v, i) => ({ v, i: me.kids ? -1 : i, tense: me.tense, who: me.who, woman: !!me.women[v.id] && !v.man });
-const words = l => Grammar.say(l.v, l.i, l.tense, l.who, l.woman);
+const now = (v, i) => spoken({ v, i: me.kids ? -1 : i, tense: me.tense, who: me.who, voice: me.voices[v.id] });
+const spoken = l => ({ ...l, voice: Grammar.speaker(l.v, l.tense, l.who, l.voice) });
+const words = l => Grammar.say(l.v, l.i, l.tense, l.who, Grammar.VOICES[l.voice]);
 // What to say in French, for "Say it yourself"
 const prompt = l => { const { en } = words(l); return `“${en}”` + (/^You/.test(en) ? ` (${Grammar.FORMS[l.who].fr})` : '') };
 const shuffle = a => { a = [...a]; for (let i = a.length; i-- > 1;) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]] } return a };
@@ -38,8 +39,14 @@ const image = p => { const i = new Image(); i.src = `img/${p}.svg`; i.alt = ''; 
 const pause = ms => new Promise(r => setTimeout(r, ms));
 
 // ---- Which four verbs come next: two that follow naturally from this one, and two at random ----
-// In each web the man says two of the verbs and the woman the other two
-function mixVoices(four) { shuffle(four).forEach((id, i) => { me.women[id] = i < 2 }); return four }
+// In each web, each of the four voices says one of the verbs
+const VOICES = Object.keys(Grammar.VOICES);
+function mixVoices(four) {
+  const say = shuffle(VOICES), k = four.findIndex(id => byId[id].man);
+  if (k >= 0 && Grammar.VOICES[say[k]]) { const m = say.findIndex(n => !Grammar.VOICES[n]); [say[k], say[m]] = [say[m], say[k]] } // only a man says this one
+  four.forEach((id, i) => { me.voices[id] = say[i] });
+  return four;
+}
 function pickFour(id) {
   const used = new Set([id, ...me.trail.slice(-8).map(t => t.id)]), four = [];
   const fits = v => v && !!v.usual === me.slang && !used.has(v.id) && !(me.tense === 'command' && NO_COMMAND.includes(v.id));
@@ -246,6 +253,14 @@ function showScore() {
   $('goal').textContent = !me.day ? 'Total' : !high ? 'No best yet' : me.day.coins > high ? 'New best!' : `Best ${high.toLocaleString('en')}`;
   $('coins').textContent = score().toLocaleString('en');
 }
+// The crowd cheers for a new high score, but waits until the French has been heard
+let cheerDue = false;
+function celebrate() {
+  if (!cheerDue) return;
+  cheerDue = false;
+  Sound.cheer();
+  if (!still.matches) $('purse').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.22) rotate(-4deg)' }, { transform: 'scale(1.22) rotate(4deg)' }, { transform: 'scale(1)' }], { duration: 420, iterations: 4 });
+}
 function bank(coins) { // the total and the real day
   const day = today();
   if (!(day in me.days)) me.days = { ...Object.fromEntries(bestDays()), [day]: 0 };
@@ -254,7 +269,11 @@ function bank(coins) { // the total and the real day
 }
 function earn(coins, x, y) { // a wrong answer earns less than zero, but no total goes below zero
   bank(coins);
-  if (running()) me.day.coins = Math.max(0, me.day.coins + coins);
+  if (running()) {
+    me.day.coins = Math.max(0, me.day.coins + coins);
+    const high = me.high[me.day.all / 60000];
+    if (high && me.day.coins > high && !me.day.beaten) me.day.beaten = cheerDue = true; // once a day
+  }
   showScore();
   save();
   if (x === undefined) return;
@@ -278,12 +297,14 @@ function questions(count) { // pronoun and verb only, from bubbles tapped before
   // A verb that was missed in an earlier quiz is asked first
   const again = me.missed.slice(0, 1).map(([id, tense, who]) => ({ v: byId[id], i: -1, tense, who, again: true }));
   return [...again, ...shuffle((known.length < 4 ? [...known, ...older] : known).filter(k => k.v !== again[0]?.v))].slice(0, count).map(right => {
+    right.voice = VOICES[0];
     const a = words(right), differs = l => { const b = words(l); return b.text !== a.text && b.en !== a.en && l.v.onlybase !== right.v.onlybase && (l.v.usual || l.v.id) !== (right.v.usual || right.v.id) };
-    const same = l => ({ ...l, tense: right.tense, who: right.who });
-    right.woman = false;
-    const wrong = [...shuffle([...known, ...older]), ...shuffle(verbs.map(v => ({ v, i: -1 })))].map(same).find(differs);
-    // One voice says both sounds, so that the voice gives nothing away
-    right.woman = wrong.woman = !right.v.man && !wrong.v.man && Math.random() < .5;
+    const same = l => ({ ...l, tense: right.tense, who: right.who, voice: VOICES[0] });
+    // One voice says both sounds if it can, so that the voice gives nothing away
+    const others = [...shuffle([...known, ...older]), ...shuffle(verbs.map(v => ({ v, i: -1 })))].map(same).filter(differs), all = Grammar.byAll(right.tense, right.who);
+    const voice = all ? shuffle(Grammar.allowed(right.v))[0] : spoken(right).voice, fits = l => all ? Grammar.allowed(l.v).includes(voice) : spoken(l).voice === voice;
+    const wrong = others.find(fits) || others[0];
+    right.voice = wrong.voice = voice;
     return { right, both: shuffle([right, wrong]) };
   });
 }
@@ -353,6 +374,7 @@ async function quiz() {
       $('onward').textContent = 'Back to my day';
     } else $('onward').textContent = 'Next question';
     $('verdict').textContent = line;
+    setTimeout(celebrate, 900); // after the jackpot
     save();
     $('onward').hidden = false;
     $('onward').focus();
@@ -364,10 +386,10 @@ async function quiz() {
 
 // ---- A tap ----
 function heard(l) {
-  const { v, i, tense, who, woman } = last = l;
+  const { v, i, tense, who, voice } = last = l;
   me.seen[v.id] = me.webs;
   const s = me.story, end = s[s.length - 1];
-  if (!end || end.join() !== [v.id, i, tense, who, woman].join()) s.push([v.id, i, tense, who, woman]);
+  if (!end || end.join() !== [v.id, i, tense, who, voice].join()) s.push([v.id, i, tense, who, voice]);
   if (s.length > 300) s.shift();
   Sound.readySlow(l);
   save();
@@ -421,6 +443,7 @@ async function tap(n) {
   n.heard = true;
   if (n.role === 'kid') draw(n);
   if (i === TAPS) { tip(''); await grow(n); busy = false }
+  if (mine === turn && cheerDue) { celebrate(); if (me.quizIn <= 0) await pause(1800) } // the quiz waits for the cheer
   if (mine === turn && me.quizIn <= 0 && !anyOpen()) quiz();
 }
 // A short press is a tap. A long press shows the English until the finger lifts.
@@ -531,7 +554,7 @@ function hushStory() {
 const POP_IN = .35, PICK = 2, REVEAL = .9, REST = .3;
 const AFTER = PICK + REVEAL - SPEAK_SECONDS; // so that a story lasts as long with "Say it yourself" as with the pictures
 let playing = null; // { k, at }: the line that plays now, and when it began
-const lengthOf = ({ l, link }) => POP_IN + (me.saySelf ? SPEAK_SECONDS + AFTER : PICK + REVEAL) + REST + (link && Sound.recorded(l) ? Sound.seconds({ link, woman: l.woman }) : 0) + Sound.seconds({ ...l, before: link?.fr });
+const lengthOf = ({ l, link }) => POP_IN + (me.saySelf ? SPEAK_SECONDS + AFTER : PICK + REVEAL) + REST + (link && Sound.recorded(l) ? Sound.seconds({ link, voice: l.voice }) : 0) + Sound.seconds({ ...l, before: link?.fr });
 const lengthTo = k => tale.slice(0, k).reduce((sum, t) => sum + lengthOf(t), 0);
 function progress(seconds) {
   const all = lengthTo(tale.length), clock = s => `${s / 60 | 0}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -553,7 +576,7 @@ function tell() {
   const byVerb = new Map();
   for (const s of me.story) byVerb.set(s[0], [...byVerb.get(s[0]) || [], s]);
   const middle = links.filter(l => l.place === 'middle'), last = links.find(l => l.place === 'last');
-  const longest = [...middle].sort((a, b) => Sound.seconds({ link: b }) - Sound.seconds({ link: a }))[0];
+  const longest = [...middle].sort((a, b) => Sound.seconds({ link: b, voice: VOICES[0] }) - Sound.seconds({ link: a, voice: VOICES[0] }))[0];
   const seconds = l => lengthOf({ l, link: longest }), sum = list => list.reduce((all, l) => all + seconds(l), 0);
   const all = [...byVerb.values()].map(g => g.map(told)), pick = g => g[between(0, g.length - 1)];
   const chosen = all.map(pick), sure = k => k < ENDS || k >= all.length - ENDS;
@@ -566,16 +589,17 @@ function tell() {
     return { l, link: !k ? links.find(l => l.place === 'first') : k === list.length - 1 && k > 1 ? last : deck.pop() };
   });
 }
-// Every finished day keeps its story: { at, min, coins, lines: [[verb, sentence, tense, form, linking word, woman's voice]] }
+// Every finished day keeps its story: { at, min, coins, lines: [[verb, sentence, tense, form, linking word, voice]] }
 const STORIES = KEY + '-stories';
 function stories() { try { return JSON.parse(localStorage.getItem(STORIES)) || [] } catch (e) { return [] } }
 function keepStory(min, coins) {
   if (!me.story.length) return;
-  const at = Date.now(), lines = tell().map(({ l, link }) => [l.v.id, l.i, l.tense, l.who, link?.fr, l.woman]);
+  const at = Date.now(), lines = tell().map(({ l, link }) => [l.v.id, l.i, l.tense, l.who, link?.fr, l.voice]);
   try { localStorage.setItem(STORIES, JSON.stringify([...stories(), { at, min, coins, lines }])); me.ended = at } catch (e) {}
 }
-const unpack = s => s.lines.filter(([id]) => byId[id]).map(([id, i, tense, who, fr, woman]) => ({ l: told([id, i, tense, who, woman]), link: links.find(l => l.fr === fr) }));
-const told = ([id, i, tense, who, woman = false]) => ({ v: byId[id], i, tense, who, woman });
+const unpack = s => s.lines.filter(([id]) => byId[id]).map(([id, i, tense, who, fr, voice]) => ({ l: told([id, i, tense, who, voice]), link: links.find(l => l.fr === fr) }));
+// Before there were four voices, a story only kept if it was the woman's voice
+const told = ([id, i, tense, who, voice]) => spoken({ v: byId[id], i, tense, who, voice: voice === true ? 'siwis' : voice || 'tom' });
 async function line(k) {
   const row = $('lines').children[k].firstChild, t = telling, idle = !playing;
   $('lines').querySelector('.now')?.classList.remove('now');
@@ -612,7 +636,7 @@ async function line(k) {
   Sound.appear();
   await pause(POP_IN * 1000);
   if (t !== telling) return;
-  if (link && Sound.recorded(l)) await Sound.say({ link, woman: l.woman });
+  if (link && Sound.recorded(l)) await Sound.say({ link, voice: l.voice });
   if (t !== telling) return;
   await Sound.say({ ...l, before: link?.fr });
   if (t !== telling) return;
@@ -632,7 +656,7 @@ async function sayLine(k) {
   await pause((POP_IN + SPEAK_SECONDS) * 1000);
   if (t !== telling) return;
   showLine(k, true);
-  if (link && Sound.recorded(l)) await Sound.say({ link, woman: l.woman });
+  if (link && Sound.recorded(l)) await Sound.say({ link, voice: l.voice });
   if (t !== telling) return;
   await Sound.say({ ...l, before: link?.fr });
   if (t !== telling) return;
@@ -725,8 +749,7 @@ function newDay(minutes) { // the verbs learned and the coins stay
   $('time').close();
   Sound.wake();
   Object.assign(me, { now: FIRST, midPaid: false, trail: [], picked: [], ended: 0, story: [[FIRST, 0, me.tense, me.who]] });
-  me.women[FIRST] = Math.random() < .5;
-  me.story[0][4] = me.women[FIRST];
+  me.story[0][4] = me.voices[FIRST] = shuffle(VOICES)[0];
   me.four = pickFour(FIRST).map(id => ({ id, taps: 0 }));
   last = null;
   me.day = dayOf(minutes);
@@ -795,7 +818,8 @@ function dayOver() {
   $('record').textContent = !high ? `${n(d.coins)} is your first score to beat` : d.coins > high ? `New best! You beat ${n(high)}` : d.coins === high ? `You matched your best of ${n(high)}` : `Your best is ${n(high)}`;
   $('totals').textContent = (before === undefined ? '' : `Last time: ${n(before)}. `) + `Total coins: ${n(me.coins)}\n${m} minute days played: ${me.played[m]}`;
   $('done').showModal();
-  Sound.jackpot();
+  cheerDue = false;
+  if (high && d.coins > high) Sound.cheer(); else Sound.jackpot();
   $('fuse').animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: RESULTS_SECONDS * 1000, fill: 'forwards' });
   closing = setTimeout(() => $('done').close(), RESULTS_SECONDS * 1000);
 }
@@ -864,23 +888,25 @@ $('swap').addEventListener('click', () => {
   $('swap').parentElement.hidden = true;
 });
 
-Promise.all(['verbs', 'links'].map(f => fetch(f + '.json?v=18').then(r => r.json()))).then(([list, linking]) => {
-  links = linking;
+Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=19').then(r => r.json()))).then(([list, linking, times]) => {
+  links = linking.map((l, k) => ({ ...l, k }));
+  Sound.setTimes(times);
   verbs = list;
   byId = Object.fromEntries(list.map(v => [v.id, v]));
   let old = {};
   try { old = JSON.parse(localStorage.getItem(KEY)) || {}; if (byId[old.now] && old.four.every(o => byId[o.id])) Object.assign(me, old) } catch (e) {}
   // The first version kept only the verb of each step, and everything was in the past with "je"
   me.trail = me.trail.map(t => t.id ? t : { id: t }).filter(t => byId[t.id]);
-  me.story = me.story.filter(([i]) => byId[i]).map(([id, i, tense = 'past', who = 'je', woman = false]) => [id, i, tense, who, woman]);
+  me.story = me.story.filter(([i]) => byId[i]).map(([id, i, tense = 'past', who = 'je', voice = 'tom']) => [id, i, tense, who, voice]);
   me.learned = me.learned.filter(i => byId[i]);
   me.missed = me.missed.filter(([i]) => byId[i]);
   if (me.day) me.day.verbs ||= [];
   if (me.day?.left <= 0) me.length ||= me.day.all / 60000; // finished in an older version of the page
   me.length = Math.min(me.length, LONGEST); // there was a 10 minute day once
   if (me.length && !running()) me.day = { ...dayOf(me.length), ready: true };
-  if (!me.four.length) { me.four = FIRST_FOUR.map(id => ({ id, taps: 0 })); me.story = [[FIRST, 0, me.tense, me.who, false]] }
-  if (!old.women) mixVoices(me.four.map(o => o.id));
+  if (!me.four.length) { me.four = FIRST_FOUR.map(id => ({ id, taps: 0 })); me.story = [[FIRST, 0, me.tense, me.who, 'tom']] }
+  delete me.women;
+  if (!old.voices) mixVoices(me.four.map(o => o.id));
   restart();
   const ro = new ResizeObserver(measure);
   ro.observe(web);
