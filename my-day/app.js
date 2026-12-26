@@ -246,7 +246,7 @@ function earn(coins, x, y) { // a wrong answer earns less than zero, but no tota
 const SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 const COLORS = ['red', 'blue'];
 const PRIZES = [10, 10, 15, 20, 20, 25, 30, 40, 50, 75, 100, 150, 200];
-const QUIZ_AFTER = [12, 26]; // coin taps
+const QUIZ_AFTER = [9, 25]; // coin taps
 const nextQuiz = () => between(...QUIZ_AFTER);
 const anyOpen = () => !!document.querySelector('dialog[open]');
 function questions(count) { // pronoun and verb only, from bubbles tapped before
