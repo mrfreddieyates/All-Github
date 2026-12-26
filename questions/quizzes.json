@@ -41,5 +41,48 @@
 "au": "audio/q25-3.mp3"
 }
 ]
+},
+{
+"n": 29,
+"t": "2026-12-26T22:10:56Z",
+"title": "Au restaurant",
+"qs": [
+{
+"p": "Qu'est-ce que tu as commandé au restaurant ?",
+"s": "Qu'est-ce que tu as commandé au restaurant ?",
+"pre": true,
+"o": [
+"What did you order at the restaurant?",
+"What did you cook at the restaurant?"
+],
+"a": 0,
+"x": "tu as commandé = you ordered (commander); au restaurant = at the restaurant.",
+"au": "audio/q29-1.mp3"
+},
+{
+"p": "Est-ce que tu as payé l'addition ?",
+"s": "Est-ce que tu as payé l'addition ?",
+"pre": true,
+"o": [
+"Did you ask for the bill?",
+"Did you pay the bill?"
+],
+"a": 1,
+"x": "tu as payé = you paid (payer); l'addition = the bill (at a restaurant).",
+"au": "audio/q29-2.mp3"
+},
+{
+"p": "À quelle heure est-ce que tu es arrivé au restaurant ?",
+"s": "À quelle heure est-ce que tu es arrivé au restaurant ?",
+"pre": true,
+"o": [
+"What time did you leave the restaurant?",
+"What time did you arrive at the restaurant?"
+],
+"a": 1,
+"x": "tu es arrivé = you arrived (arriver takes être); à quelle heure = what time.",
+"au": "audio/q29-3.mp3"
+}
+]
 }
 ]
