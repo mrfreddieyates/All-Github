@@ -2421,5 +2421,90 @@
 "au": "audio/q29-6.mp3"
 }
 ]
+},
+{
+"n": 30,
+"title": "Les soldes",
+"created": "2026-12-26T00:02:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Aujourd'hui, je suis allé au centre commercial pour les soldes.",
+"o": [
+"Today, I went to the shopping centre for the sales.",
+"Today, I went to the market for some fruit.",
+"Yesterday, I worked at the shopping centre."
+],
+"a": 0,
+"x": "aujourd'hui = today. le centre commercial = the shopping centre. les soldes = the sales.",
+"au": "audio/q30-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai acheté des chaussures moins chères.",
+"o": [
+"I sold some expensive shoes.",
+"I bought some cheaper shoes.",
+"I tried on some cheaper boots."
+],
+"a": 1,
+"x": "acheter → j'ai acheté. les chaussures = shoes. moins chères = cheaper.",
+"au": "audio/q30-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Il y avait trop de monde, alors je suis vite rentré.",
+"o": [
+"It was empty, so I stayed all day.",
+"There were too many people, so I left slowly.",
+"There were too many people, so I came home quickly."
+],
+"a": 2,
+"x": "il y avait trop de monde = there were too many people. rentrer → je suis rentré (came home). vite = quickly.",
+"au": "audio/q30-3.mp3"
+},
+{
+"p": "Sentence 4: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai fait la vaisselle.",
+"o": [
+"I did the shopping.",
+"I did the dishes.",
+"I did the laundry."
+],
+"a": 1,
+"x": "faire la vaisselle = to do the dishes.",
+"au": "audio/q30-4.mp3"
+},
+{
+"p": "Word 5: tap 🔊 and listen",
+"pre": true,
+"s": "les restes",
+"o": [
+"The leftovers.",
+"The desserts.",
+"The guests."
+],
+"a": 0,
+"x": "les restes = the leftovers.",
+"au": "audio/q30-5.mp3"
+},
+{
+"p": "Word 6: tap 🔊 and listen",
+"pre": true,
+"s": "le micro-ondes",
+"o": [
+"The oven.",
+"The fridge.",
+"The microwave."
+],
+"a": 2,
+"x": "le micro-ondes = the microwave, le four = the oven, le frigo = the fridge.",
+"au": "audio/q30-6.mp3"
+}
+]
 }
 ]
