@@ -13,7 +13,9 @@ let me = { now: FIRST, trail: [], four: [], story: [], seen: {}, learned: [], we
   // day: the timed day, in milliseconds, with what it earned. ready: it is set but starts with the next tap. length: minutes of the last one finished.
   coins: 0, run: 0, extra: 0, quizIn: 0, pics: {}, day: null, midPaid: false,
   // missed: verbs to ask again. row: timed days finished in a row. best: the top timed days. days: coins of each real day.
-  length: 0, missed: [], row: 0, bestRow: 0, best: [], days: {} };
+  length: 0, missed: [], row: 0, bestRow: 0, best: [], days: {},
+  // For each length in minutes: the high score, the score of the last time and how many timed days were finished
+  high: {}, lastTime: {}, played: {} };
 const running = () => me.day?.left > 0 && !me.day.ready;
 const dayOf = minutes => ({ left: minutes * 60000, all: minutes * 60000, coins: 0, verbs: [] });
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)) } catch (e) {} };
@@ -170,7 +172,7 @@ function look() {
   $('note').textContent = me.tense === 'command' ? 'Commands exist for you, we and you all. The other forms show the "you" command.'
     : me.who === 'je' ? '' : 'Your device\'s own French voice reads this form.';
   $('kids').checked = me.kids;
-  $('coins').textContent = me.coins.toLocaleString('en');
+  showScore();
 }
 function tip(text) { const s = document.createElement('span'); s.textContent = text; $('say').replaceChildren(s) }
 function clear(kid) { nodes.filter(n => n.role === 'kid' && n !== kid).forEach(n => { n.role = 'gone'; n.at = performance.now(); setTimeout(() => remove(n), 240) }) }
@@ -228,13 +230,20 @@ function today() {
   return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
 }
 const bestDays = () => Object.entries(me.days).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? 1 : -1)).slice(0, TOP);
+// A timed day counts from 0, with the high score for its length above it. Without a timer the total shows.
+const score = () => me.day ? me.day.coins : me.coins;
+function showScore() {
+  const high = me.day && me.high[me.day.all / 60000];
+  $('goal').textContent = !me.day ? 'Total' : !high ? 'No best yet' : me.day.coins > high ? 'New best!' : `Best ${high.toLocaleString('en')}`;
+  $('coins').textContent = score().toLocaleString('en');
+}
 function earn(coins, x, y) { // a wrong answer earns less than zero, but no total goes below zero
   const day = today();
   if (!(day in me.days)) me.days = { ...Object.fromEntries(bestDays()), [day]: 0 };
   me.days[day] = Math.max(0, me.days[day] + coins);
   me.coins = Math.max(0, me.coins + coins);
   if (running()) me.day.coins = Math.max(0, me.day.coins + coins);
-  $('coins').textContent = me.coins.toLocaleString('en');
+  showScore();
   save();
   if (x === undefined) return;
   const p = document.createElement('b');
@@ -248,7 +257,7 @@ function earn(coins, x, y) { // a wrong answer earns less than zero, but no tota
 const SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 const COLORS = ['red', 'blue'];
 const PRIZES = [10, 10, 15, 20, 20, 25, 30, 40, 50, 75, 100, 150, 200];
-const QUIZ_AFTER = [9, 25]; // coin taps
+const QUIZ_AFTER = [10, 18]; // coin taps
 const nextQuiz = () => between(...QUIZ_AFTER);
 const anyOpen = () => !!document.querySelector('dialog[open]');
 function questions(count) { // pronoun and verb only, from bubbles tapped before
@@ -265,7 +274,7 @@ function questions(count) { // pronoun and verb only, from bubbles tapped before
 }
 $('quiz').addEventListener('cancel', e => e.preventDefault()); // answer first
 async function quiz() {
-  const list = questions(Math.random() < .7 ? 1 : between(2, 3));
+  const list = questions(between(2, 3));
   me.quizIn = nextQuiz();
   save();
   if (!list.length) return;
@@ -317,9 +326,9 @@ async function quiz() {
       c.lastChild.textContent = words(l).text; c.lastChild.lang = 'fr';
     });
     const prize = PRIZES[between(0, PRIZES.length - 1)];
-    const { v, tense, who } = q.right, lost = Math.min(LOSS, me.coins);
+    const { v, tense, who } = q.right, lost = Math.min(LOSS, score());
     me.missed = me.missed.filter(([id]) => id !== v.id);
-    if (pick === q.right) { good++; earn(prize); Sound.jackpot() } else { me.missed.push([v.id, tense, who]); earn(-LOSS); Sound.wrong() }
+    if (pick === q.right) { good++; earn(prize); Sound.jackpot() } else { me.missed.push([v.id, tense, who]); earn(-lost); Sound.wrong() }
     let line = pick === q.right ? `Right! +${prize} coins.` : (tooFar ? `The first one was right: “${s.text}”.` : `It was “${s.text}”.`) + (lost ? ` You lost ${lost} coin${lost === 1 ? '' : 's'}.` : '');
     if (k === list.length - 1) {
       const passed = good === list.length;
@@ -594,6 +603,7 @@ function newDay(minutes) { // the verbs learned and the coins stay
 // ---- The timer: the sun crosses the bar and the day ends when it reaches the moon ----
 let ticked = performance.now();
 function clock() {
+  showScore();
   const d = me.day, on = d && d.left > 0, gone = d ? 1 - d.left / d.all : 0, s = d ? Math.ceil(d.left / 1000) : 0;
   $('track').style.setProperty('--p', gone * 100 + '%');
   $('track').style.setProperty('--t', still.matches ? 0 : s);
@@ -612,6 +622,11 @@ setInterval(() => { // stands still while a box is open or the page is hidden
 function askTime() {
   const on = running();
   quiet();
+  for (const b of $('long').children) {
+    const high = me.high[b.dataset.min], small = document.createElement('small');
+    small.textContent = high ? `Best ${high.toLocaleString('en')}` : 'No best yet';
+    b.replaceChildren(`${b.dataset.min} minutes`, small);
+  }
   $('streak').textContent = !me.row ? '' : on ? `You have finished ${me.row} in a row. Leaving this day early starts the count again.` : `You have finished ${me.row} in a row. Keep it going!`;
   $('time').showModal();
 }
@@ -629,14 +644,19 @@ function dayOver() {
   clock();
   me.row++;
   me.bestRow = Math.max(me.bestRow, me.row);
-  const top = d.coins > 0 && !me.best.some(b => b.coins >= d.coins);
+  const m = d.all / 60000, high = me.high[m] || 0, before = me.lastTime[m], n = c => c.toLocaleString('en');
+  me.high[m] = Math.max(high, d.coins);
+  me.lastTime[m] = d.coins;
+  me.played[m] = (me.played[m] || 0) + 1;
+  showScore();
   if (d.coins) me.best = [...me.best, mine].sort((a, b) => b.coins - a.coins).slice(0, TOP);
   save();
   $('won').textContent = d.coins.toLocaleString('en');
   $('did').textContent = d.verbs.length;
   $('didw').textContent = d.verbs.length === 1 ? 'verb' : 'verbs';
   $('row').textContent = me.row;
-  $('record').textContent = top ? 'New best session!' : `Your longest run is ${me.bestRow} in a row`;
+  $('record').textContent = !high ? `${n(d.coins)} is your first score to beat` : d.coins > high ? `New best! You beat ${n(high)}` : d.coins === high ? `You matched your best of ${n(high)}` : `Your best is ${n(high)}`;
+  $('totals').textContent = (before === undefined ? '' : `Last time: ${n(before)}. `) + `Total coins: ${n(me.coins)}\n${m} minute days played: ${me.played[m]}`;
   $('done').showModal();
   Sound.jackpot();
   $('fuse').animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: RESULTS_SECONDS * 1000, fill: 'forwards' });
@@ -656,6 +676,16 @@ function showBoard() {
     if (coins !== undefined) b.textContent = coins.toLocaleString('en');
     li.append(a, b);
     return li;
+  }));
+  $('total').textContent = me.coins.toLocaleString('en');
+  $('lengths').replaceChildren(...[...$('long').children].map(({ dataset: { min } }) => {
+    const tr = document.createElement('tr');
+    [`${min} minutes`, me.high[min], me.lastTime[min], me.played[min] || 0].forEach((c, i) => {
+      const cell = document.createElement(i ? 'td' : 'th');
+      cell.textContent = c === undefined ? '–' : c.toLocaleString('en');
+      tr.append(cell);
+    });
+    return tr;
   }));
   fill('sessions', me.best.map(b => [`${b.min} minutes, ${name(b.on).replace('Today', 'today')}`, b.coins]), 'Finish a timed day to get on the board');
   fill('real', bestDays().filter(([, c]) => c).map(([k, c]) => [name(k), c, k === today()]), 'Tap a bubble to earn coins today');
@@ -701,7 +731,8 @@ Promise.all(['verbs', 'links'].map(f => fetch(f + '.json?v=4').then(r => r.json(
   links = linking;
   verbs = list;
   byId = Object.fromEntries(list.map(v => [v.id, v]));
-  try { const old = JSON.parse(localStorage.getItem(KEY)); if (old && byId[old.now] && old.four.every(o => byId[o.id])) Object.assign(me, old) } catch (e) {}
+  let old = {};
+  try { old = JSON.parse(localStorage.getItem(KEY)) || {}; if (byId[old.now] && old.four.every(o => byId[o.id])) Object.assign(me, old) } catch (e) {}
   // The first version kept only the verb of each step, and everything was in the past with "je"
   me.trail = me.trail.map(t => t.id ? t : { id: t }).filter(t => byId[t.id]);
   me.story = me.story.filter(([i]) => byId[i]).map(([id, i, tense = 'past', who = 'je']) => [id, i, tense, who]);
@@ -718,6 +749,10 @@ Promise.all(['verbs', 'links'].map(f => fetch(f + '.json?v=4').then(r => r.json(
   tip(me.webs ? 'Hold a bubble to see the English' : 'Tap a bubble 4 times, hold for English');
   requestAnimationFrame(frame);
   if (me.run) me.extra = 1;
+  if (!old.high) for (const b of me.best) { // before high scores were kept, the leaderboard had them
+    me.high[b.min] = Math.max(me.high[b.min] || 0, b.coins);
+    me.played[b.min] = (me.played[b.min] || 0) + 1;
+  }
   me.quizIn = Math.min(me.quizIn, QUIZ_AFTER[1]) || nextQuiz();
   clock();
   if (!me.day) askTime();

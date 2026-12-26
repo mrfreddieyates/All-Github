@@ -4,7 +4,7 @@
 <link rel="icon" href="img/sun.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6"></head><body>
+<link rel="stylesheet" href="style.css?v=15"></head><body>
 <div id="sky" aria-hidden="true"><b id="sun"></b>
 <svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
 <path class="far" d="M0 130Q150 60 330 110T700 80T1200 120V260H0Z"/>
@@ -13,7 +13,7 @@
 <g class="tree"><ellipse cx="250" cy="142" rx="13" ry="42"/><ellipse cx="282" cy="150" rx="11" ry="34"/><ellipse cx="880" cy="140" rx="13" ry="42"/><ellipse cx="910" cy="150" rx="10" ry="32"/><ellipse cx="850" cy="152" rx="10" ry="30"/></g></svg></div>
 <header><a href="../" aria-label="Back to French practice">←</a><div><h1>My day</h1><p id="count"></p></div><button id="tag" aria-label="Change tense and form"></button><button id="open">Menu</button></header>
 <div id="day"><button id="clock" aria-label="Pick how long your day is"><span id="track"><img src="img/crescent-moon.svg" alt=""><i id="gone"></i><img id="sunny" src="img/sun-with-face.svg" alt=""></span><span id="left"></span></button>
-<button id="purse" aria-label="Coins and leaderboard"><img src="img/coin.svg" alt=""><b id="coins">0</b></button></div>
+<button id="purse" aria-describedby="bt"><small id="goal"></small><span><img src="img/coin.svg" alt="Coins"><b id="coins">0</b></span></button></div>
 <main id="web" aria-label="Verb web"><svg id="strings" aria-hidden="true"></svg></main>
 <p id="say" aria-live="polite"></p>
 <footer>
@@ -31,8 +31,10 @@
 <button id="stay">Play without a timer</button></dialog>
 <dialog id="done" aria-labelledby="dt"><div class="row"><h2 id="dt">Your day is over</h2><button class="x" aria-label="Close">✕</button></div>
 <div id="sum"><p><img src="img/coin.svg" alt=""><b id="won"></b>coins</p><p><img src="img/speaking-head.svg" alt=""><b id="did"></b><span id="didw"></span></p><p><img src="img/fire.svg" alt=""><b id="row"></b>in a row</p></div>
-<p id="record"></p><button id="hear">Play my day story</button><i id="fuse"></i></dialog>
+<p id="record"></p><p id="totals"></p><button id="hear">Play my day story</button><i id="fuse"></i></dialog>
 <dialog id="board" aria-labelledby="bt"><div class="row"><h2 id="bt">Leaderboard</h2><button class="x" aria-label="Close">✕</button></div>
+<section id="all"><img src="img/coin.svg" alt=""><span>Total coins</span><b id="total"></b></section>
+<section><table><thead><tr><th>High scores</th><th>Best</th><th>Last</th><th>Days</th></tr></thead><tbody id="lengths"></tbody></table></section>
 <section><h3>Best timed sessions</h3><ol id="sessions"></ol></section>
 <section><h3>Best days</h3><ol id="real"></ol><p>A day runs from 5:00 AM to 4:59 AM.</p></section>
 <section><p id="rows"></p></section></dialog>
@@ -44,4 +46,4 @@
 <div id="stage" aria-hidden="true"></div>
 <div id="status"><span id="sofar"></span><div id="bar" role="progressbar" aria-label="How far along the story is" aria-valuemin="0" aria-valuemax="100"><i></i></div><span id="whole"></span></div>
 <ol id="lines" lang="fr"></ol><div class="row"><button id="play">Play my day</button><button id="fresh">Start a new day</button></div></dialog>
-<script src="grammar.js?v=4"></script><script src="sound.js?v=6"></script><script src="app.js?v=14"></script></body></html>
+<script src="grammar.js?v=4"></script><script src="sound.js?v=6"></script><script src="app.js?v=15"></script></body></html>
