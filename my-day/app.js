@@ -396,7 +396,7 @@ $('fresh').addEventListener('click', () => { // the verbs learned stay
   restart();
 });
 
-fetch('verbs.json?v=2').then(r => r.json()).then(list => {
+fetch('verbs.json?v=3').then(r => r.json()).then(list => {
   verbs = list;
   byId = Object.fromEntries(list.map(v => [v.id, v]));
   try { const old = JSON.parse(localStorage.getItem(KEY)); if (old && byId[old.now] && old.four.every(o => byId[o.id])) Object.assign(me, old) } catch (e) {}
