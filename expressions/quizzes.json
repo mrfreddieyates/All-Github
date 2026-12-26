@@ -423,5 +423,90 @@
 "au": "audio/q26-6.mp3"
 }
 ]
+},
+{
+"n": 27,
+"t": "2026-12-26T22:23:53Z",
+"title": "Le ménage",
+"qs": [
+{
+"s": "C'est le bazar !",
+"o": [
+"It's a market!",
+"It's a mess!",
+"It's a party!"
+],
+"a": 1,
+"x": "le bazar = a mess, clutter (casual). Said about a messy room or house.",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q27-1.mp3"
+},
+{
+"s": "Range ta chambre !",
+"o": [
+"Tidy your room!",
+"Leave your room!",
+"Paint your room!"
+],
+"a": 0,
+"x": "ranger = to tidy, put away. la chambre = the bedroom.",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q27-2.mp3"
+},
+{
+"s": "Tu peux m'aider ?",
+"o": [
+"Can you wait for me?",
+"Can you call me?",
+"Can you help me?"
+],
+"a": 2,
+"x": "pouvoir = can, aider = to help. m' = me.",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q27-3.mp3"
+},
+{
+"s": "Je fais la vaisselle.",
+"o": [
+"I'm doing the laundry.",
+"I'm doing the dishes.",
+"I'm setting the table."
+],
+"a": 1,
+"x": "la vaisselle = the dishes. « faire la lessive » = to do the laundry.",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q27-4.mp3"
+},
+{
+"s": "C'est à ton tour.",
+"o": [
+"It's your turn.",
+"It's your fault.",
+"It's for you."
+],
+"a": 0,
+"x": "(A2) un tour = a turn. Also « C'est à toi » = it's your turn.",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q27-5.mp3"
+},
+{
+"s": "J'ai la flemme.",
+"o": [
+"I'm on fire.",
+"I'm hungry.",
+"I can't be bothered."
+],
+"a": 2,
+"x": "la flemme = laziness (casual). Said when you don't feel like doing something.",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q27-6.mp3"
+}
+]
 }
 ]
