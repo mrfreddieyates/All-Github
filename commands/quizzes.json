@@ -333,5 +333,117 @@
 "pre": true
 }
 ]
+},
+{
+"n": 27,
+"title": "Au cinéma",
+"t": "2026-12-26T19:05:00Z",
+"qs": [
+{
+"s": "Choisis un film.",
+"o": [
+"Choose a film.",
+"Watch a film.",
+"Choose a book."
+],
+"a": 0,
+"x": "choisir = to choose → choisis. un film = a film. regarder = to watch. un livre = a book.",
+"au": "audio/q27-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Achète deux billets.",
+"o": [
+"Buy two drinks.",
+"Sell two tickets.",
+"Buy two tickets."
+],
+"a": 2,
+"x": "acheter = to buy (vendre = to sell). deux billets = two tickets. une boisson = a drink.",
+"au": "audio/q27-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Montrez vos billets.",
+"o": [
+"Keep your tickets.",
+"Show your tickets.",
+"Show your bags."
+],
+"a": 1,
+"x": "montrer = to show; montrez is the polite or plural \"vous\" form. vos billets = your tickets. garder = to keep. un sac = a bag.",
+"au": "audio/q27-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Assieds-toi à côté de moi.",
+"o": [
+"Sit next to me.",
+"Sit in front of me.",
+"Sit behind me."
+],
+"a": 0,
+"x": "assieds-toi = sit down. à côté de moi = next to me. devant moi = in front of me. derrière moi = behind me.",
+"au": "audio/q27-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Éteins ton téléphone.",
+"o": [
+"Turn on your phone.",
+"Charge your phone.",
+"Turn off your phone."
+],
+"a": 2,
+"x": "éteindre = to turn off → éteins. allumer = to turn on. charger = to charge.",
+"au": "audio/q27-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Regarde l'écran.",
+"o": [
+"Touch the screen.",
+"Look at the screen.",
+"Look at the exit."
+],
+"a": 1,
+"x": "regarder = to look at. l'écran = the screen. toucher = to touch. la sortie = the exit.",
+"au": "audio/q27-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Attends la fin.",
+"o": [
+"Wait for the end.",
+"Wait for the beginning.",
+"Watch the end."
+],
+"a": 0,
+"x": "attendre = to wait for → attends. la fin = the end. le début = the beginning. regarder = to watch.",
+"au": "audio/q27-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Raconte-moi la fin, je me suis endormi.",
+"o": [
+"Tell me the beginning, I fell asleep.",
+"Tell me the ending, I fell asleep.",
+"Tell me the ending, I arrived late."
+],
+"a": 1,
+"lv": "B1",
+"x": "(B1) raconter = to tell (a story) → raconte-moi = tell me. s'endormir = to fall asleep → je me suis endormi = I fell asleep. je suis arrivé en retard = I arrived late.",
+"au": "audio/q27-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
