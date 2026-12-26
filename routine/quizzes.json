@@ -253,5 +253,90 @@
 "au": "audio/q30-6.mp3"
 }
 ]
+},
+{
+"n": 31,
+"title": "Le lavage de la voiture",
+"created": "2026-12-26T12:37:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Ce matin, j'ai lavé ma voiture devant la maison.",
+"o": [
+"This morning, I washed my car in front of the house.",
+"This morning, I parked my car behind the house.",
+"Last night, I washed my car at the garage."
+],
+"a": 0,
+"x": "laver → j'ai lavé (washed). devant = in front of.",
+"au": "audio/q31-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "L'eau était très froide.",
+"o": [
+"The water was very hot.",
+"The weather was very cold.",
+"The water was very cold."
+],
+"a": 2,
+"x": "l'eau = the water. était = was (imparfait). froide = cold.",
+"au": "audio/q31-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Après, j'ai bu un chocolat chaud.",
+"o": [
+"After, I drank a hot chocolate.",
+"Before, I made a hot chocolate.",
+"After, I ate a chocolate cake."
+],
+"a": 0,
+"x": "boire → j'ai bu (drank). chaud = hot.",
+"au": "audio/q31-3.mp3"
+},
+{
+"p": "Sentence 4: tap 🔊 and listen",
+"pre": true,
+"s": "Il y avait trop de monde.",
+"o": [
+"There was nobody there.",
+"There were too many people.",
+"There was too much snow."
+],
+"a": 1,
+"x": "il y avait trop de monde = there were too many people.",
+"au": "audio/q31-4.mp3"
+},
+{
+"p": "Word 5: tap 🔊 and listen",
+"pre": true,
+"s": "les chaussures",
+"o": [
+"The socks.",
+"The shoes.",
+"The coats."
+],
+"a": 1,
+"x": "les chaussures = shoes.",
+"au": "audio/q31-5.mp3"
+},
+{
+"p": "Word 6: tap 🔊 and listen",
+"pre": true,
+"s": "aujourd'hui",
+"o": [
+"Tomorrow.",
+"Yesterday.",
+"Today."
+],
+"a": 2,
+"x": "aujourd'hui = today, hier = yesterday, demain = tomorrow.",
+"au": "audio/q31-6.mp3"
+}
+]
 }
 ]
