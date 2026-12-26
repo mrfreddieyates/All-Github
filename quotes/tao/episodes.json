@@ -1131,5 +1131,43 @@
    "Presence",
    "Staying open in difficult moments"
   ]
+ },
+ {
+  "id": "30",
+  "book": "SPIN Selling",
+  "title": "From Small Gripe to Real Need",
+  "chapter": "Implied and explicit needs",
+  "quote": "The idea that a small complaint isn't yet a real need; it becomes one when the person says they want it solved. (Neil Rackham, SPIN Selling)",
+  "passage": "From SPIN Selling by Neil Rackham",
+  "meaning": "Imagine your friend says, my phone battery dies kind of fast. That's a small complaint. If you jump in with, you should buy a new phone, they'll probably say, nah, it's fine. Now imagine you ask, when does it die? And they say, usually right when I need directions home. You ask, what happens then? They say, I get lost and I'm late, and it's really stressful. Then they say, honestly, I need a phone that lasts all day. Now that's a real need, in their own words. Neil Rackham calls the first kind an implied need. It's a small problem or gripe. The second kind is an explicit need, a clear want that the person says out loud. His research found that people who jump to their solution as soon as they hear a small complaint usually fail in bigger decisions. The ones who succeed keep asking gentle questions until the small gripe grows into a clear, spoken need. Only then do they offer their solution, and by that point, the person is already asking for it.",
+  "example": "Imagine a creator tells you, I'm a bit tired of how my posts perform on other apps. That's an implied need. Don't pitch your platform yet. Ask more. What happens when a post doesn't do well? How does that affect you? What would it mean if your real fans always saw your posts? Keep listening until they say something like, I really want a place where my fans actually see what I make. That's the explicit need. Now your platform isn't a pitch, it's an answer to something they just asked for. Here's a small practice for today. The next time someone mentions a small problem, ask two follow-up questions before you suggest anything. And a question to sit with. In your own life, what small gripe have you been ignoring that might really be a bigger need?",
+  "summary": "Don't pitch at the first small complaint; ask gentle questions until it becomes a clear need the person says out loud.",
+  "v": "20261225",
+  "tips": [
+   {
+    "type": "do",
+    "text": "When someone mentions a small problem, ask at least two follow-up questions before you offer anything."
+   },
+   {
+    "type": "dont",
+    "text": "Don't jump to your solution the moment you hear a complaint."
+   },
+   {
+    "type": "do",
+    "text": "Listen for the moment the person says what they want in their own words."
+   },
+   {
+    "type": "dont",
+    "text": "Don't put words in their mouth; let them describe the need themselves."
+   },
+   {
+    "type": "do",
+    "text": "Write down the exact words people use for their needs; they make great marketing lines."
+   }
+  ],
+  "chapters": [
+   "Implied and explicit needs",
+   "The SPIN strategy"
+  ]
  }
 ]
