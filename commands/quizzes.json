@@ -1900,5 +1900,117 @@
 "pre": true
 }
 ]
+},
+{
+"n": 26,
+"title": "Au restaurant",
+"t": "2026-12-26T00:36:00Z",
+"qs": [
+{
+"s": "Réserve une table.",
+"o": [
+"Clean a table.",
+"Book a table.",
+"Book a room."
+],
+"a": 1,
+"x": "réserver → réserve (book). une table = a table, une chambre = a room.",
+"au": "audio/q26-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Regarde le menu.",
+"o": [
+"Look at the menu.",
+"Ask for the menu.",
+"Look at the bill."
+],
+"a": 0,
+"x": "regarder → regarde (look at). le menu = the menu. l'addition = the bill, demander = to ask for.",
+"au": "audio/q26-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Choisis un dessert.",
+"o": [
+"Share a dessert.",
+"Choose a drink.",
+"Choose a dessert."
+],
+"a": 2,
+"x": "choisir → choisis (choose). un dessert = a dessert, une boisson = a drink. partager = to share.",
+"au": "audio/q26-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Appelle le serveur.",
+"o": [
+"Call the waiter.",
+"Thank the waiter.",
+"Call the cook."
+],
+"a": 0,
+"x": "appeler → appelle (call). le serveur = the waiter. remercier = to thank, le cuisinier = the cook.",
+"au": "audio/q26-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Demande de l'eau.",
+"o": [
+"Drink some water.",
+"Ask for some water.",
+"Ask for some bread."
+],
+"a": 1,
+"x": "demander → demande (ask for). de l'eau = some water, du pain = some bread.",
+"au": "audio/q26-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Partageons une pizza.",
+"o": [
+"Let's order a pizza.",
+"Let's share a salad.",
+"Let's share a pizza."
+],
+"a": 2,
+"x": "partageons = let's share (the \"nous\" command of partager). commander = to order, une salade = a salad.",
+"au": "audio/q26-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Laisse un pourboire.",
+"o": [
+"Leave a tip.",
+"Leave a message.",
+"Ask for the bill."
+],
+"a": 0,
+"x": "laisser → laisse (leave). un pourboire = a tip. un message = a message.",
+"au": "audio/q26-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Dis-moi ce que tu as envie de manger.",
+"o": [
+"Tell me where you want to eat.",
+"Tell me what you feel like eating.",
+"Tell me what you ate."
+],
+"a": 1,
+"lv": "B1",
+"x": "(B1) dis-moi = tell me. ce que = what. avoir envie de = to feel like. tu as envie de manger = you feel like eating.",
+"au": "audio/q26-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
