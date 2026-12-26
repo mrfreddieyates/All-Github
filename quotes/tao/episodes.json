@@ -1207,5 +1207,42 @@
    "The primal code",
    "The rituals"
   ]
+ },
+ {
+  "id": "32",
+  "book": "the Tao Te Ching",
+  "title": "Master Yourself First",
+  "chapter": "Chapter 33",
+  "quote": "He who knows other men is discerning; he who knows himself is intelligent. He who overcomes others is strong; he who overcomes himself is mighty. He who is satisfied with his lot is rich.",
+  "passage": "Tao Te Ching, Chapter 33, translated by James Legge",
+  "meaning": "Imagine two kids at school. The first kid is great at figuring out everyone else. He knows who's mad, who's lying and who wants to be picked first. That's a useful skill. The second kid knows himself. He knows when he's getting angry, why he gets nervous and what he really wants. Lao Tzu says the first kid is clever, but the second kid is truly wise. Now imagine winning an arm-wrestling match. That takes strength. But stopping yourself from yelling when you're furious, or getting up early when you really want to sleep in, takes an even deeper kind of power. That's beating your own habits, and Lao Tzu calls that mighty. And the last part is about being rich. Some people have a lot and still feel like they need more. Others feel happy with what they have, and Lao Tzu says they're the truly rich ones. The big idea is that the hardest and most important battles happen inside you, not out there with other people.",
+  "example": "Think about a hard day building your show or your platform. Someone criticizes your work, and your first urge is to fire back. That's the moment this lesson matters. Pause and ask yourself, what am I really feeling right now? Maybe it's fear that the project won't work. Naming that is knowing yourself. Choosing a calm reply instead of a sharp one is overcoming yourself. And when you look at your progress, try noticing what you've already built before chasing the next thing. Here's a small practice for today. Pick one habit you want to master, like checking your phone first thing in the morning, and win against it once today. And a question to sit with. What's one thing about yourself you understand better this year than you did last year?",
+  "summary": "Knowing yourself is wiser than knowing others, and mastering yourself is stronger than beating anyone else.",
+  "v": "20261226",
+  "tips": [
+   {
+    "type": "do",
+    "text": "When you feel a strong emotion, pause and name it before you react."
+   },
+   {
+    "type": "dont",
+    "text": "Don't measure your strength by who you beat; measure it by the habits you master."
+   },
+   {
+    "type": "do",
+    "text": "Pick one small habit and win against it once today."
+   },
+   {
+    "type": "dont",
+    "text": "Don't chase the next goal without first noticing what you've already achieved."
+   },
+   {
+    "type": "do",
+    "text": "End the day by writing one thing you learned about yourself."
+   }
+  ],
+  "chapters": [
+   "Chapter 33"
+  ]
  }
 ]
