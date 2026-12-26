@@ -4,7 +4,7 @@
 <link rel="icon" href="img/sun.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5"></head><body>
+<link rel="stylesheet" href="style.css?v=6"></head><body>
 <div id="sky" aria-hidden="true"><b id="sun"></b>
 <svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
 <path class="far" d="M0 130Q150 60 330 110T700 80T1200 120V260H0Z"/>
@@ -41,5 +41,7 @@
 <div id="ask"><div id="qpic"></div><p id="qen"></p></div><p>Which sound is right? Tap to listen.</p>
 <div id="two-sounds"></div><button id="choose" disabled>Choose this one</button><p id="verdict" aria-live="polite"></p><button id="onward">Next</button></dialog>
 <dialog id="story" aria-labelledby="st"><div class="row"><h2 id="st">My day story</h2><button class="x" aria-label="Close">✕</button></div>
+<div id="stage" aria-hidden="true"></div>
+<div id="status"><span id="sofar"></span><div id="bar" role="progressbar" aria-label="How far along the story is" aria-valuemin="0" aria-valuemax="100"><i></i></div><span id="whole"></span></div>
 <ol id="lines" lang="fr"></ol><div class="row"><button id="play">Play my day</button><button id="fresh">Start a new day</button></div></dialog>
-<script src="grammar.js?v=4"></script><script src="sound.js?v=4"></script><script src="app.js?v=5"></script></body></html>
+<script src="grammar.js?v=4"></script><script src="sound.js?v=6"></script><script src="app.js?v=6"></script></body></html>

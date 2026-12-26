@@ -140,9 +140,20 @@ const Sound = (() => {
       tone(at + .04, .12, .04, 'sine', f * 2.7, f * 2.7);
     }
   }
+  // A picture popping up in the story: a bubble pop with a bright little chime
+  function appear() {
+    const t = wake().currentTime;
+    pop(1.25, .3);
+    [1319, 1976].forEach((f, i) => tone(t + .06 + i * .07, .28, .07, 'sine', f, f));
+  }
+  // How long a sentence lasts. For the device's own voice this is a guess from its length.
+  function seconds(l) {
+    if (recorded(l)) { const [from, to] = times(l); return to - from + .25 }
+    return .5 + ((l.before || '') + Grammar.say(l.v, l.i, l.tense, l.who).text).length * .07;
+  }
   // One small coin for a tap, and a soft low note for a wrong answer
   function coin() { const t = wake().currentTime + .07; tone(t, .06, .05, 'square', 1568, 1568); tone(t + .05, .2, .07, 'sine', 2093, 2093) }
   function wrong() { const t = wake().currentTime; tone(t, .2, .2, 'triangle', 294, 262); tone(t + .18, .35, .2, 'triangle', 220, 196) }
   const free = () => !voice;
-  return { recorded, coin, wrong, free, load, say, slow, readySlow, hush, pop, jackpot, wake };
+  return { recorded, seconds, appear, coin, wrong, free, load, say, slow, readySlow, hush, pop, jackpot, wake };
 })();
