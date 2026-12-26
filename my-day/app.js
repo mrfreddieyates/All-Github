@@ -16,8 +16,10 @@ let me = { now: FIRST, trail: [], four: [], story: [], seen: {}, learned: [], we
   length: 0, missed: [], row: 0, bestRow: 0, best: [], days: {},
   // For each length in minutes: the high score, the score of the last time and how many timed days were finished
   high: {}, lastTime: {}, played: {},
-  picked: [] }; // verbs of this story whose picture was already asked: they pay once
+  picked: [], // verbs of this story whose picture was already asked: they pay once
+  ended: 0 }; // when the last timed day ended, until the next tap: its story can still win coins
 const running = () => me.day?.left > 0 && !me.day.ready;
+const inMinutes = n => `${n} minute${n === 1 ? '' : 's'}`;
 const dayOf = minutes => ({ left: minutes * 60000, all: minutes * 60000, coins: 0, verbs: [] });
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)) } catch (e) {} };
 
@@ -368,7 +370,10 @@ async function tap(n) {
   if (speaking) { const s = speaking; s.go(); if (s.n === n) return } // tapped again: play it now
   if (busy || n.role === 'gone') return;
   const mine = ++turn;
-  if (me.day?.ready) { me.day.ready = false; me.story = []; me.picked = [] } // the first tap starts the next timed day, in the same web
+  if (me.day?.ready || me.ended) { // the first tap starts the next timed day, in the same web
+    if (me.day) me.day.ready = false;
+    Object.assign(me, { story: [], picked: [], ended: 0 });
+  }
   pay(n);
   const l = now(n.v, n.role === 'kid' ? n.taps + 1 : 0);
   if (n.role !== 'kid') { // the middle, or a verb from earlier today
@@ -495,7 +500,11 @@ $('slang').addEventListener('click', () => {
   save();
 });
 let telling = 0;
-const HOW = 'Tap Play, then pick the picture that fits each sentence';
+const HOW = {
+  pays: 'Tap Play, then pick the right picture to win coins',
+  practice: 'Practice now. Your story wins coins when your timed day ends.',
+  replay: 'Tap Play to hear this day again. Replays win no coins.' };
+let kind = 'practice';
 let wonNow = 0; // coins won since Play was tapped
 function hushStory() {
   telling++;
@@ -504,7 +513,7 @@ function hushStory() {
   $('play').textContent = 'Play my day';
   $('lines').querySelector('.now')?.classList.remove('now');
   $('stage').replaceChildren();
-  $('stage').dataset.say = HOW;
+  $('stage').dataset.say = HOW[kind];
   progress(0);
 }
 // The story's status bar, in seconds. Each line is three pictures popping up, a linking word, a sentence,
@@ -525,27 +534,43 @@ function follow() { // moves the bar while a line plays
   progress(lengthTo(playing.k) + Math.min((performance.now() - playing.at) / 1000, lengthOf(tale[playing.k])));
   requestAnimationFrame(follow);
 }
-// The story: each verb of the day once, where it first came up, in one random sentence of those heard, with a linking word in front
+// The story: each verb once, where it first came up, in one random sentence of those heard, with a linking word in front.
+// It lasts a minute at most. The first three and the last three verbs are always in it, with as many of the others as fit.
+const LIMIT = 58, ENDS = 3; // seconds, with a little room for loading
 let tale = [], links = [];
 function tell() {
   const byVerb = new Map();
   for (const s of me.story) byVerb.set(s[0], [...byVerb.get(s[0]) || [], s]);
-  const groups = [...byVerb.values()];
   const middle = links.filter(l => l.place === 'middle'), last = links.find(l => l.place === 'last');
+  const longest = [...middle].sort((a, b) => Sound.seconds({ link: b }) - Sound.seconds({ link: a }))[0];
+  const seconds = l => lengthOf({ l, link: longest }), sum = list => list.reduce((all, l) => all + seconds(l), 0);
+  const all = [...byVerb.values()].map(g => g.map(told)), pick = g => g[between(0, g.length - 1)];
+  const chosen = all.map(pick), sure = k => k < ENDS || k >= all.length - ENDS;
+  if (sum(chosen.filter((_, k) => sure(k))) > LIMIT) all.forEach((g, k) => { chosen[k] = [...g].sort((a, b) => seconds(a) - seconds(b))[0] });
+  const keep = new Set([...chosen.keys()].filter(sure));
+  for (const k of shuffle([...chosen.keys()].filter(k => !sure(k)))) if (sum([...keep, k].map(i => chosen[i])) <= LIMIT) keep.add(k);
   let deck = [];
-  return groups.map((g, k) => {
+  return chosen.filter((_, k) => keep.has(k)).map((l, k, list) => {
     if (!deck.length) deck = shuffle(middle);
-    const l = told(g[between(0, g.length - 1)]);
-    return { l, three: threeOf(l.v), link: !k ? links.find(l => l.place === 'first') : k === groups.length - 1 && k > 1 ? last : deck.pop() };
+    return { l, link: !k ? links.find(l => l.place === 'first') : k === list.length - 1 && k > 1 ? last : deck.pop() };
   });
 }
+// Every finished day keeps its story: { at, min, coins, lines: [[verb, sentence, tense, form, linking word]] }
+const STORIES = KEY + '-stories';
+function stories() { try { return JSON.parse(localStorage.getItem(STORIES)) || [] } catch (e) { return [] } }
+function keepStory(min, coins) {
+  if (!me.story.length) return;
+  const at = Date.now(), lines = tell().map(({ l, link }) => [l.v.id, l.i, l.tense, l.who, link?.fr]);
+  try { localStorage.setItem(STORIES, JSON.stringify([...stories(), { at, min, coins, lines }])); me.ended = at } catch (e) {}
+}
+const unpack = s => s.lines.filter(([id]) => byId[id]).map(([id, i, tense, who, fr]) => ({ l: told([id, i, tense, who]), link: links.find(l => l.fr === fr) }));
 const told = ([id, i, tense, who]) => ({ v: byId[id], i, tense, who });
 async function line(k) {
   const row = $('lines').children[k].firstChild, t = telling, idle = !playing;
   $('lines').querySelector('.now')?.classList.remove('now');
   row.classList.add('now');
   row.scrollIntoView({ block: 'nearest' });
-  const { l, link, three } = tale[k], pays = !me.picked.includes(l.v.id);
+  const { l, link, three } = tale[k], pays = kind === 'pays' && !me.picked.includes(l.v.id);
   playing = { k, at: performance.now() };
   if (idle) follow();
   let answered = false, settle;
@@ -596,12 +621,34 @@ function threeOf(v) {
   out.flatMap(pictures).forEach(image); // so that they are ready to pop up
   return shuffle(out);
 }
+const when = at => new Date(at).toLocaleString('en', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 $('tell').addEventListener('click', () => {
   if (busy) return;
+  const done = me.ended && stories().find(s => s.at === me.ended);
+  kind = done ? 'pays' : 'practice';
+  openStory('My day story', done ? unpack(done) : tell());
+});
+$('before').addEventListener('click', () => {
+  const list = stories().reverse();
+  $('kept').replaceChildren(...list.map(s => {
+    const li = document.createElement('li'), b = document.createElement('button'), a = document.createElement('b'), c = document.createElement('span');
+    a.textContent = when(s.at);
+    c.textContent = `${inMinutes(s.min)}, ${s.coins.toLocaleString('en')} coin${s.coins === 1 ? '' : 's'}`;
+    b.append(a, c);
+    b.addEventListener('click', () => { $('past').close(); kind = 'replay'; openStory(when(s.at), unpack(s)) });
+    li.append(b);
+    return li;
+  }));
+  $('none').hidden = list.length > 0;
+  $('menu').close();
+  $('past').showModal();
+});
+function openStory(title, lines) {
   speaking?.go();
   turn++;
   Sound.hush();
-  tale = tell();
+  $('st').textContent = title;
+  tale = lines.map(t => ({ ...t, three: threeOf(t.l.v) }));
   $('lines').replaceChildren(...tale.map(({ l, link }, k) => {
     const li = document.createElement('li'), b = document.createElement('button');
     const span = document.createElement('span'), em = document.createElement('em'), { text } = words(l);
@@ -614,7 +661,8 @@ $('tell').addEventListener('click', () => {
   }));
   hushStory();
   $('story').showModal();
-});
+  $('lines').scrollTop = 0;
+}
 $('play').addEventListener('click', async () => {
   const on = $('play').textContent !== 'Play my day';
   hushStory();
@@ -627,7 +675,7 @@ $('play').addEventListener('click', async () => {
   if (wonNow) $('stage').dataset.say = `You won ${wonNow} coins!`;
   progress(lengthTo(tale.length)); // full until it is played again
 });
-for (const d of [$('story'), $('menu'), $('time'), $('edit'), $('done'), $('board')]) {
+for (const d of [$('story'), $('menu'), $('time'), $('edit'), $('done'), $('board'), $('past')]) {
   d.querySelector('.x').addEventListener('click', () => d.close());
   d.addEventListener('click', e => { if (e.target === d) d.close() });
 }
@@ -639,7 +687,7 @@ function newDay(minutes) { // the verbs learned and the coins stay
   leave();
   $('time').close();
   Sound.wake();
-  Object.assign(me, { now: FIRST, midPaid: false, trail: [], picked: [], story: [[FIRST, 0, me.tense, me.who]] });
+  Object.assign(me, { now: FIRST, midPaid: false, trail: [], picked: [], ended: 0, story: [[FIRST, 0, me.tense, me.who]] });
   me.four = pickFour(FIRST).map(id => ({ id, taps: 0 }));
   last = null;
   me.day = dayOf(minutes);
@@ -674,7 +722,7 @@ function askTime() {
   for (const b of $('long').children) {
     const high = me.high[b.dataset.min], small = document.createElement('small');
     small.textContent = high ? `Best ${high.toLocaleString('en')}` : 'No best yet';
-    b.replaceChildren(`${b.dataset.min} minutes`, small);
+    b.replaceChildren(inMinutes(+b.dataset.min), small);
   }
   $('streak').textContent = !me.row ? '' : on ? `You have finished ${me.row} in a row. Leaving this day early starts the count again.` : `You have finished ${me.row} in a row. Keep it going!`;
   $('time').showModal();
@@ -689,6 +737,7 @@ function dayOver() {
   const d = me.day, mine = { coins: d.coins, min: d.all / 60000, on: today() };
   quiet();
   me.length = Math.min(d.all / 60000, LONGEST);
+  keepStory(d.all / 60000, d.coins);
   me.day = { ...dayOf(me.length), ready: true };
   clock();
   me.row++;
@@ -711,7 +760,7 @@ function dayOver() {
   $('fuse').animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: RESULTS_SECONDS * 1000, fill: 'forwards' });
   closing = setTimeout(() => $('done').close(), RESULTS_SECONDS * 1000);
 }
-$('done').addEventListener('close', () => { clearTimeout(closing); if (!anyOpen()) tip(`Tap a bubble to start the next ${me.length} minutes`) });
+$('done').addEventListener('close', () => { clearTimeout(closing); if (!anyOpen()) tip(`Tap a bubble to start the next ${inMinutes(me.length)}`) });
 $('hear').addEventListener('click', () => { $('done').close(); $('tell').click(); $('play').click() });
 
 // ---- The leaderboard: this browser's best timed days and best real days ----
@@ -729,14 +778,14 @@ function showBoard() {
   $('total').textContent = me.coins.toLocaleString('en');
   $('lengths').replaceChildren(...[...$('long').children].map(({ dataset: { min } }) => {
     const tr = document.createElement('tr');
-    [`${min} minutes`, me.high[min], me.lastTime[min], me.played[min] || 0].forEach((c, i) => {
+    [inMinutes(+min), me.high[min], me.lastTime[min], me.played[min] || 0].forEach((c, i) => {
       const cell = document.createElement(i ? 'td' : 'th');
       cell.textContent = c === undefined ? '–' : c.toLocaleString('en');
       tr.append(cell);
     });
     return tr;
   }));
-  fill('sessions', me.best.map(b => [`${b.min} minutes, ${name(b.on).replace('Today', 'today')}`, b.coins]), 'Finish a timed day to get on the board');
+  fill('sessions', me.best.map(b => [`${inMinutes(b.min)}, ${name(b.on).replace('Today', 'today')}`, b.coins]), 'Finish a timed day to get on the board');
   fill('real', bestDays().filter(([, c]) => c).map(([k, c]) => [name(k), c, k === today()]), 'Tap a bubble to earn coins today');
   $('rows').textContent = `Sessions in a row: ${me.row}. Your best: ${me.bestRow}.`;
   $('board').showModal();
@@ -797,6 +846,7 @@ Promise.all(['verbs', 'links'].map(f => fetch(f + '.json?v=4').then(r => r.json(
   ro.observe(web);
   tip(me.webs ? 'Hold a bubble to see the English' : 'Tap a bubble 4 times, hold for English');
   requestAnimationFrame(frame);
+  if (old.day?.ready && !('ended' in old) && me.story.length > 1) keepStory(me.length, me.lastTime[me.length] || 0); // the last day finished before stories were kept
   if (me.run) me.extra = 1;
   if (!old.high) for (const b of me.best) { // before high scores were kept, the leaderboard had them
     me.high[b.min] = Math.max(me.high[b.min] || 0, b.coins);
@@ -805,6 +855,6 @@ Promise.all(['verbs', 'links'].map(f => fetch(f + '.json?v=4').then(r => r.json(
   me.quizIn = Math.min(me.quizIn, QUIZ_AFTER[1]) || nextQuiz();
   clock();
   if (!me.day) askTime();
-  else if (me.day.ready) tip(`Tap a bubble to start your ${me.length} minutes`);
+  else if (me.day.ready) tip(`Tap a bubble to start your ${inMinutes(me.length)}`);
 }).catch(() => tip('The verbs did not load. Check your connection and refresh.'));
 }
