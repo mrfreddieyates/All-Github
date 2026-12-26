@@ -273,13 +273,13 @@ async function quiz() {
   Sound.jackpot();
   $('quiz').showModal();
   for (const [k, q] of list.entries()) {
-    let pick = null;
+    let pick = null, first = null, tooFar = false, finish;
     const s = words(q.right);
     $('qn').textContent = [list.length > 1 && `${k + 1} of ${list.length}`, q.right.again && 'One you missed'].filter(Boolean).join(' · ');
     $('qpic').replaceChildren(...pictures(q.right.v).map(image));
     $('qen').textContent = s.en + (/^You/.test(s.en) ? ` (${Grammar.FORMS[q.right.who].fr})` : '');
     $('verdict').textContent = '';
-    $('choose').hidden = false; $('choose').disabled = true; $('choose').textContent = 'Tap a sound first'; $('onward').hidden = true;
+    $('choose').hidden = $('rule').hidden = false; $('choose').disabled = true; $('choose').textContent = 'Tap a sound first'; $('onward').hidden = true;
     const cards = q.both.map((l, i) => {
       const b = document.createElement('button');
       b.className = COLORS[i];
@@ -289,7 +289,10 @@ async function quiz() {
       let plays = 0;
       b.addEventListener('click', async () => {
         if (!$('choose').hidden) {
+          first ||= l;
           pick = l;
+          // The right sound came first, so it has to be chosen without hearing the other one
+          if (first === q.right && l !== first) { tooFar = true; return finish() }
           cards.forEach(c => c.setAttribute('aria-pressed', c === b));
           $('choose').disabled = false;
           $('choose').textContent = `Choose ${COLORS[i]}`;
@@ -303,9 +306,9 @@ async function quiz() {
       return b;
     });
     $('two-sounds').replaceChildren(...cards);
-    await new Promise(done => { $('choose').onclick = done });
+    await new Promise(done => { finish = $('choose').onclick = done });
     Sound.hush();
-    $('choose').hidden = true;
+    $('choose').hidden = $('rule').hidden = true;
     cards.forEach((c, i) => { // now the French can be read
       const l = q.both[i];
       c.setAttribute('aria-pressed', false);
@@ -317,7 +320,7 @@ async function quiz() {
     const { v, tense, who } = q.right, lost = Math.min(LOSS, me.coins);
     me.missed = me.missed.filter(([id]) => id !== v.id);
     if (pick === q.right) { good++; earn(prize); Sound.jackpot() } else { me.missed.push([v.id, tense, who]); earn(-LOSS); Sound.wrong() }
-    let line = pick === q.right ? `Right! +${prize} coins.` : `It was “${s.text}”.` + (lost ? ` You lost ${lost} coin${lost === 1 ? '' : 's'}.` : '');
+    let line = pick === q.right ? `Right! +${prize} coins.` : (tooFar ? `The first one was right: “${s.text}”.` : `It was “${s.text}”.`) + (lost ? ` You lost ${lost} coin${lost === 1 ? '' : 's'}.` : '');
     if (k === list.length - 1) {
       me.run = good === list.length ? me.run + 1 : 0;
       line += me.run > 5 ? ` ${me.run} quizzes in a row: 5 coins a tap, 10 for the fourth!` : me.run ? ` Bonus: 1 extra coin for every tap until the next quiz.` : '';
