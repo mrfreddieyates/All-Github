@@ -1,0 +1,14 @@
+[
+{"fr": "D'abord", "en": "first", "place": "first", "at": [0.4, 1.32]},
+{"fr": "Puis", "en": "then", "place": "middle", "at": [1.72, 2.2]},
+{"fr": "Ensuite", "en": "next", "place": "middle", "at": [2.6, 3.42]},
+{"fr": "Après", "en": "after", "place": "middle", "at": [3.82, 4.43]},
+{"fr": "Après ça", "en": "after that", "place": "middle", "at": [4.83, 5.64]},
+{"fr": "Plus tard", "en": "later on", "place": "middle", "at": [6.04, 6.9]},
+{"fr": "Un peu plus tard", "en": "a little later", "place": "middle", "at": [7.3, 8.63]},
+{"fr": "Et puis", "en": "and then", "place": "middle", "at": [9.03, 9.67]},
+{"fr": "Alors", "en": "so", "place": "middle", "at": [10.07, 10.88]},
+{"fr": "Du coup", "en": "so, as a result", "place": "middle", "at": [11.28, 11.94]},
+{"fr": "Tu sais", "en": "you know", "place": "middle", "at": [12.34, 13.18]},
+{"fr": "Enfin", "en": "finally", "place": "last", "at": [13.58, 14.14]}
+]
