@@ -500,11 +500,12 @@ function follow() { // moves the bar while a line plays
   progress(lengthTo(playing.k) + Math.min((performance.now() - playing.at) / 1000, lengthOf(tale[playing.k])));
   requestAnimationFrame(follow);
 }
-// The story: one random sentence for each verb of the day, with a linking word in front
+// The story: each verb of the day once, where it first came up, in one random sentence of those heard, with a linking word in front
 let tale = [], links = [];
 function tell() {
-  const groups = [];
-  for (const s of me.story) { const g = groups[groups.length - 1]; if (g && g[0][0] === s[0]) g.push(s); else groups.push([s]) }
+  const byVerb = new Map();
+  for (const s of me.story) byVerb.set(s[0], [...byVerb.get(s[0]) || [], s]);
+  const groups = [...byVerb.values()];
   const middle = links.filter(l => l.place === 'middle'), last = links.find(l => l.place === 'last');
   let deck = [];
   return groups.map((g, k) => {
