@@ -1,7 +1,7 @@
 {
 const $ = id => document.getElementById(id), web = $('web'), strings = $('strings');
 const KEY = 'my-day', FIRST = 'se-reveiller', FIRST_FOUR = ['conduire', 'marcher', 'lire', 'partir'];
-const TAPS = 4, SPEAK_SECONDS = 4, HOLD = 420, EDIT_HOLD = 4000, REVIEW_AFTER = 8, LOSS = 10, TOP = 5, RESULTS_SECONDS = 8;
+const TAPS = 4, SPEAK_SECONDS = 4, HOLD = 420, EDIT_HOLD = 4000, REVIEW_AFTER = 8, LOSS = 10, TOP = 5, RESULTS_SECONDS = 8, LONGEST = 5;
 const TOPICS = { move: 'Getting around', food: 'Food', work: 'Work and study', home: 'Home', body: 'Body and care', people: 'People', feel: 'Thoughts and feelings', play: 'Fun', money: 'Money and things' };
 // Nobody orders these, so they stay out of the web while the tense is Command
 const NO_COMMAND = ['pouvoir', 'devoir', 'vouloir', 'savoir', 'avoir', 'etre', 'tomber', 'perdre', 'recevoir', 'entendre', 'casser', 'se-casser', 'se-barrer', 'se-tirer', 'paumer', 'bousiller', 'cramer', 'galerer', 'flipper', 'se-planter', 'detester'];
@@ -624,7 +624,7 @@ let closing;
 function dayOver() {
   const d = me.day, mine = { coins: d.coins, min: d.all / 60000, on: today() };
   quiet();
-  me.length = d.all / 60000;
+  me.length = Math.min(d.all / 60000, LONGEST);
   me.day = { ...dayOf(me.length), ready: true };
   clock();
   me.row++;
@@ -709,7 +709,8 @@ Promise.all(['verbs', 'links'].map(f => fetch(f + '.json?v=4').then(r => r.json(
   me.missed = me.missed.filter(([i]) => byId[i]);
   if (me.day) me.day.verbs ||= [];
   if (me.day?.left <= 0) me.length ||= me.day.all / 60000; // finished in an older version of the page
-  if (me.length && !(me.day?.left > 0)) me.day = { ...dayOf(me.length), ready: true };
+  me.length = Math.min(me.length, LONGEST); // there was a 10 minute day once
+  if (me.length && !running()) me.day = { ...dayOf(me.length), ready: true };
   if (!me.four.length) { me.four = FIRST_FOUR.map(id => ({ id, taps: 0 })); me.story = [[FIRST, 0, me.tense, me.who]] }
   restart();
   const ro = new ResizeObserver(measure);
