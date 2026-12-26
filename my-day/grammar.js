@@ -96,9 +96,9 @@ const Grammar = (() => {
     }
     return { start, rest, text: `${start} ${rest}`.trim(), en: `${en} ${tail}`.trim() };
   }
-  // The four voices. "I" (and "tu" commands) has a recording by each of them, in audio/<voice>/. Every other
+  // The two voices, a man and a woman. "I" (and "tu" commands) has a recording by both, in audio/<voice>/. Every other
   // form has one recording, in audio/forms/<form>/, and each verb keeps the same speaker in all of them.
-  const VOICES = { tom: false, jessica: true, pierre: false, siwis: true }; // true: a woman
+  const VOICES = { nico: false, lea: true }; // true: a woman
   const byAll = (tense, who) => who === 'je' || tense === 'command' && form(tense, who) === 'tu';
   const allowed = v => Object.keys(VOICES).filter(k => !(v.man && VOICES[k]));
   function speaker(v, tense, who, wish) {

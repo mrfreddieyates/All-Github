@@ -1,5 +1,5 @@
 // Prints the recordings to make: [voice or "forms", folder, verb, speaker, sentences]. "I" (and "you" commands) comes first, by
-// all four voices, then the other forms, each verb by its own speaker (see ../grammar.js).
+// both voices, then the other forms, each verb by its own speaker (see ../grammar.js).
 // node sentences.js VERBS.JSON        node sentences.js VERBS.JSON all   prints every form, to read them through
 const G = require('../grammar.js'), verbs = JSON.parse(require('fs').readFileSync(process.argv[2]));
 const out = [], add = (v, t, w, voice) => {
