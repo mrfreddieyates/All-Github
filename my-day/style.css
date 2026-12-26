@@ -138,3 +138,4 @@ dialog .x{width:44px;padding:0;border-color:transparent}
 #long{grid-template-columns:repeat(6,1fr)}#long button{grid-column:span 2;padding:4px 2px}#long button:nth-child(n+4){grid-column:span 3}
 #kept{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}#kept button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 14px;border-color:#b9c6da}
 #kept b{font-weight:800}#kept span{font-size:15px;text-align:right}#none{margin:10px 0 0}
+section p a{color:#0b5d8f}
