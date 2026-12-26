@@ -6,10 +6,11 @@
 ICONS.JSON is package/icons.json from the npm package @iconify-json/fluent-emoji-flat
 (Microsoft Fluent Emoji, MIT licence). forms.json holds the verb tables, made with the Python package verbecc.
 ../grammar.js puts the sentences together, so the recordings and the page always say the same thing.
-Voices: two from Kokoro-82M (free, open source, Apache 2.0): a man and a woman. Never ElevenLabs. Setup:
-  pip install kokoro-onnx numpy; put kokoro-v1.0.onnx and voices-v1.0.bin from
-  https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 in /opt/kokoro/ as kokoro.onnx and voices.bin
-Add a voice's name (nico or lea) after ICONS.JSON to record only that one.
+Voices: a woman, lea (Siwis from Kokoro-82M), and a man, tom (from Piper). Both are free and open source. Never ElevenLabs. Setup:
+  pip install kokoro-onnx piper-tts numpy; put kokoro-v1.0.onnx and voices-v1.0.bin from
+  https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 in /opt/kokoro/ as kokoro.onnx and voices.bin; mkdir -p /opt/piper/tom
+  curl -sSfL https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fr_FR-tom-medium.tar.bz2 | tar xj -C /opt/piper/tom --strip-components=1
+Add a voice's name (tom or lea) after ICONS.JSON to record only that one.
 Each verb has one MP3 per tense and form with its five sentences. If its first sentence has more than the pronoun and verb,
 TENSE/only/ also has those two alone. "I" ("you" for commands) is in ../audio/VOICE/TENSE/, by both voices. The other
 forms are in ../audio/forms/FORM/TENSE/, each verb by one of them. links.mp3 has the linking words.
@@ -20,9 +21,7 @@ from multiprocessing import Pool
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
-# Kokoro's voices behind each voice of the page, and how much of each. Kokoro has only one French voice, the woman ff_siwis:
-# a little of her gives the man, Nicola, clearer French
-VOICES = {'nico': {'im_nicola': .75, 'ff_siwis': .25}, 'lea': {'ff_siwis': 1}}
+VOICES = ['tom', 'lea']  # Tom is Piper's, Léa is Siwis, Kokoro's only French voice
 PACE = .95
 # Verbs that only the men's voices say: the beard
 MAN = ['se raser']
@@ -116,17 +115,38 @@ def read():
     return verbs
 
 
-def say(text, name):
-    import numpy as np
+def one_core():
+    import onnxruntime as ort
+    o = ort.SessionOptions()
+    o.intra_op_num_threads = 1
+    return o
+
+
+def kokoro(text):
     import onnxruntime as ort
     from kokoro_onnx import Kokoro
-    if not voices:
-        o = ort.SessionOptions()
-        o.intra_op_num_threads = 1
-        voices['kokoro'] = Kokoro.from_session(ort.InferenceSession('/opt/kokoro/kokoro.onnx', o), '/opt/kokoro/voices.bin')
+    if 'lea' not in voices:
+        voices['lea'] = Kokoro.from_session(ort.InferenceSession('/opt/kokoro/kokoro.onnx', one_core()), '/opt/kokoro/voices.bin')
+    return voices['lea'].create(text, voice='ff_siwis', speed=PACE, lang='fr-fr')
+
+
+def piper(text):
+    import numpy as np
+    import onnxruntime as ort
+    from piper import PiperVoice, SynthesisConfig
+    model = '/opt/piper/tom/fr_FR-tom-medium.onnx'
+    if 'tom' not in voices:
+        voices['tom'] = PiperVoice.load(model)
+        voices['tom'].session = ort.InferenceSession(model, one_core())
+    c = list(voices['tom'].synthesize(text, SynthesisConfig(length_scale=1.2, noise_scale=.35, noise_w_scale=.45)))
+    return np.concatenate([x.audio_float_array for x in c]), c[0].sample_rate
+
+
+def say(text, name):
+    import numpy as np
     for a, b in SOUND:
         text = re.sub(rf'\b{a}(?=s?\b)', b, text)
-    c, rate = voices['kokoro'].create(text if text.endswith(',') else text + '.', voice=sum(voices['kokoro'].get_voice_style(v) * n for v, n in VOICES[name].items()), speed=PACE, lang='fr-fr')
+    c, rate = (piper if name == 'tom' else kokoro)(text if text.endswith(',') else text + '.')
     raw = np.asarray(c, 'f4').tobytes()
     trim = 'silenceremove=start_periods=1:start_silence=0.05:start_threshold=-50dB,areverse,'
     out = subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'f32le', '-ar', str(rate), '-ac', '1', '-i', '-', '-af', trim * 2 + 'loudnorm=I=-17:TP=-1.5',

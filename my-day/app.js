@@ -600,7 +600,7 @@ function keepStory(min, coins) {
 const unpack = s => s.lines.filter(([id]) => byId[id]).map(([id, i, tense, who, fr, voice]) => ({ l: told([id, i, tense, who, voice]), link: links.find(l => l.fr === fr) }));
 // Older stories were said by other voices, or only kept if it was the woman's voice
 const told = ([id, i, tense, who, voice]) => spoken({ v: byId[id], i, tense, who, voice: OLD_VOICES[voice] || voice });
-const OLD_VOICES = { true: 'lea', siwis: 'lea', jessica: 'lea', false: 'nico', tom: 'nico', pierre: 'nico' };
+const OLD_VOICES = { true: 'lea', siwis: 'lea', jessica: 'lea', false: 'tom', nico: 'tom', pierre: 'tom' };
 async function line(k) {
   const row = $('lines').children[k].firstChild, t = telling, idle = !playing;
   $('lines').querySelector('.now')?.classList.remove('now');
@@ -889,7 +889,7 @@ $('swap').addEventListener('click', () => {
   $('swap').parentElement.hidden = true;
 });
 
-Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=20').then(r => r.json()))).then(([list, linking, times]) => {
+Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=21').then(r => r.json()))).then(([list, linking, times]) => {
   links = linking.map((l, k) => ({ ...l, k }));
   Sound.setTimes(times);
   verbs = list;
