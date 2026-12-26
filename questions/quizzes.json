@@ -729,5 +729,48 @@
 "au": "audio/q27-3.mp3"
 }
 ]
+},
+{
+"n": 28,
+"t": "2026-12-26T01:10:49Z",
+"title": "Le rangement",
+"qs": [
+{
+"p": "Où est-ce que j'ai mis le papier cadeau ?",
+"s": "Où est-ce que j'ai mis le papier cadeau ?",
+"pre": true,
+"o": [
+"Where did I put the wrapping paper?",
+"Where did I buy the wrapping paper?"
+],
+"a": 0,
+"x": "mis = put (mettre); le papier cadeau = wrapping paper.",
+"au": "audio/q28-1.mp3"
+},
+{
+"p": "Quand est-ce que j'ai fait la vaisselle ?",
+"s": "Quand est-ce que j'ai fait la vaisselle ?",
+"pre": true,
+"o": [
+"When did I do the laundry?",
+"When did I do the dishes?"
+],
+"a": 1,
+"x": "faire la vaisselle = to do the dishes (la lessive = the laundry).",
+"au": "audio/q28-2.mp3"
+},
+{
+"p": "Est-ce que j'ai rangé le salon ?",
+"s": "Est-ce que j'ai rangé le salon ?",
+"pre": true,
+"o": [
+"Did I tidy the bedroom?",
+"Did I tidy the living room?"
+],
+"a": 1,
+"x": "rangé = tidied (ranger); le salon = the living room (la chambre = the bedroom).",
+"au": "audio/q28-3.mp3"
+}
+]
 }
 ]
