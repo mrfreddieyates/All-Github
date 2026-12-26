@@ -24,7 +24,7 @@ se souvenir|to remember|thought-balloon,framed-picture|Je me suis souvenu|de tou
 être|to be|man-standing,smiling-face|J'ai été|content|I was happy|malade hier = I was sick yesterday|en retard = I was late|très occupé = I was very busy|surpris ce matin = I was surprised this morning
 avoir|to have|four-leaf-clover|J'ai eu|de la chance|I was lucky|faim à midi = I was hungry at noon|froid dehors = I was cold outside|une bonne idée = I had a good idea|un message = I got a message
 faire|to do, to make|hammer-and-wrench|J'ai fait|la vaisselle|I did the dishes|le lit = I made the bed|du sport = I exercised|un gâteau = I made a cake|les courses = I did the shopping
-dire|to say|speech-balloon|J'ai dit|bonjour|I said hello|merci à la dame = I said thank you to the lady|non à mon chef = I said no to my boss|la vérité = I told the truth|au revoir = I said goodbye
+dire|to say|speech-balloon|J'ai dit|bonjour|I said hello|merci à la dame = I said thanks to the lady|non à mon chef = I said no to my boss|la vérité = I told the truth|au revoir = I said goodbye
 aller|to go|right-arrow,house|Je suis allé|en ville|I went to town|au marché = I went to the market|chez le médecin = I went to the doctor|à la gare = I went to the station|au cinéma = I went to the movies
 voir|to see|eyes|J'ai vu|un ami|I saw a friend|la mer = I saw the sea|un film hier = I saw a movie yesterday|un oiseau = I saw a bird|mes parents = I saw my parents
 savoir|to know, to find out|brain|J'ai su||I knew|la réponse = I knew the answer|tout de suite = I knew right away|la vérité hier = I found out the truth yesterday|quoi faire = I knew what to do
@@ -64,7 +64,7 @@ revenir|to come back|back-arrow|Je suis revenu||I came back|à midi = I came bac
 retourner|to go back|left-arrow-curving-right|Je suis retourné|au travail|I went back to work|à la maison = I went back to the house|chez le dentiste = I went back to the dentist|au même endroit = I went back to the same place|dans la cuisine = I went back to the kitchen
 courir|to run|person-running|J'ai couru||I ran|dans le parc = I ran in the park|cinq kilomètres = I ran five kilometers|après le bus = I ran after the bus|avec mon chien = I ran with my dog
 nager|to swim|person-swimming|J'ai nagé||I swam|à la piscine = I swam at the pool|dans la mer = I swam in the sea|une demi-heure = I swam for half an hour|avec les enfants = I swam with the children
-danser|to dance|man-dancing,mirror-ball|J'ai dansé||I danced|toute la nuit = I danced all night|dans la cuisine = I danced in the kitchen|avec ma femme = I danced with my wife|au mariage = I danced at the wedding
+danser|to dance|man-dancing,mirror-ball|J'ai dansé||I danced|toute la nuit = I danced all night|dans la cuisine = I danced in the kitchen|avec ma cousine = I danced with my cousin|au mariage = I danced at the wedding
 chanter|to sing|microphone|J'ai chanté||I sang|sous la douche = I sang in the shower|dans la voiture = I sang in the car|une chanson française = I sang a French song|avec les enfants = I sang with the children
 jouer|to play|video-game|J'ai joué||I played|au football = I played soccer|de la guitare = I played the guitar|aux cartes = I played cards|avec mon fils = I played with my son
 sauter|to jump|frog|J'ai sauté||I jumped|dans l'eau = I jumped into the water|du mur = I jumped off the wall|de joie = I jumped for joy|sur le lit = I jumped on the bed
@@ -99,7 +99,7 @@ demander|to ask|red-question-mark|J'ai demandé||I asked|l'heure = I asked the t
 répondre|to answer|left-speech-bubble,check-mark|J'ai répondu||I answered|au téléphone = I answered the phone|à la question = I answered the question|à mes e-mails = I answered my emails|tout de suite = I answered right away
 penser|to think|thinking-face|J'ai pensé||I thought|à toi = I thought of you|à mes vacances = I thought about my vacation|au travail = I thought about work|toute la nuit = I thought all night
 réfléchir|to think it over|owl|J'ai réfléchi||I thought it over|au problème = I thought about the problem|longtemps = I thought for a long time|sous la douche = I thought in the shower|avant de répondre = I thought before answering
-croire|to believe|folded-hands|J'ai cru|mon ami|I believed my friend|son histoire = I believed his story|en moi = I believed in myself|entendre un bruit = I thought I heard a noise|voir un fantôme = I thought I saw a ghost
+croire|to believe|folded-hands|J'ai cru|mon ami|I believed my friend|son histoire = I believed his story|en moi = I believed in myself|à la magie = I believed in magic|trop vite = I believed too quickly
 oublier|to forget|knot,face-with-peeking-eye|J'ai oublié||I forgot|mes clés = I forgot my keys|son anniversaire = I forgot his birthday|mon parapluie au café = I forgot my umbrella at the café|de manger = I forgot to eat
 chercher|to look for|flashlight|J'ai cherché||I searched|mes lunettes = I looked for my glasses|un hôtel = I looked for a hotel|partout = I searched everywhere|le chat dehors = I looked for the cat outside
 perdre|to lose|key,red-question-mark|J'ai perdu||I lost|mon portefeuille = I lost my wallet|le match = I lost the game|mes clés au parc = I lost my keys at the park|du temps = I wasted time
@@ -123,7 +123,7 @@ aimer|to like, to love|red-heart|J'ai aimé|le film|I liked the movie|cette vill
 adorer|to love|smiling-face-with-heart-eyes|J'ai adoré||I loved it|le dessert = I loved the dessert|cette plage = I loved this beach|la musique = I loved the music|mon voyage = I loved my trip
 détester|to hate|thumbs-down|J'ai détesté||I hated it|ce film = I hated this movie|la soupe = I hated the soup|le bruit = I hated the noise|cet hôtel = I hated this hotel
 préférer|to prefer|balance-scale|J'ai préféré|le vert|I preferred the green one|rester ici = I preferred to stay here|le thé = I preferred the tea|le premier film = I preferred the first movie|marcher = I preferred to walk
-embrasser|to kiss|kiss-mark|J'ai embrassé|ma femme|I kissed my wife|mes enfants = I kissed my children|ma grand-mère = I kissed my grandmother|le bébé = I kissed the baby|mon chien = I kissed my dog
+embrasser|to kiss|kiss-mark|J'ai embrassé|ma mère|I kissed my mother|mes enfants = I kissed my children|ma grand-mère = I kissed my grandmother|le bébé = I kissed the baby|mon chien = I kissed my dog
 porter|to carry, to wear|package|J'ai porté|mon sac|I carried my bag|une cravate = I wore a tie|les courses = I carried the groceries|le bébé = I carried the baby|un chapeau = I wore a hat
 apporter|to bring|birthday-cake|J'ai apporté|un gâteau|I brought a cake|du vin = I brought wine|mon ordinateur = I brought my computer|des fleurs à ma mère = I brought flowers to my mother|le petit-déjeuner au lit = I brought breakfast in bed
 garder|to keep, to look after|jar|J'ai gardé|la monnaie|I kept the change|le secret = I kept the secret|les enfants = I looked after the children|une place = I saved a seat|mon calme = I kept calm
@@ -155,7 +155,7 @@ réserver|to reserve|ticket|J'ai réservé|une table|I reserved a table|une cham
 compter|to count|abacus|J'ai compté||I counted|mon argent = I counted my money|jusqu'à cent = I counted to a hundred|les chaises = I counted the chairs|les jours = I counted the days
 signer|to sign|fountain-pen|J'ai signé||I signed|le contrat = I signed the contract|la carte = I signed the card|ici = I signed here|le formulaire = I signed the form
 vérifier|to check|check-box-with-check|J'ai vérifié||I checked|l'heure = I checked the time|la porte = I checked the door|l'adresse = I checked the address|deux fois = I checked twice
-décider|to decide|crossed-fingers|J'ai décidé||I decided|de partir = I decided to leave|de rester = I decided to stay|hier soir = I decided last night|avec ma femme = I decided with my wife
+décider|to decide|crossed-fingers|J'ai décidé||I decided|de partir = I decided to leave|de rester = I decided to stay|hier soir = I decided last night|avec mes parents = I decided with my parents
 accepter|to accept|thumbs-up|J'ai accepté||I accepted|l'invitation = I accepted the invitation|le travail = I accepted the job|son aide = I accepted his help|avec plaisir = I accepted with pleasure
 refuser|to refuse|man-gesturing-no|J'ai refusé||I refused|le dessert = I refused dessert|l'offre = I refused the offer|poliment = I refused politely|de payer = I refused to pay
 promettre|to promise|ring|J'ai promis||I promised|à ma fille = I promised my daughter|de revenir = I promised to come back|un cadeau = I promised a present|de faire attention = I promised to be careful
@@ -196,7 +196,7 @@ grimper|to climb|person-climbing|J'ai grimpé||I climbed|à l'arbre = I climbed 
 pêcher|to fish|fishing-pole|J'ai pêché||I fished|un gros poisson = I caught a big fish|dans la rivière = I fished in the river|avec mon grand-père = I fished with my grandfather|tôt le matin = I fished early in the morning
 skier|to ski|skier|J'ai skié||I skied|dans les Alpes = I skied in the Alps|toute la journée = I skied all day|avec mes cousins = I skied with my cousins|trop vite = I skied too fast
 respirer|to breathe|lungs|J'ai respiré||I breathed|l'air frais = I breathed the fresh air|lentement = I breathed slowly|par le nez = I breathed through my nose|avant de parler = I took a breath before speaking
-bâiller|to yawn|yawning-face|J'ai bâillé||I yawned|pendant la réunion = I yawned during the meeting|devant le film = I yawned during the movie|au réveil = I yawned when I woke up|trois fois = I yawned three times
+bâiller|to yawn|yawning-face|J'ai bâillé||I yawned|pendant la réunion = I yawned during the meeting|devant le film = I yawned during the movie|au réveil = I yawned on waking up|trois fois = I yawned three times
 soigner|to treat, to look after|adhesive-bandage|J'ai soigné|mon rhume|I treated my cold|mon genou = I treated my knee|le chat malade = I looked after the sick cat|mes plantes = I took care of my plants|ma fille = I looked after my daughter
 vivre|to live|globe-showing-europe-africa|J'ai vécu|à Paris|I lived in Paris|deux ans en France = I lived two years in France|seul = I lived alone|une belle aventure = I lived a beautiful adventure|chez mes parents = I lived with my parents
 réussir|to succeed|hundred-points|J'ai réussi||I succeeded|mon examen = I passed my exam|à dormir = I managed to sleep|du premier coup = I succeeded on the first try|le gâteau = I got the cake right

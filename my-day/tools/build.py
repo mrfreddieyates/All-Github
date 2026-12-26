@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Builds the "My day" page's data from verbs.txt, slang.txt and related.txt.
+"""Builds the "My day" page's data from verbs.txt, slang.txt, related.txt, topics.txt and forms.json.
 
-  python3 build.py ICONS.JSON    writes ../verbs.json, ../img/*.svg and ../audio/*.mp3
+  python3 build.py ICONS.JSON    writes ../verbs.json, ../img/*.svg and ../audio/TENSE/*.mp3 (needs node and ffmpeg)
 
 ICONS.JSON is package/icons.json from the npm package @iconify-json/fluent-emoji-flat
-(Microsoft Fluent Emoji, MIT licence).
+(Microsoft Fluent Emoji, MIT licence). forms.json holds the verb tables, made with the Python package verbecc.
+../grammar.js puts the sentences together, so the recordings and the page always say the same thing.
 Voice: Piper "tom", a free, open-source French man's voice. Never ElevenLabs.
   pip install piper-tts numpy; mkdir -p /opt/piper/tom; cd /opt/piper
   curl -sSfL https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fr_FR-tom-medium.tar.bz2 | tar xj -C tom --strip-components=1
-Each verb has one MP3 with its five sentences. verbs.json says where each one starts and ends, in seconds.
-Delete a verb's MP3 to record it again.
+Only "je" is recorded ("tu" for commands). The page reads the other forms with the device's own French voice.
+Each verb has one MP3 per tense with its five sentences. "at" in verbs.json says where each one starts and ends, in seconds.
+Delete an MP3 to record it again.
 """
 import json, os, re, subprocess, sys, unicodedata
 from multiprocessing import Pool
@@ -27,12 +29,7 @@ def slug(s):
     return re.sub('[^a-z]+', '-', unicodedata.normalize('NFD', s.replace('œ', 'oe')).encode('ascii', 'ignore').decode()).strip('-')
 
 
-def read():
-    rel = {}
-    for l in open(HERE + '/related.txt', encoding='utf-8'):
-        if l[0] != '#':
-            a, b = l.strip().split(': ')
-            rel[a] = b.split(', ')
+def texts():
     verbs = []
     for name in ('verbs', 'slang'):
         for l in open(f'{HERE}/{name}.txt', encoding='utf-8'):
@@ -44,16 +41,56 @@ def read():
             verbs.append({'id': slug(v), 'v': v, 'pic': p[2].split(','), 'start': p[3], 'rest': [p[4]] + [a for a, _ in more], 'en': [p[5]] + [b for _, b in more]})
             if usual:
                 verbs[-1]['usual'] = usual
+    return verbs
+
+
+# Past to plain form, for the English. Regular verbs need no entry.
+PLAIN = dict(x.split(':') for x in """ate:eat blew:blow bought:buy broke:break brought:bring built:build came:come caught:catch chose:choose cut:cut
+did:do drank:drink drew:draw drove:drive dug:dig fed:feed fell:fall felt:feel forgot:forget found:find gave:give got:get had:have heard:hear held:hold hit:hit
+hung:hang kept:keep knew:know left:leave lent:lend let:let lit:light lost:lose made:make met:meet paid:pay put:put quit:quit ran:run read:read said:say sang:sing
+sat:sit saw:see sent:send set:set slept:sleep sold:sell spent:spend spoke:speak swam:swim swept:sweep took:take thought:think threw:throw told:tell
+understood:understand was:be went:go woke:wake won:win wore:wear wrote:write arrived:arrive believed:believe closed:close created:create danced:dance decided:decide
+exercised:exercise freaked:freak goofed:goof imagined:imagine invited:invite lazed:laze liked:like lived:live loved:love managed:manage noticed:notice
+organized:organize prepared:prepare promised:promise received:receive refused:refuse reserved:reserve saved:save shared:share shaved:shave
+smiled:smile succeeded:succeed tasted:taste typed:type used:use wasted:waste wrestled:wrestle struggled:struggle tossed:toss passed:pass
+kissed:kiss crossed:cross yelled:yell pulled:pull filled:fill called:call missed:miss messed:mess crashed:crash pushed:push washed:wash brushed:brush finished:finish
+fished:fish discussed:discuss hated:hate continued:continue introduced:introduce served:serve apologized:apologize tinkered:tinker chilled:chill dressed:dress
+bored:bore repaired:repair celebrated:celebrate relaxed:relax changed:change smelled:smell added:add breathed:breathe phoned:phone preferred:prefer shuffled:shuffle skied:ski hoped:hope""".split())
+
+
+def plain(w):
+    if w in PLAIN:
+        return PLAIN[w]
+    if w.endswith('ied'):
+        return w[:-3] + 'y'
+    assert w.endswith('ed'), w
+    w = w[:-2]
+    return w[:-1] if len(w) > 3 and w[-1] == w[-2] and w[-1] in 'bdgmnpt' else w
+
+
+def read():
+    def lists(name):
+        return {a: b.split(', ') for a, b in (l.strip().split(': ') for l in open(f'{HERE}/{name}.txt', encoding='utf-8') if l[0] != '#')}
+    rel, topic = lists('related'), {v: t for t, vs in lists('topics').items() for v in vs}
+    forms = json.load(open(HERE + '/forms.json', encoding='utf-8'))
+    verbs = texts()
     ids = {v['v']: v['id'] for v in verbs}
     assert len(set(ids.values())) == len(verbs) == 240, len(verbs)
     assert sum('usual' in v for v in verbs) == 40
     for v in verbs:
         assert len(v['rest']) == 5, v
+        v['base'] = [plain(e.split()[1]) for e in v['en']]
+        v['pp'] = v['start'].split()[-1]
+        v['inf'] = re.sub("^(se |s')", '', v['v'])
+        if v['inf'] != v['v']:
+            v['self'] = 1
+        v.update({t: f for t, f in forms[v['v']].items() if f})
+        usual = v.get('usual', v['v'])
+        v['topic'] = topic[usual]
+        v['next'] = [ids[r] for r in rel[usual]]
         if 'usual' in v:  # a slang verb leads where its usual verb leads
-            v['next'] = [ids[r] for r in [v['usual']] + rel[v['usual']]]
-            v['usual'] = ids[v['usual']]
-        else:
-            v['next'] = [ids[r] for r in rel[v['v']]]
+            v['usual'] = ids[usual]
+            v['next'].insert(0, ids[usual])
         assert len(v['next']) >= 3 and v['id'] not in v['next'], v
     return verbs
 
@@ -70,7 +107,7 @@ def say(text):
         voice.session = ort.InferenceSession(MODEL, o)
     for a, b in SOUND:
         text = text.replace(a, b)
-    c = list(voice.synthesize(text + '.', SynthesisConfig(length_scale=1.12)))
+    c = list(voice.synthesize(text + '.', SynthesisConfig(length_scale=1.2, noise_scale=.35, noise_w_scale=.45)))
     raw = np.concatenate([x.audio_float_array for x in c]).astype('f4').tobytes()
     trim = 'silenceremove=start_periods=1:start_silence=0.05:start_threshold=-50dB,areverse,'
     out = subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'f32le', '-ar', str(c[0].sample_rate), '-ac', '1', '-i', '-', '-af', trim * 2 + 'loudnorm=I=-17:TP=-1.5',
@@ -78,33 +115,50 @@ def say(text):
     return np.frombuffer(out, 'f4')
 
 
-def record(v):
+def record(job):
     import numpy as np
-    mp3, times = f'{OUT}/audio/{v["id"]}.mp3', f'{OUT}/audio/.{v["id"]}.json'
-    if not (os.path.exists(mp3) and os.path.exists(times)):
+    tense, verb, sentences, at = job
+    mp3 = f'{OUT}/audio/{tense}/{verb}.mp3'
+    if not (at and os.path.exists(mp3)):
         parts, at, t = [np.zeros(int(GAP * RATE), 'f4')], [], GAP
-        for r in v['rest']:
-            a = say(f'{v["start"]} {r}'.strip())
+        for s in sentences:
+            a = say(s)
             at.append([round(t, 2), round(t + len(a) / RATE, 2)])
             parts += [a, np.zeros(int(GAP * RATE), 'f4')]
             t += len(a) / RATE + GAP
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-b:a', '48k', mp3], input=np.concatenate(parts).tobytes(), check=True)
-        json.dump(at, open(times, 'w'))
-    return json.load(open(times))
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-b:a', '40k', mp3], input=np.concatenate(parts).tobytes(), check=True)
+    return tense, verb, at
+
+
+def write(verbs):
+    with open(OUT + '/verbs.json', 'w', encoding='utf-8') as f:
+        f.write('[\n' + ',\n'.join(json.dumps(v, ensure_ascii=False) for v in verbs) + '\n]\n')
 
 
 if __name__ == '__main__':
+    old = {}
+    if os.path.exists(OUT + '/verbs.json'):
+        old = {v['id']: v.get('at', {}) for v in json.load(open(OUT + '/verbs.json', encoding='utf-8'))}
     verbs = read()
     d = json.load(open(sys.argv[1]))
     icons = {**d['icons'], **{a: d['icons'][b['parent']] for a, b in d.get('aliases', {}).items() if b['parent'] in d['icons']}}
-    for f in ('img', 'audio'):
-        os.makedirs(f'{OUT}/{f}', exist_ok=True)
+    os.makedirs(OUT + '/img', exist_ok=True)
     for i in {i for v in verbs for i in v['pic']}:
         w, h = icons[i].get('width', d.get('width', 32)), icons[i].get('height', d.get('height', 32))
         open(f'{OUT}/img/{i}.svg', 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}">{icons[i]["body"]}</svg>')
+    for v in verbs:
+        v['at'] = old.get(v['id'], {})
+    write(verbs)
+    todo = json.loads(subprocess.run(['node', HERE + '/sentences.js', OUT + '/verbs.json'], capture_output=True, check=True, text=True).stdout)
+    for tense in todo:
+        os.makedirs(f'{OUT}/audio/{tense}', exist_ok=True)
+    byid = {v['id']: v for v in verbs}
     with Pool(4) as p:
-        for v, at in zip(verbs, p.map(record, verbs, 4)):
-            v['at'] = at
-    with open(OUT + '/verbs.json', 'w', encoding='utf-8') as f:
-        f.write('[\n' + ',\n'.join(json.dumps(v, ensure_ascii=False) for v in verbs) + '\n]\n')
+        jobs = [(t, i, s, byid[i]['at'].get(t)) for t, vs in todo.items() for i, s in vs.items()]
+        for n, (tense, verb, at) in enumerate(p.imap(record, jobs, 4), 1):
+            byid[verb]['at'][tense] = at
+            if n % 120 == 0:
+                write(verbs)
+                print(n, 'of', len(jobs), flush=True)
+    write(verbs)
     print(len(verbs), 'verbs')

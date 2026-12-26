@@ -1,7 +1,10 @@
 # My day
 
 A web of French verbs. Tap a bubble four times to hear four sentences and open the next web.
+The menu changes the tense and the form (I, you, he, she, we, they).
 
+- `grammar.js` puts a verb into any tense and form. `sound.js` plays every sound. `app.js` is the web itself.
 - `verbs.json`, `img/` and `audio/` are built by `tools/build.py` from the text files in `tools/`. Change the text there.
+- Recordings: "I" in every tense ("you" for commands), with Piper "tom", a free, open-source French voice.
+  The other forms use the device's own French voice.
 - Pictures: Fluent Emoji by Microsoft, MIT licence.
-- Voice: Piper "tom", a free, open-source French voice.
