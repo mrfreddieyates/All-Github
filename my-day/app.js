@@ -1,7 +1,7 @@
 {
 const $ = id => document.getElementById(id), web = $('web'), strings = $('strings');
 const KEY = 'my-day', FIRST = 'se-reveiller', FIRST_FOUR = ['conduire', 'marcher', 'lire', 'partir'];
-const TAPS = 4, SPEAK_SECONDS = 4, HOLD = 420, EDIT_HOLD = 4000, REVIEW_AFTER = 8, LOSS = 10, TOP = 5, RESULTS_SECONDS = 8, LONGEST = 5;
+const TAPS = 4, SPEAK_SECONDS = 4, HOLD = 420, EDIT_HOLD = 4000, REVIEW_AFTER = 8, LOSS = 10, TOP = 5, STORY_PRIZE = [5, 20], RESULTS_SECONDS = 8, LONGEST = 5;
 const TOPICS = { move: 'Getting around', food: 'Food', work: 'Work and study', home: 'Home', body: 'Body and care', people: 'People', feel: 'Thoughts and feelings', play: 'Fun', money: 'Money and things' };
 // Nobody orders these, so they stay out of the web while the tense is Command
 const NO_COMMAND = ['pouvoir', 'devoir', 'vouloir', 'savoir', 'avoir', 'etre', 'tomber', 'perdre', 'recevoir', 'entendre', 'casser', 'se-casser', 'se-barrer', 'se-tirer', 'paumer', 'bousiller', 'cramer', 'galerer', 'flipper', 'se-planter', 'detester'];
@@ -15,7 +15,8 @@ let me = { now: FIRST, trail: [], four: [], story: [], seen: {}, learned: [], we
   // missed: verbs to ask again. row: timed days finished in a row. best: the top timed days. days: coins of each real day.
   length: 0, missed: [], row: 0, bestRow: 0, best: [], days: {},
   // For each length in minutes: the high score, the score of the last time and how many timed days were finished
-  high: {}, lastTime: {}, played: {} };
+  high: {}, lastTime: {}, played: {},
+  picked: [] }; // verbs of this story whose picture was already asked: they pay once
 const running = () => me.day?.left > 0 && !me.day.ready;
 const dayOf = minutes => ({ left: minutes * 60000, all: minutes * 60000, coins: 0, verbs: [] });
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)) } catch (e) {} };
@@ -237,11 +238,14 @@ function showScore() {
   $('goal').textContent = !me.day ? 'Total' : !high ? 'No best yet' : me.day.coins > high ? 'New best!' : `Best ${high.toLocaleString('en')}`;
   $('coins').textContent = score().toLocaleString('en');
 }
-function earn(coins, x, y) { // a wrong answer earns less than zero, but no total goes below zero
+function bank(coins) { // the total and the real day
   const day = today();
   if (!(day in me.days)) me.days = { ...Object.fromEntries(bestDays()), [day]: 0 };
   me.days[day] = Math.max(0, me.days[day] + coins);
   me.coins = Math.max(0, me.coins + coins);
+}
+function earn(coins, x, y) { // a wrong answer earns less than zero, but no total goes below zero
+  bank(coins);
   if (running()) me.day.coins = Math.max(0, me.day.coins + coins);
   showScore();
   save();
@@ -364,7 +368,7 @@ async function tap(n) {
   if (speaking) { const s = speaking; s.go(); if (s.n === n) return } // tapped again: play it now
   if (busy || n.role === 'gone') return;
   const mine = ++turn;
-  if (me.day?.ready) { me.day.ready = false; me.story = [] } // the first tap starts the next timed day, in the same web
+  if (me.day?.ready) { me.day.ready = false; me.story = []; me.picked = [] } // the first tap starts the next timed day, in the same web
   pay(n);
   const l = now(n.v, n.role === 'kid' ? n.taps + 1 : 0);
   if (n.role !== 'kid') { // the middle, or a verb from earlier today
@@ -491,6 +495,8 @@ $('slang').addEventListener('click', () => {
   save();
 });
 let telling = 0;
+const HOW = 'Tap Play, then pick the picture that fits each sentence';
+let wonNow = 0; // coins won since Play was tapped
 function hushStory() {
   telling++;
   Sound.hush();
@@ -498,12 +504,14 @@ function hushStory() {
   $('play').textContent = 'Play my day';
   $('lines').querySelector('.now')?.classList.remove('now');
   $('stage').replaceChildren();
+  $('stage').dataset.say = HOW;
   progress(0);
 }
-// The story's status bar, in seconds. Each line is a picture popping up, a linking word, a sentence and a short rest.
-const POP_IN = .35, REST = .35;
+// The story's status bar, in seconds. Each line is three pictures popping up, a linking word, a sentence,
+// time to pick the right picture, a look at the answer and a short rest.
+const POP_IN = .35, PICK = 2, REVEAL = .9, REST = .3;
 let playing = null; // { k, at }: the line that plays now, and when it began
-const lengthOf = ({ l, link }) => POP_IN + REST + (link && Sound.recorded(l) ? Sound.seconds({ link }) : 0) + Sound.seconds({ ...l, before: link?.fr });
+const lengthOf = ({ l, link }) => POP_IN + PICK + REVEAL + REST + (link && Sound.recorded(l) ? Sound.seconds({ link }) : 0) + Sound.seconds({ ...l, before: link?.fr });
 const lengthTo = k => tale.slice(0, k).reduce((sum, t) => sum + lengthOf(t), 0);
 function progress(seconds) {
   const all = lengthTo(tale.length), clock = s => `${s / 60 | 0}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -527,7 +535,8 @@ function tell() {
   let deck = [];
   return groups.map((g, k) => {
     if (!deck.length) deck = shuffle(middle);
-    return { l: told(g[between(0, g.length - 1)]), link: !k ? links.find(l => l.place === 'first') : k === groups.length - 1 && k > 1 ? last : deck.pop() };
+    const l = told(g[between(0, g.length - 1)]);
+    return { l, three: threeOf(l.v), link: !k ? links.find(l => l.place === 'first') : k === groups.length - 1 && k > 1 ? last : deck.pop() };
   });
 }
 const told = ([id, i, tense, who]) => ({ v: byId[id], i, tense, who });
@@ -536,18 +545,56 @@ async function line(k) {
   $('lines').querySelector('.now')?.classList.remove('now');
   row.classList.add('now');
   row.scrollIntoView({ block: 'nearest' });
-  const { l, link } = tale[k], bubble = document.createElement('span');
+  const { l, link, three } = tale[k], pays = !me.picked.includes(l.v.id);
   playing = { k, at: performance.now() };
   if (idle) follow();
-  // The picture is there only while its sentence plays
-  bubble.dataset.t = l.v.topic;
-  bubble.append(...pictures(l.v).map(image));
-  $('stage').replaceChildren(bubble);
+  let answered = false, settle;
+  const settled = new Promise(done => { settle = done });
+  const cards = three.map(v => {
+    const b = document.createElement('button');
+    b.append(...pictures(v).map(image));
+    b.setAttribute('aria-label', `Picture: ${pictures(v).join(' and ').replaceAll('-', ' ')}`);
+    b.addEventListener('click', () => answer(v));
+    return b;
+  });
+  function answer(v) { // one pick for each sentence. Without a pick, v is empty
+    if (answered) return;
+    answered = true;
+    const right = v === l.v, prize = right && pays ? between(...STORY_PRIZE) : 0;
+    if (pays) me.picked.push(l.v.id);
+    cards.forEach((c, i) => {
+      c.classList.add(three[i] === l.v ? 'yes' : three[i] === v ? 'no' : 'dim');
+      if (three[i] === l.v && prize) c.dataset.won = '+' + prize;
+    });
+    if (prize) { bank(prize); wonNow += prize; Sound.coin() }
+    showScore();
+    save();
+    settle();
+  }
+  $('stage').replaceChildren(...cards);
   Sound.appear();
   await pause(POP_IN * 1000);
-  if (t !== telling) return false;
-  if (link && Sound.recorded(l)) { if (!await Sound.say({ link })) return false }
-  return Sound.say({ ...l, before: link?.fr });
+  if (t !== telling) return;
+  if (link && Sound.recorded(l)) await Sound.say({ link });
+  if (t !== telling) return;
+  await Sound.say({ ...l, before: link?.fr });
+  if (t !== telling) return;
+  await Promise.race([settled, pause(PICK * 1000)]);
+  if (t !== telling) return;
+  answer();
+  await pause(REVEAL * 1000);
+}
+// The right verb and two whose pictures cannot be mistaken for it
+function threeOf(v) {
+  const mine = pictures(v), used = new Set(mine), out = [v];
+  for (const o of shuffle(verbs)) {
+    if (out.length === 3) break;
+    if (out.some(p => p.topic === o.topic || p.next.includes(o.id) || o.next.includes(p.id)) || pictures(o).some(p => used.has(p))) continue;
+    out.push(o);
+    pictures(o).forEach(p => used.add(p));
+  }
+  out.flatMap(pictures).forEach(image); // so that they are ready to pop up
+  return shuffle(out);
 }
 $('tell').addEventListener('click', () => {
   if (busy) return;
@@ -573,9 +620,11 @@ $('play').addEventListener('click', async () => {
   hushStory();
   if (on) return;
   const t = telling;
+  wonNow = 0;
   $('play').textContent = 'Stop';
-  for (let k = 0; k < tale.length; k++) { await line(k); if (t !== telling) return; $('stage').firstChild.classList.add('bye'); await pause(REST * 1000); if (t !== telling) return }
+  for (let k = 0; k < tale.length; k++) { await line(k); if (t !== telling) return; for (const c of $('stage').children) c.classList.add('bye'); await pause(REST * 1000); if (t !== telling) return }
   hushStory();
+  if (wonNow) $('stage').dataset.say = `You won ${wonNow} coins!`;
   progress(lengthTo(tale.length)); // full until it is played again
 });
 for (const d of [$('story'), $('menu'), $('time'), $('edit'), $('done'), $('board')]) {
@@ -590,7 +639,7 @@ function newDay(minutes) { // the verbs learned and the coins stay
   leave();
   $('time').close();
   Sound.wake();
-  Object.assign(me, { now: FIRST, midPaid: false, trail: [], story: [[FIRST, 0, me.tense, me.who]] });
+  Object.assign(me, { now: FIRST, midPaid: false, trail: [], picked: [], story: [[FIRST, 0, me.tense, me.who]] });
   me.four = pickFour(FIRST).map(id => ({ id, taps: 0 }));
   last = null;
   me.day = dayOf(minutes);
