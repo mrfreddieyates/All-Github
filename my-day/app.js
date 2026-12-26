@@ -9,9 +9,9 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 let verbs, byId, nodes = [], B = 160, size = {}, busy = false, last = null, turn = 0;
 // What this browser remembers. seen: the web in which a verb was last tapped. learned: verbs tapped four times.
 let me = { now: FIRST, trail: [], four: [], story: [], seen: {}, learned: [], webs: 0, mode: 'tap', slang: false, tense: 'past', who: 'je', kids: false,
-  // coins: the running total. run: quizzes right in a row. quizIn: taps until the next quiz. pics: emojis chosen by hand.
+  // coins: the running total. midPaid: the middle bubble of this web has paid its coins. run: quizzes right in a row. quizIn: taps until the next quiz. pics: emojis chosen by hand.
   // day: the timed day, in milliseconds, with what it earned.
-  coins: 0, run: 0, quizIn: 0, pics: {}, day: null,
+  coins: 0, run: 0, quizIn: 0, pics: {}, day: null, midPaid: false,
   // missed: verbs to ask again. row: timed days finished in a row. best: the top timed days. days: coins of each real day.
   missed: [], row: 0, bestRow: 0, best: [], days: {} };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)) } catch (e) {} };
@@ -181,6 +181,7 @@ async function grow(n) {
   me.trail.push({ id: me.now, four: me.four.map(o => ({ id: o.id, taps: 0 })) });
   me.trail = me.trail.slice(-12);
   me.now = n.v.id;
+  me.midPaid = false;
   me.webs++;
   if (!me.learned.includes(me.now)) me.learned.push(me.now);
   me.four = pickFour(me.now).map(id => ({ id, taps: 0 }));
@@ -208,7 +209,10 @@ function coins(n) {
 
 // ---- Coins ----
 // 1 or 2 a tap. After a right quiz 1 more; after more than 5 right quizzes in a row, 5 a tap and 10 for the fourth.
+// The middle bubble pays once in each web, and going back to an earlier web pays nothing.
 function pay(n) {
+  if (n.role === 'old' || n.role === 'mid' && me.midPaid) return;
+  if (n.role === 'mid') me.midPaid = true;
   const fourth = n.role === 'kid' && n.taps === TAPS - 1;
   earn(me.run > 5 ? fourth ? 10 : 5 : between(1, 2) + (me.run ? 1 : 0), n.x, n.y - size.d / 2);
   me.quizIn--;
@@ -242,7 +246,8 @@ function earn(coins, x, y) { // a wrong answer earns less than zero, but no tota
 const SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
 const COLORS = ['red', 'blue'];
 const PRIZES = [10, 10, 15, 20, 20, 25, 30, 40, 50, 75, 100, 150, 200];
-const nextQuiz = () => between(15, 39);
+const QUIZ_AFTER = [12, 26]; // coin taps
+const nextQuiz = () => between(...QUIZ_AFTER);
 const anyOpen = () => !!document.querySelector('dialog[open]');
 function questions(count) { // pronoun and verb only, from bubbles tapped before
   const known = [...new Map(me.story.map(([id, , tense, who]) => [id, { v: byId[id], i: -1, tense, who }])).values()];
@@ -406,6 +411,7 @@ async function goBack(n) {
   const k = me.trail.length - 1 - n.slot, step = me.trail[k], back = n.slot + 1;
   me.trail = me.trail.slice(0, k);
   me.now = step.id;
+  me.midPaid = true;
   me.four = step.four?.every(o => byId[o.id]) ? step.four.map(o => ({ id: o.id, taps: 0 })) : pickFour(me.now).map(id => ({ id, taps: 0 }));
   save();
   clear();
@@ -566,7 +572,7 @@ function newDay(minutes) { // the verbs learned and the coins stay
   leave();
   $('time').close();
   Sound.wake();
-  Object.assign(me, { now: FIRST, trail: [], story: [[FIRST, 0, me.tense, me.who]] });
+  Object.assign(me, { now: FIRST, midPaid: false, trail: [], story: [[FIRST, 0, me.tense, me.who]] });
   me.four = pickFour(FIRST).map(id => ({ id, taps: 0 }));
   last = null;
   me.day = { left: minutes * 60000, all: minutes * 60000, coins: 0, verbs: [] };
@@ -697,7 +703,7 @@ Promise.all(['verbs', 'links'].map(f => fetch(f + '.json?v=4').then(r => r.json(
   ro.observe(web);
   tip(me.webs ? 'Hold a bubble to see the English' : 'Tap a bubble 4 times, hold for English');
   requestAnimationFrame(frame);
-  me.quizIn ||= nextQuiz();
+  me.quizIn = Math.min(me.quizIn, QUIZ_AFTER[1]) || nextQuiz();
   clock();
   if (!(me.day?.left > 0)) askTime();
 }).catch(() => tip('The verbs did not load. Check your connection and refresh.'));
