@@ -1,5 +1,5 @@
 // Every sound of the page. The French comes from audio/: one recording per verb, tense and form with its five
-// sentences, by one of four voices (see grammar.js). times.json says how long each sentence lasts. The device's own
+// sentences, by a man or a woman (see grammar.js). times.json says how long each sentence lasts. The device's own
 // French voice only steps in when a recording does not load. The pop, the jackpot and the cheer are made here, note by note.
 const Sound = (() => {
   // On an iPhone, "playback" lets the page be heard with the silent switch on

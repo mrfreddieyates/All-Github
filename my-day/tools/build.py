@@ -6,12 +6,13 @@
 ICONS.JSON is package/icons.json from the npm package @iconify-json/fluent-emoji-flat
 (Microsoft Fluent Emoji, MIT licence). forms.json holds the verb tables, made with the Python package verbecc.
 ../grammar.js puts the sentences together, so the recordings and the page always say the same thing.
-Voices: four free, open-source French voices for Piper: tom, siwis, pierre and jessica (the last two are one model, upmc). Never ElevenLabs.
-  pip install piper-tts numpy; mkdir -p /opt/piper/{tom,siwis,upmc}-medium; cd /opt/piper; for v in tom siwis upmc; do
-  curl -sSfL https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fr_FR-$v-medium.tar.bz2 | tar xj -C $v-medium --strip-components=1; done
+Voices: two from Kokoro-82M (free, open source, Apache 2.0): a man and a woman. Never ElevenLabs. Setup:
+  pip install kokoro-onnx numpy; put kokoro-v1.0.onnx and voices-v1.0.bin from
+  https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 in /opt/kokoro/ as kokoro.onnx and voices.bin
+Add a voice's name (nico or lea) after ICONS.JSON to record only that one.
 Each verb has one MP3 per tense and form with its five sentences. If its first sentence has more than the pronoun and verb,
-TENSE/only/ also has those two alone. "I" ("you" for commands) is in ../audio/VOICE/TENSE/, by all four voices. The other
-forms are in ../audio/forms/FORM/TENSE/, each verb by one of the four. links.mp3 has the linking words.
+TENSE/only/ also has those two alone. "I" ("you" for commands) is in ../audio/VOICE/TENSE/, by both voices. The other
+forms are in ../audio/forms/FORM/TENSE/, each verb by one of them. links.mp3 has the linking words.
 ../times.json says how many seconds each sentence lasts. There are GAP seconds before each one. Delete an MP3 to record it again.
 """
 import json, os, re, subprocess, sys, unicodedata
@@ -19,13 +20,10 @@ from multiprocessing import Pool
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
-# model, speaker, then pace and variation, set so that all speak at about the same speed
-VOICES = {
-    'tom': ('tom-medium/fr_FR-tom-medium', None, 1.2, .35, .45),
-    'siwis': ('siwis-medium/fr_FR-siwis-medium', None, 1.5, .35, .45),
-    'pierre': ('upmc-medium/fr_FR-upmc-medium', 1, 1.2, .35, .45),
-    'jessica': ('upmc-medium/fr_FR-upmc-medium', 0, 1.2, .4, .9),
-}
+# Kokoro's voices behind each voice of the page, and how much of each. Kokoro has only one French voice, the woman ff_siwis:
+# a little of her gives the man, Nicola, clearer French
+VOICES = {'nico': {'im_nicola': .75, 'ff_siwis': .25}, 'lea': {'ff_siwis': 1}}
+PACE = .95
 # Verbs that only the men's voices say: the beard
 MAN = ['se raser']
 # Words the voice reads wrongly, spelled the way they sound
@@ -120,22 +118,18 @@ def read():
 
 def say(text, name):
     import numpy as np
-    from piper import PiperVoice, SynthesisConfig
-    model, speaker, pace, noise, noise_w = VOICES[name]
-    model = f'/opt/piper/{model}.onnx'
-    if model not in voices:
-        import onnxruntime as ort
-        voice = voices[model] = PiperVoice.load(model)
+    import onnxruntime as ort
+    from kokoro_onnx import Kokoro
+    if not voices:
         o = ort.SessionOptions()
         o.intra_op_num_threads = 1
-        voice.session = ort.InferenceSession(model, o)
-    voice = voices[model]
+        voices['kokoro'] = Kokoro.from_session(ort.InferenceSession('/opt/kokoro/kokoro.onnx', o), '/opt/kokoro/voices.bin')
     for a, b in SOUND:
         text = re.sub(rf'\b{a}(?=s?\b)', b, text)
-    c = list(voice.synthesize(text if text.endswith(',') else text + '.', SynthesisConfig(speaker_id=speaker, length_scale=pace, noise_scale=noise, noise_w_scale=noise_w)))
-    raw = np.concatenate([x.audio_float_array for x in c]).astype('f4').tobytes()
+    c, rate = voices['kokoro'].create(text if text.endswith(',') else text + '.', voice=sum(voices['kokoro'].get_voice_style(v) * n for v, n in VOICES[name].items()), speed=PACE, lang='fr-fr')
+    raw = np.asarray(c, 'f4').tobytes()
     trim = 'silenceremove=start_periods=1:start_silence=0.05:start_threshold=-50dB,areverse,'
-    out = subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'f32le', '-ar', str(c[0].sample_rate), '-ac', '1', '-i', '-', '-af', trim * 2 + 'loudnorm=I=-17:TP=-1.5',
+    out = subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'f32le', '-ar', str(rate), '-ac', '1', '-i', '-', '-af', trim * 2 + 'loudnorm=I=-17:TP=-1.5',
                           '-ar', str(RATE), '-f', 'f32le', '-'], input=raw, capture_output=True, check=True).stdout
     return np.frombuffer(out, 'f4')
 
@@ -174,6 +168,8 @@ if __name__ == '__main__':
     write('links', links)
     todo = json.loads(subprocess.run(['node', HERE + '/sentences.js', OUT + '/verbs.json'], capture_output=True, check=True, text=True).stdout)
     todo = [[name, '.', 'links', name, [l['fr'] + ',' for l in links]] for name in VOICES] + todo
+    if len(sys.argv) > 2:  # only these voices
+        todo = [x for x in todo if x[3] in sys.argv[2:]]
     with Pool(4) as p:
         jobs = [((a, b), verb, name, s, times.get(a, {}).get(b, {}).get(verb)) for a, b, verb, name, s in todo]
         for n, ((a, b), verb, long) in enumerate(p.imap(record, jobs, 4), 1):

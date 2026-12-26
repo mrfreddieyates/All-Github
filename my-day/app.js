@@ -39,10 +39,10 @@ const image = p => { const i = new Image(); i.src = `img/${p}.svg`; i.alt = ''; 
 const pause = ms => new Promise(r => setTimeout(r, ms));
 
 // ---- Which four verbs come next: two that follow naturally from this one, and two at random ----
-// In each web, each of the four voices says one of the verbs
+// In each web, the man says two of the verbs and the woman the other two
 const VOICES = Object.keys(Grammar.VOICES);
 function mixVoices(four) {
-  const say = shuffle(VOICES), k = four.findIndex(id => byId[id].man);
+  const say = shuffle([...VOICES, ...VOICES]), k = four.findIndex(id => byId[id].man);
   if (k >= 0 && Grammar.VOICES[say[k]]) { const m = say.findIndex(n => !Grammar.VOICES[n]); [say[k], say[m]] = [say[m], say[k]] } // only a man says this one
   four.forEach((id, i) => { me.voices[id] = say[i] });
   return four;
@@ -598,8 +598,9 @@ function keepStory(min, coins) {
   try { localStorage.setItem(STORIES, JSON.stringify([...stories(), { at, min, coins, lines }])); me.ended = at } catch (e) {}
 }
 const unpack = s => s.lines.filter(([id]) => byId[id]).map(([id, i, tense, who, fr, voice]) => ({ l: told([id, i, tense, who, voice]), link: links.find(l => l.fr === fr) }));
-// Before there were four voices, a story only kept if it was the woman's voice
-const told = ([id, i, tense, who, voice]) => spoken({ v: byId[id], i, tense, who, voice: voice === true ? 'siwis' : voice || 'tom' });
+// Older stories were said by other voices, or only kept if it was the woman's voice
+const told = ([id, i, tense, who, voice]) => spoken({ v: byId[id], i, tense, who, voice: OLD_VOICES[voice] || voice });
+const OLD_VOICES = { true: 'lea', siwis: 'lea', jessica: 'lea', false: 'nico', tom: 'nico', pierre: 'nico' };
 async function line(k) {
   const row = $('lines').children[k].firstChild, t = telling, idle = !playing;
   $('lines').querySelector('.now')?.classList.remove('now');
@@ -888,7 +889,7 @@ $('swap').addEventListener('click', () => {
   $('swap').parentElement.hidden = true;
 });
 
-Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=19').then(r => r.json()))).then(([list, linking, times]) => {
+Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=20').then(r => r.json()))).then(([list, linking, times]) => {
   links = linking.map((l, k) => ({ ...l, k }));
   Sound.setTimes(times);
   verbs = list;
@@ -897,16 +898,16 @@ Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=19').then(r 
   try { old = JSON.parse(localStorage.getItem(KEY)) || {}; if (byId[old.now] && old.four.every(o => byId[o.id])) Object.assign(me, old) } catch (e) {}
   // The first version kept only the verb of each step, and everything was in the past with "je"
   me.trail = me.trail.map(t => t.id ? t : { id: t }).filter(t => byId[t.id]);
-  me.story = me.story.filter(([i]) => byId[i]).map(([id, i, tense = 'past', who = 'je', voice = 'tom']) => [id, i, tense, who, voice]);
+  me.story = me.story.filter(([i]) => byId[i]).map(([id, i, tense = 'past', who = 'je', voice = false]) => [id, i, tense, who, OLD_VOICES[voice] || voice]);
   me.learned = me.learned.filter(i => byId[i]);
   me.missed = me.missed.filter(([i]) => byId[i]);
   if (me.day) me.day.verbs ||= [];
   if (me.day?.left <= 0) me.length ||= me.day.all / 60000; // finished in an older version of the page
   me.length = Math.min(me.length, LONGEST); // there was a 10 minute day once
   if (me.length && !running()) me.day = { ...dayOf(me.length), ready: true };
-  if (!me.four.length) { me.four = FIRST_FOUR.map(id => ({ id, taps: 0 })); me.story = [[FIRST, 0, me.tense, me.who, 'tom']] }
+  if (!me.four.length) { me.four = FIRST_FOUR.map(id => ({ id, taps: 0 })); me.story = [[FIRST, 0, me.tense, me.who, VOICES[0]]] }
   delete me.women;
-  if (!old.voices) mixVoices(me.four.map(o => o.id));
+  if (!old.voices || Object.values(old.voices).some(n => n in OLD_VOICES)) mixVoices(me.four.map(o => o.id));
   restart();
   const ro = new ResizeObserver(measure);
   ro.observe(web);
