@@ -468,7 +468,32 @@ $('slang').addEventListener('click', () => {
   save();
 });
 let telling = 0;
-function hushStory() { telling++; Sound.hush(); $('play').textContent = 'Play my day'; $('lines').querySelector('.now')?.classList.remove('now') }
+function hushStory() {
+  telling++;
+  Sound.hush();
+  playing = null;
+  $('play').textContent = 'Play my day';
+  $('lines').querySelector('.now')?.classList.remove('now');
+  $('stage').replaceChildren();
+  progress(0);
+}
+// The story's status bar, in seconds. Each line is a picture popping up, a linking word, a sentence and a short rest.
+const POP_IN = .35, REST = .35;
+let playing = null; // { k, at }: the line that plays now, and when it began
+const lengthOf = ({ l, link }) => POP_IN + REST + (link && Sound.recorded(l) ? Sound.seconds({ link }) : 0) + Sound.seconds({ ...l, before: link?.fr });
+const lengthTo = k => tale.slice(0, k).reduce((sum, t) => sum + lengthOf(t), 0);
+function progress(seconds) {
+  const all = lengthTo(tale.length), clock = s => `${s / 60 | 0}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  $('bar').firstChild.style.transform = `scaleX(${all ? Math.min(1, seconds / all) : 0})`;
+  $('bar').setAttribute('aria-valuenow', all ? Math.round(seconds / all * 100) : 0);
+  $('sofar').textContent = clock(all && seconds >= all ? Math.ceil(all) : seconds);
+  $('whole').textContent = clock(Math.ceil(all));
+}
+function follow() { // moves the bar while a line plays
+  if (!playing) return;
+  progress(lengthTo(playing.k) + Math.min((performance.now() - playing.at) / 1000, lengthOf(tale[playing.k])));
+  requestAnimationFrame(follow);
+}
 // The story: one random sentence for each verb of the day, with a linking word in front
 let tale = [], links = [];
 function tell() {
@@ -483,11 +508,20 @@ function tell() {
 }
 const told = ([id, i, tense, who]) => ({ v: byId[id], i, tense, who });
 async function line(k) {
-  const row = $('lines').children[k].firstChild;
+  const row = $('lines').children[k].firstChild, t = telling, idle = !playing;
   $('lines').querySelector('.now')?.classList.remove('now');
   row.classList.add('now');
   row.scrollIntoView({ block: 'nearest' });
-  const { l, link } = tale[k];
+  const { l, link } = tale[k], bubble = document.createElement('span');
+  playing = { k, at: performance.now() };
+  if (idle) follow();
+  // The picture is there only while its sentence plays
+  bubble.dataset.t = l.v.topic;
+  bubble.append(...pictures(l.v).map(image));
+  $('stage').replaceChildren(bubble);
+  Sound.appear();
+  await pause(POP_IN * 1000);
+  if (t !== telling) return false;
   if (link && Sound.recorded(l)) { if (!await Sound.say({ link })) return false }
   return Sound.say({ ...l, before: link?.fr });
 }
@@ -498,16 +532,16 @@ $('tell').addEventListener('click', () => {
   Sound.hush();
   tale = tell();
   $('lines').replaceChildren(...tale.map(({ l, link }, k) => {
-    const li = document.createElement('li'), b = document.createElement('button'), p = new Image();
-    p.src = `img/${pictures(l.v)[0]}.svg`; p.alt = '';
+    const li = document.createElement('li'), b = document.createElement('button');
     const span = document.createElement('span'), em = document.createElement('em'), { text } = words(l);
     if (link) em.textContent = link.fr + ', ';
     span.append(em, (link ? text[0].toLowerCase() + text.slice(1) : text) + '.');
-    b.append(p, span);
-    b.addEventListener('click', () => { hushStory(); line(k) });
+    b.append(span);
+    b.addEventListener('click', async () => { hushStory(); const t = telling; await line(k); if (t === telling) hushStory() });
     li.append(b);
     return li;
   }));
+  hushStory();
   $('story').showModal();
 });
 $('play').addEventListener('click', async () => {
@@ -516,8 +550,9 @@ $('play').addEventListener('click', async () => {
   if (on) return;
   const t = telling;
   $('play').textContent = 'Stop';
-  for (let k = 0; k < tale.length; k++) { await line(k); if (t !== telling) return; await pause(350); if (t !== telling) return }
+  for (let k = 0; k < tale.length; k++) { await line(k); if (t !== telling) return; $('stage').firstChild.classList.add('bye'); await pause(REST * 1000); if (t !== telling) return }
   hushStory();
+  progress(lengthTo(tale.length)); // full until it is played again
 });
 for (const d of [$('story'), $('menu'), $('time'), $('edit'), $('done'), $('board')]) {
   d.querySelector('.x').addEventListener('click', () => d.close());
