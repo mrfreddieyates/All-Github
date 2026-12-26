@@ -1,10 +1,13 @@
-// Every sound of the page. The French comes from audio/<verb>.mp3: one recording per verb with its five sentences.
+// Every sound of the page. The French comes from audio/<tense>/<verb>.mp3: one recording per verb and
+// tense with its five sentences. Only "I" is recorded ("tu" for commands). The device's own French voice reads the other forms.
 // The pop and the jackpot are made here, note by note.
 const Sound = (() => {
   // On an iPhone, "playback" lets the page be heard with the silent switch on
   try { navigator.audioSession.type = 'playback' } catch (e) {}
-  let ctx, out, voice, slowEl;
+  let ctx, out, voice, slowEl, spoke;
   const clips = new Map();
+  const recorded = l => l.v.at[l.tense] && (l.who === 'je' || l.tense === 'command' && Grammar.form(l.tense, l.who) === 'tu');
+  const file = l => `audio/${l.tense}/${l.v.id}.mp3`;
   const wake = () => {
     if (!ctx) {
       ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -12,20 +15,28 @@ const Sound = (() => {
       out.connect(ctx.destination);
     }
     if (ctx.state !== 'running') ctx.resume().catch(() => {});
+    if (!spoke) try { // Safari only lets a page speak later on if it first spoke during a tap
+      spoke = true;
+      const u = new SpeechSynthesisUtterance(' ');
+      u.volume = 0;
+      speechSynthesis.speak(u);
+    } catch (e) {}
     return ctx;
   };
   // Keeps the last few verbs ready to play; decoded sound is too big to keep all of it
-  function load(id) {
+  function load(l) {
+    if (!recorded(l)) return Promise.resolve();
+    const id = file(l);
     let c = clips.get(id);
     clips.delete(id);
-    c ||= fetch(`audio/${id}.mp3`).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer() });
+    c ||= fetch(id).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer() });
     c.catch(() => clips.delete(id));
     clips.set(id, c);
     if (clips.size > 12) clips.delete(clips.keys().next().value);
     return c;
   }
-  async function decoded(id) {
-    const c = await load(id);
+  async function decoded(l) {
+    const id = file(l), c = await load(l);
     if (c instanceof AudioBuffer) return c;
     const b = await ctx.decodeAudioData(c.slice(0));
     if (clips.has(id)) clips.set(id, Promise.resolve(b));
@@ -37,51 +48,65 @@ const Sound = (() => {
     v?.stop();
     if (slowEl) slowEl.pause();
   }
-  // Plays one sentence. The promise ends when the sentence does, true if it was heard to the end.
-  function say(verb, i) {
+  // The device's French voice, a man's if there is one
+  function french() {
+    const all = speechSynthesis.getVoices().filter(v => /^fr/i.test(v.lang)), here = all.filter(v => /^fr.FR/i.test(v.lang));
+    return here.find(v => /thomas|nicolas|henri|paul|claude|jacques|male\b/i.test(v.name) && !/female/i.test(v.name)) || here[0] || all[0];
+  }
+  function read(me, l, rate, end) {
+    try {
+      const text = Grammar.say(l.v, l.i, l.tense, l.who).text, u = new SpeechSynthesisUtterance(text), v = french();
+      u.lang = 'fr-FR';
+      if (v) u.voice = v;
+      u.rate = rate;
+      u.onend = end;
+      me.spoken = true;
+      me.timer = setTimeout(end, 2500 + text.length * 110 / rate);
+      speechSynthesis.speak(u);
+    } catch (e) { end() }
+  }
+  // Plays one sentence: l = { v, i, tense, who }. The promise ends when the sentence does, true if it was heard to the end.
+  function start(done) {
     hush();
     wake();
+    const me = voice = { stop() { try { me.src?.stop() } catch (e) {} clearTimeout(me.timer); clearInterval(me.tick); if (me.spoken) speechSynthesis.cancel(); done(false) } };
+    return [me, () => { if (voice === me) { voice = null; clearTimeout(me.timer); done(true) } }];
+  }
+  function say(l) {
     return new Promise(done => {
-      const me = voice = { stop() { try { me.src?.stop() } catch (e) {} clearTimeout(me.timer); if (me.spoken) speechSynthesis.cancel(); done(false) } };
-      const end = () => { if (voice === me) { voice = null; clearTimeout(me.timer); done(true) } };
-      decoded(verb.id).then(b => {
+      const [me, end] = start(done);
+      if (!recorded(l)) return read(me, l, .95, end);
+      decoded(l).then(b => {
         if (voice !== me) return;
-        const [from, to] = verb.at[i], s = me.src = ctx.createBufferSource();
+        const [from, to] = l.v.at[l.tense][l.i], s = me.src = ctx.createBufferSource();
         s.buffer = b;
         s.connect(out);
         s.onended = end;
         s.start(0, from - .1, to - from + .25);
         me.timer = setTimeout(end, (to - from + 1) * 1000);
-      }).catch(() => { // no recording: use the device's own French voice
-        if (voice !== me) return;
-        me.timer = setTimeout(end, 5000);
-        try {
-          const u = new SpeechSynthesisUtterance(sentence(verb, i));
-          u.lang = 'fr-FR'; u.onend = end; me.spoken = true;
-          speechSynthesis.speak(u);
-        } catch (e) { end() }
-      });
+      }).catch(() => { if (voice === me) read(me, l, .95, end) }); // the recording did not load
     });
   }
   // The media element slows speech down without lowering the voice
-  function readySlow(verb) {
+  function readySlow(l) {
+    if (!recorded(l)) return;
     slowEl ||= new Audio();
-    if (slowEl.dataset.id === verb.id) return;
-    slowEl.dataset.id = verb.id;
+    if (slowEl.dataset.file === file(l)) return;
+    slowEl.dataset.file = file(l);
     slowEl.preload = 'auto';
-    slowEl.src = `audio/${verb.id}.mp3`;
+    slowEl.src = file(l);
   }
-  function slow(verb, i) {
-    hush();
-    readySlow(verb);
-    const a = slowEl, [from, to] = verb.at[i];
+  function slow(l) {
     return new Promise(done => {
-      const me = voice = { stop() { clearInterval(me.timer); a.pause(); done(false) } };
+      const [me, end] = start(done);
+      if (!recorded(l)) return read(me, l, .55, end);
+      readySlow(l);
+      const a = slowEl, [from, to] = l.v.at[l.tense][l.i];
       a.preservesPitch = a.webkitPreservesPitch = true;
-      a.playbackRate = .6;
+      a.playbackRate = .65;
       a.currentTime = from - .1;
       a.play().catch(() => { if (voice === me) hush() });
-      me.timer = setInterval(() => { if (a.currentTime >= to + .12 || a.ended) hush() }, 40);
+      me.tick = setInterval(() => { if (a.currentTime >= to + .12 || a.ended) hush() }, 40);
     });
   }
   function tone(at, len, vol, type, from, to) {

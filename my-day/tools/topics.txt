@@ -1,0 +1,10 @@
+# Each topic has its own color on the page. A slang verb takes the topic of its usual verb.
+move: conduire, marcher, partir, se dépêcher, se promener, s'arrêter, aller, venir, sortir, entrer, arriver, monter, descendre, tomber, revenir, retourner, courir, voyager, visiter, suivre, quitter, traverser, garer, tourner, grimper, pousser, tirer, soulever, rester, passer
+food: manger, boire, déjeuner, dîner, goûter, commander, cuisiner, préparer, couper, servir, mélanger, ajouter, chauffer, brûler
+work: lire, travailler, écrire, étudier, apprendre, comprendre, expliquer, réussir, organiser, présenter, imprimer, taper, télécharger, enregistrer, signer, vérifier, compter, utiliser, finir, commencer, continuer, arrêter, essayer, créer, savoir, faire
+home: ouvrir, fermer, allumer, éteindre, laver, nettoyer, ranger, balayer, repasser, plier, bricoler, réparer, construire, peindre, planter, arroser, remplir, vider, jeter, casser, rentrer, nourrir, changer, mettre, garder
+body: se réveiller, se lever, se laver, se doucher, se brosser, se raser, s'habiller, se préparer, s'asseoir, se reposer, se coucher, s'endormir, dormir, rêver, respirer, bâiller, soigner, porter, tenir, toucher, sentir, entendre, voir, regarder, vivre, être
+people: dire, parler, écouter, demander, répondre, aider, appeler, téléphoner, envoyer, recevoir, rencontrer, inviter, montrer, raconter, discuter, embrasser, remercier, promettre, partager, offrir, donner, apporter, frapper, caresser, crier, accepter, refuser, laisser
+feel: penser, réfléchir, croire, oublier, se souvenir, aimer, adorer, détester, préférer, rire, sourire, pleurer, vouloir, pouvoir, devoir, espérer, décider, imaginer, remarquer, découvrir, choisir, attendre, chercher, trouver, perdre, avoir
+play: s'amuser, nager, danser, chanter, jouer, sauter, gagner, fêter, lancer, attraper, pêcher, skier, dessiner, photographier, filmer
+money: acheter, vendre, payer, réserver, prêter, rendre, emprunter, économiser, dépenser, prendre
