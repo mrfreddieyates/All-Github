@@ -1,20 +1,27 @@
 {
 const $ = id => document.getElementById(id), web = $('web'), strings = $('strings');
 const KEY = 'my-day', FIRST = 'se-reveiller', FIRST_FOUR = ['conduire', 'marcher', 'lire', 'partir'];
-const TAPS = 4, SPEAK_SECONDS = 4, HOLD = 420, REVIEW_AFTER = 8;
+const TAPS = 4, SPEAK_SECONDS = 4, HOLD = 420, EDIT_HOLD = 4000, REVIEW_AFTER = 8;
 const TOPICS = { move: 'Getting around', food: 'Food', work: 'Work and study', home: 'Home', body: 'Body and care', people: 'People', feel: 'Thoughts and feelings', play: 'Fun', money: 'Money and things' };
 // Nobody orders these, so they stay out of the web while the tense is Command
 const NO_COMMAND = ['pouvoir', 'devoir', 'vouloir', 'savoir', 'avoir', 'etre', 'tomber', 'perdre', 'recevoir', 'entendre', 'casser', 'se-casser', 'se-barrer', 'se-tirer', 'paumer', 'bousiller', 'cramer', 'galerer', 'flipper', 'se-planter', 'detester'];
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let verbs, byId, nodes = [], B = 160, size = {}, busy = false, last = null, turn = 0;
 // What this browser remembers. seen: the web in which a verb was last tapped. learned: verbs tapped four times.
-let me = { now: FIRST, trail: [], four: [], story: [], seen: {}, learned: [], webs: 0, mode: 'tap', slang: false, tense: 'past', who: 'je', bar: true, random: false };
+let me = { now: FIRST, trail: [], four: [], story: [], seen: {}, learned: [], webs: 0, mode: 'tap', slang: false, tense: 'past', who: 'je', kids: false,
+  // coins: the running total. run: quizzes right in a row. quizIn: taps until the next quiz. pics: emojis chosen by hand.
+  // day: the timed day, in milliseconds, with what it earned.
+  coins: 0, run: 0, quizIn: 0, pics: {}, day: null };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)) } catch (e) {} };
 
 // A sentence to show or play, in the tense and form chosen in the menu
-const now = (v, i) => ({ v, i, tense: me.tense, who: me.who });
+// (-1 is the pronoun and verb alone: all of Kids mode)
+const now = (v, i) => ({ v, i: me.kids ? -1 : i, tense: me.tense, who: me.who });
 const words = l => Grammar.say(l.v, l.i, l.tense, l.who);
 const shuffle = a => { a = [...a]; for (let i = a.length; i-- > 1;) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]] } return a };
+const between = (a, b) => a + (Math.random() * (b - a + 1) | 0);
+const pictures = v => me.pics[v.id] ? [me.pics[v.id]] : v.pic;
+const image = p => { const i = new Image(); i.src = `img/${p}.svg`; i.alt = ''; i.draggable = false; return i };
 const pause = ms => new Promise(r => setTimeout(r, ms));
 
 // ---- Which four verbs come next: two that follow naturally from this one, and two at random ----
@@ -43,7 +50,7 @@ function bubble(id, role, slot = 0) {
   el.type = 'button';
   el.dataset.t = v.topic;
   el.innerHTML = '<span class="pics"></span><span class="words"></span><span class="pips"></span>';
-  for (const p of v.pic) { const i = new Image(); i.src = `img/${p}.svg`; i.alt = ''; i.draggable = false; el.firstChild.append(i) }
+  el.firstChild.append(...pictures(v).map(image));
   n.line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
   strings.append(n.line);
   web.append(el);
@@ -158,9 +165,8 @@ function look() {
   for (const b of $('who').children) b.setAttribute('aria-pressed', b.dataset.k === me.who);
   $('note').textContent = me.tense === 'command' ? 'Commands exist for you, we and you all. The other forms show the "you" command.'
     : me.who === 'je' ? '' : 'Your device\'s own French voice reads this form.';
-  $('bar').hidden = !me.bar;
-  $('baron').checked = me.bar;
-  $('random').checked = me.random;
+  $('kids').checked = me.kids;
+  $('coins').textContent = me.coins.toLocaleString('en');
 }
 function tip(text) { const s = document.createElement('span'); s.textContent = text; $('say').replaceChildren(s) }
 function clear(kid) { nodes.filter(n => n.role === 'kid' && n !== kid).forEach(n => { n.role = 'gone'; n.at = performance.now(); setTimeout(() => remove(n), 240) }) }
@@ -198,6 +204,102 @@ function coins(n) {
   }
 }
 
+// ---- Coins ----
+// 1 or 2 a tap. After a right quiz 1 more; after more than 5 right quizzes in a row, 5 a tap and 10 for the fourth.
+function pay(n) {
+  const fourth = n.role === 'kid' && n.taps === TAPS - 1;
+  earn(me.run > 5 ? fourth ? 10 : 5 : between(1, 2) + (me.run ? 1 : 0), n.x, n.y - size.d / 2);
+  me.quizIn--;
+  if (me.day) me.day.taps++;
+  Sound.coin();
+}
+function earn(coins, x, y) {
+  me.coins += coins;
+  if (me.day) me.day.coins += coins;
+  $('coins').textContent = me.coins.toLocaleString('en');
+  save();
+  if (x === undefined) return;
+  const p = document.createElement('b');
+  p.className = 'plus';
+  p.textContent = '+' + coins;
+  web.append(p);
+  p.animate([{ transform: `translate(${x - 24}px,${y}px)` }, { transform: `translate(${x - 24}px,${y - (still.matches ? 0 : 46)}px)`, opacity: 1, offset: .6 }, { transform: `translate(${x - 24}px,${y - (still.matches ? 0 : 60)}px)`, opacity: 0 }], 900).onfinish = () => p.remove();
+}
+
+// ---- The surprise quiz: which of two recordings says the English? ----
+const SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const PRIZES = [10, 10, 15, 20, 20, 25, 30, 40, 50, 75, 100, 150, 200];
+const nextQuiz = () => between(19, 40);
+const anyOpen = () => !!document.querySelector('dialog[open]');
+function questions(count) { // pronoun and verb only, from bubbles tapped before
+  const known = [...new Map(me.story.map(([id, , tense, who]) => [id, { v: byId[id], i: -1, tense, who }])).values()];
+  const older = verbs.filter(v => v.id in me.seen && !known.some(k => k.v === v)).map(v => ({ v, i: -1, tense: me.tense, who: me.who }));
+  return shuffle(known).slice(0, count).map(right => {
+    const a = words(right), differs = l => { const b = words(l); return b.text !== a.text && b.en !== a.en && l.v.onlybase !== right.v.onlybase && (l.v.usual || l.v.id) !== (right.v.usual || right.v.id) };
+    const same = l => ({ ...l, tense: right.tense, who: right.who });
+    const wrong = [...shuffle([...known, ...older]), ...shuffle(verbs.map(v => ({ v, i: -1 })))].map(same).find(differs);
+    return { right, both: shuffle([right, wrong]) };
+  });
+}
+$('quiz').addEventListener('cancel', e => e.preventDefault()); // answer first
+async function quiz() {
+  const list = questions(Math.random() < .7 ? 1 : between(2, 3));
+  me.quizIn = nextQuiz();
+  save();
+  if (!list.length) return;
+  let good = 0;
+  Sound.jackpot();
+  $('quiz').showModal();
+  for (const [k, q] of list.entries()) {
+    let pick = null;
+    const s = words(q.right);
+    $('qn').textContent = list.length > 1 ? `${k + 1} of ${list.length}` : '';
+    $('qpic').replaceChildren(...pictures(q.right.v).map(image));
+    $('qen').textContent = s.en + (/^You/.test(s.en) ? ` (${Grammar.FORMS[q.right.who].fr})` : '');
+    $('verdict').textContent = '';
+    $('choose').hidden = false; $('choose').disabled = true; $('onward').hidden = true;
+    const cards = q.both.map((l, i) => {
+      const b = document.createElement('button');
+      b.innerHTML = SPEAKER + `<span>Sound ${i + 1}</span>`;
+      b.setAttribute('aria-pressed', false);
+      b.addEventListener('click', () => {
+        Sound.say(l);
+        if ($('choose').hidden) return;
+        pick = l;
+        cards.forEach(c => c.setAttribute('aria-pressed', c === b));
+        $('choose').disabled = false;
+      });
+      Sound.load(l).catch(() => {});
+      return b;
+    });
+    $('two-sounds').replaceChildren(...cards);
+    await new Promise(done => { $('choose').onclick = done });
+    Sound.hush();
+    $('choose').hidden = true;
+    cards.forEach((c, i) => { // now the French can be read
+      const l = q.both[i];
+      c.setAttribute('aria-pressed', false);
+      if (l === q.right) c.classList.add('yes'); else if (l === pick) c.classList.add('no');
+      c.lastChild.textContent = words(l).text; c.lastChild.lang = 'fr';
+    });
+    const prize = PRIZES[between(0, PRIZES.length - 1)];
+    if (pick === q.right) { good++; earn(prize); Sound.jackpot() } else Sound.wrong();
+    let line = pick === q.right ? `Right! +${prize} coins.` : `Not this time. It was “${s.text}”.`;
+    if (k === list.length - 1) {
+      me.run = good === list.length ? me.run + 1 : 0;
+      line += me.run > 5 ? ` ${me.run} quizzes in a row: 5 coins a tap, 10 for the fourth!` : me.run ? ` Bonus: 1 extra coin for every tap until the next quiz.` : '';
+      $('onward').textContent = 'Back to my day';
+    } else $('onward').textContent = 'Next question';
+    $('verdict').textContent = line;
+    save();
+    $('onward').hidden = false;
+    $('onward').focus();
+    await new Promise(done => { $('onward').onclick = done });
+    Sound.hush();
+  }
+  $('quiz').close();
+}
+
 // ---- A tap ----
 function heard(l) {
   const { v, i, tense, who } = last = l;
@@ -215,6 +317,7 @@ async function tap(n) {
   if (speaking) { const s = speaking; s.go(); if (s.n === n) return } // tapped again: play it now
   if (busy || n.role === 'gone') return;
   const mine = ++turn;
+  pay(n);
   const l = now(n.v, n.role === 'kid' ? n.taps + 1 : 0);
   if (n.role !== 'kid') { // the middle, or a verb from earlier today
     Sound.pop();
@@ -252,20 +355,22 @@ async function tap(n) {
   n.heard = true;
   if (n.role === 'kid') draw(n);
   if (i === TAPS) { tip(''); await grow(n); busy = false }
+  if (mine === turn && me.quizIn <= 0 && !anyOpen()) quiz();
 }
 // A short press is a tap. A long press shows the English until the finger lifts.
 function listen(n) {
-  let timer, held = false;
-  const lift = () => { clearTimeout(timer); if (n.el.dataset.eng) { delete n.el.dataset.eng; draw(n) } };
+  let timer, edit, held = false;
+  const lift = () => { clearTimeout(timer); clearTimeout(edit); if (n.el.dataset.eng) { delete n.el.dataset.eng; draw(n) } };
   n.el.addEventListener('pointerdown', e => {
     held = false;
     if (e.button || n.role === 'gone') return;
+    edit = setTimeout(() => { lift(); askEdit(n) }, EDIT_HOLD);
     timer = setTimeout(() => { held = true; if (n.role === 'old') return tip(words(now(n.v, 0)).en); n.el.dataset.eng = 1; draw(n, true) }, HOLD);
   });
   for (const e of ['pointerup', 'pointercancel', 'pointerleave']) n.el.addEventListener(e, lift);
   n.el.addEventListener('contextmenu', e => e.preventDefault());
   n.el.addEventListener('click', () => { if (!held) tap(n); held = false });
-  n.el.addEventListener('keydown', e => { if (e.key === 'e') draw(n, true) });
+  n.el.addEventListener('keydown', e => { if (e.key === 'e') draw(n, true); if (e.key === 'm') askEdit(n) });
   n.el.addEventListener('keyup', e => { if (e.key === 'e') draw(n) });
 }
 
@@ -297,7 +402,7 @@ $('colors').innerHTML = Object.entries(TOPICS).map(([k, name]) => `<li data-t="$
 const quiet = () => { speaking?.go(); turn++; Sound.hush() };
 for (const id of ['open', 'tag']) $(id).addEventListener('click', () => { if (!busy) { quiet(); tip(''); $('menu').showModal() } });
 function change(key, value) {
-  if (!value || me[key] === value) return;
+  if (value === undefined || me[key] === value) return;
   me[key] = value;
   if (me.tense === 'command' && me.four.some(o => NO_COMMAND.includes(o.id))) {
     me.four = pickFour(me.now).map(id => ({ id, taps: 0 }));
@@ -310,19 +415,7 @@ function change(key, value) {
 }
 $('tense').addEventListener('click', e => change('tense', e.target.closest('button')?.dataset.k));
 $('who').addEventListener('click', e => change('who', e.target.closest('button')?.dataset.k));
-$('baron').addEventListener('change', e => { me.bar = e.target.checked; look(); save() });
-$('random').addEventListener('change', e => { me.random = e.target.checked; save() });
-// The sentence bar: shows the last sentence, or a random half of it, then slowly fades
-let fade;
-$('peek').addEventListener('click', () => {
-  const s = words(last || now(byId[me.now], 0)), b = document.createElement('b'), half = me.random && s.rest ? Math.random() < .5 ? 'verb' : 'rest' : '';
-  b.textContent = s.start;
-  $('shown').replaceChildren(...(half === 'verb' ? [b, ' …'] : half ? ['… ' + s.rest] : [b, s.rest && ' ' + s.rest]));
-  $('shown').classList.add('on');
-  $('hint').classList.add('off');
-  clearTimeout(fade);
-  fade = setTimeout(() => { $('shown').classList.remove('on'); fade = setTimeout(() => $('hint').classList.remove('off'), 1600) }, 2000);
-});
+$('kids').addEventListener('change', e => { change('kids', e.target.checked) });
 $('mode').addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
@@ -350,23 +443,41 @@ $('slang').addEventListener('click', () => {
 });
 let telling = 0;
 function hushStory() { telling++; Sound.hush(); $('play').textContent = 'Play my day'; $('lines').querySelector('.now')?.classList.remove('now') }
+// The story: one random sentence for each verb of the day, with a linking word in front
+let tale = [], links = [];
+function tell() {
+  const groups = [];
+  for (const s of me.story) { const g = groups[groups.length - 1]; if (g && g[0][0] === s[0]) g.push(s); else groups.push([s]) }
+  const middle = links.filter(l => l.place === 'middle'), last = links.find(l => l.place === 'last');
+  let deck = [];
+  return groups.map((g, k) => {
+    if (!deck.length) deck = shuffle(middle);
+    return { l: told(g[between(0, g.length - 1)]), link: !k ? links.find(l => l.place === 'first') : k === groups.length - 1 && k > 1 ? last : deck.pop() };
+  });
+}
 const told = ([id, i, tense, who]) => ({ v: byId[id], i, tense, who });
 async function line(k) {
   const row = $('lines').children[k].firstChild;
   $('lines').querySelector('.now')?.classList.remove('now');
   row.classList.add('now');
   row.scrollIntoView({ block: 'nearest' });
-  return Sound.say(told(me.story[k]));
+  const { l, link } = tale[k];
+  if (link && Sound.recorded(l)) { if (!await Sound.say({ link })) return false }
+  return Sound.say({ ...l, before: link?.fr });
 }
 $('tell').addEventListener('click', () => {
   if (busy) return;
   speaking?.go();
   turn++;
   Sound.hush();
-  $('lines').replaceChildren(...me.story.map((s, k) => {
+  tale = tell();
+  $('lines').replaceChildren(...tale.map(({ l, link }, k) => {
     const li = document.createElement('li'), b = document.createElement('button'), p = new Image();
-    p.src = `img/${byId[s[0]].pic[0]}.svg`; p.alt = '';
-    b.append(p, words(told(s)).text + '.');
+    p.src = `img/${pictures(l.v)[0]}.svg`; p.alt = '';
+    const span = document.createElement('span'), em = document.createElement('em'), { text } = words(l);
+    if (link) em.textContent = link.fr + ', ';
+    span.append(em, (link ? text[0].toLowerCase() + text.slice(1) : text) + '.');
+    b.append(p, span);
     b.addEventListener('click', () => { hushStory(); line(k) });
     li.append(b);
     return li;
@@ -379,24 +490,96 @@ $('play').addEventListener('click', async () => {
   if (on) return;
   const t = telling;
   $('play').textContent = 'Stop';
-  for (let k = 0; k < me.story.length; k++) { await line(k); if (t !== telling) return; await pause(350); if (t !== telling) return }
+  for (let k = 0; k < tale.length; k++) { await line(k); if (t !== telling) return; await pause(350); if (t !== telling) return }
   hushStory();
 });
-for (const d of [$('story'), $('menu')]) {
+for (const d of [$('story'), $('menu'), $('time'), $('edit')]) {
   d.querySelector('.x').addEventListener('click', () => d.close());
   d.addEventListener('click', e => { if (e.target === d) d.close() });
 }
 $('story').addEventListener('close', hushStory);
-$('fresh').addEventListener('click', () => { // the verbs learned stay
-  $('story').close();
+$('fresh').addEventListener('click', () => { $('story').close(); askTime() });
+function newDay(minutes) { // the verbs learned and the coins stay
+  $('time').close();
+  Sound.wake();
   Object.assign(me, { now: FIRST, trail: [], story: [[FIRST, 0, me.tense, me.who]] });
   me.four = pickFour(FIRST).map(id => ({ id, taps: 0 }));
   last = null;
+  me.day = { left: minutes * 60000, all: minutes * 60000, coins: 0, taps: 0 };
   save();
   restart();
+  clock();
+  tip('Tap a bubble 4 times, hold for English');
+}
+
+// ---- The timer: the sun crosses the bar and the day ends when it reaches the moon ----
+let ticked = performance.now();
+function clock() {
+  const d = me.day, on = d && d.left > 0, gone = d ? 1 - d.left / d.all : 0, s = d ? Math.ceil(d.left / 1000) : 0;
+  $('track').style.setProperty('--p', gone * 100 + '%');
+  $('track').style.setProperty('--t', still.matches ? 0 : s);
+  $('left').textContent = on ? `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}` : 'Set time';
+  $('clock').classList.toggle('last', !!on && s <= 30);
+}
+setInterval(() => { // stands still while a box is open or the page is hidden
+  const t = performance.now(), passed = Math.min(t - ticked, 1000), d = me.day;
+  ticked = t;
+  if (!verbs || !d || d.left <= 0 || document.hidden || anyOpen()) return;
+  if (d.left - passed > 0) d.left -= passed;
+  else if (!busy && !speaking && Sound.free()) { d.left = 0; Sound.jackpot(); askTime(true) } // let the last sentence finish
+  if (Math.floor(d.left / 5000) !== Math.floor((d.left + passed) / 5000)) save();
+  clock();
+}, 250);
+function askTime(over = false) {
+  const d = me.day;
+  quiet();
+  $('tt').textContent = over ? 'Your day is over' : 'How long is your day?';
+  $('sum').hidden = $('hear').hidden = !over;
+  $('pickt').textContent = over ? 'Start a new day' : '';
+  $('pickt').hidden = !over;
+  $('stay').textContent = over ? 'Keep going with this day' : 'Play without a timer';
+  if (over) { const n = tell().length; $('won').textContent = d.coins.toLocaleString('en'); $('did').textContent = n; $('didw').textContent = n === 1 ? 'verb' : 'verbs' }
+  save();
+  $('time').showModal();
+}
+$('clock').addEventListener('click', () => { if (!busy) askTime() });
+$('long').addEventListener('click', e => { const m = e.target.closest('button')?.dataset.min; if (m) newDay(+m) });
+$('stay').addEventListener('click', () => { if (me.day?.left > 0) me.day = null; $('time').close(); clock(); save() });
+$('hear').addEventListener('click', () => { $('time').close(); $('tell').click(); $('play').click() });
+
+// ---- Edit emoji ----
+let editing;
+function askEdit(n) {
+  quiet();
+  editing = n;
+  $('et').textContent = words(now(n.v, 0)).text;
+  $('two').hidden = false;
+  $('six').replaceChildren();
+  $('edit').showModal();
+}
+$('swap').addEventListener('click', () => {
+  const { v } = editing, mine = me.pics[v.id];
+  // Six that fit the verb. After a change, the first emoji is offered again in place of the chosen one.
+  const six = v.pics.map(p => p === mine ? v.pic[0] : p);
+  $('et').textContent = 'Pick an emoji';
+  $('six').replaceChildren(...six.map(p => {
+    const b = document.createElement('button');
+    b.append(image(p));
+    b.setAttribute('aria-label', p.replaceAll('-', ' '));
+    b.addEventListener('click', () => {
+      if (p === v.pic[0]) delete me.pics[v.id]; else me.pics[v.id] = p;
+      for (const n of nodes) if (n.v === v) n.el.firstChild.replaceChildren(...pictures(v).map(image));
+      Sound.pop();
+      save();
+      $('edit').close();
+    });
+    return b;
+  }));
+  $('swap').parentElement.hidden = true;
 });
 
-fetch('verbs.json?v=3').then(r => r.json()).then(list => {
+Promise.all(['verbs', 'links'].map(f => fetch(f + '.json?v=4').then(r => r.json()))).then(([list, linking]) => {
+  links = linking;
   verbs = list;
   byId = Object.fromEntries(list.map(v => [v.id, v]));
   try { const old = JSON.parse(localStorage.getItem(KEY)); if (old && byId[old.now] && old.four.every(o => byId[o.id])) Object.assign(me, old) } catch (e) {}
@@ -410,5 +593,8 @@ fetch('verbs.json?v=3').then(r => r.json()).then(list => {
   ro.observe(web);
   tip(me.webs ? 'Hold a bubble to see the English' : 'Tap a bubble 4 times, hold for English');
   requestAnimationFrame(frame);
+  me.quizIn ||= nextQuiz();
+  clock();
+  if (!(me.day?.left > 0)) askTime();
 }).catch(() => tip('The verbs did not load. Check your connection and refresh.'));
 }

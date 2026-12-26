@@ -6,8 +6,10 @@ const Sound = (() => {
   try { navigator.audioSession.type = 'playback' } catch (e) {}
   let ctx, out, voice, slowEl, spoke;
   const clips = new Map();
-  const recorded = l => l.v.at[l.tense] && (l.who === 'je' || l.tense === 'command' && Grammar.form(l.tense, l.who) === 'tu');
-  const file = l => `audio/${l.tense}/${l.v.id}.mp3`;
+  const recorded = l => l.link || l.v.at[l.tense] && (l.who === 'je' || l.tense === 'command' && Grammar.form(l.tense, l.who) === 'tu');
+  // A linking word of the story has its recording in l.link
+  const file = l => l.link ? 'audio/links.mp3' : `audio/${Grammar.clip(l.v, l.i, l.tense)[0]}/${l.v.id}.mp3`;
+  const times = l => { if (l.link) return l.link.at; const [folder, i] = Grammar.clip(l.v, l.i, l.tense); return l.v.at[folder][i] };
   const wake = () => {
     if (!ctx) {
       ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -55,7 +57,7 @@ const Sound = (() => {
   }
   function read(me, l, rate, end) {
     try {
-      const text = Grammar.say(l.v, l.i, l.tense, l.who).text, u = new SpeechSynthesisUtterance(text), v = french();
+      const text = l.link ? l.link.fr : (l.before ? l.before + ', ' : '') + Grammar.say(l.v, l.i, l.tense, l.who).text, u = new SpeechSynthesisUtterance(text), v = french();
       u.lang = 'fr-FR';
       if (v) u.voice = v;
       u.rate = rate;
@@ -78,7 +80,7 @@ const Sound = (() => {
       if (!recorded(l)) return read(me, l, .95, end);
       decoded(l).then(b => {
         if (voice !== me) return;
-        const [from, to] = l.v.at[l.tense][l.i], s = me.src = ctx.createBufferSource();
+        const [from, to] = times(l), s = me.src = ctx.createBufferSource();
         s.buffer = b;
         s.connect(out);
         s.onended = end;
@@ -101,7 +103,7 @@ const Sound = (() => {
       const [me, end] = start(done);
       if (!recorded(l)) return read(me, l, .55, end);
       readySlow(l);
-      const a = slowEl, [from, to] = l.v.at[l.tense][l.i];
+      const a = slowEl, [from, to] = times(l);
       a.preservesPitch = a.webkitPreservesPitch = true;
       a.playbackRate = .65;
       a.currentTime = from - .1;
@@ -138,5 +140,9 @@ const Sound = (() => {
       tone(at + .04, .12, .04, 'sine', f * 2.7, f * 2.7);
     }
   }
-  return { load, say, slow, readySlow, hush, pop, jackpot, wake };
+  // One small coin for a tap, and a soft low note for a wrong answer
+  function coin() { const t = wake().currentTime + .07; tone(t, .06, .05, 'square', 1568, 1568); tone(t + .05, .2, .07, 'sine', 2093, 2093) }
+  function wrong() { const t = wake().currentTime; tone(t, .2, .2, 'triangle', 294, 262); tone(t + .18, .35, .2, 'triangle', 220, 196) }
+  const free = () => !voice;
+  return { recorded, coin, wrong, free, load, say, slow, readySlow, hush, pop, jackpot, wake };
 })();

@@ -1,0 +1,13 @@
+# Linking words for "My day story": French | English | where it goes (first, middle or last)
+D'abord|first|first
+Puis|then|middle
+Ensuite|next|middle
+Après|after|middle
+Après ça|after that|middle
+Plus tard|later on|middle
+Un peu plus tard|a little later|middle
+Et puis|and then|middle
+Alors|so|middle
+Du coup|so, as a result|middle
+Tu sais|you know|middle
+Enfin|finally|last

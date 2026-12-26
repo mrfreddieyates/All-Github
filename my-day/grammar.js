@@ -1,6 +1,6 @@
 // Puts a verb into any tense and any form. The page uses it, and so does tools/build.py for the recordings.
 // A verb in verbs.json has: start and rest (past, "je"), en (English, "I", past), base (the plain English verb of each
-// en), inf, self ("se" verbs), pp, pr/fu/co (present, future, conditional: je tu il nous vous ils), im (command: tu nous vous).
+// en), only and onlybase (the same for the pronoun and verb alone), inf, self ("se" verbs), pp, pr/fu/co (present, future, conditional: je tu il nous vous ils), im (command: tu nous vous).
 const Grammar = (() => {
   const TENSES = { past: 'Past', present: 'Present', future: 'Future', command: 'Command', conditional: 'Conditional' };
   // at: place in the verb tables. my: the words for mon, ma, mes. me: the word after "chez". who: which adjective ending.
@@ -50,11 +50,12 @@ const Grammar = (() => {
   const form = (tense, who) => tense === 'command' && !['nous', 'vous'].includes(who) ? 'tu' : who;
 
   // start: the pronoun and verb. rest: the noun or adverb. en: the English.
+  // i: which of the five sentences, or -1 for the pronoun and verb alone.
   function say(v, i, tense = 'past', who = 'je') {
     const f = FORMS[form(tense, who)], n = f.at, you = f.poss === 'your';
-    let rest = v.rest[i], start, en;
+    let rest = i < 0 ? '' : v.rest[i], start, en;
     const subject = verb => big(v.self ? f.fr + ' ' + join(f.se, verb) : join(f.fr, verb));
-    const [past, ...more] = v.en[i].split(' ').slice(1), base = v.base[i];
+    const [past, ...more] = (i < 0 ? v.only : v.en[i]).split(' ').slice(1), base = i < 0 ? v.onlybase : v.base[i];
     let tail = more.join(' ');
 
     if (tense === 'past') {
@@ -75,7 +76,7 @@ const Grammar = (() => {
       en = k === 1 ? `Let's ${base}` : big(base);
     } else {
       const kinds = Object.keys(MAYBE), turn = [...v.id].reduce((a, c) => a + c.charCodeAt(0), 0);
-      const kind = !i ? 'would' : HELPERS.includes(v.id) ? ['might', 'probably', 'will', 'would'][i - 1] : kinds[1 + (turn + i) % 6];
+      const kind = i < 1 ? 'would' : HELPERS.includes(v.id) ? ['might', 'probably', 'will', 'would'][i - 1] : kinds[1 + (turn + i) % 6];
       const m = MAYBE[kind];
       if (kind === 'would') start = subject(v.co[n]);
       else start = big(join(f.fr, m.fr[n])) + (m.more || '') + ' ' + (v.self ? join(f.se, v.inf) : v.inf);
@@ -94,6 +95,8 @@ const Grammar = (() => {
     }
     return { start, rest, text: `${start} ${rest}`.trim(), en: `${en} ${tail}`.trim() };
   }
-  return { TENSES, FORMS, form, say };
+  // Which recording has a sentence: [folder, place in the recording]
+  const clip = (v, i, tense) => i >= 0 ? [tense, i] : v.rest[0] ? [tense + '/only', 0] : [tense, 0];
+  return { clip, TENSES, FORMS, form, say };
 })();
 if (typeof module === 'object') module.exports = Grammar;

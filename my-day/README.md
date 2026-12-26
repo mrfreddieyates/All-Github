@@ -5,6 +5,8 @@ The menu changes the tense and the form (I, you, he, she, we, they).
 
 - `grammar.js` puts a verb into any tense and form. `sound.js` plays every sound. `app.js` is the web itself.
 - `verbs.json`, `img/` and `audio/` are built by `tools/build.py` from the text files in `tools/`. Change the text there.
+- Coins, the surprise quiz, the day timer and Kids mode are in `app.js`. Coins and chosen emojis are saved in the browser.
+- `tools/pictures.txt` lists the six emojis offered for each verb. `tools/links.txt` lists the linking words in My day story.
 - Recordings: "I" in every tense ("you" for commands), with Piper "tom", a free, open-source French voice.
   The other forms use the device's own French voice.
 - Pictures: Fluent Emoji by Microsoft, MIT licence.

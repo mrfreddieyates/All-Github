@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the "My day" page's data from verbs.txt, slang.txt, related.txt, topics.txt and forms.json.
+"""Builds the "My day" page's data from verbs.txt, slang.txt, related.txt, topics.txt, pictures.txt, links.txt and forms.json.
 
   python3 build.py ICONS.JSON    writes ../verbs.json, ../img/*.svg and ../audio/TENSE/*.mp3 (needs node and ffmpeg)
 
@@ -10,7 +10,8 @@ Voice: Piper "tom", a free, open-source French man's voice. Never ElevenLabs.
   pip install piper-tts numpy; mkdir -p /opt/piper/tom; cd /opt/piper
   curl -sSfL https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fr_FR-tom-medium.tar.bz2 | tar xj -C tom --strip-components=1
 Only "je" is recorded ("tu" for commands). The page reads the other forms with the device's own French voice.
-Each verb has one MP3 per tense with its five sentences. "at" in verbs.json says where each one starts and ends, in seconds.
+Each verb has one MP3 per tense with its five sentences. If its first sentence has more than the pronoun and verb,
+TENSE/only/ also has those two alone. audio/links.mp3 has the linking words. "at" in verbs.json says where each one starts and ends, in seconds.
 Delete an MP3 to record it again.
 """
 import json, os, re, subprocess, sys, unicodedata
@@ -58,6 +59,12 @@ fished:fish discussed:discuss hated:hate continued:continue introduced:introduce
 bored:bore repaired:repair celebrated:celebrate relaxed:relax changed:change smelled:smell added:add breathed:breathe phoned:phone preferred:prefer shuffled:shuffle skied:ski hoped:hope""".split())
 
 
+# English for the pronoun and verb alone, where the past verb by itself is not enough
+ONLY = {'avoir': 'had', 'pouvoir': 'was able to', 'devoir': 'had to', 'prendre': 'took', 'passer': 'spent time', 'retourner': 'went back',
+        'préparer': 'prepared', 'allumer': 'turned on', 'éteindre': 'turned off', 'jeter': 'threw away', 'rendre': 'gave back', 'offrir': 'gave a gift',
+        'claquer': 'blew money', 'squatter': 'crashed somewhere'}
+
+
 def plain(w):
     if w in PLAIN:
         return PLAIN[w]
@@ -71,10 +78,11 @@ def plain(w):
 def read():
     def lists(name):
         return {a: b.split(', ') for a, b in (l.strip().split(': ') for l in open(f'{HERE}/{name}.txt', encoding='utf-8') if l[0] != '#')}
-    rel, topic = lists('related'), {v: t for t, vs in lists('topics').items() for v in vs}
+    rel, pics, topic = lists('related'), lists('pictures'), {v: t for t, vs in lists('topics').items() for v in vs}
     forms = json.load(open(HERE + '/forms.json', encoding='utf-8'))
     verbs = texts()
     ids = {v['v']: v['id'] for v in verbs}
+    picture = {v['v']: v['pic'] for v in verbs}
     assert len(set(ids.values())) == len(verbs) == 240, len(verbs)
     assert sum('usual' in v for v in verbs) == 40
     for v in verbs:
@@ -87,6 +95,11 @@ def read():
         v.update({t: f for t, f in forms[v['v']].items() if f})
         usual = v.get('usual', v['v'])
         v['topic'] = topic[usual]
+        v['pics'] = [p for p in pics[usual] + picture[usual] if [p] != v['pic']][:6]
+        assert len(v['pics']) == 6, v
+        words = v['en'][0].split()
+        v['only'] = 'I ' + ONLY.get(v['v'], words[1]) if v['rest'][0] else v['en'][0]
+        v['onlybase'] = plain(v['only'].split()[1])
         v['next'] = [ids[r] for r in rel[usual]]
         if 'usual' in v:  # a slang verb leads where its usual verb leads
             v['usual'] = ids[usual]
@@ -107,7 +120,7 @@ def say(text):
         voice.session = ort.InferenceSession(MODEL, o)
     for a, b in SOUND:
         text = text.replace(a, b)
-    c = list(voice.synthesize(text + '.', SynthesisConfig(length_scale=1.2, noise_scale=.35, noise_w_scale=.45)))
+    c = list(voice.synthesize(text if text.endswith(',') else text + '.', SynthesisConfig(length_scale=1.2, noise_scale=.35, noise_w_scale=.45)))
     raw = np.concatenate([x.audio_float_array for x in c]).astype('f4').tobytes()
     trim = 'silenceremove=start_periods=1:start_silence=0.05:start_threshold=-50dB,areverse,'
     out = subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'f32le', '-ar', str(c[0].sample_rate), '-ac', '1', '-i', '-', '-af', trim * 2 + 'loudnorm=I=-17:TP=-1.5',
@@ -143,13 +156,14 @@ if __name__ == '__main__':
     d = json.load(open(sys.argv[1]))
     icons = {**d['icons'], **{a: d['icons'][b['parent']] for a, b in d.get('aliases', {}).items() if b['parent'] in d['icons']}}
     os.makedirs(OUT + '/img', exist_ok=True)
-    for i in {i for v in verbs for i in v['pic']}:
+    for i in {i for v in verbs for i in v['pic'] + v['pics']}:
         w, h = icons[i].get('width', d.get('width', 32)), icons[i].get('height', d.get('height', 32))
         open(f'{OUT}/img/{i}.svg', 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}">{icons[i]["body"]}</svg>')
     for v in verbs:
         v['at'] = old.get(v['id'], {})
     write(verbs)
     todo = json.loads(subprocess.run(['node', HERE + '/sentences.js', OUT + '/verbs.json'], capture_output=True, check=True, text=True).stdout)
+    links = [l.strip().split('|') for l in open(HERE + '/links.txt', encoding='utf-8') if l[0] != '#']
     for tense in todo:
         os.makedirs(f'{OUT}/audio/{tense}', exist_ok=True)
     byid = {v['id']: v for v in verbs}
@@ -161,4 +175,7 @@ if __name__ == '__main__':
                 write(verbs)
                 print(n, 'of', len(jobs), flush=True)
     write(verbs)
+    at = record(('.', 'links', [a + ',' for a, _, _ in links], None))[2]
+    with open(OUT + '/links.json', 'w', encoding='utf-8') as f:
+        f.write('[\n' + ',\n'.join(json.dumps({'fr': a, 'en': b, 'place': c, 'at': t}, ensure_ascii=False) for (a, b, c), t in zip(links, at)) + '\n]\n')
     print(len(verbs), 'verbs')
