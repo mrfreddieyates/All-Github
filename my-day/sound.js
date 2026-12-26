@@ -1,15 +1,15 @@
 // Every sound of the page. The French comes from audio/<tense>/<verb>.mp3: one recording per verb and
-// tense with its five sentences. Only "I" is recorded ("tu" for commands). The device's own French voice reads the other forms.
+// tense with its five sentences. Only "I" is recorded ("tu" for commands), by a man and by a woman (audio/w/). The device's own French voice reads the other forms.
 // The pop and the jackpot are made here, note by note.
 const Sound = (() => {
   // On an iPhone, "playback" lets the page be heard with the silent switch on
   try { navigator.audioSession.type = 'playback' } catch (e) {}
   let ctx, out, voice, slowEl, spoke;
   const clips = new Map();
-  const recorded = l => l.link || l.v.at[l.tense] && (l.who === 'je' || l.tense === 'command' && Grammar.form(l.tense, l.who) === 'tu');
+  const recorded = l => l.link || l.v.at[(l.woman ? 'w/' : '') + l.tense] && (l.who === 'je' || l.tense === 'command' && Grammar.form(l.tense, l.who) === 'tu');
   // A linking word of the story has its recording in l.link
-  const file = l => l.link ? 'audio/links.mp3' : `audio/${Grammar.clip(l.v, l.i, l.tense)[0]}/${l.v.id}.mp3`;
-  const times = l => { if (l.link) return l.link.at; const [folder, i] = Grammar.clip(l.v, l.i, l.tense); return l.v.at[folder][i] };
+  const file = l => l.link ? `audio/${l.woman ? 'w/' : ''}links.mp3` : `audio/${Grammar.clip(l.v, l.i, l.tense, l.woman)[0]}/${l.v.id}.mp3`;
+  const times = l => { if (l.link) return l.woman ? l.link.w : l.link.at; const [folder, i] = Grammar.clip(l.v, l.i, l.tense, l.woman); return l.v.at[folder][i] };
   const wake = () => {
     if (!ctx) {
       ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -25,13 +25,14 @@ const Sound = (() => {
     } catch (e) {}
     return ctx;
   };
+  const get = id => fetch(id).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer() });
   // Keeps the last few verbs ready to play; decoded sound is too big to keep all of it
   function load(l) {
     if (!recorded(l)) return Promise.resolve();
     const id = file(l);
     let c = clips.get(id);
     clips.delete(id);
-    c ||= fetch(id).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer() });
+    c ||= get(id).catch(() => new Promise(r => setTimeout(r, 400)).then(() => get(id))); // one more try before the device's voice steps in
     c.catch(() => clips.delete(id));
     clips.set(id, c);
     if (clips.size > 12) clips.delete(clips.keys().next().value);
@@ -50,14 +51,15 @@ const Sound = (() => {
     v?.stop();
     if (slowEl) slowEl.pause();
   }
-  // The device's French voice, a man's if there is one
-  function french() {
+  // The device's French voice, a woman's or a man's if there is one
+  const WOMEN = /female|audrey|aur[ée]lie|am[ée]lie|marie|julie|denise|hortense|virginie|eloise|brigitte/i, MEN = /thomas|nicolas|henri|paul|claude|jacques|\bmale\b/i;
+  function french(woman) {
     const all = speechSynthesis.getVoices().filter(v => /^fr/i.test(v.lang)), here = all.filter(v => /^fr.FR/i.test(v.lang));
-    return here.find(v => /thomas|nicolas|henri|paul|claude|jacques|male\b/i.test(v.name) && !/female/i.test(v.name)) || here[0] || all[0];
+    return here.find(v => (woman ? WOMEN : MEN).test(v.name)) || here[0] || all[0];
   }
   function read(me, l, rate, end) {
     try {
-      const text = l.link ? l.link.fr : (l.before ? l.before + ', ' : '') + Grammar.say(l.v, l.i, l.tense, l.who).text, u = new SpeechSynthesisUtterance(text), v = french();
+      const text = l.link ? l.link.fr : (l.before ? l.before + ', ' : '') + Grammar.say(l.v, l.i, l.tense, l.who, l.woman).text, u = new SpeechSynthesisUtterance(text), v = french(/^elle/.test(l.who) || !/^ils?$/.test(l.who) && l.woman);
       u.lang = 'fr-FR';
       if (v) u.voice = v;
       u.rate = rate;
@@ -67,7 +69,7 @@ const Sound = (() => {
       speechSynthesis.speak(u);
     } catch (e) { end() }
   }
-  // Plays one sentence: l = { v, i, tense, who }. The promise ends when the sentence does, true if it was heard to the end.
+  // Plays one sentence: l = { v, i, tense, who, woman }. The promise ends when the sentence does, true if it was heard to the end.
   function start(done) {
     hush();
     wake();
@@ -149,7 +151,7 @@ const Sound = (() => {
   // How long a sentence lasts. For the device's own voice this is a guess from its length.
   function seconds(l) {
     if (recorded(l)) { const [from, to] = times(l); return to - from + .25 }
-    return .5 + ((l.before || '') + Grammar.say(l.v, l.i, l.tense, l.who).text).length * .07;
+    return .5 + ((l.before || '') + Grammar.say(l.v, l.i, l.tense, l.who, l.woman).text).length * .07;
   }
   // One small coin for a tap, and a soft low note for a wrong answer
   function coin() { const t = wake().currentTime + .07; tone(t, .06, .05, 'square', 1568, 1568); tone(t + .05, .2, .07, 'sine', 2093, 2093) }

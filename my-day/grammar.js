@@ -51,8 +51,9 @@ const Grammar = (() => {
 
   // start: the pronoun and verb. rest: the noun or adverb. en: the English.
   // i: which of the five sentences, or -1 for the pronoun and verb alone.
-  function say(v, i, tense = 'past', who = 'je') {
-    const f = FORMS[form(tense, who)], n = f.at, you = f.poss === 'your';
+  // woman: a woman says "I", or is told what to do: "je suis allée"
+  function say(v, i, tense = 'past', who = 'je', woman = false) {
+    const as = FORMS[form(tense, who)], f = woman && as.at < 2 ? { ...as, who: 1 } : as, n = f.at, you = f.poss === 'your';
     let rest = i < 0 ? '' : v.rest[i], start, en;
     const subject = verb => big(v.self ? f.fr + ' ' + join(f.se, verb) : join(f.fr, verb));
     const [past, ...more] = (i < 0 ? v.only : v.en[i]).split(' ').slice(1), base = i < 0 ? v.onlybase : v.base[i];
@@ -95,8 +96,8 @@ const Grammar = (() => {
     }
     return { start, rest, text: `${start} ${rest}`.trim(), en: `${en} ${tail}`.trim() };
   }
-  // Which recording has a sentence: [folder, place in the recording]
-  const clip = (v, i, tense) => i >= 0 ? [tense, i] : v.rest[0] ? [tense + '/only', 0] : [tense, 0];
+  // Which recording has a sentence: [folder, place in the recording]. The woman's voice is in the folder w
+  const clip = (v, i, tense, woman) => { const f = (woman ? 'w/' : '') + tense; return i >= 0 ? [f, i] : v.rest[0] ? [f + '/only', 0] : [f, 0] };
   return { clip, TENSES, FORMS, form, say };
 })();
 if (typeof module === 'object') module.exports = Grammar;

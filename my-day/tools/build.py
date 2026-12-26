@@ -6,12 +6,12 @@
 ICONS.JSON is package/icons.json from the npm package @iconify-json/fluent-emoji-flat
 (Microsoft Fluent Emoji, MIT licence). forms.json holds the verb tables, made with the Python package verbecc.
 ../grammar.js puts the sentences together, so the recordings and the page always say the same thing.
-Voice: Piper "tom", a free, open-source French man's voice. Never ElevenLabs.
-  pip install piper-tts numpy; mkdir -p /opt/piper/tom; cd /opt/piper
-  curl -sSfL https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fr_FR-tom-medium.tar.bz2 | tar xj -C tom --strip-components=1
+Voices: Piper "tom" and "siwis", a free, open-source French man's and woman's voice. Never ElevenLabs.
+  pip install piper-tts numpy; mkdir -p /opt/piper/tom /opt/piper/siwis; cd /opt/piper
+  curl -sSfL https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fr_FR-tom-medium.tar.bz2 | tar xj -C tom --strip-components=1    (the same for siwis)
 Only "je" is recorded ("tu" for commands). The page reads the other forms with the device's own French voice.
 Each verb has one MP3 per tense with its five sentences. If its first sentence has more than the pronoun and verb,
-TENSE/only/ also has those two alone. audio/links.mp3 has the linking words. "at" in verbs.json says where each one starts and ends, in seconds.
+TENSE/only/ also has those two alone. audio/links.mp3 has the linking words. The woman's recordings are the same, in audio/w/. "at" in verbs.json says where each one starts and ends, in seconds.
 Delete an MP3 to record it again.
 """
 import json, os, re, subprocess, sys, unicodedata
@@ -19,11 +19,14 @@ from multiprocessing import Pool
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(HERE)
-MODEL = '/opt/piper/tom/fr_FR-tom-medium.onnx'
+MODELS = {'tom': '/opt/piper/tom/fr_FR-tom-medium.onnx', 'siwis': '/opt/piper/siwis/fr_FR-siwis-medium.onnx'}
+PACE = {'tom': 1.2, 'siwis': 1.5}  # so that both speak at the same speed
+# Verbs that only the man's voice says: the beard
+MAN = ['se raser']
 # Words the voice reads wrongly, spelled the way they sound
-SOUND = [('e-mail', 'imèle')]
+SOUND = [('e-mail', 'imèle'), ('football', 'foutebol'), ('pull', 'pule'), ('week-end', 'ouikène'), ('parking', 'parkigne'), ('assieds', 'assié')]
 GAP, RATE = .4, 24000
-voice = None
+voices = {}
 
 
 def slug(s):
@@ -87,6 +90,8 @@ def read():
     assert sum('usual' in v for v in verbs) == 40
     for v in verbs:
         assert len(v['rest']) == 5, v
+        if v['v'] in MAN:
+            v['man'] = 1
         v['base'] = [plain(e.split()[1]) for e in v['en']]
         v['pp'] = v['start'].split()[-1]
         v['inf'] = re.sub("^(se |s')", '', v['v'])
@@ -108,19 +113,19 @@ def read():
     return verbs
 
 
-def say(text):
+def say(text, name='tom'):
     import numpy as np
     from piper import PiperVoice, SynthesisConfig
-    global voice
-    if voice is None:
+    if name not in voices:
         import onnxruntime as ort
-        voice = PiperVoice.load(MODEL)
+        voice = voices[name] = PiperVoice.load(MODELS[name])
         o = ort.SessionOptions()
         o.intra_op_num_threads = 1
-        voice.session = ort.InferenceSession(MODEL, o)
+        voice.session = ort.InferenceSession(MODELS[name], o)
+    voice = voices[name]
     for a, b in SOUND:
-        text = text.replace(a, b)
-    c = list(voice.synthesize(text if text.endswith(',') else text + '.', SynthesisConfig(length_scale=1.2, noise_scale=.35, noise_w_scale=.45)))
+        text = re.sub(rf'\b{a}(?=s?\b)', b, text)
+    c = list(voice.synthesize(text if text.endswith(',') else text + '.', SynthesisConfig(length_scale=PACE[name], noise_scale=.35, noise_w_scale=.45)))
     raw = np.concatenate([x.audio_float_array for x in c]).astype('f4').tobytes()
     trim = 'silenceremove=start_periods=1:start_silence=0.05:start_threshold=-50dB,areverse,'
     out = subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'f32le', '-ar', str(c[0].sample_rate), '-ac', '1', '-i', '-', '-af', trim * 2 + 'loudnorm=I=-17:TP=-1.5',
@@ -135,7 +140,7 @@ def record(job):
     if not (at and os.path.exists(mp3)):
         parts, at, t = [np.zeros(int(GAP * RATE), 'f4')], [], GAP
         for s in sentences:
-            a = say(s)
+            a = say(s, 'siwis' if tense.startswith('w') else 'tom')
             at.append([round(t, 2), round(t + len(a) / RATE, 2)])
             parts += [a, np.zeros(int(GAP * RATE), 'f4')]
             t += len(a) / RATE + GAP
@@ -175,7 +180,7 @@ if __name__ == '__main__':
                 write(verbs)
                 print(n, 'of', len(jobs), flush=True)
     write(verbs)
-    at = record(('.', 'links', [a + ',' for a, _, _ in links], None))[2]
+    at, w = (record((folder, 'links', [a + ',' for a, _, _ in links], None))[2] for folder in ('.', 'w'))
     with open(OUT + '/links.json', 'w', encoding='utf-8') as f:
-        f.write('[\n' + ',\n'.join(json.dumps({'fr': a, 'en': b, 'place': c, 'at': t}, ensure_ascii=False) for (a, b, c), t in zip(links, at)) + '\n]\n')
+        f.write('[\n' + ',\n'.join(json.dumps({'fr': a, 'en': b, 'place': c, 'at': t, 'w': u}, ensure_ascii=False) for (a, b, c), t, u in zip(links, at, w)) + '\n]\n')
     print(len(verbs), 'verbs')
