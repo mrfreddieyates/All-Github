@@ -338,5 +338,90 @@
 "au": "audio/q31-6.mp3"
 }
 ]
+},
+{
+"n": 32,
+"title": "La sieste",
+"created": "2026-12-26T17:44:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Après le déjeuner, j'ai fait une sieste sur le canapé.",
+"o": [
+"After lunch, I watched a film on the sofa.",
+"After lunch, I took a nap on the sofa.",
+"Before dinner, I took a nap in my bed."
+],
+"a": 1,
+"x": "faire une sieste = to take a nap. le canapé = the sofa. le déjeuner = lunch.",
+"au": "audio/q32-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai dormi pendant deux heures.",
+"o": [
+"I slept for two hours.",
+"I worked for two hours.",
+"I slept for ten minutes."
+],
+"a": 0,
+"x": "dormir → j'ai dormi (slept). pendant = for (a length of time). deux heures = two hours.",
+"au": "audio/q32-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Quand je me suis réveillé, il faisait nuit.",
+"o": [
+"When I woke up, it was sunny.",
+"When I went to bed, it was dark.",
+"When I woke up, it was dark."
+],
+"a": 2,
+"x": "je me suis réveillé = I woke up. il faisait nuit = it was dark (night).",
+"au": "audio/q32-3.mp3"
+},
+{
+"p": "Sentence 4: tap 🔊 and listen",
+"pre": true,
+"s": "L'eau était très froide.",
+"o": [
+"The water was very cold.",
+"The coffee was very hot.",
+"The room was very cold."
+],
+"a": 0,
+"x": "l'eau = the water. froide = cold.",
+"au": "audio/q32-4.mp3"
+},
+{
+"p": "Word 5: tap 🔊 and listen",
+"pre": true,
+"s": "devant",
+"o": [
+"Behind.",
+"In front of.",
+"Next to."
+],
+"a": 1,
+"x": "devant = in front of, derrière = behind, à côté de = next to.",
+"au": "audio/q32-5.mp3"
+},
+{
+"p": "Word 6: tap 🔊 and listen",
+"pre": true,
+"s": "hier",
+"o": [
+"Today.",
+"Tomorrow.",
+"Yesterday."
+],
+"a": 2,
+"x": "hier = yesterday, aujourd'hui = today, demain = tomorrow.",
+"au": "audio/q32-6.mp3"
+}
+]
 }
 ]
