@@ -1,6 +1,6 @@
 // Every sound of the page. The French comes from audio/: one recording per verb, tense and form with its five
 // sentences, by a man or a woman (see grammar.js). times.json says how long each sentence lasts. The device's own
-// French voice only steps in when a recording does not load. The pop, the jackpot and the cheer are made here, note by note.
+// French voice only steps in when a recording does not load. The pop, the jackpot, the cheer and the music after the story are made here, note by note.
 const Sound = (() => {
   // On an iPhone, "playback" lets the page be heard with the silent switch on
   try { navigator.audioSession.type = 'playback' } catch (e) {}
@@ -160,8 +160,8 @@ const Sound = (() => {
     return .5 + ((l.before || '') + Grammar.say(l.v, l.i, l.tense, l.who, Grammar.VOICES[l.voice]).text).length * .07;
   }
   // A crowd cheering: a roar that swells and fades, voices going "yeah", claps and a short fanfare
-  function cheer() {
-    const t = wake().currentTime, len = 2.6, rate = ctx.sampleRate, noise = ctx.createBuffer(1, len * rate, rate), data = noise.getChannelData(0);
+  function cheer(wait = 0) {
+    const t = wake().currentTime + wait, len = 2.6, rate = ctx.sampleRate, noise = ctx.createBuffer(1, len * rate, rate), data = noise.getChannelData(0);
     for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
     const swell = (at, up, hold, down, vol) => {
       const g = ctx.createGain();
@@ -192,9 +192,71 @@ const Sound = (() => {
     for (let k = 0; k < 46; k++) { const at = t + .25 + Math.random() * 1.9; hiss(at, Math.random() * 2, .03, band('bandpass', 1100 + Math.random() * 900, 1.4, swell(at, .002, 0, .025, .22))) }
     [[523, 0], [659, .13], [784, .26], [1047, .39]].forEach(([f, d]) => { tone(t + d, d > .3 ? .8 : .16, .12, 'triangle', f, f); tone(t + d, d > .3 ? .6 : .12, .03, 'square', f, f) });
   }
+  // The end of a round: an original piece for war drums, low strings and horns, about seven seconds long. Returns a way to fade it out.
+  function epic() {
+    const t = wake().currentTime + .05, bus = ctx.createGain(), beat = .4, made = [];
+    bus.gain.value = .42;
+    bus.connect(out);
+    const play = (node, at, len) => { node.start(at); node.stop(at + len); made.push(node) };
+    const shape = (at, up, len, vol, to) => {
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(.0001, at);
+      g.gain.exponentialRampToValueAtTime(vol, at + up);
+      g.gain.exponentialRampToValueAtTime(vol * .6, at + len * .7);
+      g.gain.exponentialRampToValueAtTime(.0001, at + len);
+      g.connect(to);
+      return g;
+    };
+    // Two slightly mistuned saws under a filter: bright and short for a bow stroke, slow for a horn
+    const note = (at, midi, len, vol, up, bright) => {
+      const f = 440 * 2 ** ((midi - 69) / 12), low = ctx.createBiquadFilter();
+      low.type = 'lowpass';
+      low.Q.value = .8;
+      low.frequency.setValueAtTime(f * 1.5, at);
+      low.frequency.linearRampToValueAtTime(f * bright, at + up * 1.5);
+      low.frequency.linearRampToValueAtTime(f * 1.6, at + len);
+      low.connect(shape(at, up, len, vol, bus));
+      for (const off of [-6, 6]) { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = off; o.connect(low); play(o, at, len + .02) }
+    };
+    const drum = (at, vol, f = 98) => {
+      const o = ctx.createOscillator();
+      o.frequency.setValueAtTime(f * 2.1, at);
+      o.frequency.exponentialRampToValueAtTime(f, at + .09);
+      o.connect(shape(at, .004, .55, vol, bus));
+      play(o, at, .57);
+      const hit = ctx.createBufferSource(), b = ctx.createBuffer(1, ctx.sampleRate * .06, ctx.sampleRate), d = b.getChannelData(0), low = ctx.createBiquadFilter();
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 2;
+      hit.buffer = b;
+      low.type = 'lowpass';
+      low.frequency.value = 1400;
+      hit.connect(low);
+      low.connect(shape(at, .002, .06, vol * .7, bus));
+      play(hit, at, .06);
+    };
+    const at = n => t + n * beat;
+    // A low note for every two beats, bowed in a galloping rhythm
+    [38, 38, 34, 36, 38, 41].forEach((low, k) => {
+      for (const [n, v] of [[0, .3], [.5, .17], [.75, .17], [1, .24], [1.5, .17], [1.75, .17]]) { note(at(k * 2 + n), low, .3, v, .012, 7); note(at(k * 2 + n), low + 12, .26, v * .5, .012, 5) }
+      drum(at(k * 2), .8);
+      drum(at(k * 2 + 1), .45, 124);
+      drum(at(k * 2 + 1.5), .35, 124);
+      drum(at(k * 2 + 1.75), .4, 124);
+    });
+    // The horns climb: long notes, each held against the drums
+    for (const [n, midi, long] of [[2, 57, 1.9], [4, 58, 1.9], [6, 60, 1], [7, 64, 1], [8, 65, 1.9], [10, 69, 1.9]]) { note(at(n), midi, long * beat + .1, .17, .06, 4); note(at(n), midi - 12, long * beat + .1, .12, .06, 4) }
+    // The last chord, with a roll into it
+    for (let k = 0; k < 6; k++) drum(at(11 + k / 6), .2 + k * .08, 112);
+    drum(at(12), 1, 84);
+    drum(at(12) + .02, .7, 62);
+    for (const midi of [26, 38, 45, 50, 57, 62, 66, 69]) note(at(12), midi, 2.3, midi < 40 ? .2 : .1, .05, 4.5);
+    return () => {
+      bus.gain.setTargetAtTime(0, ctx.currentTime, .12);
+      setTimeout(() => made.forEach(n => { try { n.stop() } catch (e) {} }), 700);
+    };
+  }
   // One small coin for a tap, and a soft low note for a wrong answer
   function coin() { const t = wake().currentTime + .07; tone(t, .06, .05, 'square', 1568, 1568); tone(t + .05, .2, .07, 'sine', 2093, 2093) }
   function wrong() { const t = wake().currentTime; tone(t, .2, .2, 'triangle', 294, 262); tone(t + .18, .35, .2, 'triangle', 220, 196) }
   const free = () => !voice;
-  return { recorded, seconds, setTimes: t => { lengths = t }, appear, cheer, coin, wrong, free, load, say, slow, readySlow, hush, pop, jackpot, wake };
+  return { recorded, seconds, setTimes: t => { lengths = t }, appear, cheer, epic, coin, wrong, free, load, say, slow, readySlow, hush, pop, jackpot, wake };
 })();
