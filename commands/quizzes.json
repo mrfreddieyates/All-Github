@@ -445,5 +445,116 @@
 "pre": true
 }
 ]
+},
+{
+"n": 28,
+"title": "Dans la salle de bain",
+"t": "2026-12-27T02:12:00Z",
+"qs": [
+{
+"s": "Prends un bain.",
+"o": [
+"Take a shower.",
+"Take a bath.",
+"Run a bath."
+],
+"a": 1,
+"x": "prendre = to take → prends. un bain = a bath. une douche = a shower. faire couler un bain = to run a bath.",
+"au": "audio/q28-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Lave-toi le visage.",
+"o": [
+"Wash your face.",
+"Wash your hands.",
+"Dry your face."
+],
+"a": 0,
+"x": "se laver = to wash yourself → lave-toi. le visage = the face. les mains = the hands. sécher = to dry.",
+"au": "audio/q28-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Utilise le savon.",
+"o": [
+"Buy the soap.",
+"Use the towel.",
+"Use the soap."
+],
+"a": 2,
+"x": "utiliser = to use → utilise. le savon = the soap. la serviette = the towel. acheter = to buy.",
+"au": "audio/q28-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ferme le robinet.",
+"o": [
+"Turn off the tap.",
+"Turn on the tap.",
+"Close the door."
+],
+"a": 0,
+"x": "fermer le robinet = to turn off the tap (ouvrir le robinet = to turn it on). la porte = the door.",
+"au": "audio/q28-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Prends une serviette.",
+"o": [
+"Give me a towel.",
+"Take a towel.",
+"Take a toothbrush."
+],
+"a": 1,
+"x": "prends = take. une serviette = a towel. une brosse à dents = a toothbrush. donne-moi = give me.",
+"au": "audio/q28-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Sèche tes cheveux.",
+"o": [
+"Wash your hair.",
+"Brush your hair.",
+"Dry your hair."
+],
+"a": 2,
+"x": "sécher = to dry → sèche. tes cheveux = your hair. laver = to wash. brosser = to brush.",
+"au": "audio/q28-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Regarde-toi dans le miroir.",
+"o": [
+"Look at me in the mirror.",
+"Look at yourself in the mirror.",
+"Clean the mirror."
+],
+"a": 1,
+"x": "regarde-toi = look at yourself (regarde-moi = look at me). dans le miroir = in the mirror. nettoyer = to clean.",
+"au": "audio/q28-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Mets du parfum.",
+"o": [
+"Put on some perfume.",
+"Buy some perfume.",
+"Put on some cream."
+],
+"a": 0,
+"x": "mettre = to put (on) → mets. du parfum = some perfume. de la crème = some cream. acheter = to buy.",
+"au": "audio/q28-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
