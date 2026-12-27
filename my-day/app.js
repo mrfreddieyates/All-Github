@@ -19,7 +19,8 @@ let me = { now: FIRST, trail: [], four: [], story: [], seen: {}, learned: [], we
   picked: [], // verbs of this story whose picture was already asked: they pay once
   // voices: who says each verb now, for "I". saySelf: the story waits for the person to speak
   voices: {}, saySelf: false,
-  ended: 0 }; // when the last timed day ended, until the next tap: its story can still win coins
+  ended: 0, round: null }; // when the last timed day ended, until the next tap: its story can still win coins,
+// and they join its score. round: that day's { at, min, on, coins, high (the best before it), beaten }
 const running = () => me.day?.left > 0 && !me.day.ready;
 const inMinutes = n => `${n} minute${n === 1 ? '' : 's'}`;
 const dayOf = minutes => ({ left: minutes * 60000, all: minutes * 60000, coins: 0, verbs: [] });
@@ -538,8 +539,8 @@ $('slang').addEventListener('click', () => {
 let telling = 0;
 const HOW = {
   speak: `Tap Play. You have ${SPEAK_SECONDS} seconds to say each sentence in French.`,
-  pays: 'Tap Play, then pick the right picture to win coins',
-  practice: 'Practice now. Your story wins coins when your timed day ends.',
+  pays: 'Tap Play, then pick the right picture to add coins to your score',
+  practice: 'Practice now. Your story adds coins to your score when your timed day ends.',
   replay: 'Tap Play to hear this day again. Replays win no coins.' };
 let kind = 'practice';
 let wonNow = 0; // coins won since Play was tapped
@@ -605,6 +606,19 @@ const unpack = s => s.lines.filter(([id]) => byId[id]).map(([id, i, tense, who, 
 // Older stories were said by other voices, or only kept if it was the woman's voice
 const told = ([id, i, tense, who, voice]) => spoken({ v: byId[id], i, tense, who, voice: OLD_VOICES[voice] || voice });
 const OLD_VOICES = { true: 'lea', siwis: 'lea', jessica: 'lea', false: 'tom', nico: 'tom', pierre: 'tom' };
+// What the story wins counts for the day that just ended: its score, the high score, the leaderboard and Previous stories
+function addToRound(coins) {
+  const r = me.round;
+  if (!r || r.at !== me.ended) return;
+  r.coins += coins;
+  me.high[r.min] = Math.max(me.high[r.min] || 0, r.coins);
+  me.lastTime[r.min] = r.coins;
+  rank(r);
+  try { localStorage.setItem(STORIES, JSON.stringify(stories().map(s => s.at === r.at ? { ...s, coins: r.coins } : s))) } catch (e) {}
+}
+function rank({ at, min, on, coins }) {
+  me.best = [...me.best.filter(b => !b.at || b.at !== at), ...(coins ? [{ at, min, on, coins }] : [])].sort((a, b) => b.coins - a.coins).slice(0, TOP);
+}
 async function line(k) {
   const row = $('lines').children[k].firstChild, t = telling, idle = !playing;
   $('lines').querySelector('.now')?.classList.remove('now');
@@ -632,7 +646,7 @@ async function line(k) {
       c.classList.add(three[i] === l.v ? 'yes' : three[i] === v ? 'no' : 'dim');
       if (three[i] === l.v && prize) c.dataset.won = '+' + prize;
     });
-    if (prize) { bank(prize); wonNow += prize; Sound.coin() }
+    if (prize) { bank(prize); addToRound(prize); wonNow += prize; Sound.coin() }
     showScore();
     save();
     settle();
@@ -738,7 +752,11 @@ $('play').addEventListener('click', async () => {
   $('play').textContent = 'Stop';
   for (let k = 0; k < tale.length; k++) { await line(k); if (t !== telling) return; for (const c of $('stage').children) c.classList.add('bye'); await pause(REST * 1000); if (t !== telling) return }
   hushStory();
-  if (wonNow) $('stage').dataset.say = `You won ${wonNow} coins!`;
+  if (wonNow) {
+    const r = me.round?.at === me.ended ? me.round : null, best = r && r.high && r.coins > r.high;
+    $('stage').dataset.say = `You won ${wonNow} coins!` + (r ? ` Final score: ${r.coins.toLocaleString('en')}${best ? ', a new best!' : ''}` : '');
+    if (best && !r.beaten) { r.beaten = true; save(); Sound.cheer() }
+  }
   progress(lengthTo(tale.length)); // full until it is played again
 });
 for (const d of [$('story'), $('menu'), $('time'), $('edit'), $('done'), $('board'), $('past')]) {
@@ -801,7 +819,7 @@ $('stay').addEventListener('click', () => { leave(); me.day = null; $('time').cl
 // ---- The results: they show for a few seconds. The timer is set to the same length again and starts with the next tap ----
 let closing;
 function dayOver() {
-  const d = me.day, mine = { coins: d.coins, min: d.all / 60000, on: today() };
+  const d = me.day;
   quiet();
   me.length = Math.min(d.all / 60000, LONGEST);
   keepStory(d.all / 60000, d.coins);
@@ -814,7 +832,8 @@ function dayOver() {
   me.lastTime[m] = d.coins;
   me.played[m] = (me.played[m] || 0) + 1;
   showScore();
-  if (d.coins) me.best = [...me.best, mine].sort((a, b) => b.coins - a.coins).slice(0, TOP);
+  me.round = { at: me.ended || Date.now(), min: m, on: today(), coins: d.coins, high, beaten: high > 0 && d.coins > high };
+  rank(me.round);
   save();
   $('won').textContent = d.coins.toLocaleString('en');
   $('did').textContent = d.verbs.length;
@@ -893,7 +912,7 @@ $('swap').addEventListener('click', () => {
   $('swap').parentElement.hidden = true;
 });
 
-Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=23').then(r => r.json()))).then(([list, linking, times]) => {
+Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=24').then(r => r.json()))).then(([list, linking, times]) => {
   links = linking.map((l, k) => ({ ...l, k }));
   Sound.setTimes(times);
   verbs = list;
