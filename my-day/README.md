@@ -1,6 +1,7 @@
 # My day
 
 A web of French verbs. Tap a bubble four times to hear four sentences and open the next web.
+On each outer bubble, hold EN for the English, or tap the arrows to hear the last sentence again (it counts as a tap and pays coins).
 The menu changes the tense and the form (I, you, he, she, we, they).
 
 - `grammar.js` puts a verb into any tense and form. `sound.js` plays every sound. `app.js` is the web itself.
