@@ -508,5 +508,90 @@
 "au": "audio/q27-6.mp3"
 }
 ]
+},
+{
+"n": 28,
+"t": "2026-12-27T12:23:38Z",
+"title": "Au téléphone",
+"qs": [
+{
+"s": "C'est qui ?",
+"o": [
+"Who is it?",
+"What is it?",
+"Where is it?"
+],
+"a": 0,
+"x": "Casual way to ask who is calling or knocking. More polite: « Qui est-ce ? »",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q28-1.mp3"
+},
+{
+"s": "Tu m'entends ?",
+"o": [
+"Do you understand me?",
+"Can you hear me?",
+"Are you waiting for me?"
+],
+"a": 1,
+"x": "entendre = to hear. Very common on bad phone calls.",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q28-2.mp3"
+},
+{
+"s": "Ça coupe !",
+"o": [
+"It's cutting!",
+"Hang up!",
+"The line is breaking up!"
+],
+"a": 2,
+"x": "couper = to cut. On the phone, the call keeps cutting out.",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q28-3.mp3"
+},
+{
+"s": "Je n'ai plus de batterie.",
+"o": [
+"My battery is dead.",
+"I need a charger.",
+"I lost my phone."
+],
+"a": 0,
+"x": "(A2) ne… plus = no more. Literally 'I have no more battery'.",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q28-4.mp3"
+},
+{
+"s": "Je te rappelle.",
+"o": [
+"I remember you.",
+"I'll call you back.",
+"I'm calling you now."
+],
+"a": 1,
+"x": "rappeler = to call back. Careful: « se rappeler » = to remember.",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q28-5.mp3"
+},
+{
+"s": "Envoie-moi un message.",
+"o": [
+"Read my message.",
+"Write me a letter.",
+"Send me a message."
+],
+"a": 2,
+"x": "envoyer = to send. un message / un texto = a text message.",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q28-6.mp3"
+}
+]
 }
 ]
