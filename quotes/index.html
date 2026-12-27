@@ -233,7 +233,7 @@ function tshow(id){
   $('tsteps').innerHTML=P.map(([f,l,k],n)=>{const x=esc(ep[k]);const b=k==='quote'?`<p class="q">“${x}”</p>`:`<details><summary>Read along</summary><p class="t">${x}${k==='example'?'\n\nAnd once more: “'+esc(ep.quote)+'”':''}</p></details>`;return `<li data-n="${n}"><div class="acts"><button class="pl" aria-label="Play ${l}">${play}</button></div><div><h3>${n+1}. ${l}</h3>${b}</div></li>`}).join('');
 }
 tau.addEventListener('timeupdate',()=>{if(auto)abar();if(tc<0)return;const d=tau.duration,t=tau.currentTime;const frac=whole?(tc+(d?t/d:0))/3:(d?t/d:0);$('tbar').style.width=(frac*100)+'%';stat(`${whole?'Part '+(tc+1)+' of 3: ':''}${P[tc][1]} · ${fmt(t/rate)} / ${fmt(d/rate)}`)});
-tau.addEventListener('ended',()=>{if(auto&&auto.wait){autoNext();return}const li=$('tsteps').children[tc];li&&li.classList.add('fin');if(tq.length)tstart(tq.shift());else{const w=whole;tc=-1;tmark();$('tbar').style.width='100%';stat(w?'✓ Episode finished':'✓ Part finished',true);whole=false;if(auto)autoWait()}});
+tau.addEventListener('ended',()=>{if(auto&&auto.wait){autoNext();return}const li=$('tsteps').children[tc];li&&li.classList.add('fin');if(tc===2)markHeard(ep.id);if(tq.length)tstart(tq.shift());else{const w=whole;tc=-1;tmark();$('tbar').style.width='100%';stat(w?'✓ Episode finished':'✓ Part finished',true);whole=false;if(auto)autoWait()}});
 au.addEventListener('play',()=>autoStop());
 $('tsteps').addEventListener('click',e=>{const b=e.target.closest('li button');if(!b)return;const n=+b.closest('li').dataset.n;const same=n===tc;autoStop();if(same)thalt();else{whole=false;tq=[];tstart(n)}});
 $('tall').addEventListener('click',()=>{autoStop();for(const li of $('tsteps').children)li.classList.remove('fin');tq=[1,2];tstart(0);whole=true});
@@ -241,7 +241,7 @@ $('ttabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('teps').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();go('ep-'+a.dataset.id)});
 $('trate').addEventListener('change',e=>{rate=parseFloat(e.target.value)||1.2;try{localStorage.setItem('tao-rate2',String(rate))}catch(x){}setRate()});
 // Menu, daily lessons page and auto-play
-const GAP='tao/silence-60s.mp3',pauseI='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+const GAPS=20,GAP='tao/silence-20s.mp3',pauseI='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
 const when=e=>{if(e.at){const d=new Date(e.at);if(!isNaN(d))return d}const m=/^(\d{4})(\d\d)(\d\d)/.exec(e.v||'');return m?new Date(+m[1],m[2]-1,+m[3],12):null};
 const day=e=>{const d=when(e);return d?d.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'}):'Earlier'};
 const byDay=l=>{const g=[];for(const e of l){const d=day(e);if(!g.length||g[g.length-1][0]!==d)g.push([d,[]]);g[g.length-1][1].push(e)}return g};
@@ -251,7 +251,7 @@ function picks(){
   const h=byDay(eps.slice().reverse()).map(([d,l])=>`<optgroup label="${esc(d)}">${l.map(e=>`<option value="${esc(e.id)}">${+e.id}. ${esc(e.title)} (${esc(bkey(e))})</option>`).join('')}</optgroup>`).join('');
   for(const x of document.querySelectorAll('.lpick')){x.innerHTML=h;if(ep)x.value=ep.id}
 }
-const lessonsHint=()=>{$('lhint').textContent='Starts with the newest lesson, waits one minute, then plays the previous one. Or press play on any lesson to start there.'};
+const lessonsHint=()=>{$('lhint').textContent='Starts with the newest lesson, waits 20 seconds, then plays the previous one. Or press play on any lesson to start there.'};
 function lessons(){
   $('lsum').textContent=`${plural(eps.length)} so far, ${newest?'newest':'oldest'} first`;
   $('lsort').textContent=newest?'Show oldest first':'Show newest first';
@@ -262,30 +262,44 @@ function lessons(){
 function lmark(){for(const x of document.querySelectorAll('.les')){const on=!!auto&&auto.ids[auto.i]===x.dataset.id,e=byId(x.dataset.id),b=x.firstElementChild;x.classList.toggle('cur',on);const run=on&&!tau.paused;b.innerHTML=run?pauseI:play;b.setAttribute('aria-label',(run?'Pause ':on?'Resume ':'Auto-play from ')+(e?e.title:''))}}
 function hints(){
   if(!ep)return;const n=eps.filter(e=>bkey(e)===bkey(ep)).length;
-  $('thint').textContent=n===1?`This is the only lesson from ${bkey(ep)} so far.`:`Plays this lesson, waits one minute, then plays the previous one, until all ${n} lessons so far from ${bkey(ep)} have played.`;
+  $('thint').textContent=n===1?`Plays this lesson, the only one from ${bkey(ep)} so far. After 20 seconds it moves on to a book you haven't heard.`:`Plays this lesson, waits 20 seconds, then plays the previous one from ${bkey(ep)}. After the oldest, it moves on to a book you haven't heard.`;
 }
 function setView(v){view=v;$('lessons').hidden=v!=='lessons';$('tao').hidden=v!=='lesson';const b=$('menu').firstElementChild;if(v==='lessons')b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
 function setHash(h){try{history.replaceState(null,'','#'+h)}catch(x){}}
 function openLesson(id){setView('lesson');const e=byId(id)||eps[eps.length-1];if(auto&&ep===e)return;if(ep===e&&tc>=0)return;autoStop();tshow(e.id)}
 function route(){if(location.hash==='#lessons')setView('lessons');else openLesson(hashId())}
 function go(h){try{history.pushState(null,'','#'+h)}catch(x){}if(h==='lessons')setView('lessons');else openLesson(h.slice(3));scrollTo(0,0)}
+// Lessons played to the end on this device: {lesson id: time}
+let heard={};try{const h=JSON.parse(localStorage.getItem('tao-heard')||'{}');if(h&&typeof h==='object')heard=h}catch(e){}
+function markHeard(id){heard[id]=Date.now();try{localStorage.setItem('tao-heard',JSON.stringify(heard))}catch(e){}}
+// Queue the next book: never heard first, then books with unheard lessons, then the one heard longest ago.
+function addBook(){
+  const now=bkey(byId(auto.ids[auto.i])),c=[];auto.tried.set(now,Date.now());
+  for(const b of new Set(eps.map(bkey))){
+    if(b===now)continue;const l=eps.filter(e=>bkey(e)===b).reverse(),un=l.filter(e=>!heard[e.id]),t=auto.tried.get(b)||0;
+    c.push({l:un.length?un:l,tier:t?2:un.length===l.length?0:un.length?1:2,last:Math.max(t,...l.map(e=>heard[e.id]||0)),id:+l[0].id});
+  }
+  c.sort((x,y)=>x.tier-y.tier||x.last-y.last||y.id-x.id);if(c.length)auto.ids.push(...c[0].l.map(e=>e.id));
+}
 function autoStart(scope,id){
   autoStop();
-  // Previous lessons first. For one book, then the newer ones, so every lesson of the book plays once.
+  // Previous lessons in order. Book mode moves on to another book after the oldest one (see addBook).
   const all=eps.filter(e=>scope==='all'||bkey(e)===bkey(byId(id))).map(e=>e.id).reverse(),k=all.indexOf(id);
-  auto={scope,ids:scope==='all'?all.slice(k):[...all.slice(k),...all.slice(0,k)],i:0,wait:false,fail:false,t:0};
+  auto={scope,ids:all.slice(k),i:0,from:0,to:all.length-k,tried:new Map(),wait:false,fail:false,t:0};
   autoPlay();
 }
 function autoPlay(){
   clearTimeout(auto.t);auto.wait=auto.fail=false;const id=auto.ids[auto.i];
+  if(auto.i>=auto.to){auto.from=auto.to;auto.to=auto.ids.length}
+  if(auto.scope==='book'&&auto.i+1>=auto.ids.length)addBook();
   tshow(id);if(view==='lesson')setHash('ep-'+id);
   tq=[1,2];whole=true;tstart(0);media();abar();lmark();
 }
 function autoWait(){
   if(auto.i+1>=auto.ids.length){const n=auto.ids.length;autoStop();stat('✓ Auto-play finished, '+plural(n)+' played',true);$('lhint').textContent='✓ Auto-play finished, '+plural(n)+' played.';return}
-  // A silent one-minute track instead of a timer: phones pause timers when the screen is locked.
+  // A silent track instead of a timer: phones pause timers when the screen is locked.
   const a=auto;a.wait=true;a.fail=false;a.end=0;tau.src=GAP;setRate();
-  tau.play().catch(e=>{if(auto!==a||!a.wait||(e&&e.name==='AbortError'))return;a.end=Date.now()+60000;const tick=()=>{if(auto!==a||!a.wait)return;if(Date.now()>=a.end)autoNext();else{abar();a.t=setTimeout(tick,500)}};tick()});
+  tau.play().catch(e=>{if(auto!==a||!a.wait||(e&&e.name==='AbortError'))return;a.end=Date.now()+GAPS*1000;const tick=()=>{if(auto!==a||!a.wait)return;if(Date.now()>=a.end)autoNext();else{abar();a.t=setTimeout(tick,500)}};tick()});
   abar();
 }
 function autoNext(){if(!auto)return;if(auto.i+1>=auto.ids.length){autoStop();return}auto.i++;autoPlay()}
@@ -293,8 +307,8 @@ function autoStop(){if(!auto)return;clearTimeout(auto.t);auto=null;thalt();$('ab
 function autoToggle(){if(!auto)return;if(auto.fail){auto.fail=false;tstart(tc);abar()}else if(auto.end){autoNext()}else if(tau.paused)tau.play().catch(()=>{});else tau.pause()}
 function abar(){
   if(!auto)return;$('abar').hidden=false;document.body.classList.add('playing');
-  const e=byId(auto.ids[auto.i]),nx=byId(auto.ids[auto.i+1]),pos=`Lesson ${auto.i+1} of ${auto.ids.length}`;
-  if(auto.wait){const left=auto.end?(auto.end-Date.now())/1000:60-tau.currentTime;$('aname').textContent='Next: '+(nx?nx.title:'');$('astat').textContent=(tau.paused&&!auto.end?'Paused, ':'Starts in ')+fmt(Math.max(0,Math.ceil(left)))+(tau.paused&&!auto.end?' left':'')}
+  const e=byId(auto.ids[auto.i]),nx=byId(auto.ids[auto.i+1]),pos=`Lesson ${auto.i-auto.from+1} of ${auto.to-auto.from}`;
+  if(auto.wait){const left=auto.end?(auto.end-Date.now())/1000:GAPS-tau.currentTime;$('aname').textContent='Next: '+(nx?nx.title:'');$('astat').textContent=(auto.i+1>=auto.to&&nx?'New book: '+bkey(nx)+' · ':'')+(tau.paused&&!auto.end?'Paused, ':'Starts in ')+fmt(Math.max(0,Math.ceil(left)))+(tau.paused&&!auto.end?' left':'')}
   else{$('aname').textContent=e.title;$('astat').textContent=auto.fail?'Could not play. Press play to try again.':(tau.paused?'Paused · ':'')+pos+(tc>=0?' · '+P[tc][1]:'')}
   const run=!auto.fail&&(!tau.paused||!!auto.end);if($('apause').dataset.run!==String(run)){$('apause').dataset.run=String(run);$('apause').innerHTML=run?pauseI:play;$('apause').setAttribute('aria-label',run?'Pause':'Play')}
   $('askip').hidden=!nx;
