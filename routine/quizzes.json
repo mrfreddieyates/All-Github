@@ -423,5 +423,90 @@
 "au": "audio/q32-6.mp3"
 }
 ]
+},
+{
+"n": 33,
+"title": "Le linge",
+"created": "2026-12-27T12:18:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Dimanche matin, j'ai lavé mes vêtements.",
+"o": [
+"Sunday morning, I washed my clothes.",
+"Sunday morning, I bought new clothes.",
+"Saturday night, I washed my clothes."
+],
+"a": 0,
+"x": "dimanche = Sunday. laver → j'ai lavé. les vêtements = clothes.",
+"au": "audio/q33-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai mis une chaussette rouge avec les chemises blanches.",
+"o": [
+"I put a red shirt with the white socks.",
+"I put a red sock with the white shirts.",
+"I lost a red sock with the white shirts."
+],
+"a": 1,
+"x": "mettre → j'ai mis (put). la chaussette = sock. la chemise = shirt. blanc/blanche = white.",
+"au": "audio/q33-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Maintenant, toutes mes chemises sont roses.",
+"o": [
+"Now, all my shirts are clean.",
+"Now, all my socks are pink.",
+"Now, all my shirts are pink."
+],
+"a": 2,
+"x": "maintenant = now. toutes = all. rose = pink.",
+"au": "audio/q33-3.mp3"
+},
+{
+"p": "Sentence 4: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai dormi pendant deux heures.",
+"o": [
+"I slept for two hours.",
+"I waited for two hours.",
+"I slept for ten hours."
+],
+"a": 0,
+"x": "dormir → j'ai dormi. pendant = for.",
+"au": "audio/q33-4.mp3"
+},
+{
+"p": "Word 5: tap 🔊 and listen",
+"pre": true,
+"s": "le canapé",
+"o": [
+"The bed.",
+"The sofa.",
+"The chair."
+],
+"a": 1,
+"x": "le canapé = sofa, le lit = bed, la chaise = chair.",
+"au": "audio/q33-5.mp3"
+},
+{
+"p": "Word 6: tap 🔊 and listen",
+"pre": true,
+"s": "l'eau",
+"o": [
+"The air.",
+"The milk.",
+"The water."
+],
+"a": 2,
+"x": "l'eau = water, le lait = milk.",
+"au": "audio/q33-6.mp3"
+}
+]
 }
 ]
