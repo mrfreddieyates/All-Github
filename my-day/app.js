@@ -1,7 +1,7 @@
 {
 const $ = id => document.getElementById(id), web = $('web'), strings = $('strings');
 const KEY = 'my-day', FIRST = 'se-reveiller', FIRST_FOUR = ['conduire', 'marcher', 'lire', 'partir'];
-const TAPS = 4, SPEAK_SECONDS = 2.5, HOLD = 420, EDIT_HOLD = 4000, REVIEW_AFTER = 8, LOSS = 10, TOP = 5, STORY_PRIZE = [5, 20], RESULTS_SECONDS = 8, LONGEST = 5;
+const TAPS = 4, SPEAK_SECONDS = 2.5, HOLD = 420, MEANING = 1200, EDIT_HOLD = 4000, REVIEW_AFTER = 8, LOSS = 10, TOP = 5, STORY_PRIZE = [5, 20], RESULTS_SECONDS = 8, LONGEST = 5;
 const TOPICS = { move: 'Getting around', food: 'Food', work: 'Work and study', home: 'Home', body: 'Body and care', people: 'People', feel: 'Thoughts and feelings', play: 'Fun', money: 'Money and things' };
 // Nobody orders these, so they stay out of the web while the tense is Command
 const NO_COMMAND = ['pouvoir', 'devoir', 'vouloir', 'savoir', 'avoir', 'etre', 'tomber', 'perdre', 'recevoir', 'entendre', 'casser', 'se-casser', 'se-barrer', 'se-tirer', 'paumer', 'bousiller', 'cramer', 'galerer', 'flipper', 'se-planter', 'detester'];
@@ -82,10 +82,11 @@ function bubble(id, role, slot = 0) {
 }
 function remove(n) { n.el.remove(); n.line.remove(); nodes = nodes.filter(m => m !== n) }
 function draw(n, english = false) {
-  const { el, v } = n, i = n.role === 'kid' ? n.taps : 0, w = el.children[1], hush = n.role === 'kid' && me.mode !== 'tap' && !n.heard;
+  const { el, v } = n, i = n.role === 'kid' ? n.taps : 0, w = el.children[1], silent = n.role === 'kid' && me.mode === 'sound', hush = silent || n.role === 'kid' && me.mode !== 'tap' && !n.heard;
   el.classList.toggle('mid', n.role === 'mid');
   el.classList.toggle('old', n.role === 'old');
-  const s = words(now(v, i)), text = english ? s.en : hush ? '•••' : s.text;
+  el.classList.toggle('silent', silent && !english);
+  const s = words(now(v, i)), text = english ? s.en : silent ? '' : hush ? '•••' : s.text;
   w.className = 'words' + (english ? ' eng' : hush ? ' hush' : '');
   w.lang = english ? 'en' : 'fr';
   if (english || hush) w.textContent = text;
@@ -438,10 +439,13 @@ async function tap(n) {
     });
   }
   heard(l);
+  const meaning = me.mode === 'sound' && i === TAPS; // "Sound only": the fourth tap shows the English
+  if (meaning) draw(n, true);
   // If another bubble was tapped meanwhile, that one speaks
   if (mine === turn) await Sound.say(l);
   n.heard = true;
-  if (n.role === 'kid') draw(n);
+  if (meaning) await pause(MEANING);
+  else if (n.role === 'kid') draw(n);
   if (i === TAPS) { tip(''); await grow(n); busy = false }
   if (mine === turn && cheerDue) { celebrate(); if (me.quizIn <= 0) await pause(1800) } // the quiz waits for the cheer
   if (mine === turn && me.quizIn <= 0 && !anyOpen()) quiz();
@@ -511,7 +515,7 @@ $('mode').addEventListener('click', e => {
   if (!b) return;
   speaking?.go();
   me.mode = b.dataset.m;
-  tip({ tap: 'Tap a bubble 4 times to open a new web', listen: 'The French shows after you hear it', speak: 'Tap a bubble, then say it out loud' }[me.mode]);
+  tip({ tap: 'Tap a bubble 4 times to open a new web', listen: 'The French shows after you hear it', speak: 'Tap a bubble, then say it out loud', sound: 'Tap to listen. The 4th tap shows the English' }[me.mode]);
   nodes.forEach(n => draw(n));
   look();
   save();
@@ -889,7 +893,7 @@ $('swap').addEventListener('click', () => {
   $('swap').parentElement.hidden = true;
 });
 
-Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=22').then(r => r.json()))).then(([list, linking, times]) => {
+Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=23').then(r => r.json()))).then(([list, linking, times]) => {
   links = linking.map((l, k) => ({ ...l, k }));
   Sound.setTimes(times);
   verbs = list;
