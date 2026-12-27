@@ -170,5 +170,48 @@
 "au": "audio/q31-3.mp3"
 }
 ]
+},
+{
+"n": 32,
+"t": "2026-12-27T18:10:56Z",
+"title": "Chez le coiffeur",
+"qs": [
+{
+"p": "Est-ce que tu t'es fait couper les cheveux ?",
+"s": "Est-ce que tu t'es fait couper les cheveux ?",
+"pre": true,
+"o": [
+"Did you wash your hair?",
+"Did you get your hair cut?"
+],
+"a": 1,
+"x": "(A2) tu t'es fait couper = you had (something) cut: se faire + infinitive means someone else does it for you; les cheveux = hair.",
+"au": "audio/q32-1.mp3"
+},
+{
+"p": "Combien de temps est-ce que tu as attendu ?",
+"s": "Combien de temps est-ce que tu as attendu ?",
+"pre": true,
+"o": [
+"How long did you wait?",
+"How long did you sleep?"
+],
+"a": 0,
+"x": "tu as attendu = you waited (attendre); combien de temps = how long.",
+"au": "audio/q32-2.mp3"
+},
+{
+"p": "Qu'est-ce que tu as dit au coiffeur ?",
+"s": "Qu'est-ce que tu as dit au coiffeur ?",
+"pre": true,
+"o": [
+"What did you give the hairdresser?",
+"What did you say to the hairdresser?"
+],
+"a": 1,
+"x": "tu as dit = you said (dire); au coiffeur = to the hairdresser.",
+"au": "audio/q32-3.mp3"
+}
+]
 }
 ]
