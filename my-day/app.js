@@ -1,7 +1,7 @@
 {
 const $ = id => document.getElementById(id), web = $('web'), strings = $('strings');
 const KEY = 'my-day', FIRST = 'se-reveiller', FIRST_FOUR = ['conduire', 'marcher', 'lire', 'partir'];
-const TAPS = 4, SPEAK_SECONDS = 2.5, HOLD = 420, MEANING = 1200, EPIC_HIT = 4.85, EDIT_HOLD = 4000, REVIEW_AFTER = 8, LOSS = 10, TOP = 5, STORY_PRIZE = [5, 20], RESULTS_SECONDS = 8, LONGEST = 5;
+const TAPS = 4, SPEAK_SECONDS = 2.5, HOLD = 420, MEANING = 1200, FADE = 260, EPIC_HIT = 4.85, EDIT_HOLD = 4000, REVIEW_AFTER = 8, LOSS = 10, TOP = 5, STORY_PRIZE = [5, 20], RESULTS_SECONDS = 8, LONGEST = 5;
 const TOPICS = { move: 'Getting around', food: 'Food', work: 'Work and study', home: 'Home', body: 'Body and care', people: 'People', feel: 'Thoughts and feelings', play: 'Fun', money: 'Money and things' };
 // Nobody orders these, so they stay out of the web while the tense is Command
 const NO_COMMAND = ['pouvoir', 'devoir', 'vouloir', 'savoir', 'avoir', 'etre', 'tomber', 'perdre', 'recevoir', 'entendre', 'casser', 'se-casser', 'se-barrer', 'se-tirer', 'paumer', 'bousiller', 'cramer', 'galerer', 'flipper', 'se-planter', 'detester'];
@@ -68,7 +68,7 @@ function pickFour(id) {
 
 // ---- Bubbles. Each one is pulled to its place by a spring, and its string follows it ----
 function bubble(id, role, slot = 0) {
-  const v = byId[id], el = document.createElement('button'), n = { v, el, role, slot, taps: 0, heard: false, x: 0, y: 0, s: 0, vx: 0, vy: 0, vs: 0, pluck: 0, at: 0, wait: 0, drift: Math.random() * 6 };
+  const v = byId[id], el = document.createElement('button'), n = { v, el, role, slot, taps: 0, show: 0, skip: between(1, 4), saying: null, heard: false, x: 0, y: 0, s: 0, vx: 0, vy: 0, vs: 0, pluck: 0, at: 0, wait: 0, drift: Math.random() * 6 };
   el.className = 'b';
   el.type = 'button';
   el.dataset.t = v.topic;
@@ -82,8 +82,10 @@ function bubble(id, role, slot = 0) {
   return n;
 }
 function remove(n) { n.el.remove(); n.line.remove(); nodes = nodes.filter(m => m !== n) }
+// The sentence on a bubble now. A verb has five, the shortest first, and a bubble uses four of them.
+const showing = n => n.role !== 'kid' ? 0 : n.show < n.skip ? n.show : n.show + 1;
 function draw(n, english = false) {
-  const { el, v } = n, i = n.role === 'kid' ? n.taps : 0, w = el.children[1], silent = n.role === 'kid' && me.mode === 'sound', hush = silent || n.role === 'kid' && me.mode !== 'tap' && !n.heard;
+  const { el, v } = n, i = showing(n), w = el.children[1], silent = n.role === 'kid' && me.mode === 'sound', hush = silent || n.role === 'kid' && me.mode !== 'tap' && !n.heard;
   el.classList.toggle('mid', n.role === 'mid');
   el.classList.toggle('old', n.role === 'old');
   el.classList.toggle('silent', silent && !english);
@@ -154,7 +156,7 @@ function kids(from) { // the four new bubbles shoot out of the middle, one after
   const quick = still.matches ? 0 : 130, t = performance.now();
   me.four.forEach((o, i) => {
     const n = bubble(o.id, 'kid', i);
-    n.taps = o.taps;
+    n.taps = n.show = o.taps;
     n.x = from.x; n.y = from.y;
     n.wait = t + i * quick;
     n.vx = (Math.random() - .5) * 900;
@@ -211,7 +213,7 @@ async function grow(n) {
   nodes.filter(k => k.role === 'old').forEach(k => k.slot++);
   m.role = 'old'; m.slot = 0;
   nodes.filter(k => k.role === 'old' && k.slot > 11).forEach(remove);
-  n.role = 'mid'; n.taps = 0;
+  n.role = 'mid'; n.taps = n.show = 0;
   draw(m); draw(n);
   look();
   await pause(still.matches ? 0 : 430);
@@ -407,8 +409,12 @@ async function tap(n) {
     if (me.day) me.day.ready = false;
     Object.assign(me, { story: [], picked: [], ended: 0 });
   }
-  pay(n);
-  const l = now(n.v, n.role === 'kid' ? n.taps + 1 : 0);
+  const l = now(n.v, showing(n)); // what the bubble says is what it shows
+  if (n.saying) { // tapped again before the words changed: the same sentence once more. It is still the same tap, so it wins nothing.
+    n.el.children[1].classList.remove('fade');
+    Sound.pop(1, .25);
+    n.vs += 2;
+  } else pay(n);
   if (n.role !== 'kid') { // the middle, or a verb from earlier today
     Sound.pop();
     pluck(n, 14);
@@ -418,15 +424,18 @@ async function tap(n) {
     if (n.role === 'old') goBack(n);
     return Sound.say(l);
   }
-  n.taps++;
-  n.heard = false;
-  const i = n.taps, o = me.four[n.slot];
-  o.taps = i % TAPS;
+  const again = !!n.saying, saying = n.saying = {};
+  if (!again) {
+    n.taps++;
+    n.heard = false;
+    me.four[n.slot].taps = n.taps % TAPS;
+    Sound.pop(1 + n.taps * .08);
+    pluck(n, 34);
+    n.vs += 3;
+    draw(n);
+  }
+  const i = n.taps;
   busy = i === TAPS;
-  Sound.pop(1 + i * .08);
-  pluck(n, 34);
-  n.vs += 3;
-  draw(n);
   tip('');
   if (me.mode === 'speak') {
     Sound.hush();
@@ -444,10 +453,25 @@ async function tap(n) {
   if (meaning) draw(n, true);
   // If another bubble was tapped meanwhile, that one speaks
   if (mine === turn) await Sound.say(l);
+  if (n.saying !== saying) return; // tapped again meanwhile: that tap goes on from here
   n.heard = true;
   if (meaning) await pause(MEANING);
   else if (n.role === 'kid') draw(n);
-  if (i === TAPS) { tip(''); await grow(n); busy = false }
+  if (i === TAPS) { tip(''); n.saying = null; await grow(n); busy = false }
+  else {
+    // The words stay a moment, fade, and the next sentence takes their place
+    if (mine === turn) await pause(me.mode === 'tap' || me.mode === 'sound' ? 450 : 1500);
+    if (n.saying !== saying) return;
+    const words = n.el.children[1].classList, same = me.kids || me.mode === 'sound'; // nothing to fade
+    if (!same) { words.add('fade'); await pause(still.matches ? 0 : FADE) }
+    if (n.saying !== saying) return;
+    words.remove('fade');
+    n.saying = null;
+    n.heard = false;
+    n.show = n.taps;
+    if (n.role === 'kid') draw(n, !!n.el.dataset.eng);
+    if (n.el.isConnected) Sound.load(now(n.v, showing(n)))?.catch(() => {});
+  }
   if (mine === turn && cheerDue) { celebrate(); if (me.quizIn <= 0) await pause(1800) } // the quiz waits for the cheer
   if (mine === turn && me.quizIn <= 0 && !anyOpen()) quiz();
 }
@@ -935,7 +959,7 @@ $('swap').addEventListener('click', () => {
   $('swap').parentElement.hidden = true;
 });
 
-Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=25').then(r => r.json()))).then(([list, linking, times]) => {
+Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=26').then(r => r.json()))).then(([list, linking, times]) => {
   links = linking.map((l, k) => ({ ...l, k }));
   Sound.setTimes(times);
   verbs = list;
