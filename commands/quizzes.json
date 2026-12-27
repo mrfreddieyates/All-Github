@@ -556,5 +556,118 @@
 "pre": true
 }
 ]
+},
+{
+"n": 29,
+"title": "Le Nouvel An",
+"t": "2026-12-27T22:21:00Z",
+"qs": [
+{
+"s": "Mets de la musique.",
+"o": [
+"Put on some music.",
+"Turn off the music.",
+"Listen to the music."
+],
+"a": 0,
+"x": "mettre = to put (on) → mets. de la musique = some music. éteindre = to turn off. écouter = to listen to.",
+"au": "audio/q29-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ouvre la bouteille.",
+"o": [
+"Close the bottle.",
+"Open the box.",
+"Open the bottle."
+],
+"a": 2,
+"x": "ouvrir = to open → ouvre (fermer = to close). la bouteille = the bottle. la boîte = the box.",
+"au": "audio/q29-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Remplis les verres.",
+"o": [
+"Empty the glasses.",
+"Fill the glasses.",
+"Wash the glasses."
+],
+"a": 1,
+"x": "remplir = to fill → remplis. vider = to empty. laver = to wash. les verres = the glasses.",
+"au": "audio/q29-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Lève ton verre.",
+"o": [
+"Raise your glass.",
+"Empty your glass.",
+"Raise your hand."
+],
+"a": 0,
+"x": "lever = to raise → lève. ton verre = your glass. la main = the hand. vider = to empty.",
+"au": "audio/q29-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Regarde l'heure.",
+"o": [
+"Ask the time.",
+"Look at the sky.",
+"Look at the time."
+],
+"a": 2,
+"x": "regarder = to look at. l'heure = the time. le ciel = the sky. demander = to ask.",
+"au": "audio/q29-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Embrasse ta mère.",
+"o": [
+"Call your mother.",
+"Kiss your mother.",
+"Kiss your sister."
+],
+"a": 1,
+"x": "embrasser = to kiss → embrasse. ta mère = your mother. ta sœur = your sister. appeler = to call.",
+"au": "audio/q29-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Souhaite-leur une bonne année.",
+"o": [
+"Wish them a happy new year.",
+"Wish me a happy new year.",
+"Wish them a happy birthday."
+],
+"a": 0,
+"lv": "A2",
+"x": "(A2) souhaiter = to wish. leur = to them (souhaite-moi = wish me). une bonne année = a happy new year. un bon anniversaire = a happy birthday.",
+"au": "audio/q29-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Prends de bonnes résolutions et essaie de les tenir.",
+"o": [
+"Make good resolutions and try to forget them.",
+"Make good resolutions and write them down.",
+"Make good resolutions and try to keep them."
+],
+"a": 2,
+"lv": "B1",
+"x": "(B1) prendre une résolution = to make a resolution. essayer de = to try to → essaie de. les tenir = to keep them. oublier = to forget.",
+"au": "audio/q29-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
