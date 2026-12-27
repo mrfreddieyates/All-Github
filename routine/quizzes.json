@@ -508,5 +508,90 @@
 "au": "audio/q33-6.mp3"
 }
 ]
+},
+{
+"n": 34,
+"title": "Le brunch",
+"created": "2026-12-27T14:11:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Ce dimanche, j'ai invité mes amis pour un brunch.",
+"o": [
+"This Sunday, I invited my friends for brunch.",
+"This Sunday, my friends invited me for dinner.",
+"Last Sunday, I cooked brunch for my parents."
+],
+"a": 0,
+"x": "inviter → j'ai invité. mes amis = my friends. dimanche = Sunday.",
+"au": "audio/q34-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai préparé des œufs et des crêpes.",
+"o": [
+"I bought eggs and bread.",
+"I made eggs and pancakes.",
+"I ate eggs and cake."
+],
+"a": 1,
+"x": "préparer → j'ai préparé (made). les œufs = eggs. les crêpes = pancakes/crêpes.",
+"au": "audio/q34-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Mon ami Paul a mangé dix crêpes !",
+"o": [
+"My friend Paul made ten pancakes!",
+"My friend Paul ate two pancakes!",
+"My friend Paul ate ten pancakes!"
+],
+"a": 2,
+"x": "manger → il a mangé. dix = ten, deux = two.",
+"au": "audio/q34-3.mp3"
+},
+{
+"p": "Sentence 4: tap 🔊 and listen",
+"pre": true,
+"s": "Maintenant, toutes mes chemises sont roses.",
+"o": [
+"Now, all my shirts are pink.",
+"Now, all my socks are red.",
+"Now, all my shirts are white."
+],
+"a": 0,
+"x": "maintenant = now. la chemise = shirt. rose = pink.",
+"au": "audio/q34-4.mp3"
+},
+{
+"p": "Word 5: tap 🔊 and listen",
+"pre": true,
+"s": "le lait",
+"o": [
+"The water.",
+"The milk.",
+"The juice."
+],
+"a": 1,
+"x": "le lait = milk, l'eau = water, le jus = juice.",
+"au": "audio/q34-5.mp3"
+},
+{
+"p": "Word 6: tap 🔊 and listen",
+"pre": true,
+"s": "la chaise",
+"o": [
+"The table.",
+"The bed.",
+"The chair."
+],
+"a": 2,
+"x": "la chaise = chair, la table = table, le lit = bed.",
+"au": "audio/q34-6.mp3"
+}
+]
 }
 ]
