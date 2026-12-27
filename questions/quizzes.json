@@ -127,5 +127,48 @@
 "au": "audio/q30-3.mp3"
 }
 ]
+},
+{
+"n": 31,
+"t": "2026-12-27T15:10:54Z",
+"title": "Au supermarché",
+"qs": [
+{
+"p": "Où est-ce que vous avez acheté ces pommes ?",
+"s": "Où est-ce que vous avez acheté ces pommes ?",
+"pre": true,
+"o": [
+"Where did you buy these apples?",
+"Where did you pick these apples?"
+],
+"a": 0,
+"x": "vous avez acheté = you bought (vous: polite or plural); ces pommes = these apples.",
+"au": "audio/q31-1.mp3"
+},
+{
+"p": "Pourquoi est-ce que vous n'avez pas pris de sac ?",
+"s": "Pourquoi est-ce que vous n'avez pas pris de sac ?",
+"pre": true,
+"o": [
+"Why did you take a bag?",
+"Why didn't you take a bag?"
+],
+"a": 1,
+"x": "(A2) vous n'avez pas pris = you didn't take (ne ... pas around avoir); after a negative, un sac becomes de sac.",
+"au": "audio/q31-2.mp3"
+},
+{
+"p": "Combien est-ce que vous avez payé ?",
+"s": "Combien est-ce que vous avez payé ?",
+"pre": true,
+"o": [
+"How much did you save?",
+"How much did you pay?"
+],
+"a": 1,
+"x": "combien = how much; vous avez payé = you paid (payer).",
+"au": "audio/q31-3.mp3"
+}
+]
 }
 ]
