@@ -1,7 +1,7 @@
 {
 const $ = id => document.getElementById(id), web = $('web'), strings = $('strings');
 const KEY = 'my-day', FIRST = 'se-reveiller', FIRST_FOUR = ['conduire', 'marcher', 'lire', 'partir'];
-const TAPS = 4, SPEAK_SECONDS = 2.5, HOLD = 420, MEANING = 1200, EDIT_HOLD = 4000, REVIEW_AFTER = 8, LOSS = 10, TOP = 5, STORY_PRIZE = [5, 20], RESULTS_SECONDS = 8, LONGEST = 5;
+const TAPS = 4, SPEAK_SECONDS = 2.5, HOLD = 420, MEANING = 1200, EPIC_HIT = 4.85, EDIT_HOLD = 4000, REVIEW_AFTER = 8, LOSS = 10, TOP = 5, STORY_PRIZE = [5, 20], RESULTS_SECONDS = 8, LONGEST = 5;
 const TOPICS = { move: 'Getting around', food: 'Food', work: 'Work and study', home: 'Home', body: 'Body and care', people: 'People', feel: 'Thoughts and feelings', play: 'Fun', money: 'Money and things' };
 // Nobody orders these, so they stay out of the web while the tense is Command
 const NO_COMMAND = ['pouvoir', 'devoir', 'vouloir', 'savoir', 'avoir', 'etre', 'tomber', 'perdre', 'recevoir', 'entendre', 'casser', 'se-casser', 'se-barrer', 'se-tirer', 'paumer', 'bousiller', 'cramer', 'galerer', 'flipper', 'se-planter', 'detester'];
@@ -752,13 +752,36 @@ $('play').addEventListener('click', async () => {
   $('play').textContent = 'Stop';
   for (let k = 0; k < tale.length; k++) { await line(k); if (t !== telling) return; for (const c of $('stage').children) c.classList.add('bye'); await pause(REST * 1000); if (t !== telling) return }
   hushStory();
-  if (wonNow) {
-    const r = me.round?.at === me.ended ? me.round : null, best = r && r.high && r.coins > r.high;
-    $('stage').dataset.say = `You won ${wonNow} coins!` + (r ? ` Final score: ${r.coins.toLocaleString('en')}${best ? ', a new best!' : ''}` : '');
-    if (best && !r.beaten) { r.beaten = true; save(); Sound.cheer() }
-  }
+  if (kind === 'pays' && me.round?.at === me.ended) return finale(me.round);
   progress(lengthTo(tale.length)); // full until it is played again
 });
+// After the story of a finished day: its total in the middle of the screen, with music. "Continue" starts the next day at once.
+let endMusic = null;
+function finale(r) {
+  const best = r.high && r.coins > r.high, first = !r.high && r.coins, total = $('sumup');
+  $('story').close();
+  $('gained').textContent = wonNow ? `${wonNow} coin${wonNow === 1 ? '' : 's'} from your story` : '';
+  $('compare').textContent = best ? `New best! You beat ${r.high.toLocaleString('en')}` : first ? 'Your first score to beat' : r.high ? `Your best is ${me.high[r.min].toLocaleString('en')}` : '';
+  total.classList.toggle('long', r.coins > 999);
+  $('finale').showModal();
+  $('onto').focus();
+  endMusic = Sound.epic();
+  if (best && !r.beaten) { r.beaten = true; save(); Sound.cheer(EPIC_HIT) }
+  // The number climbs with the music and lands on the last chord
+  const from = performance.now(), show = n => { total.textContent = n.toLocaleString('en') };
+  total.setAttribute('aria-label', `${r.coins} points`);
+  if (still.matches) return show(r.coins);
+  show(0);
+  (function climb() {
+    if (!$('finale').open) return;
+    const k = Math.min(1, (performance.now() - from) / EPIC_HIT / 1000);
+    show(Math.round(r.coins * (1 - (1 - k) ** 2)));
+    if (k < 1) return requestAnimationFrame(climb);
+    total.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }, { transform: 'scale(1)' }], { duration: 500, easing: 'ease-out' });
+  })();
+}
+$('finale').addEventListener('close', () => { endMusic?.(); endMusic = null });
+$('onto').addEventListener('click', () => { $('finale').close(); newDay(me.length) });
 for (const d of [$('story'), $('menu'), $('time'), $('edit'), $('done'), $('board'), $('past')]) {
   d.querySelector('.x').addEventListener('click', () => d.close());
   d.addEventListener('click', e => { if (e.target === d) d.close() });
@@ -912,7 +935,7 @@ $('swap').addEventListener('click', () => {
   $('swap').parentElement.hidden = true;
 });
 
-Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=24').then(r => r.json()))).then(([list, linking, times]) => {
+Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=25').then(r => r.json()))).then(([list, linking, times]) => {
   links = linking.map((l, k) => ({ ...l, k }));
   Sound.setTimes(times);
   verbs = list;

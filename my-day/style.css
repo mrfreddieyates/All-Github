@@ -141,3 +141,11 @@ dialog .x{width:44px;padding:0;border-color:transparent}
 section p a{color:#0b5d8f}
 /* Sound only: just the picture */
 .b.silent .words{display:none}.b.silent .pics img{height:4.6em;width:4.6em}
+/* The end of a round fills the screen */
+#finale{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;padding:24px;background:radial-gradient(circle at 50% 42%,#3a2a12,#12162b 62%,#0a0d1c);color:#fff;text-align:center}
+#finale[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+#finale p{margin:0;font-size:18px}#finale p:empty{display:none}
+#sumup{font-size:clamp(64px,min(34vw,27vh),190px);line-height:1;font-weight:800;color:#ffd75e;font-variant-numeric:tabular-nums}
+#sumup.long{font-size:clamp(56px,min(24vw,27vh),150px)}
+#finale #points{font-size:24px;font-weight:700;margin-bottom:10px}#compare{font-weight:700;color:#ffe9a8}
+#onto{margin-top:min(28px,4vh);min-width:220px;min-height:60px;font-size:22px;background:#ffd75e;border-color:#ffd75e;color:#12162b}
