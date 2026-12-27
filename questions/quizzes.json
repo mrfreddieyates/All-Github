@@ -84,5 +84,48 @@
 "au": "audio/q29-3.mp3"
 }
 ]
+},
+{
+"n": 30,
+"t": "2026-12-27T02:10:53Z",
+"title": "À la salle de sport",
+"qs": [
+{
+"p": "Est-ce que tu t'entraînais déjà quand je suis arrivé ?",
+"s": "Est-ce que tu t'entraînais déjà quand je suis arrivé ?",
+"pre": true,
+"o": [
+"Were you already working out when I arrived?",
+"Were you already resting when I arrived?"
+],
+"a": 0,
+"x": "(B1) tu t'entraînais = you were working out (imparfait, ongoing action); quand je suis arrivé = when I arrived (passé composé, one moment).",
+"au": "audio/q30-1.mp3"
+},
+{
+"p": "Combien de kilomètres est-ce que tu as couru ?",
+"s": "Combien de kilomètres est-ce que tu as couru ?",
+"pre": true,
+"o": [
+"How many kilometers did you walk?",
+"How many kilometers did you run?"
+],
+"a": 1,
+"x": "tu as couru = you ran (courir); combien de kilomètres = how many kilometers.",
+"au": "audio/q30-2.mp3"
+},
+{
+"p": "Où est-ce que tu as laissé ta bouteille d'eau ?",
+"s": "Où est-ce que tu as laissé ta bouteille d'eau ?",
+"pre": true,
+"o": [
+"Where did you buy your water bottle?",
+"Where did you leave your water bottle?"
+],
+"a": 1,
+"x": "tu as laissé = you left (laisser, leave something somewhere); ta bouteille d'eau = your water bottle.",
+"au": "audio/q30-3.mp3"
+}
+]
 }
 ]
