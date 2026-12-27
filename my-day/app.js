@@ -1,7 +1,7 @@
 {
 const $ = id => document.getElementById(id), web = $('web'), strings = $('strings');
 const KEY = 'my-day', FIRST = 'se-reveiller', FIRST_FOUR = ['conduire', 'marcher', 'lire', 'partir'];
-const TAPS = 4, SPEAK_SECONDS = 2.5, HOLD = 420, MEANING = 1200, FADE = 260, EPIC_HIT = 4.85, EDIT_HOLD = 4000, REVIEW_AFTER = 8, LOSS = 10, TOP = 5, STORY_PRIZE = [5, 20], RESULTS_SECONDS = 8, LONGEST = 5;
+const TAPS = 4, SPEAK_SECONDS = 2.5, HOLD = 420, MEANING = 1200, FADE = 260, SMALL = .36, SIDE = .35, GLANCE = 1500, EPIC_HIT = 4.85, EDIT_HOLD = 4000, REVIEW_AFTER = 8, LOSS = 10, TOP = 5, STORY_PRIZE = [5, 20], RESULTS_SECONDS = 8, LONGEST = 5;
 const TOPICS = { move: 'Getting around', food: 'Food', work: 'Work and study', home: 'Home', body: 'Body and care', people: 'People', feel: 'Thoughts and feelings', play: 'Fun', money: 'Money and things' };
 // Nobody orders these, so they stay out of the web while the tense is Command
 const NO_COMMAND = ['pouvoir', 'devoir', 'vouloir', 'savoir', 'avoir', 'etre', 'tomber', 'perdre', 'recevoir', 'entendre', 'casser', 'se-casser', 'se-barrer', 'se-tirer', 'paumer', 'bousiller', 'cramer', 'galerer', 'flipper', 'se-planter', 'detester'];
@@ -68,7 +68,7 @@ function pickFour(id) {
 
 // ---- Bubbles. Each one is pulled to its place by a spring, and its string follows it ----
 function bubble(id, role, slot = 0) {
-  const v = byId[id], el = document.createElement('button'), n = { v, el, role, slot, taps: 0, show: 0, skip: between(1, 4), saying: null, heard: false, x: 0, y: 0, s: 0, vx: 0, vy: 0, vs: 0, pluck: 0, at: 0, wait: 0, drift: Math.random() * 6 };
+  const v = byId[id], el = document.createElement('button'), n = { v, el, role, slot, taps: 0, show: 0, skip: between(1, 4), saying: null, say: null, next: true, small: [], heard: false, x: 0, y: 0, s: 0, vx: 0, vy: 0, vs: 0, pluck: 0, at: 0, wait: 0, drift: Math.random() * 6 };
   el.className = 'b';
   el.type = 'button';
   el.dataset.t = v.topic;
@@ -78,14 +78,19 @@ function bubble(id, role, slot = 0) {
   strings.append(n.line);
   web.append(el);
   listen(n);
+  if (role === 'kid') helpers(n);
   nodes.push(n);
   return n;
 }
-function remove(n) { n.el.remove(); n.line.remove(); nodes = nodes.filter(m => m !== n) }
+function remove(n) { n.el.remove(); n.line.remove(); n.small.forEach(s => s.remove()); nodes = nodes.filter(m => m !== n) }
 // The sentence on a bubble now. A verb has five, the shortest first, and a bubble uses four of them.
-const showing = n => n.role !== 'kid' ? 0 : n.show < n.skip ? n.show : n.show + 1;
+const place = (n, k) => k < n.skip ? k : k + 1;
+const showing = n => n.role !== 'kid' ? 0 : n.say ?? place(n, n.show);
+const previous = n => n.say ?? (n.show ? place(n, n.show - 1) : null); // the last sentence it said
 function draw(n, english = false) {
-  const { el, v } = n, i = showing(n), w = el.children[1], silent = n.role === 'kid' && me.mode === 'sound', hush = silent || n.role === 'kid' && me.mode !== 'tap' && !n.heard;
+  const { el, v } = n, w = el.children[1], silent = n.role === 'kid' && me.mode === 'sound', hush = silent || n.role === 'kid' && me.mode !== 'tap' && !n.heard;
+  const i = english && hush ? previous(n) ?? showing(n) : showing(n); // with the words hidden, the English is for the sentence just heard
+  if (n.role === 'mid') n.small.splice(0).forEach(s => s.remove());
   el.classList.toggle('mid', n.role === 'mid');
   el.classList.toggle('old', n.role === 'old');
   el.classList.toggle('silent', silent && !english);
@@ -100,22 +105,37 @@ function draw(n, english = false) {
 }
 function measure() {
   const W = web.clientWidth, H = web.clientHeight, top = 50;
-  let d = Math.min(W * .4, (H - top) * .44, 210), dx, dy, mid;
+  let d = Math.min(W * .4, (H - top) * .44, 210), dx, dy, mid, small;
   for (;; d *= .97) {
     mid = d * 1.06;
     dx = Math.min(W / 2 - d / 2 - 8, 320);
-    dy = Math.min((H - top) / 2 - d / 2 - 6, 230);
-    if (Math.hypot(dx, dy) > (d + mid) / 2 + 14 || d < 70) break;
+    small = Math.max(40, d * SMALL);
+    dy = Math.min((H - top - small / 2) / 2 - d / 2 - 6, 230);
+    // Room for the big bubbles, and for the small one of an upper bubble that sits nearest the middle
+    if (Math.hypot(dx, dy) > (d + mid) / 2 + 12 && Math.hypot(dx - SIDE * d, dy - d / 2) > (small + mid) / 2 + 2 && Math.hypot(SIDE * d, 2 * dy - d / 2) > (d + small) / 2 + 2 || d < 70) break;
   }
-  size = { W, H, d, mid, dx, dy, cx: W / 2, cy: top + (H - top) / 2 };
+  const row = d < 80 && W > H * 1.8; // a phone on its side: all five in one row
+  if (row) {
+    d = Math.min(W / 5.9, (H - top) / (1 + SMALL / 2) - 8);
+    mid = d * 1.06;
+    small = d * SMALL;
+    dx = Math.min((W - d) / 4 - 4, d * 1.4);
+    dy = 0;
+  }
+  size = { W, H, d, mid, small, row, dx, dy, cx: W / 2, cy: top + (H - top - small / 2) / 2 };
   B = mid;
-  for (const n of nodes) { n.el.style.width = n.el.style.height = B + 'px'; n.el.style.fontSize = B / 10 + 'px' }
+  for (const n of nodes) {
+    n.el.style.width = n.el.style.height = B + 'px';
+    n.el.style.fontSize = B / 10 + 'px';
+    for (const s of n.small) { s.style.width = s.style.height = small + 'px'; s.style.fontSize = small / 3 + 'px' }
+  }
 }
 function goal(n) {
-  const { cx, cy, dx, dy, d } = size;
+  const { cx, cy, dx, dy, d, row } = size;
   if (n.role === 'mid') return [cx, cy, 1];
   if (n.role === 'old') return [cx - n.slot * 52, 25, n.slot * 52 > cx - 20 ? 0 : 42 / B];
   if (n.role === 'gone') return [n.x, n.y, 1.25];
+  if (row) return [cx + (n.slot % 2 ? dx : -dx) * (n.slot > 1 ? 2 : 1), cy, d / B];
   return [cx + (n.slot % 2 ? dx : -dx), cy + (n.slot > 1 ? dy : -dy), d / B];
 }
 let before = 0;
@@ -134,6 +154,11 @@ function frame(now) {
     n.py = n.y + bob;
     n.el.style.transform = `translate(${n.x - B / 2}px,${n.py - B / 2}px) scale(${Math.max(0, n.s)})`;
     n.el.style.zIndex = n.role === 'mid' ? 2 : 1;
+    n.small.forEach((s, k) => { // they hang from the lower edge and move with their bubble
+      const part = Math.max(0, n.s) * B, half = size.small / 2;
+      s.style.transform = `translate(${n.x + (k ? SIDE : -SIDE) * part - half}px,${n.py + part / 2 - half}px) scale(${part / size.d})`;
+      if (n.role === 'gone') s.style.opacity = Math.max(0, 1 - (now - n.at) / 220);
+    });
     if (n.role === 'gone') n.el.style.opacity = Math.max(0, 1 - (now - n.at) / 220);
   }
   // Strings: a plucked string swings from side to side and settles
@@ -156,7 +181,9 @@ function kids(from) { // the four new bubbles shoot out of the middle, one after
   const quick = still.matches ? 0 : 130, t = performance.now();
   me.four.forEach((o, i) => {
     const n = bubble(o.id, 'kid', i);
-    n.taps = n.show = o.taps;
+    n.taps = o.taps;
+    n.show = o.show ?? o.taps;
+    n.skip = o.skip ??= n.skip;
     n.x = from.x; n.y = from.y;
     n.wait = t + i * quick;
     n.vx = (Math.random() - .5) * 900;
@@ -190,7 +217,7 @@ function look() {
   for (const b of $('tense').children) b.setAttribute('aria-pressed', b.dataset.k === me.tense);
   for (const b of $('who').children) b.setAttribute('aria-pressed', b.dataset.k === me.who);
   $('note').textContent = me.tense === 'command' ? 'Commands exist for you, we and you all. The other forms show the "you" command.'
-    : me.who === 'je' ? '' : 'Your device\'s own French voice reads this form.';
+    : '';
   $('kids').checked = me.kids;
   showScore();
 }
@@ -213,7 +240,7 @@ async function grow(n) {
   nodes.filter(k => k.role === 'old').forEach(k => k.slot++);
   m.role = 'old'; m.slot = 0;
   nodes.filter(k => k.role === 'old' && k.slot > 11).forEach(remove);
-  n.role = 'mid'; n.taps = n.show = 0;
+  n.role = 'mid'; n.taps = n.show = 0; n.say = null;
   draw(m); draw(n);
   look();
   await pause(still.matches ? 0 : 430);
@@ -400,7 +427,7 @@ function heard(l) {
   look();
 }
 let speaking = null; // "Say it yourself": the bubble that is waiting for the person to speak
-async function tap(n) {
+async function tap(n, repeat = false) { // repeat: the small bubble that says the last sentence again
   Sound.wake();
   if (speaking) { const s = speaking; s.go(); if (s.n === n) return } // tapped again: play it now
   if (busy || n.role === 'gone') return;
@@ -409,8 +436,9 @@ async function tap(n) {
     if (me.day) me.day.ready = false;
     Object.assign(me, { story: [], picked: [], ended: 0 });
   }
-  const l = now(n.v, showing(n)); // what the bubble says is what it shows
-  if (n.saying) { // tapped again before the words changed: the same sentence once more. It is still the same tap, so it wins nothing.
+  const old = repeat ? previous(n) : null, i0 = old ?? showing(n), l = now(n.v, i0); // what the bubble says is what it shows
+  const again = !!n.saying && !repeat;
+  if (again) { // tapped again before the words changed: the same sentence once more. It is still the same tap, so it wins nothing.
     n.el.children[1].classList.remove('fade');
     Sound.pop(1, .25);
     n.vs += 2;
@@ -424,11 +452,13 @@ async function tap(n) {
     if (n.role === 'old') goBack(n);
     return Sound.say(l);
   }
-  const again = !!n.saying, saying = n.saying = {};
+  if (!n.saying) n.next = old === null; // a repeat doesn't move on to the next sentence
+  const saying = n.saying = {};
+  n.say = i0;
   if (!again) {
     n.taps++;
-    n.heard = false;
-    me.four[n.slot].taps = n.taps % TAPS;
+    n.heard = old !== null;
+    Object.assign(me.four[n.slot], n.taps === TAPS ? { taps: 0, show: 0 } : { taps: n.taps, show: n.show + n.next });
     Sound.pop(1 + n.taps * .08);
     pluck(n, 34);
     n.vs += 3;
@@ -437,7 +467,7 @@ async function tap(n) {
   const i = n.taps;
   busy = i === TAPS;
   tip('');
-  if (me.mode === 'speak') {
+  if (me.mode === 'speak' && old === null) {
     Sound.hush();
     tip('Say in French: ' + prompt(l));
     await new Promise(done => {
@@ -468,7 +498,8 @@ async function tap(n) {
     words.remove('fade');
     n.saying = null;
     n.heard = false;
-    n.show = n.taps;
+    n.say = null;
+    n.show += n.next;
     if (n.role === 'kid') draw(n, !!n.el.dataset.eng);
     if (n.el.isConnected) Sound.load(now(n.v, showing(n)))?.catch(() => {});
   }
@@ -482,14 +513,40 @@ function listen(n) {
   n.el.addEventListener('pointerdown', e => {
     held = false;
     if (e.button || n.role === 'gone') return;
-    edit = setTimeout(() => { lift(); askEdit(n) }, EDIT_HOLD);
-    timer = setTimeout(() => { held = true; if (n.role === 'old') return tip(words(now(n.v, 0)).en); n.el.dataset.eng = 1; draw(n, true) }, HOLD);
+    edit = setTimeout(() => { held = true; lift(); askEdit(n) }, EDIT_HOLD);
+    if (n.role !== 'kid') timer = setTimeout(() => { held = true; if (n.role === 'old') return tip(words(now(n.v, 0)).en); n.el.dataset.eng = 1; draw(n, true) }, HOLD);
   });
   for (const e of ['pointerup', 'pointercancel', 'pointerleave']) n.el.addEventListener(e, lift);
   n.el.addEventListener('contextmenu', e => e.preventDefault());
   n.el.addEventListener('click', () => { if (!held) tap(n); held = false });
   n.el.addEventListener('keydown', e => { if (e.key === 'e') draw(n, true); if (e.key === 'm') askEdit(n) });
   n.el.addEventListener('keyup', e => { if (e.key === 'e') draw(n) });
+}
+
+// Two small bubbles on each outer bubble: hold the left one for the English, tap the right one to hear the last sentence again
+function helpers(n) {
+  const make = (kind, label, inside) => {
+    const s = document.createElement('button');
+    s.className = 'small ' + kind;
+    s.type = 'button';
+    s.dataset.t = n.v.topic;
+    s.setAttribute('aria-label', label);
+    s.innerHTML = inside;
+    s.addEventListener('contextmenu', e => e.preventDefault());
+    web.append(s);
+    n.small.push(s);
+    return s;
+  };
+  const eng = make('eng', 'Hold for English', 'EN');
+  const rep = make('rep', 'Say it again', '<svg viewBox="0 0 24 24"><path d="M4.5 11a7.6 7.6 0 0 1 13-4.4L20 9M20 4v5h-5M19.5 13a7.6 7.6 0 0 1-13 4.4L4 15M4 20v-5h5"/></svg>');
+  let since = 0, timer;
+  const show = () => { clearTimeout(timer); since = performance.now(); n.el.dataset.eng = 1; draw(n, true) };
+  const hide = () => { clearTimeout(timer); if (n.el.dataset.eng) { delete n.el.dataset.eng; if (n.role === 'kid') draw(n) } };
+  const lift = () => { if (since) timer = setTimeout(hide, performance.now() - since < HOLD ? GLANCE : 0); since = 0 }; // a quick tap shows it for a moment too
+  eng.addEventListener('pointerdown', e => { if (e.button || n.role !== 'kid') return; eng.setPointerCapture(e.pointerId); show() });
+  for (const e of ['pointerup', 'pointercancel']) eng.addEventListener(e, lift);
+  eng.addEventListener('click', e => { if (!e.detail) { show(); lift() } }); // from a keyboard
+  rep.addEventListener('click', () => { if (n.role === 'kid') tap(n, true) });
 }
 
 // Back along the path: an earlier verb takes the middle again, with the four bubbles it had
@@ -826,7 +883,7 @@ function newDay(minutes) { // the verbs learned and the coins stay
   save();
   restart();
   clock();
-  tip('Tap a bubble 4 times, hold for English');
+  tip('Tap a bubble 4 times. Hold EN for English');
 }
 
 // ---- The timer: the sun crosses the bar and the day ends when it reaches the moon ----
@@ -959,7 +1016,7 @@ $('swap').addEventListener('click', () => {
   $('swap').parentElement.hidden = true;
 });
 
-Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=26').then(r => r.json()))).then(([list, linking, times]) => {
+Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=27').then(r => r.json()))).then(([list, linking, times]) => {
   links = linking.map((l, k) => ({ ...l, k }));
   Sound.setTimes(times);
   verbs = list;
@@ -981,7 +1038,7 @@ Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=26').then(r 
   restart();
   const ro = new ResizeObserver(measure);
   ro.observe(web);
-  tip(me.webs ? 'Hold a bubble to see the English' : 'Tap a bubble 4 times, hold for English');
+  tip(me.webs ? 'Hold EN to see the English' : 'Tap a bubble 4 times. Hold EN for English');
   requestAnimationFrame(frame);
   if (old.day?.ready && !('ended' in old) && me.story.length > 1) keepStory(me.length, me.lastTime[me.length] || 0); // the last day finished before stories were kept
   if (me.run) me.extra = 1;
