@@ -40,7 +40,8 @@ h1{font-size:27px;line-height:1;font-weight:800;margin:0;white-space:nowrap}
 .pics{display:flex;justify-content:center;pointer-events:none}
 .pics img{height:3.9em;width:3.9em;display:block}
 .pics img+img{height:2.6em;width:2.6em;align-self:flex-end;margin-left:-.7em}
-.words{width:86%;line-height:1.12;font-weight:600;font-size:var(--f);text-align:center;text-wrap:balance;pointer-events:none}
+.words{width:86%;line-height:1.12;font-weight:600;font-size:var(--f);text-align:center;text-wrap:balance;pointer-events:none;transition:opacity .25s}
+.words.fade{opacity:0}
 .words b{font-weight:800;color:#b3123c}
 .words.hush{letter-spacing:.2em;font-weight:800;color:#5a6a88}
 .words.eng{color:#0b5d8f;font-style:italic}
