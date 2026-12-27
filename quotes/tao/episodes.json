@@ -1357,5 +1357,43 @@
   "chapters": [
    "Law 5: So much depends on reputation"
   ]
+ },
+ {
+  "id": "36",
+  "book": "Spy the Lie",
+  "title": "Convey, Don't Convince",
+  "chapter": "Verbal deceptive behaviors",
+  "quote": "The idea that honest people tend to convey information, while people hiding something often try to convince you instead. (Philip Houston, Michael Floyd and Susan Carnicero)",
+  "passage": "From Spy the Lie by Philip Houston, Michael Floyd and Susan Carnicero",
+  "meaning": "Imagine your mom asks, did you eat the last cookie? One kid says, no, I didn't. Simple. Another kid says, Mom, I would never do that. I'm a good kid. Ask anyone, I always share. Notice the difference? The first kid just answered. The second kid didn't really say no. Instead, he tried to convince her he's a good person. The authors of Spy the Lie, who worked for the CIA, noticed this pattern again and again. People telling the truth usually just give the facts, because they expect to be believed. People hiding something often lean on what they call convincing statements, like I'm an honest person, I'd never do that, or swear-type words, instead of answering the actual question. One convincing statement alone doesn't prove someone is lying. But it's a signal to listen closely and gently ask the question again.",
+  "example": "Think about hiring people or picking partners for your show and platform. You ask a possible partner, have you delivered a project like this on time before? If they say, yes, here are two examples, that's conveying. If they say, I'm known as the most reliable person in this industry, everybody loves working with me, they haven't actually answered. Calmly ask again, can you walk me through one project that finished on time? This also works in reverse. When you're pitching, skip the big claims and give clear facts, because facts build trust. Here's a small practice for today. In your next important conversation, notice whether people answer the question you asked, or something else. And a question to sit with. When do you find yourself trying to convince instead of simply telling the truth?",
+  "summary": "Honest answers convey facts; watch for big claims about character that replace a real answer, and ask again.",
+  "v": "20261226",
+  "tips": [
+   {
+    "type": "do",
+    "text": "Listen for whether the person actually answered the question you asked."
+   },
+   {
+    "type": "dont",
+    "text": "Don't treat one convincing statement as proof of a lie; look for a cluster."
+   },
+   {
+    "type": "do",
+    "text": "If you get a non-answer, calmly ask the same question again."
+   },
+   {
+    "type": "dont",
+    "text": "Don't lead with big claims about yourself when you pitch; give clear facts."
+   },
+   {
+    "type": "do",
+    "text": "Ask for specific examples when someone makes a broad promise."
+   }
+  ],
+  "chapters": [
+   "Verbal deceptive behaviors",
+   "Convincing statements"
+  ]
  }
 ]
