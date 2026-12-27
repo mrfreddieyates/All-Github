@@ -67,19 +67,42 @@ blockquote{margin:0;font:500 clamp(21px,3.2vw,30px)/1.3 Fraunces,Georgia,serif}
 cite{display:block;margin-top:10px;font:400 15px Inter,sans-serif;font-style:normal;color:var(--mut)}
 .note{margin-top:28px;font-size:14px;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){li{transition:none}li.on{transform:none}}
-#tchw h4{margin:14px 0 6px;font-size:13px;color:var(--ink);text-transform:uppercase;letter-spacing:.05em}#tch{margin:0;padding-left:18px;color:#d8d0c0;font-size:14px;line-height:1.6}#tchw[hidden]{display:none}</style>
+#tchw h4{margin:14px 0 6px;font-size:13px;color:var(--ink);text-transform:uppercase;letter-spacing:.05em}#tch{margin:0;padding-left:18px;color:#d8d0c0;font-size:14px;line-height:1.6}#tchw[hidden]{display:none}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:flex-end;max-width:1000px;margin:0 auto;padding:10px 16px;background:var(--bg)}
+.top+main{padding-top:8px}
+#mbtn{display:flex;align-items:center;gap:10px}#mbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+#menu{position:absolute;right:16px;top:62px;width:min(280px,calc(100vw - 32px));background:var(--card);border:1px solid #3a3a3a;border-radius:20px;padding:8px;display:grid;gap:4px;box-shadow:0 12px 32px #000}
+#menu[hidden],#lessons[hidden],#abar[hidden],#tao[hidden]{display:none}
+#menu button{border:0;border-radius:14px;text-align:left;min-height:48px}#menu button:hover,#menu button[aria-current=page]{background:#262626}
+.pick{display:block;margin:0 0 12px}.pick span{display:block;margin:0 0 4px;font-size:14px;color:var(--mut)}#tao .pick select{width:100%}
+.pick.end{margin:28px 0 0}
+.auto{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 16px}.auto button{flex:none}.auto p{flex:1 1 240px;margin:0;font-size:14px;color:var(--mut)}
+#lessons h2{margin:0 0 4px}#lessons h3{margin:28px 0 4px;font:700 20px Fraunces,Georgia,serif;color:var(--ink)}
+.les{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-top:1px solid #2a2a2a}
+.les>button{width:48px;height:48px;padding:0;display:grid;place-items:center}.les svg,#abar svg{width:20px;height:20px;fill:currentColor}
+.les a{color:var(--mut);text-decoration:none;font-size:14px;min-height:44px}.les a b{display:block;font-size:17px;font-weight:600;color:var(--cink)}
+.les.cur>button{background:var(--acc);border-color:var(--acc);color:#fff}.les.cur a b{color:var(--acc)}
+.les a:focus-visible,#teps a:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:6px}
+#abar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#1c1c1c;border-top:1px solid #3a3a3a;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+#abar>div{max-width:968px;margin:0 auto;display:flex;align-items:center;gap:8px}#abar p{flex:1;margin:0;font-size:14px;color:var(--mut)}#abar b{display:block;font-size:16px;color:var(--cink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#abar button{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center}
+.playing main{padding-bottom:130px}
+</style>
 </head>
 <body class="taoonly">
+<div class="top"><button id="mbtn" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><nav id="menu" aria-label="Menu" hidden><button data-go="lessons">Daily lessons</button><button data-go="latest">Latest lesson</button></nav></div>
 <main>
+<section id="lessons" hidden><h2 class="th">Daily lessons</h2><p class="ts" id="lsum"></p><div class="auto"><button class="main" id="lauto">Auto-play all lessons</button><button id="lsort"></button><p id="lhint"></p></div><div id="llist"></div></section>
 <header>
 <div><h1 id="ttl">Three good words this hour</h1><p class="when" id="when"></p></div>
 <div class="ctrl"><button id="prev" aria-label="Earlier set">Earlier</button><button class="main" id="all">Play all three</button><button id="next" aria-label="Later set">Later</button><button id="saved">Saved (0)</button></div>
 </header>
-<section id="tao" hidden><div class="show" id="tshow" hidden><div class="track" id="ttrack"></div><div class="dots" id="tdots"></div></div><p class="tk" id="tkick"></p><h2 class="th" id="tttl"></h2><p class="ts" id="tsum"></p><div class="ctrl"><button class="main" id="tall">Play whole episode</button><select id="trate" aria-label="Playback speed"><option value="1">1x</option><option value="1.2">1.2x</option><option value="1.4">1.4x</option><option value="1.5">1.5x</option><option value="1.6">1.6x</option></select></div><div class="prog" id="tprog" hidden><div class="bar"><i id="tbar"></i></div><p id="tstat" aria-live="polite"></p></div><ol id="tsteps"></ol><div class="tips" id="ttips" hidden><h3>Tips</h3><ul id="tlist"></ul><div id="tchw" hidden><h4>Chapters it draws on</h4><ul id="tch"></ul></div></div><nav class="books"><h3>Books</h3><div class="tabs" id="ttabs" role="tablist"></div><div id="teps"></div></nav></section>
+<section id="tao" hidden><label class="pick"><span>Choose a lesson</span><select class="lpick"></select></label><div class="auto"><button id="tauto">Auto-play this book</button><p id="thint"></p></div><div class="show" id="tshow" hidden><div class="track" id="ttrack"></div><div class="dots" id="tdots"></div></div><p class="tk" id="tkick"></p><h2 class="th" id="tttl"></h2><p class="ts" id="tsum"></p><div class="ctrl"><button class="main" id="tall">Play whole episode</button><select id="trate" aria-label="Playback speed"><option value="1">1x</option><option value="1.2">1.2x</option><option value="1.4">1.4x</option><option value="1.5">1.5x</option><option value="1.6">1.6x</option></select></div><div class="prog" id="tprog" hidden><div class="bar"><i id="tbar"></i></div><p id="tstat" aria-live="polite"></p></div><ol id="tsteps"></ol><div class="tips" id="ttips" hidden><h3>Tips</h3><ul id="tlist"></ul><div id="tchw" hidden><h4>Chapters it draws on</h4><ul id="tch"></ul></div></div><label class="pick end"><span>Choose a lesson</span><select class="lpick"></select></label><nav class="books"><h3>Books</h3><div class="tabs" id="ttabs" role="tablist"></div><div id="teps"></div></nav></section>
 <ol id="list"></ol>
 <form id="send" hidden><label for="mail">Your email</label><div class="row"><input id="mail" type="email" autocomplete="email" placeholder="you@example.com" required><button class="main" type="submit">Email my saved quotes</button></div><p>This opens an email to yourself with your saved quotes. Press send and Claude can read them from your inbox. Your address stays on this device only.</p></form>
 <p class="note">Read aloud by Kokoro, an open-source voice model, using its male voice “Michael”. A new set of three appears every hour. Tap the heart to save a quote to your Saved list. <span id="where">Saves stay in this browser. To send them to Claude, open Saved and email them to yourself.</span></p>
 </main>
+<div id="abar" role="region" aria-label="Auto-play" hidden><div><p><b id="aname"></b><span id="astat"></span></p><button id="apause"></button><button id="askip" aria-label="Go to the previous lesson now"><svg viewBox="0 0 24 24"><path d="M5 4v16l10-8zM16 4h3v16h-3z"/></svg></button><button id="astop" aria-label="Stop auto-play"><svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg></button></div></div>
 <audio id="au" preload="none"></audio><audio id="tau" preload="none"></audio>
 <script>
 {
@@ -183,6 +206,7 @@ async function slides(e){
   if(!reduce)sTimer=setInterval(()=>{const n=tr.children.length;step++;if(step>=n){clearInterval(sTimer);tr.scrollTo({left:0,behavior:'smooth'});return}tr.scrollTo({left:step*tr.clientWidth,behavior:'smooth'})},4000);
   tr.addEventListener('touchstart',()=>clearInterval(sTimer),{passive:true,once:true});
 }
+let auto=null,view='lesson',newest=true;
 let eps=[],ep=null,tc=-1,tq=[],whole=false,rate=1.2,book='';
 const bkey=e=>(e.book||'the Tao Te Ching').replace(/^the /i,'The ');
 function tabs(){
@@ -192,12 +216,12 @@ function tabs(){
 }
 try{const r=parseFloat(localStorage.getItem('tao-rate2'));if([1,1.2,1.4,1.5,1.6].includes(r))rate=r}catch(e){}
 $('trate').value=String(rate);
-const setRate=()=>{tau.defaultPlaybackRate=rate;tau.playbackRate=rate;tau.preservesPitch=true};
+const setRate=()=>{const x=auto&&auto.wait?1:rate;tau.defaultPlaybackRate=x;tau.playbackRate=x;tau.preservesPitch=true};
 const fmt=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
 const stat=(t,done)=>{$('tprog').hidden=false;$('tprog').classList.toggle('done',!!done);$('tstat').textContent=t};
 const tmark=()=>{for(const li of $('tsteps').children){const on=+li.dataset.n===tc;li.classList.toggle('on',on);li.querySelector('button').innerHTML=on?stop:play}};
 const thalt=()=>{tq=[];tau.pause();if(tc>=0)stat('Paused');tc=-1;tmark()};
-const tstart=n=>{halt();tc=n;tau.src=`tao/audio/${ep.id}/${P[n][0]}.mp3?v=${encodeURIComponent(ep.v||'1')}`;setRate();tau.play().catch(()=>{tc=-1;tmark()});tmark()};
+const tstart=n=>{halt();tc=n;tau.src=`tao/audio/${ep.id}/${P[n][0]}.mp3?v=${encodeURIComponent(ep.v||'1')}`;setRate();tau.play().catch(e=>{if(e&&e.name==='AbortError')return;if(auto){auto.fail=true;abar();return}tc=-1;tmark()});tmark()};
 function tshow(id){
   ep=eps.find(e=>e.id===id)||eps[eps.length-1];if(!ep)return;thalt();whole=false;$('tprog').hidden=true;$('tbar').style.width='0';
   const src=/^\d/.test(ep.chapter)?'Chapter '+ep.chapter:ep.chapter;const bk=(ep.book||'the Tao Te Ching').replace(/^the /,'The ');$('tkick').textContent=`A lesson from ${bk} · Episode ${+ep.id} · ${src}`;
@@ -205,21 +229,98 @@ function tshow(id){
   slides(ep);
   const tp=Array.isArray(ep.tips)?ep.tips:[];$('ttips').hidden=!tp.length;{const ch=Array.isArray(ep.chapters)?ep.chapters:[];$('tchw').hidden=!ch.length;$('tch').innerHTML=ch.map(c=>`<li>${esc(String(c))}</li>`).join('')}$('tlist').innerHTML=tp.map(t=>{const d=t.type==='do';return `<li class="${d?'do':'dont'}"><b>${d?'Do:':'Don\'t:'}</b> ${esc(t.text||'')}</li>`}).join('');
   if(book!=='All lessons')book=bkey(ep);tabs();
+  for(const x of document.querySelectorAll('.lpick'))x.value=ep.id;hints();lmark();
   $('tsteps').innerHTML=P.map(([f,l,k],n)=>{const x=esc(ep[k]);const b=k==='quote'?`<p class="q">“${x}”</p>`:`<details><summary>Read along</summary><p class="t">${x}${k==='example'?'\n\nAnd once more: “'+esc(ep.quote)+'”':''}</p></details>`;return `<li data-n="${n}"><div class="acts"><button class="pl" aria-label="Play ${l}">${play}</button></div><div><h3>${n+1}. ${l}</h3>${b}</div></li>`}).join('');
 }
-tau.addEventListener('timeupdate',()=>{if(tc<0)return;const d=tau.duration,t=tau.currentTime;const frac=whole?(tc+(d?t/d:0))/3:(d?t/d:0);$('tbar').style.width=(frac*100)+'%';stat(`${whole?'Part '+(tc+1)+' of 3: ':''}${P[tc][1]} · ${fmt(t/rate)} / ${fmt(d/rate)}`)});
-tau.addEventListener('ended',()=>{const li=$('tsteps').children[tc];li&&li.classList.add('fin');if(tq.length)tstart(tq.shift());else{const w=whole;tc=-1;tmark();$('tbar').style.width='100%';stat(w?'✓ Episode finished':'✓ Part finished',true);whole=false}});
-au.addEventListener('play',thalt);
-$('tsteps').addEventListener('click',e=>{const b=e.target.closest('li button');if(!b)return;const n=+b.closest('li').dataset.n;if(n===tc)thalt();else{whole=false;tq=[];tstart(n)}});
-$('tall').addEventListener('click',()=>{for(const li of $('tsteps').children)li.classList.remove('fin');tq=[1,2];tstart(0);whole=true});
-$('ttabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.b;if(k==='All lessons'){book=k;tabs();return}const l=eps.filter(x=>bkey(x)===k).pop();if(l){tshow(l.id);book=k;tabs()}});
-$('teps').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();tshow(a.dataset.id);try{history.replaceState(null,'','#ep-'+a.dataset.id)}catch(x){}$('tao').scrollIntoView({behavior:'smooth'})});
+tau.addEventListener('timeupdate',()=>{if(auto)abar();if(tc<0)return;const d=tau.duration,t=tau.currentTime;const frac=whole?(tc+(d?t/d:0))/3:(d?t/d:0);$('tbar').style.width=(frac*100)+'%';stat(`${whole?'Part '+(tc+1)+' of 3: ':''}${P[tc][1]} · ${fmt(t/rate)} / ${fmt(d/rate)}`)});
+tau.addEventListener('ended',()=>{if(auto&&auto.wait){autoNext();return}const li=$('tsteps').children[tc];li&&li.classList.add('fin');if(tq.length)tstart(tq.shift());else{const w=whole;tc=-1;tmark();$('tbar').style.width='100%';stat(w?'✓ Episode finished':'✓ Part finished',true);whole=false;if(auto)autoWait()}});
+au.addEventListener('play',()=>autoStop());
+$('tsteps').addEventListener('click',e=>{const b=e.target.closest('li button');if(!b)return;const n=+b.closest('li').dataset.n;const same=n===tc;autoStop();if(same)thalt();else{whole=false;tq=[];tstart(n)}});
+$('tall').addEventListener('click',()=>{autoStop();for(const li of $('tsteps').children)li.classList.remove('fin');tq=[1,2];tstart(0);whole=true});
+$('ttabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.b;if(k==='All lessons'){book=k;tabs();return}const l=eps.filter(x=>bkey(x)===k).pop();if(l){openLesson(l.id);setHash('ep-'+l.id);book=k;tabs()}});
+$('teps').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();go('ep-'+a.dataset.id)});
 $('trate').addEventListener('change',e=>{rate=parseFloat(e.target.value)||1.2;try{localStorage.setItem('tao-rate2',String(rate))}catch(x){}setRate()});
+// Menu, daily lessons page and auto-play
+const GAP='tao/silence-60s.mp3',pauseI='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+const when=e=>{if(e.at){const d=new Date(e.at);if(!isNaN(d))return d}const m=/^(\d{4})(\d\d)(\d\d)/.exec(e.v||'');return m?new Date(+m[1],m[2]-1,+m[3],12):null};
+const day=e=>{const d=when(e);return d?d.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'}):'Earlier'};
+const byDay=l=>{const g=[];for(const e of l){const d=day(e);if(!g.length||g[g.length-1][0]!==d)g.push([d,[]]);g[g.length-1][1].push(e)}return g};
+const byId=id=>eps.find(e=>e.id===id);
+const plural=n=>n+(n===1?' lesson':' lessons');
+function picks(){
+  const h=byDay(eps.slice().reverse()).map(([d,l])=>`<optgroup label="${esc(d)}">${l.map(e=>`<option value="${esc(e.id)}">${+e.id}. ${esc(e.title)} (${esc(bkey(e))})</option>`).join('')}</optgroup>`).join('');
+  for(const x of document.querySelectorAll('.lpick')){x.innerHTML=h;if(ep)x.value=ep.id}
+}
+const lessonsHint=()=>{$('lhint').textContent='Starts with the newest lesson, waits one minute, then plays the previous one. Or press play on any lesson to start there.'};
+function lessons(){
+  $('lsum').textContent=`${plural(eps.length)} so far, ${newest?'newest':'oldest'} first`;
+  $('lsort').textContent=newest?'Show oldest first':'Show newest first';
+  lessonsHint();
+  $('llist').innerHTML=byDay(newest?eps.slice().reverse():eps).map(([d,l])=>`<h3>${esc(d)}</h3>`+l.map(e=>`<div class="les" data-id="${esc(e.id)}"><button>${play}</button><a href="#ep-${esc(e.id)}"><b>${esc(e.title)}</b>${esc(bkey(e))}${e.at?' · '+when(e).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):''} · Lesson ${+e.id}</a></div>`).join('')).join('');
+  lmark();
+}
+function lmark(){for(const x of document.querySelectorAll('.les')){const on=!!auto&&auto.ids[auto.i]===x.dataset.id,e=byId(x.dataset.id),b=x.firstElementChild;x.classList.toggle('cur',on);const run=on&&!tau.paused;b.innerHTML=run?pauseI:play;b.setAttribute('aria-label',(run?'Pause ':on?'Resume ':'Auto-play from ')+(e?e.title:''))}}
+function hints(){
+  if(!ep)return;const n=eps.filter(e=>bkey(e)===bkey(ep)).length;
+  $('thint').textContent=n===1?`This is the only lesson from ${bkey(ep)} so far.`:`Plays this lesson, waits one minute, then plays the previous one, until all ${n} lessons so far from ${bkey(ep)} have played.`;
+}
+function setView(v){view=v;$('lessons').hidden=v!=='lessons';$('tao').hidden=v!=='lesson';const b=$('menu').firstElementChild;if(v==='lessons')b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
+function setHash(h){try{history.replaceState(null,'','#'+h)}catch(x){}}
+function openLesson(id){setView('lesson');const e=byId(id)||eps[eps.length-1];if(auto&&ep===e)return;if(ep===e&&tc>=0)return;autoStop();tshow(e.id)}
+function route(){if(location.hash==='#lessons')setView('lessons');else openLesson(hashId())}
+function go(h){try{history.pushState(null,'','#'+h)}catch(x){}if(h==='lessons')setView('lessons');else openLesson(h.slice(3));scrollTo(0,0)}
+function autoStart(scope,id){
+  autoStop();
+  // Previous lessons first. For one book, then the newer ones, so every lesson of the book plays once.
+  const all=eps.filter(e=>scope==='all'||bkey(e)===bkey(byId(id))).map(e=>e.id).reverse(),k=all.indexOf(id);
+  auto={scope,ids:scope==='all'?all.slice(k):[...all.slice(k),...all.slice(0,k)],i:0,wait:false,fail:false,t:0};
+  autoPlay();
+}
+function autoPlay(){
+  clearTimeout(auto.t);auto.wait=auto.fail=false;const id=auto.ids[auto.i];
+  tshow(id);if(view==='lesson')setHash('ep-'+id);
+  tq=[1,2];whole=true;tstart(0);media();abar();lmark();
+}
+function autoWait(){
+  if(auto.i+1>=auto.ids.length){const n=auto.ids.length;autoStop();stat('✓ Auto-play finished, '+plural(n)+' played',true);$('lhint').textContent='✓ Auto-play finished, '+plural(n)+' played.';return}
+  // A silent one-minute track instead of a timer: phones pause timers when the screen is locked.
+  const a=auto;a.wait=true;a.fail=false;a.end=0;tau.src=GAP;setRate();
+  tau.play().catch(e=>{if(auto!==a||!a.wait||(e&&e.name==='AbortError'))return;a.end=Date.now()+60000;const tick=()=>{if(auto!==a||!a.wait)return;if(Date.now()>=a.end)autoNext();else{abar();a.t=setTimeout(tick,500)}};tick()});
+  abar();
+}
+function autoNext(){if(!auto)return;if(auto.i+1>=auto.ids.length){autoStop();return}auto.i++;autoPlay()}
+function autoStop(){if(!auto)return;clearTimeout(auto.t);auto=null;thalt();$('abar').hidden=true;document.body.classList.remove('playing');lmark()}
+function autoToggle(){if(!auto)return;if(auto.fail){auto.fail=false;tstart(tc);abar()}else if(auto.end){autoNext()}else if(tau.paused)tau.play().catch(()=>{});else tau.pause()}
+function abar(){
+  if(!auto)return;$('abar').hidden=false;document.body.classList.add('playing');
+  const e=byId(auto.ids[auto.i]),nx=byId(auto.ids[auto.i+1]),pos=`Lesson ${auto.i+1} of ${auto.ids.length}`;
+  if(auto.wait){const left=auto.end?(auto.end-Date.now())/1000:60-tau.currentTime;$('aname').textContent='Next: '+(nx?nx.title:'');$('astat').textContent=(tau.paused&&!auto.end?'Paused, ':'Starts in ')+fmt(Math.max(0,Math.ceil(left)))+(tau.paused&&!auto.end?' left':'')}
+  else{$('aname').textContent=e.title;$('astat').textContent=auto.fail?'Could not play. Press play to try again.':(tau.paused?'Paused · ':'')+pos+(tc>=0?' · '+P[tc][1]:'')}
+  const run=!auto.fail&&(!tau.paused||!!auto.end);if($('apause').dataset.run!==String(run)){$('apause').dataset.run=String(run);$('apause').innerHTML=run?pauseI:play;$('apause').setAttribute('aria-label',run?'Pause':'Play')}
+  $('askip').hidden=!nx;
+}
+function media(){
+  if(!('mediaSession' in navigator)||!window.MediaMetadata)return;
+  try{navigator.mediaSession.metadata=new MediaMetadata({title:ep.title,artist:bkey(ep),album:'Daily lessons'});
+  navigator.mediaSession.setActionHandler('nexttrack',()=>autoNext())}catch(x){}
+}
+for(const n of ['play','pause'])tau.addEventListener(n,()=>{if(auto){abar();lmark()}});
+$('apause').addEventListener('click',autoToggle);$('askip').addEventListener('click',autoNext);$('astop').addEventListener('click',autoStop);
+$('lauto').addEventListener('click',()=>{lessonsHint();autoStart('all',eps[eps.length-1].id)});
+$('tauto').addEventListener('click',()=>autoStart('book',ep.id));
+$('lsort').addEventListener('click',()=>{newest=!newest;lessons()});
+$('llist').addEventListener('click',e=>{const x=e.target.closest('.les');if(!x)return;const id=x.dataset.id;if(e.target.closest('button')){if(auto&&auto.ids[auto.i]===id)autoToggle();else autoStart('all',id)}else if(e.target.closest('a')){e.preventDefault();go('ep-'+id)}});
+for(const x of document.querySelectorAll('.lpick'))x.addEventListener('change',()=>go('ep-'+x.value));
+const menu=o=>{$('menu').hidden=!o;$('mbtn').setAttribute('aria-expanded',String(o))};
+$('mbtn').addEventListener('click',()=>menu($('menu').hidden));
+$('menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;menu(false);if(!eps.length)return;go(b.dataset.go==='lessons'?'lessons':'ep-'+eps[eps.length-1].id)});
+document.addEventListener('click',e=>{if(!e.target.closest('.top'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden){menu(false);$('mbtn').focus()}});
 const hashId=()=>{const m=/^#ep-(\d+)$/.exec(location.hash);return m?m[1].padStart(2,'0'):null};
 const load=first=>fetch('tao/episodes.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(!Array.isArray(d)||!d.length)return;
-  if(!first){const had=eps.length;eps=d;if(ep)ep=eps.find(x=>x.id===ep.id)||ep;if(d.length!==had&&tc<0&&!hashId())tshow(null);else tabs();return}eps=d;
-  $('tao').hidden=false;tshow(hashId())}).catch(()=>{});
-window.addEventListener('hashchange',()=>{const id=hashId();if(id&&eps.length){tshow(id);$('tao').scrollIntoView({behavior:'smooth'})}});
+  if(!first){const had=eps.length;eps=d;if(ep)ep=eps.find(x=>x.id===ep.id)||ep;if(d.length!==had){picks();lessons();hints()}if(d.length!==had&&tc<0&&!auto&&!hashId())tshow(null);else tabs();return}eps=d;
+  tshow(hashId());picks();lessons();setView(location.hash==='#lessons'?'lessons':'lesson')}).catch(()=>{});
+window.addEventListener('hashchange',()=>{if(eps.length){route();scrollTo(0,0)}});
 load(true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&eps.length)load(false)});
 setInterval(()=>{if(eps.length&&!document.hidden)load(false)},300000);
