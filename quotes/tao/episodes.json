@@ -1661,5 +1661,43 @@
    "The Straight Line System",
    "Taking control of the sale"
   ]
+ },
+ {
+  "id": "43",
+  "book": "Abundance",
+  "title": "Don't Make an Everything Bagel",
+  "chapter": "Govern",
+  "quote": "The idea of the everything bagel: when one project is loaded with too many goals, it struggles to get anything done. (Ezra Klein and Derek Thompson)",
+  "passage": "From Abundance by Ezra Klein and Derek Thompson",
+  "meaning": "Imagine you want to build a treehouse. Then your mom says it should also be a reading nook. Your dad says it needs a slide. Your sister wants it to be a fort and a library. Your friend wants a zip line. Each idea sounds good by itself. But now the treehouse is so complicated that it costs too much, takes forever, and maybe never gets built at all. Ezra Klein and Derek Thompson call this the everything bagel problem, like a bagel with every topping piled on. They show how big public projects, like housing or high-speed trains, often get stuck because people keep adding goals and rules to them, each one reasonable on its own. The result is that the main thing, the homes or the train, doesn't happen. Their point is that if you want to actually build something, you have to protect the main goal and say not this time to some good extras.",
+  "example": "This shows up all the time in creative work. Your show could try to be a comedy, a documentary, a teaching series and a reality competition all at once. Your platform could try to launch with messaging, video, shopping, games and live streams on day one. Every feature sounds great, but piling them on can sink the launch. Instead, pick the one thing that must work brilliantly, and make that your bagel. Write a not-now list for the other good ideas, so they're saved but not slowing you down. Here's a small practice for today. Look at your biggest current project, write its one main goal at the top of a page and move at least two extras to a not-now list. And a question to sit with. What project in your life is stuck because you've asked it to do too much?",
+  "summary": "Piling too many good goals on one project can stop it from happening; protect the main goal and say not now to extras.",
+  "v": "20261227",
+  "tips": [
+   {
+    "type": "do",
+    "text": "Write the one main goal of your project at the top of every plan."
+   },
+   {
+    "type": "dont",
+    "text": "Don't add a feature just because it sounds good; ask if it helps the main goal."
+   },
+   {
+    "type": "do",
+    "text": "Keep a not-now list so good ideas are saved without slowing you down."
+   },
+   {
+    "type": "dont",
+    "text": "Don't try to launch everything on day one."
+   },
+   {
+    "type": "do",
+    "text": "Launch the simplest version that works well, then add one thing at a time."
+   }
+  ],
+  "chapters": [
+   "Govern",
+   "Build"
+  ]
  }
 ]
