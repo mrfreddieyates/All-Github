@@ -77,7 +77,7 @@ dialog .x{width:44px;padding:0;border-color:transparent}
 .pick [aria-pressed=true]{background:#10264d;border-color:#10264d;color:#fff}
 #colors{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 12px}
 #colors li{display:flex;align-items:center;gap:8px}#colors i{width:20px;height:20px;flex:none;border-radius:50%;background:var(--c)}
-#play{background:#10264d;color:#fff;flex:1}#fresh{flex:1}
+#play{background:#10264d;color:#fff;flex:1}#fresh{flex:1}#older,#newer,#which{display:none}#which{margin:0;font-size:.85rem;text-align:center}.replay #older,.replay #newer,.replay #which{display:block}.replay #fresh{display:none}#older:disabled,#newer:disabled{opacity:.4}
 #lines{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1}
 #lines button{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:14px;text-align:left;font-weight:500;font-size:17px}
 #lines .now{background:#ffe066;font-weight:600}
