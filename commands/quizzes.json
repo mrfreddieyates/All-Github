@@ -669,5 +669,117 @@
 "pre": true
 }
 ]
+},
+{
+"n": 30,
+"title": "Le camping",
+"t": "2026-12-28T01:59:00Z",
+"qs": [
+{
+"s": "Monte la tente.",
+"o": [
+"Take down the tent.",
+"Put up the tent.",
+"Open the tent."
+],
+"a": 1,
+"x": "monter la tente = to put up the tent (démonter = to take down). ouvrir = to open.",
+"au": "audio/q30-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Cherche du bois.",
+"o": [
+"Look for some wood.",
+"Cut some wood.",
+"Look for some water."
+],
+"a": 0,
+"x": "chercher = to look for → cherche. du bois = some wood. couper = to cut. de l'eau = some water.",
+"au": "audio/q30-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Allume la lampe.",
+"o": [
+"Turn off the lamp.",
+"Carry the lamp.",
+"Turn on the lamp."
+],
+"a": 2,
+"x": "allumer = to turn on → allume (éteindre = to turn off). la lampe = the lamp. porter = to carry.",
+"au": "audio/q30-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Suivez le chemin.",
+"o": [
+"Follow the path.",
+"Leave the path.",
+"Follow the river."
+],
+"a": 0,
+"x": "suivre = to follow; suivez is the polite or plural \"vous\" form. le chemin = the path. la rivière = the river. quitter = to leave.",
+"au": "audio/q30-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Écoute les oiseaux.",
+"o": [
+"Look at the birds.",
+"Listen to the birds.",
+"Listen to the wind."
+],
+"a": 1,
+"x": "écouter = to listen to (regarder = to look at). les oiseaux = the birds. le vent = the wind.",
+"au": "audio/q30-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Regarde les étoiles.",
+"o": [
+"Count the stars.",
+"Look at the moon.",
+"Look at the stars."
+],
+"a": 2,
+"x": "regarder = to look at. les étoiles = the stars. la lune = the moon. compter = to count.",
+"au": "audio/q30-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Dors sous la tente.",
+"o": [
+"Sleep in the tent.",
+"Sleep next to the tent.",
+"Eat in the tent."
+],
+"a": 0,
+"x": "dormir = to sleep → dors. sous la tente = in the tent (literally \"under\" it). à côté de = next to. manger = to eat.",
+"au": "audio/q30-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ne laisse pas de nourriture dehors.",
+"o": [
+"Don't eat any food outside.",
+"Don't leave any food outside.",
+"Don't leave any food inside."
+],
+"a": 1,
+"lv": "A2",
+"x": "(A2) ne ... pas around the verb makes it negative: ne laisse pas = don't leave. de nourriture = any food. dehors = outside (dedans = inside).",
+"au": "audio/q30-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
