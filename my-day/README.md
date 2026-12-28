@@ -1,4 +1,4 @@
-# My day
+# My Day Language Learning
 
 A web of French verbs. Tap a bubble four times to hear four sentences and open the next web.
 On each outer bubble, hold EN for the English, or tap the arrows to hear the last sentence again (it counts as a tap and pays coins).
@@ -14,3 +14,4 @@ The menu changes the tense and the form (I, you, he, she, we, they).
   keeps one speaker. The spelling follows the voice ("allé", "allée"). `times.json` says how long each sentence lasts.
   `grammar.js` decides who speaks.
 - Pictures: Fluent Emoji by Microsoft, MIT licence.
+- `intro.html` holds the six animated slides about how to play. `app.js` shows them in a frame on the first visit and from the menu.
