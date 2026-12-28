@@ -355,7 +355,7 @@ async function quiz() {
     $('qpic').replaceChildren(...pictures(q.right.v).map(image));
     $('qen').textContent = s.en + (/^You/.test(s.en) ? ` (${Grammar.FORMS[q.right.who].fr})` : '');
     $('verdict').textContent = '';
-    $('choose').hidden = $('rule').hidden = false; $('choose').disabled = true; $('choose').textContent = 'Tap a sound first'; $('onward').hidden = true;
+    $('choose').hidden = $('rule').hidden = false; $('choose').disabled = true; $('choose').textContent = 'Tap a sound first'; $('onward').hidden = $('after').hidden = true;
     const cards = q.both.map((l, i) => {
       const b = document.createElement('button');
       b.className = COLORS[i];
@@ -402,17 +402,72 @@ async function quiz() {
       me.run = passed ? me.run + 1 : 0;
       if (passed) me.extra = 1;
       line += me.run > 5 ? ` ${me.run} quizzes in a row: 5 coins a tap, 10 for the fourth!` : passed ? ' Bonus: 1 extra coin for every tap.' : me.extra ? ' Your bonus is back to 1 extra coin a tap.' : '';
-      $('onward').textContent = 'Back to my day';
-    } else $('onward').textContent = 'Next question';
+    }
     $('verdict').textContent = line;
     setTimeout(celebrate, 900); // after the jackpot
     save();
-    $('onward').hidden = false;
-    $('onward').focus();
-    await new Promise(done => { $('onward').onclick = done });
+    if (k < list.length - 1) {
+      $('onward').hidden = false;
+      $('onward').focus();
+      await new Promise(done => { $('onward').onclick = done });
+    } else {
+      $('after').hidden = false;
+      $('after').lastChild.focus();
+      const text = await whatNext($('after'));
+      if (text) tip(text);
+    }
     Sound.hush();
   }
   $('quiz').close();
+}
+
+// After a quiz and on the final score: customize the game, let the app pick at random, or go on as it is
+const label = () => [Grammar.TENSES[me.tense], Grammar.FORMS[Grammar.form(me.tense, me.who)].name, $('mode').querySelector(`[data-m=${me.mode}]`).textContent].join(' · ');
+function play({ tense, who, mode }) {
+  change('who', who);
+  change('tense', tense);
+  setMode(mode);
+}
+function randomGame() { // always different from the game now
+  const any = list => list[between(0, list.length - 1)], before = label();
+  do {
+    const tense = any(Object.keys(Grammar.TENSES)), who = any(Object.keys(Grammar.FORMS).filter(f => Grammar.form(tense, f) === f));
+    play({ tense, who, mode: any([...$('mode').children]).dataset.m });
+  } while (label() === before);
+}
+function whatNext(box) { // resolves with what to tell the person once they have picked
+  return new Promise(done => {
+    box.onclick = async e => {
+      const what = e.target.closest('button')?.dataset.do;
+      if (what === 'continue') done('');
+      if (what === 'randomize') { randomGame(); done(`Random pick: ${label()}`) }
+      if (what === 'customize' && await customize()) done(`Your pick: ${label()}`);
+    };
+  });
+}
+function customize() { // resolves with false if the box is closed without playing
+  const want = { tense: me.tense, who: Grammar.form(me.tense, me.who), mode: me.mode }, picks = [...$('custom').querySelectorAll('.pick')];
+  const show = () => {
+    want.who = Grammar.form(want.tense, want.who);
+    for (const p of picks) for (const b of p.children) {
+      const v = b.dataset.k || b.dataset.m;
+      b.setAttribute('aria-pressed', v === want[p.dataset.key]);
+      b.disabled = p.dataset.key === 'who' && Grammar.form(want.tense, v) !== v;
+    }
+    $('cnote').textContent = want.tense === 'command' ? 'Commands exist only for you, we and you all.' : '';
+  };
+  for (const p of picks) {
+    p.replaceChildren(...[...$(p.dataset.key).children].map(b => b.cloneNode(true)));
+    p.onclick = e => { const b = e.target.closest('button'); if (b) { want[p.dataset.key] = b.dataset.k || b.dataset.m; show() } };
+  }
+  show();
+  $('custom').showModal();
+  $('custom').scrollTop = 0;
+  return new Promise(done => {
+    let use = false;
+    $('use').onclick = () => { use = true; play(want); $('custom').close() };
+    $('custom').onclose = () => done(use);
+  });
 }
 
 // ---- A tap ----
@@ -594,14 +649,16 @@ $('who').addEventListener('click', e => change('who', e.target.closest('button')
 $('kids').addEventListener('change', e => { change('kids', e.target.checked) });
 $('mode').addEventListener('click', e => {
   const b = e.target.closest('button');
-  if (!b) return;
+  if (b) setMode(b.dataset.m);
+});
+function setMode(mode) {
   speaking?.go();
-  me.mode = b.dataset.m;
+  me.mode = mode;
   tip({ tap: 'Tap a bubble 4 times to open a new web', listen: 'The French shows after you hear it', speak: 'Tap a bubble, then say it out loud', sound: 'Tap to listen. The 4th tap shows the English' }[me.mode]);
   nodes.forEach(n => draw(n));
   look();
   save();
-});
+}
 $('slow').addEventListener('click', () => { if (last && !busy) { speaking?.go(); turn++; Sound.slow(last) } });
 $('slang').addEventListener('click', () => {
   if (busy) return;
@@ -845,7 +902,8 @@ function finale(r) {
   $('compare').textContent = best ? `New best! You beat ${r.high.toLocaleString('en')}` : first ? 'Your first score to beat' : r.high ? `Your best is ${me.high[r.min].toLocaleString('en')}` : '';
   total.classList.toggle('long', r.coins > 999);
   $('finale').showModal();
-  $('onto').focus();
+  $('onto').lastChild.focus();
+  whatNext($('onto')).then(text => { $('finale').close(); newDay(me.length); if (text) tip(text) });
   endMusic = Sound.epic();
   if (best && !r.beaten) { r.beaten = true; save(); Sound.cheer(EPIC_HIT) }
   // The number climbs with the music and lands on the last chord
@@ -862,8 +920,7 @@ function finale(r) {
   })();
 }
 $('finale').addEventListener('close', () => { endMusic?.(); endMusic = null });
-$('onto').addEventListener('click', () => { $('finale').close(); newDay(me.length) });
-for (const d of [$('story'), $('menu'), $('time'), $('edit'), $('done'), $('board'), $('past')]) {
+for (const d of [$('story'), $('menu'), $('time'), $('edit'), $('done'), $('board'), $('past'), $('custom')]) {
   d.querySelector('.x').addEventListener('click', () => d.close());
   d.addEventListener('click', e => { if (e.target === d) d.close() });
 }
@@ -1019,24 +1076,29 @@ $('swap').addEventListener('click', () => {
 // ---- How to play: six slides, shown on the first visit and from the menu ----
 const SEEN = 'my-day-intro';
 let askAfter = false; // the page asks how long the day is once the slides are closed
-function howToPlay() {
+function howToPlay(card = false) { // the first visit starts with a small card, which grows when it is used
   const f = document.createElement('iframe');
-  f.src = 'intro.html?v=28';
+  f.src = 'intro.html?v=29' + (card ? '#card' : '');
+  $('intro').classList.toggle('full', !card);
   f.title = 'How to play';
   f.addEventListener('load', () => f.contentWindow?.focus());
   $('intro').replaceChildren(f);
   $('intro').showModal();
 }
-addEventListener('message', e => { if (e.origin === location.origin && e.data === 'intro done') $('intro').close() });
+addEventListener('message', e => {
+  if (e.origin !== location.origin) return;
+  if (e.data === 'intro grow') $('intro').classList.add('full');
+  if (e.data === 'intro done') $('intro').close();
+});
 $('intro').addEventListener('close', () => {
   $('intro').replaceChildren();
   try { localStorage.setItem(SEEN, 1) } catch (e) {}
   if (askAfter) { askAfter = false; askTime() }
 });
 $('how').addEventListener('click', () => { $('menu').close(); quiet(); howToPlay() });
-try { if (!localStorage.getItem(SEEN)) howToPlay() } catch (e) {}
+try { if (!localStorage.getItem(SEEN)) howToPlay(true) } catch (e) {}
 
-Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=28').then(r => r.json()))).then(([list, linking, times]) => {
+Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=29').then(r => r.json()))).then(([list, linking, times]) => {
   links = linking.map((l, k) => ({ ...l, k }));
   Sound.setTimes(times);
   verbs = list;
