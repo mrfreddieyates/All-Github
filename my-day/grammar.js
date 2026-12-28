@@ -2,7 +2,7 @@
 // A verb in verbs.json has: start and rest (past, "je"), en (English, "I", past), base (the plain English verb of each
 // en), only and onlybase (the same for the pronoun and verb alone), inf, self ("se" verbs), pp, pr/fu/co (present, future, conditional: je tu il nous vous ils), im (command: tu nous vous).
 const Grammar = (() => {
-  const TENSES = { past: 'Past', present: 'Present', future: 'Future', command: 'Command', conditional: 'Conditional' };
+  const TENSES = { past: 'Past', present: 'Present', future: 'Future', going: 'Future progressive', command: 'Command', conditional: 'Conditional' };
   // at: place in the verb tables. my: the words for mon, ma, mes. me: the word after "chez". who: which adjective ending.
   const FORMS = {
     je: { name: 'I', at: 0, fr: 'je', se: 'me', en: 'I', my: ['mon', 'ma', 'mes'], me: 'moi', poss: 'my', self: 'myself', who: 0 },
@@ -26,6 +26,9 @@ const Grammar = (() => {
     probably: { fr: ALLER, more: ' probablement', en: 'will probably' },
     will: { fr: ALLER, en: 'going to' }
   };
+  // The future progressive ("going") is "aller" and the verb: "je vais marcher", "I will be walking". These say "I will know", not "I will be knowing".
+  const PLAIN_WILL = ['be', 'know', 'want', 'like', 'love', 'hate', 'believe', 'prefer', 'understand', 'forget', 'remember', 'hear', 'find', 'lose', 'notice', 'manage', 'keep', 'succeed', 'let'];
+  const PLAIN_VERBS = ['avoir', 'devoir', 'piger', 'capter'];
   // "I could be able to" makes no sense, so these verbs skip could, should and hope
   const HELPERS = ['pouvoir', 'devoir', 'vouloir', 'savoir', 'esperer'];
   const ENDINGS = [ // man, woman, men or a mixed group, women
@@ -36,14 +39,15 @@ const Grammar = (() => {
   ];
   const LATER = [['hier soir', 'ce soir'], ['hier', 'demain'], ['la semaine dernière', 'la semaine prochaine'], ['ce matin', 'demain matin']];
   const NOW = [['hier soir', 'ce soir'], ['hier', "aujourd'hui"], ['la semaine dernière', 'cette semaine']];
-  const LATER_EN = [['last night', 'tonight'], ['yesterday', 'tomorrow'], ['last week', 'next week'], ['this morning', 'tomorrow morning']];
-  const NOW_EN = [['last night', 'tonight'], ['yesterday', 'today'], ['last week', 'this week']];
+  const LATER_EN = [['last night', 'tonight'], ['yesterday', 'tomorrow'], ['last week', 'next week'], ['this morning', 'tomorrow morning'], ['came next', 'comes next']];
+  const NOW_EN = [['last night', 'tonight'], ['yesterday', 'today'], ['last week', 'this week'], ['came next', 'comes next']];
 
   const join = (a, b) => /^[aeiouyhâàéèêîôûœ]/i.test(b) && /^(je|me|te|se)$/i.test(a) ? a.slice(0, -1) + "'" + b : a + ' ' + b;
   const swap = (s, pairs) => { const p = pairs.find(([a]) => (' ' + s + ' ').includes(' ' + a + ' ')); return p ? (' ' + s + ' ').replace(' ' + p[0] + ' ', ' ' + p[1] + ' ').trim() : s };
   const words = (s, map) => s.replace(/\p{L}+/gu, w => Object.hasOwn(map, w) ? map[w] : w);
   const big = s => s[0].toUpperCase() + s.slice(1);
   const he = b => b === 'be' ? 'is' : b === 'have' ? 'has' : /(s|sh|ch|x|z|o)$/.test(b) ? b + 'es' : /[^aeiou]y$/.test(b) ? b.slice(0, -1) + 'ies' : b + 's';
+  const ing = b => /ie$/.test(b) ? b.slice(0, -2) + 'ying' : /[^eoy]e$/.test(b) ? b.slice(0, -1) + 'ing' : /^(qu|[^aeiou]*)[aeiou][^aeiouwxy]$/.test(b) ? b + b.slice(-1) + 'ing' : b + 'ing';
   const are = f => f.at === 0 ? 'am' : f.at === 2 ? 'is' : 'are';
 
   // Commands exist only for tu, nous and vous
@@ -71,6 +75,9 @@ const Grammar = (() => {
     } else if (tense === 'future') {
       start = subject(v.fu[n]);
       en = `${f.en} will ${base}`;
+    } else if (tense === 'going') {
+      start = big(join(f.fr, ALLER[n])) + ' ' + (v.self ? join(f.se, v.inf) : v.inf);
+      en = `${f.en} will ${PLAIN_WILL.includes(base) || PLAIN_VERBS.includes(v.id) ? base : 'be ' + ing(base)}`;
     } else if (tense === 'command') {
       const k = { tu: 0, nous: 1, vous: 2 }[f.fr];
       start = big(v.im[k]) + (v.self ? ['-toi', '-nous', '-vous'][k] : '');
