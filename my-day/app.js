@@ -1,14 +1,17 @@
 {
 const $ = id => document.getElementById(id), web = $('web'), strings = $('strings');
-const KEY = 'my-day', FIRST = 'se-reveiller', FIRST_FOUR = ['conduire', 'marcher', 'lire', 'partir'];
-const TAPS = 4, SPEAK_SECONDS = 2.5, HOLD = 420, MEANING = 1200, FADE = 260, SMALL = .36, SIDE = .35, GLANCE = 1500, EPIC_HIT = 4.85, EDIT_HOLD = 4000, REVIEW_AFTER = 8, LOSS = 10, TOP = 5, STORY_PRIZE = [5, 20], RESULTS_SECONDS = 8, LONGEST = 5;
+// my-day/?mix is the test of Mix: "I want" stays in the middle and the four verbs around it change. It keeps its own coins.
+const MIX = new URLSearchParams(location.search).has('mix');
+const KEY = MIX ? 'my-day-mix' : 'my-day', FIRST = MIX ? 'mix-want' : 'se-reveiller', FIRST_FOUR = MIX ? ['marcher', 'parler', 'conduire', 'manger'] : ['conduire', 'marcher', 'lire', 'partir'];
+if (MIX) { for (const t in Grammar.TENSES) delete Grammar.TENSES[t]; Grammar.TENSES.mix = 'Mix' }
+const TAPS = 4, SPEAK_SECONDS = 2.5, HOLD = 420, MEANING = 1200, FADE = 260, SMALL = .36, SIDE = .35, GLANCE = 1500, EPIC_HIT = 4.85, EDIT_HOLD = 4000, REVIEW_AFTER = 8, AGAIN = 1200, LOSS = 10, TOP = 5, STORY_PRIZE = [5, 20], RESULTS_SECONDS = 8, LONGEST = 5;
 const TOPICS = { move: 'Getting around', food: 'Food', work: 'Work and study', home: 'Home', body: 'Body and care', people: 'People', feel: 'Thoughts and feelings', play: 'Fun', money: 'Money and things' };
 // Nobody orders these, so they stay out of the web while the tense is Command
 const NO_COMMAND = ['pouvoir', 'devoir', 'vouloir', 'savoir', 'avoir', 'etre', 'tomber', 'perdre', 'recevoir', 'entendre', 'casser', 'se-casser', 'se-barrer', 'se-tirer', 'paumer', 'bousiller', 'cramer', 'galerer', 'flipper', 'se-planter', 'detester'];
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let verbs, byId, nodes = [], B = 160, size = {}, busy = false, last = null, turn = 0;
 // What this browser remembers. seen: the web in which a verb was last tapped. learned: verbs tapped four times.
-let me = { now: FIRST, trail: [], four: [], story: [], seen: {}, learned: [], webs: 0, mode: 'tap', slang: false, tense: 'past', who: 'je', kids: false,
+let me = { now: FIRST, trail: [], four: [], story: [], seen: {}, learned: [], webs: 0, mode: 'tap', slang: false, tense: MIX ? 'mix' : 'past', who: 'je', kids: false,
   // coins: the running total. midPaid: the middle bubble of this web has paid its coins. run: quizzes right in a row. extra: bonus coins for each tap. quizIn: taps until the next quiz. pics: emojis chosen by hand.
   // day: the timed day, in milliseconds, with what it earned. ready: it is set but starts with the next tap. length: minutes of the last one finished.
   coins: 0, run: 0, extra: 0, quizIn: 0, pics: {}, day: null, midPaid: false,
@@ -28,7 +31,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)) } catch
 
 // A sentence to show or play, in the tense and form chosen in the menu
 // (-1 is the pronoun and verb alone: all of Kids mode)
-const now = (v, i) => spoken({ v, i: me.kids ? -1 : i, tense: me.tense, who: me.who, voice: me.voices[v.id] });
+const now = (v, i) => spoken({ v, i: me.kids ? -1 : i, tense: MIX ? me.now : me.tense, who: me.who, voice: me.voices[v.id] });
 const spoken = l => ({ ...l, voice: Grammar.speaker(l.v, l.tense, l.who, l.voice) });
 const words = l => Grammar.say(l.v, l.i, l.tense, l.who, Grammar.VOICES[l.voice]);
 // What to say in French, for "Say it yourself"
@@ -49,6 +52,11 @@ function mixVoices(four) {
   return four;
 }
 function pickFour(id) {
+  if (MIX) { // four verbs that haven't been around for a while
+    const recent = me.trail.slice(-4).flatMap(t => t.four.map(o => o.id));
+    const all = shuffle(Grammar.mixVerbs(id));
+    return mixVoices([...all.filter(v => !recent.includes(v)), ...all].filter((v, i, a) => a.indexOf(v) === i).slice(0, 4));
+  }
   const used = new Set([id, ...me.trail.slice(-8).map(t => t.id)]), four = [];
   const fits = v => v && !!v.usual === me.slang && !used.has(v.id) && !(me.tense === 'command' && NO_COMMAND.includes(v.id));
   const take = v => { used.add(v.id); four.push(v.id) };
@@ -84,7 +92,12 @@ function bubble(id, role, slot = 0) {
 }
 function remove(n) { n.el.remove(); n.line.remove(); n.small.forEach(s => s.remove()); nodes = nodes.filter(m => m !== n) }
 // The sentence on a bubble now. A verb has five, the shortest first, and a bubble uses four of them.
-const place = (n, k) => k < n.skip ? k : k + 1;
+const place = (n, k) => k < skipped(n) ? k : k + 1;
+// In the present, the sentence to skip is the one that lets "I walk" and "I am walking" take turns
+function skipped(n) {
+  const [first] = me.tense === 'present' ? Grammar.progressive(n.v) : [];
+  return first === undefined ? n.skip : first % 2 ? 4 : 1;
+}
 const showing = n => n.role !== 'kid' ? 0 : n.say ?? place(n, n.show);
 const previous = n => n.say ?? (n.show ? place(n, n.show - 1) : null); // the last sentence it said
 function draw(n, english = false) {
@@ -99,7 +112,7 @@ function draw(n, english = false) {
   w.lang = english ? 'en' : 'fr';
   if (english || hush) w.textContent = text;
   else { const b = document.createElement('b'); b.textContent = s.start; w.replaceChildren(b, s.rest && ' ' + s.rest) }
-  el.style.setProperty('--f', (text.length < 15 ? 1.3 : text.length < 27 ? 1.15 : text.length < 38 ? 1 : .92) + 'em');
+  el.style.setProperty('--f', (text.length < 15 ? 1.3 : text.length < 27 ? 1.15 : text.length < 38 ? 1 : text.length < 50 ? .9 : .82) + 'em');
   el.setAttribute('aria-label', hush && !english ? 'Hidden sentence, tap to hear it' : text);
   el.children[2].innerHTML = n.role === 'kid' ? Array.from({ length: TAPS }, (_, k) => `<i class="${k < n.taps ? 'on' : ''}"></i>`).join('') : '';
 }
@@ -224,6 +237,12 @@ function look() {
 function tip(text) { const s = document.createElement('span'); s.textContent = text; $('say').replaceChildren(s) }
 function clear(kid) { nodes.filter(n => n.role === 'kid' && n !== kid).forEach(n => { n.role = 'gone'; n.at = performance.now(); setTimeout(() => remove(n), 240) }) }
 
+// The first 8 helping verbs in order, then mostly those, sometimes one of the next 12 and now and then one of the last 20
+function nextHelper() {
+  if (me.webs < 7) return Grammar.helpers[me.webs + 1].id;
+  const lucky = Math.random(), group = lucky < .55 ? 0 : lucky < .83 ? 1 : 2, recent = [me.now, ...me.trail.slice(-5).map(t => t.id)];
+  return shuffle(Grammar.helpers.filter(h => h.group === group && !recent.includes(h.id)))[0].id;
+}
 async function grow(n) {
   const m = nodes.find(k => k.role === 'mid');
   Sound.jackpot();
@@ -231,15 +250,16 @@ async function grow(n) {
   clear(n);
   me.trail.push({ id: me.now, four: me.four.map(o => ({ id: o.id, taps: 0 })) });
   me.trail = me.trail.slice(-12);
-  me.now = n.v.id;
+  me.now = MIX ? nextHelper() : n.v.id;
   me.midPaid = false;
   me.webs++;
-  if (!me.learned.includes(me.now)) me.learned.push(me.now);
+  if (!me.learned.includes(n.v.id)) me.learned.push(n.v.id);
   me.four = pickFour(me.now).map(id => ({ id, taps: 0 }));
   save();
   nodes.filter(k => k.role === 'old').forEach(k => k.slot++);
   m.role = 'old'; m.slot = 0;
   nodes.filter(k => k.role === 'old' && k.slot > 11).forEach(remove);
+  if (MIX) { clear(); n = bubble(me.now, 'mid'); [n.x, n.y] = [size.cx, size.cy]; measure() }
   n.role = 'mid'; n.taps = n.show = 0; n.say = null;
   draw(m); draw(n);
   look();
@@ -327,12 +347,12 @@ function questions(count) { // pronoun and verb only, from bubbles tapped before
   const older = verbs.filter(v => v.id in me.seen && !known.some(k => k.v === v)).map(v => ({ v, i: -1, tense: me.tense, who: me.who }));
   // A verb that was missed in an earlier quiz is asked first
   const again = me.missed.slice(0, 1).map(([id, tense, who]) => ({ v: byId[id], i: -1, tense, who, again: true }));
-  return [...again, ...shuffle((known.length < 4 ? [...known, ...older] : known).filter(k => k.v !== again[0]?.v))].slice(0, count).map(right => {
+  return [...again, ...shuffle((known.length < 4 ? [...known, ...(MIX ? [] : older)] : known).filter(k => k.v !== again[0]?.v))].slice(0, count).map(right => {
     right.voice = VOICES[0];
     const a = words(right), differs = l => { const b = words(l); return b.text !== a.text && b.en !== a.en && l.v.onlybase !== right.v.onlybase && (l.v.usual || l.v.id) !== (right.v.usual || right.v.id) };
     const same = l => ({ ...l, tense: right.tense, who: right.who, voice: VOICES[0] });
     // One voice says both sounds if it can, so that the voice gives nothing away
-    const others = [...shuffle([...known, ...older]), ...shuffle(verbs.map(v => ({ v, i: -1 })))].map(same).filter(differs), all = Grammar.byAll(right.tense, right.who);
+    const others = [...shuffle([...known, ...older]), ...shuffle(verbs.map(v => ({ v, i: -1 })))].map(same).filter(l => !MIX || Grammar.mixVerbs(l.tense).includes(l.v.id)).filter(differs), all = Grammar.byAll(right.tense, right.who);
     const voice = all ? shuffle(Grammar.allowed(right.v))[0] : spoken(right).voice, fits = l => all ? Grammar.allowed(l.v).includes(voice) : spoken(l).voice === voice;
     const wrong = others.find(fits) || others[0];
     right.voice = wrong.voice = voice;
@@ -469,7 +489,7 @@ function heard(l) {
   const { v, i, tense, who, voice } = last = l;
   me.seen[v.id] = me.webs;
   const s = me.story, end = s[s.length - 1];
-  if (!end || end.join() !== [v.id, i, tense, who, voice].join()) s.push([v.id, i, tense, who, voice]);
+  if (!v.help && (!end || end.join() !== [v.id, i, tense, who, voice].join())) s.push([v.id, i, tense, who, voice]);
   if (s.length > 300) s.shift();
   Sound.readySlow(l);
   save();
@@ -654,6 +674,7 @@ function setMode(mode) {
   save();
 }
 $('slow').addEventListener('click', () => { if (last && !busy) { speaking?.go(); turn++; Sound.slow(last) } });
+$('slang').hidden = MIX; // no slang in the test yet
 $('slang').addEventListener('click', () => {
   if (busy) return;
   speaking?.go();
@@ -842,12 +863,12 @@ $('tell').addEventListener('click', () => {
 });
 $('before').addEventListener('click', () => {
   const list = stories().reverse();
-  $('kept').replaceChildren(...list.map(s => {
+  $('kept').replaceChildren(...list.map((s, k) => {
     const li = document.createElement('li'), b = document.createElement('button'), a = document.createElement('b'), c = document.createElement('span');
     a.textContent = when(s.at);
     c.textContent = `${inMinutes(s.min)}, ${s.coins.toLocaleString('en')} coin${s.coins === 1 ? '' : 's'}`;
     b.append(a, c);
-    b.addEventListener('click', () => { $('past').close(); kind = 'replay'; openStory(when(s.at), unpack(s)) });
+    b.addEventListener('click', () => { $('past').close(); replay(list.length - 1 - k) });
     li.append(b);
     return li;
   }));
@@ -855,11 +876,29 @@ $('before').addEventListener('click', () => {
   $('menu').close();
   $('past').showModal();
 });
+// A previous story, by its place in the list, the oldest first. It repeats by itself until "Stop", also after Older and Newer.
+let shelf = 0;
+function replay(k) {
+  const list = stories(), s = list[k];
+  if (!s) return;
+  shelf = k;
+  kind = 'replay';
+  openStory(when(s.at), unpack(s));
+  $('older').disabled = !k;
+  $('newer').disabled = k === list.length - 1;
+  $('which').textContent = `Story ${k + 1} of ${list.length}. It repeats by itself until you tap Stop.`;
+}
+for (const [id, step] of [['older', -1], ['newer', 1]]) $(id).addEventListener('click', () => {
+  const on = $('play').textContent === 'Stop';
+  replay(shelf + step);
+  if (on) $('play').click();
+});
 function openStory(title, lines) {
   speaking?.go();
   turn++;
   Sound.hush();
   $('st').textContent = title;
+  $('story').classList.toggle('replay', kind === 'replay');
   tale = lines.map(t => ({ ...t, three: threeOf(t.l.v) }));
   $('lines').replaceChildren(...tale.map((_, k) => {
     const li = document.createElement('li'), b = document.createElement('button');
@@ -871,7 +910,7 @@ function openStory(title, lines) {
   $('aloud').checked = me.saySelf;
   showLines();
   hushStory();
-  $('story').showModal();
+  if (!$('story').open) $('story').showModal();
   $('lines').scrollTop = 0;
 }
 $('play').addEventListener('click', async () => {
@@ -882,7 +921,10 @@ $('play').addEventListener('click', async () => {
   showLines();
   wonNow = 0;
   $('play').textContent = 'Stop';
-  for (let k = 0; k < tale.length; k++) { await line(k); if (t !== telling) return; for (const c of $('stage').children) c.classList.add('bye'); await pause(REST * 1000); if (t !== telling) return }
+  do {
+    for (let k = 0; k < tale.length; k++) { await line(k); if (t !== telling) return; for (const c of $('stage').children) c.classList.add('bye'); await pause(REST * 1000); if (t !== telling) return }
+    if (kind === 'replay' && tale.length) { await pause(AGAIN); if (t !== telling) return; showLines() }
+  } while (kind === 'replay' && tale.length);
   hushStory();
   if (kind === 'pays' && me.round?.at === me.ended) return finale(me.round);
   progress(lengthTo(tale.length)); // full until it is played again
@@ -926,8 +968,9 @@ function newDay(minutes) { // the verbs learned and the coins stay
   leave();
   $('time').close();
   Sound.wake();
-  Object.assign(me, { now: FIRST, midPaid: false, trail: [], picked: [], ended: 0, story: [[FIRST, 0, me.tense, me.who]] });
-  me.story[0][4] = me.voices[FIRST] = shuffle(VOICES)[0];
+  Object.assign(me, { now: FIRST, midPaid: false, trail: [], picked: [], ended: 0, story: MIX ? [] : [[FIRST, 0, me.tense, me.who]] });
+  me.voices[FIRST] = shuffle(VOICES)[0];
+  if (me.story[0]) me.story[0][4] = me.voices[FIRST];
   me.four = pickFour(FIRST).map(id => ({ id, taps: 0 }));
   last = null;
   me.day = dayOf(minutes);
@@ -1072,7 +1115,7 @@ const SEEN = 'my-day-intro';
 let askAfter = false; // the page asks how long the day is once the slides are closed
 function howToPlay(card = false) { // the first visit starts with a small card, which grows when it is used
   const f = document.createElement('iframe');
-  f.src = 'intro.html?v=31' + (card ? '#card' : '');
+  f.src = 'intro.html?v=32' + (card ? '#card' : '');
   $('intro').classList.toggle('full', !card);
   f.title = 'How to play';
   f.addEventListener('load', () => f.contentWindow?.focus());
@@ -1090,13 +1133,13 @@ $('intro').addEventListener('close', () => {
   if (askAfter) { askAfter = false; askTime() }
 });
 $('how').addEventListener('click', () => { $('menu').close(); quiet(); howToPlay() });
-try { if (!localStorage.getItem(SEEN)) howToPlay(true) } catch (e) {}
+try { if (!MIX && !localStorage.getItem(SEEN)) howToPlay(true) } catch (e) {}
 
-Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=31').then(r => r.json()))).then(([list, linking, times]) => {
+Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=32').then(r => r.json()))).then(([list, linking, times]) => {
   links = linking.map((l, k) => ({ ...l, k }));
   Sound.setTimes(times);
-  verbs = list;
-  byId = Object.fromEntries(list.map(v => [v.id, v]));
+  verbs = MIX ? list.filter(v => Grammar.helpers.some(h => Grammar.mixVerbs(h.id).includes(v.id))) : list;
+  byId = Object.fromEntries([...verbs, ...MIX ? Grammar.helpers : []].map(v => [v.id, v]));
   let old = {};
   try { old = JSON.parse(localStorage.getItem(KEY)) || {}; if (byId[old.now] && old.four.every(o => byId[o.id])) Object.assign(me, old) } catch (e) {}
   // The first version kept only the verb of each step, and everything was in the past with "je"
@@ -1108,7 +1151,7 @@ Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=31').then(r 
   if (me.day?.left <= 0) me.length ||= me.day.all / 60000; // finished in an older version of the page
   me.length = Math.min(me.length, LONGEST); // there was a 10 minute day once
   if (me.length && !running()) me.day = { ...dayOf(me.length), ready: true };
-  if (!me.four.length) { me.four = FIRST_FOUR.map(id => ({ id, taps: 0 })); me.story = [[FIRST, 0, me.tense, me.who, VOICES[0]]] }
+  if (!me.four.length) { me.four = FIRST_FOUR.map(id => ({ id, taps: 0 })); me.story = MIX ? [] : [[FIRST, 0, me.tense, me.who, VOICES[0]]] }
   delete me.women;
   if (!old.voices || Object.values(old.voices).some(n => n in OLD_VOICES)) mixVoices(me.four.map(o => o.id));
   restart();

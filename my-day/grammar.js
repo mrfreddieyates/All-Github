@@ -29,8 +29,73 @@ const Grammar = (() => {
   // The future progressive ("going") is "aller" and the verb: "je vais marcher", "I will be walking". These say "I will know", not "I will be knowing".
   const PLAIN_WILL = ['be', 'know', 'want', 'like', 'love', 'hate', 'believe', 'prefer', 'understand', 'forget', 'remember', 'hear', 'find', 'lose', 'notice', 'manage', 'keep', 'succeed', 'let'];
   const PLAIN_VERBS = ['avoir', 'devoir', 'piger', 'capter'];
+  // Every other sentence of the present is "je suis en train de marcher", "I am walking". French doesn't say that with these
+  // verbs, or with a time or a number of times.
+  const NOT_NOW = ['etre', 'avoir', 'savoir', 'pouvoir', 'vouloir', 'devoir', 'se-souvenir', 'venir', 'voir', 'trouver', 'entendre', 'rester', 'arriver', 'tomber',
+    'comprendre', 'croire', 'oublier', 'perdre', 'recevoir', 'rencontrer', 'aimer', 'adorer', 'detester', 'preferer', 'garder', 'tenir', 'laisser', 'casser',
+    'esperer', 'remarquer', 'attraper', 'reussir', 'accepter', 'refuser', 'promettre', 's-arreter', 'se-depecher', 'se-grouiller', 'kiffer', 'piger', 'capter',
+    'zapper', 'paumer', 'degoter', 'choper', 'debarquer', 'se-poser'];
+  const TIMED = /heure|midi|minuit|\btôt|\btard|matin|ce soir|hier|semaine|fois|avant|après (le |la |l')?(café|sport|déjeuner|dîner|travail|match|film)|deux ans|un mois|année|minutes|jours|premier coup|sans dîner|vite$|cravate|chapeau|retard|week-end|dimanche|samedi|vacances/;
+  // Which of the five sentences say it: the second and fourth, or the third and fifth if those fit better
+  function progressive(v) {
+    return []; // until the recordings are in
+    if (NOT_NOW.includes(v.id)) return [];
+    const [a, b] = [[1, 3], [2, 4]].map(two => two.filter(i => !TIMED.test(v.rest[i])));
+    return b.length > a.length ? b : a;
+  }
   // "I could be able to" makes no sense, so these verbs skip could, should and hope
   const HELPERS = ['pouvoir', 'devoir', 'vouloir', 'savoir', 'esperer'];
+  // Mix: a helping verb and a second verb, "je veux marcher", "I want to walk". The tense of such a sentence is "mix-want".
+  // French, English, picture, how it works, and the second verbs that go with it. The first 8 come up most often, then the next 12, then the last 20.
+  // ing: "I feel like walking". past: "I just walked". often: "I like to walk in the evening". untimed: no "I just left at eight".
+  // After a change here, run tools/build.py for the recordings.
+  const ANY = 'marcher parler conduire manger lire travailler dormir voyager aider appeler acheter cuisiner danser chanter jouer nager courir apprendre etudier ecrire ecouter regarder sortir partir rentrer visiter nettoyer ranger payer boire aller faire se-reposer se-promener laver prendre';
+  const MIX = {
+    want: ["Je veux", "I want to", 'wrapped-gift', '', ANY],
+    have: ["Je dois", "I have to", 'spiral-calendar', '', ANY],
+    can: ["Je peux", "I can", 'flexed-biceps', '', ANY],
+    like: ["J'aime", "I like to", 'red-heart', 'often', ANY],
+    need: ["J'ai besoin de", "I need to", 'red-exclamation-mark', '', ANY],
+    know: ["Je sais", "I know how to", 'light-bulb', 'untimed', 'conduire lire parler danser chanter jouer nager cuisiner ecrire faire skier reparer dessiner peindre nettoyer ecouter'],
+    feel: ["J'ai envie de", "I feel like", 'thought-balloon', 'ing', ANY],
+    just: ["Je viens de", "I just", 'check-mark-button', 'past untimed', ANY],
+    must: ["Il faut", "It is necessary to", 'police-car-light', '', 'marcher parler conduire manger lire travailler danser chanter voyager nager courir cuisiner etudier sortir ecrire partir'],
+    prefer: ["Je préfère", "I prefer to", 'balance-scale', 'often', 'marcher parler conduire manger lire travailler danser chanter voyager nager courir cuisiner etudier sortir ecrire partir'],
+    love: ["J'adore", "I love to", 'sparkling-heart', 'often', 'marcher parler conduire manger lire travailler danser chanter voyager nager courir cuisiner etudier sortir ecrire partir'],
+    hope: ["J'espère", "I hope to", 'four-leaf-clover', '', 'partir voyager gagner visiter dormir apprendre acheter sortir danser conduire travailler rentrer'],
+    try: ["J'essaie de", "I am trying to", 'bullseye', '', 'dormir lire etudier parler courir manger nager ecrire apprendre cuisiner jouer travailler'],
+    begin: ["Je commence à", "I am starting to", 'play-button', 'untimed', 'marcher parler conduire manger lire travailler danser chanter nager courir cuisiner etudier ecrire jouer'],
+    "go-on": ["Je continue à", "I continue to", 'repeat-button', 'untimed', 'marcher parler conduire manger lire travailler danser chanter nager courir cuisiner etudier ecrire jouer'],
+    stop: ["J'arrête de", "I stop", 'stop-sign', 'ing untimed', 'marcher parler conduire manger lire travailler danser chanter nager courir cuisiner etudier ecrire jouer'],
+    finish: ["Je finis de", "I finish", 'chequered-flag', 'ing untimed', 'manger lire travailler cuisiner etudier ecrire nettoyer ranger laver peindre reparer parler'],
+    learn: ["J'apprends à", "I am learning to", 'books', 'untimed', 'conduire lire parler danser chanter jouer nager cuisiner ecrire skier reparer dessiner'],
+    forget: ["J'oublie de", "I forget to", 'red-question-mark', 'often', 'payer acheter appeler manger nettoyer ranger etudier prendre laver faire boire ecrire'],
+    used: ["J'avais l'habitude de", "I used to", 'hourglass-done', 'often', 'voyager marcher parler conduire manger lire travailler danser chanter nager courir cuisiner etudier sortir ecrire partir'],
+    hate: ["Je déteste", "I hate to", 'broken-heart', 'often', 'nettoyer ranger marcher parler conduire manger lire travailler danser chanter voyager nager courir cuisiner etudier sortir ecrire partir'],
+    decide: ["Je décide de", "I decide to", 'compass', '', 'marcher parler conduire manger lire travailler danser chanter voyager nager courir cuisiner etudier sortir ecrire partir'],
+    manage: ["Je réussis à", "I manage to", 'trophy', '', 'dormir conduire parler nager skier reparer cuisiner sortir partir jouer courir ecrire'],
+    think: ["Je pense", "I am thinking of", 'brain', 'ing', 'partir sortir voyager acheter visiter rentrer apprendre travailler cuisiner conduire appeler payer'],
+    afraid: ["J'ai peur de", "I am afraid to", 'ghost', '', 'conduire voyager nager partir sortir skier parler danser chanter courir appeler rentrer'],
+    wait: ["J'ai hâte de", "I can't wait to", 'balloon', '', 'partir voyager manger dormir rentrer visiter danser sortir skier apprendre nager jouer'],
+    time: ["J'ai le temps de", "I have time to", 'alarm-clock', '', 'lire manger dormir cuisiner marcher etudier ranger ecrire sortir jouer courir appeler'],
+    refuse: ["Je refuse de", "I refuse to", 'no-entry', '', 'payer marcher parler conduire manger lire travailler danser chanter voyager nager courir cuisiner etudier sortir ecrire partir'],
+    choose: ["Je choisis de", "I choose to", 'ballot-box-with-ballot', '', 'marcher parler conduire manger lire travailler danser chanter voyager nager courir cuisiner etudier sortir ecrire partir'],
+    dare: ["J'ose", "I dare to", 'fire', '', 'parler chanter danser conduire nager sortir skier partir voyager appeler courir jouer'],
+    plan: ["Je compte", "I plan to", 'world-map', '', 'partir sortir voyager acheter visiter rentrer apprendre travailler cuisiner conduire appeler payer'],
+    agree: ["J'accepte de", "I agree to", 'handshake', '', 'payer aider conduire travailler cuisiner partir sortir parler chanter nettoyer jouer danser'],
+    dream: ["Je rêve de", "I dream of", 'rainbow', 'ing', 'voyager partir danser chanter visiter conduire nager skier dormir jouer apprendre acheter'],
+    avoid: ["J'évite de", "I avoid", 'shield', 'ing often', 'conduire sortir parler manger boire payer courir travailler cuisiner acheter appeler regarder'],
+    promise: ["Je promets de", "I promise to", 'ring', '', 'etudier aider ranger nettoyer travailler appeler ecrire payer lire cuisiner rentrer ecouter'],
+    ready: ["Je suis prêt(e) à", "I am ready to", 'rocket', '', 'partir sortir manger travailler danser chanter conduire voyager courir jouer nager apprendre'],
+    obliged: ["Je suis obligé(e) de", "I am obliged to", 'chains', '', 'payer partir travailler nettoyer ranger rentrer cuisiner etudier conduire manger sortir marcher'],
+    allowed: ["J'ai le droit de", "I am allowed to", 'passport-control', '', 'sortir conduire parler danser chanter partir jouer manger boire regarder voyager dormir'],
+    trouble: ["J'ai du mal à", "I have trouble", 'mountain', 'ing often', 'dormir lire parler conduire ecrire courir etudier nager travailler apprendre skier manger'],
+    might: ["Je risque de", "I might", 'game-die', '', 'tomber perdre oublier pleurer dormir payer casser arriver']
+  };
+  const mixed = tense => tense.startsWith('mix');
+  const mixVerbs = tense => MIX[tense.slice(4)][4].split(' ');
+  // The helping verbs, as bubbles for the middle of the web. group: 0, 1 or 2.
+  const helpers = Object.entries(MIX).map(([k, m], i) => ({ id: 'mix-' + k, help: k, group: i < 8 ? 0 : i < 20 ? 1 : 2, topic: 'feel', pic: [m[2]], pics: [], next: [], rest: ['', '', '', '', ''] }));
   const ENDINGS = [ // man, woman, men or a mixed group, women
     ['tout seul', 'toute seule', 'tous seuls', 'toutes seules'], ['seul', 'seule', 'seuls', 'seules'],
     ['très fatigué', 'très fatiguée', 'très fatigués', 'très fatiguées'], ['tout habillé', 'tout habillée', 'tout habillés', 'tout habillées'],
@@ -40,9 +105,11 @@ const Grammar = (() => {
   const LATER = [['hier soir', 'ce soir'], ['hier', 'demain'], ['la semaine dernière', 'la semaine prochaine'], ['ce matin', 'demain matin']];
   const NOW = [['hier soir', 'ce soir'], ['hier', "aujourd'hui"], ['la semaine dernière', 'cette semaine']];
   const LATER_EN = [['last night', 'tonight'], ['yesterday', 'tomorrow'], ['last week', 'next week'], ['this morning', 'tomorrow morning'], ['came next', 'comes next']];
+  const OFTEN = [['hier soir', 'le soir'], ['hier', 'souvent'], ['la semaine dernière', 'chaque semaine'], ['ce matin', 'le matin'], ['samedi soir', 'le samedi soir']];
+  const OFTEN_EN = [['last night', 'in the evening'], ['yesterday', 'often'], ['last week', 'every week'], ['this morning', 'in the morning'], ['Saturday night', 'on Saturday nights']];
   const NOW_EN = [['last night', 'tonight'], ['yesterday', 'today'], ['last week', 'this week'], ['came next', 'comes next']];
 
-  const join = (a, b) => /^[aeiouyhâàéèêîôûœ]/i.test(b) && /^(je|me|te|se)$/i.test(a) ? a.slice(0, -1) + "'" + b : a + ' ' + b;
+  const join = (a, b) => /^[aeiouyhâàéèêîôûœ]/i.test(b) && /^(je|me|te|se|de)$/i.test(a) ? a.slice(0, -1) + "'" + b : a + ' ' + b;
   const swap = (s, pairs) => { const p = pairs.find(([a]) => (' ' + s + ' ').includes(' ' + a + ' ')); return p ? (' ' + s + ' ').replace(' ' + p[0] + ' ', ' ' + p[1] + ' ').trim() : s };
   const words = (s, map) => s.replace(/\p{L}+/gu, w => Object.hasOwn(map, w) ? map[w] : w);
   const big = s => s[0].toUpperCase() + s.slice(1);
@@ -50,25 +117,35 @@ const Grammar = (() => {
   const ing = b => /ie$/.test(b) ? b.slice(0, -2) + 'ying' : /[^eoy]e$/.test(b) ? b.slice(0, -1) + 'ing' : /^(qu|[^aeiou]*)[aeiou][^aeiouwxy]$/.test(b) ? b + b.slice(-1) + 'ing' : b + 'ing';
   const are = f => f.at === 0 ? 'am' : f.at === 2 ? 'is' : 'are';
 
-  // Commands exist only for tu, nous and vous
-  const form = (tense, who) => tense === 'command' && !['nous', 'vous'].includes(who) ? 'tu' : who;
+  // Commands exist only for tu, nous and vous. Mix has only "I" for now.
+  const form = (tense, who) => mixed(tense) ? 'je' : tense === 'command' && !['nous', 'vous'].includes(who) ? 'tu' : who;
 
   // start: the pronoun and verb. rest: the noun or adverb. en: the English.
   // i: which of the five sentences, or -1 for the pronoun and verb alone.
   // woman: a woman says "I", or is told what to do: "je suis allée"
   function say(v, i, tense = 'past', who = 'je', woman = false) {
     const as = FORMS[form(tense, who)], f = woman && as.at < 2 ? { ...as, who: 1 } : as, n = f.at, you = f.poss === 'your';
+    const [mixFr, mixEn, , how, ] = MIX[v.help || tense.slice(4)] || [], lead = mixFr?.replace('(e)', woman ? 'e' : '');
+    if (v.help) return { start: lead, rest: '', text: lead, en: mixEn };
+    if (i > 0 && how?.includes('untimed') && TIMED.test(v.rest[i])) i = 0;
     let rest = i < 0 ? '' : v.rest[i], start, en;
     const subject = verb => big(v.self ? f.fr + ' ' + join(f.se, verb) : join(f.fr, verb));
     const [past, ...more] = (i < 0 ? v.only : v.en[i]).split(' ').slice(1), base = i < 0 ? v.onlybase : v.base[i];
     let tail = more.join(' ');
 
-    if (tense === 'past') {
+    if (lead) {
+      const second = v.self ? join(f.se, v.inf) : v.inf;
+      start = lead.endsWith(' de') ? lead.slice(0, -2) + join('de', second) : `${lead} ${second}`;
+      en = `${mixEn} ${how.includes('ing') ? ing(base) : how.includes('past') ? past : base}`;
+    } else if (tense === 'past') {
       const etre = v.self || / suis /.test(v.start);
       const agree = etre && !(v.self && /^(les |la barbe|le visage)/.test(rest));
       const pp = v.pp + (agree ? ['', 'e', v.pp.endsWith('s') ? '' : 's', 'es'][f.who] : '');
       start = subject((etre ? ETRE : AVOIR)[n]) + ' ' + pp;
       en = `${f.en} ${past === 'was' && (n === 1 || n > 2) ? 'were' : past}`;
+    } else if (tense === 'present' && progressive(v).includes(i)) {
+      start = `${big(join(f.fr, ETRE[n]))} en train ${join('de', v.self ? join(f.se, v.inf) : v.inf)}`;
+      en = `${f.en} ${are(f)} ${ing(base)}`;
     } else if (tense === 'present' || tense === 'command' && !v.im) {
       start = subject(v.pr[n]);
       en = `${f.en} ${n === 2 ? he(base) : base === 'be' ? are(f) : base}`;
@@ -96,17 +173,17 @@ const Grammar = (() => {
     tail = words(tail, { my: f.poss, myself: f.self, ...(you && { you: 'me', your: 'my' }) });
     const ends = v.id === 'chercher' ? null : ENDINGS.find(e => rest.startsWith(e[0]));
     if (ends) rest = rest.replace(ends[0], ends[f.who]);
-    if (tense !== 'past') {
-      const now = tense === 'present';
-      rest = swap(rest, now ? NOW : LATER);
-      tail = swap(tail, now ? NOW_EN : LATER_EN);
+    if (tense !== 'past' && !how?.includes('past')) {
+      const now = tense === 'present', often = how?.includes('often');
+      rest = swap(rest, often ? OFTEN : now ? NOW : LATER);
+      tail = swap(tail, often ? OFTEN_EN : now ? NOW_EN : LATER_EN);
     }
     return { start, rest, text: `${start} ${rest}`.trim(), en: `${en} ${tail}`.trim() };
   }
   // The two voices, a man and a woman. "I" (and "tu" commands) has a recording by both, in audio/<voice>/. Every other
   // form has one recording, in audio/forms/<form>/, and each verb keeps the same speaker in all of them.
   const VOICES = { tom: false, lea: true }; // true: a woman
-  const byAll = (tense, who) => who === 'je' || tense === 'command' && form(tense, who) === 'tu';
+  const byAll = (tense, who) => !mixed(tense) && (who === 'je' || tense === 'command' && form(tense, who) === 'tu');
   const allowed = v => Object.keys(VOICES).filter(k => !(v.man && VOICES[k]));
   function speaker(v, tense, who, wish) {
     const can = allowed(v);
@@ -115,9 +192,10 @@ const Grammar = (() => {
   }
   // Where a sentence is recorded: [voice or "forms", folder, place in the recording]
   function clip(v, i, tense, who, voice) {
-    const all = byAll(tense, who), folder = (all ? '' : form(tense, who) + '/') + tense, only = i < 0 && v.rest[0];
-    return [all ? voice : 'forms', only ? folder + '/only' : folder, Math.max(i, 0)];
+    const all = byAll(tense, who), folder = (all ? '' : form(tense, who) + '/') + (v.help ? v.id : tense), only = i < 0 && v.rest[0], k = tense === 'present' ? progressive(v).indexOf(i) : -1;
+    if (k >= 0) return [all ? voice : 'forms', folder + '/now', k];
+    return [all ? voice : 'forms', only ? folder + '/only' : folder, v.help ? 0 : Math.max(i, 0)];
   }
-  return { VOICES, allowed, byAll, speaker, clip, TENSES, FORMS, form, say };
+  return { VOICES, allowed, byAll, speaker, clip, progressive, helpers, mixVerbs, TENSES, FORMS, form, say };
 })();
 if (typeof module === 'object') module.exports = Grammar;

@@ -180,7 +180,8 @@ if __name__ == '__main__':
     d = json.load(open(sys.argv[1]))
     icons = {**d['icons'], **{a: d['icons'][b['parent']] for a, b in d.get('aliases', {}).items() if b['parent'] in d['icons']}}
     os.makedirs(OUT + '/img', exist_ok=True)
-    for i in {i for v in verbs for i in v['pic'] + v['pics']}:
+    mix = json.loads(subprocess.run(['node', '-p', f'JSON.stringify(require("{OUT}/grammar.js").helpers.map(h => h.pic[0]))'], capture_output=True, check=True, text=True).stdout)
+    for i in {i for v in verbs for i in v['pic'] + v['pics']} | set(mix):
         w, h = icons[i].get('width', d.get('width', 32)), icons[i].get('height', d.get('height', 32))
         open(f'{OUT}/img/{i}.svg', 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}">{icons[i]["body"]}</svg>')
     write('verbs', verbs)
