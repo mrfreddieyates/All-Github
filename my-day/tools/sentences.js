@@ -16,6 +16,7 @@ for (const h of G.helpers) {
   out.push(['forms', G.clip(h, 0, t, 'je')[1], h.id, G.speaker(h, t, 'je'), [G.say(h, 0, t).text]]);
   for (const v of verbs.filter(v => G.mixVerbs(t).includes(v.id))) add(v, t, 'je', G.speaker(v, t, 'je'));
 }
+// (sentences.js: the five-sentence recording of the present also has the "en train de" ones; the page plays those from present/now.)
 for (const w in G.FORMS) for (const t in G.TENSES) for (const v of verbs) {
   if (process.argv[3]) { if (t !== 'command' || G.form(t, w) === w) for (let i = -1; i < 5; i++) { const s = G.say(v, i, t, w); console.log([v.id, t, w, s.text, s.en].join(' | ')) } }
   else if (w === 'je') for (const voice of G.allowed(v)) add(v, t, w, voice);

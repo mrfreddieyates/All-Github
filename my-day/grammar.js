@@ -38,7 +38,6 @@ const Grammar = (() => {
   const TIMED = /heure|midi|minuit|\btôt|\btard|matin|ce soir|hier|semaine|fois|avant|après (le |la |l')?(café|sport|déjeuner|dîner|travail|match|film)|deux ans|un mois|année|minutes|jours|premier coup|sans dîner|vite$|cravate|chapeau|retard|week-end|dimanche|samedi|vacances/;
   // Which of the five sentences say it: the second and fourth, or the third and fifth if those fit better
   function progressive(v) {
-    return []; // until the recordings are in
     if (NOT_NOW.includes(v.id)) return [];
     const [a, b] = [[1, 3], [2, 4]].map(two => two.filter(i => !TIMED.test(v.rest[i])));
     return b.length > a.length ? b : a;

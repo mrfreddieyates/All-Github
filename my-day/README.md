@@ -4,6 +4,8 @@ A web of French verbs. Tap a bubble four times to hear four sentences and open t
 On each outer bubble, hold EN for the English, or tap the arrows to hear the last sentence again (it counts as a tap and pays coins).
 The menu changes the tense and the form (I, you, he, she, we, they).
 Future progressive (`going`) is the two-verb future: "je vais marcher", in English "I will be walking".
+In the present, every other sentence is "je suis en train de marcher", "I am walking" (`progressive` in `grammar.js`), with recordings in `present/now/`.
+`my-day/?mix` is a test of Mix, helping verbs with a second verb: "je veux marcher". The helping verbs are in `MIX` in `grammar.js`, recordings in `audio/forms/je/`.
 
 - `grammar.js` puts a verb into any tense and form. `sound.js` plays every sound. `app.js` is the web itself.
 - `verbs.json`, `img/` and `audio/` are built by `tools/build.py` from the text files in `tools/`. Change the text there.
