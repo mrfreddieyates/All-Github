@@ -355,7 +355,7 @@ async function quiz() {
     $('qpic').replaceChildren(...pictures(q.right.v).map(image));
     $('qen').textContent = s.en + (/^You/.test(s.en) ? ` (${Grammar.FORMS[q.right.who].fr})` : '');
     $('verdict').textContent = '';
-    $('choose').hidden = $('rule').hidden = false; $('choose').disabled = true; $('choose').textContent = 'Tap a sound first'; $('onward').hidden = $('after').hidden = true;
+    $('choose').hidden = $('rule').hidden = false; $('choose').disabled = true; $('choose').textContent = 'Tap a sound first'; $('onward').hidden = true;
     const cards = q.both.map((l, i) => {
       const b = document.createElement('button');
       b.className = COLORS[i];
@@ -406,22 +406,16 @@ async function quiz() {
     $('verdict').textContent = line;
     setTimeout(celebrate, 900); // after the jackpot
     save();
-    if (k < list.length - 1) {
-      $('onward').hidden = false;
-      $('onward').focus();
-      await new Promise(done => { $('onward').onclick = done });
-    } else {
-      $('after').hidden = false;
-      $('after').lastChild.focus();
-      const text = await whatNext($('after'));
-      if (text) tip(text);
-    }
+    $('onward').textContent = k < list.length - 1 ? 'Next question' : 'Continue';
+    $('onward').hidden = false;
+    $('onward').focus();
+    await new Promise(done => { $('onward').onclick = done });
     Sound.hush();
   }
   $('quiz').close();
 }
 
-// After a quiz and on the final score: customize the game, let the app pick at random, or go on as it is
+// On the final score: customize the game, let the app pick at random, or go on as it is
 const label = () => [Grammar.TENSES[me.tense], Grammar.FORMS[Grammar.form(me.tense, me.who)].name, $('mode').querySelector(`[data-m=${me.mode}]`).textContent].join(' · ');
 function play({ tense, who, mode }) {
   change('who', who);
@@ -1078,7 +1072,7 @@ const SEEN = 'my-day-intro';
 let askAfter = false; // the page asks how long the day is once the slides are closed
 function howToPlay(card = false) { // the first visit starts with a small card, which grows when it is used
   const f = document.createElement('iframe');
-  f.src = 'intro.html?v=29' + (card ? '#card' : '');
+  f.src = 'intro.html?v=30' + (card ? '#card' : '');
   $('intro').classList.toggle('full', !card);
   f.title = 'How to play';
   f.addEventListener('load', () => f.contentWindow?.focus());
@@ -1098,7 +1092,7 @@ $('intro').addEventListener('close', () => {
 $('how').addEventListener('click', () => { $('menu').close(); quiet(); howToPlay() });
 try { if (!localStorage.getItem(SEEN)) howToPlay(true) } catch (e) {}
 
-Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=29').then(r => r.json()))).then(([list, linking, times]) => {
+Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=30').then(r => r.json()))).then(([list, linking, times]) => {
   links = linking.map((l, k) => ({ ...l, k }));
   Sound.setTimes(times);
   verbs = list;
