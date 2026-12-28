@@ -1115,7 +1115,7 @@ const SEEN = 'my-day-intro';
 let askAfter = false; // the page asks how long the day is once the slides are closed
 function howToPlay(card = false) { // the first visit starts with a small card, which grows when it is used
   const f = document.createElement('iframe');
-  f.src = 'intro.html?v=33' + (card ? '#card' : '');
+  f.src = 'intro.html?v=34' + (card ? '#card' : '');
   $('intro').classList.toggle('full', !card);
   f.title = 'How to play';
   f.addEventListener('load', () => f.contentWindow?.focus());
@@ -1135,7 +1135,7 @@ $('intro').addEventListener('close', () => {
 $('how').addEventListener('click', () => { $('menu').close(); quiet(); howToPlay() });
 try { if (!MIX && !localStorage.getItem(SEEN)) howToPlay(true) } catch (e) {}
 
-Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=33').then(r => r.json()))).then(([list, linking, times]) => {
+Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=34').then(r => r.json()))).then(([list, linking, times]) => {
   links = linking.map((l, k) => ({ ...l, k }));
   Sound.setTimes(times);
   verbs = MIX ? list.filter(v => Grammar.helpers.some(h => Grammar.mixVerbs(h.id).includes(v.id))) : list;
