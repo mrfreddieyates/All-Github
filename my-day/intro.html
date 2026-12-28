@@ -10,7 +10,7 @@ button{font:inherit;font-weight:700;color:inherit;border:0;cursor:pointer;-webki
 :focus-visible{outline:3px solid #d8264e;outline-offset:3px}
 header{display:flex;justify-content:space-between;align-items:center;padding:8px 12px 0 18px}
 header b{font-size:25px;font-weight:800;line-height:1}header small{display:block;font-size:14px;font-weight:700}
-#skip{background:#fff;border-radius:22px;min-height:44px;padding:0 20px}
+#skip{background:#e4eaf5;border-radius:24px;min-height:50px;padding:0 22px;font-size:18px}
 #pages{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}
 #pages::-webkit-scrollbar{display:none}
 main>section{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;min-height:0}
@@ -21,10 +21,14 @@ h1{font-size:clamp(25px,7.4vw,34px);line-height:1.05;font-weight:800;margin:0 0 
 p{margin:0;text-wrap:pretty}
 .parent{margin-top:10px;padding:8px 14px;border-radius:18px;background:#fffffff0;font-size:15px;line-height:1.3}
 .parent b{color:#b3123c}
-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#fff;border-radius:24px 24px 0 0;padding:12px 18px max(12px,env(safe-area-inset-bottom))}
-#far{flex:0 0 100%;height:10px;border-radius:5px;background:#d5dcea;overflow:hidden}#far i{display:block;height:100%;width:0;border-radius:5px;background:#d8264e;transition:width .5s cubic-bezier(.45,.05,.25,1)}
-#left{font-weight:700;padding-left:4px}
-#next{background:var(--ink);color:#fff;border-radius:24px;min-height:50px;min-width:148px;padding:0 24px;font-size:18px}
+footer{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;background:#fff;border-radius:24px 24px 0 0;padding:12px 18px max(12px,env(safe-area-inset-bottom))}
+#far{flex:1;height:10px;border-radius:5px;background:#d5dcea;overflow:hidden}#far i{display:block;height:100%;width:0;border-radius:5px;background:#d8264e;transition:width .5s cubic-bezier(.45,.05,.25,1)}
+#left{flex:none;font-weight:700;font-size:15px}
+#next{background:var(--ink);color:#fff;border-radius:24px;min-height:50px;padding:0 16px;font-size:18px}
+.how{grid-column:1/-1;display:flex;align-items:center;gap:12px}
+/* The small card that opens on the first visit */
+.mini .parent{display:none}.mini .text{padding:0 18px 10px}.mini h1{font-size:24px}.mini{font-size:15.5px}.mini header{padding-top:12px}
+@media(max-height:460px){.mini footer{padding:8px 14px;gap:6px}.mini #next,.mini #skip{min-height:44px}}
 /* The pictures. One unit is 1% of the stage */
 .stage>*{position:absolute}
 .stage svg.web{inset:0;width:100%;height:100%}
@@ -75,9 +79,9 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 .sheet h2{margin:0 0 2cqw;font-size:6cqw;line-height:1.1;font-weight:800}.sheet .in>div{display:flex;flex-wrap:wrap;gap:2.2cqw 1.7cqw;transition:opacity .2s}
 .sheet i{font-style:normal;font-weight:700;font-size:4.9cqw;line-height:1.2;padding:2.2cqw 3.2cqw;border:.6cqw solid var(--ink);border-radius:5cqw;transition:background .15s}.sheet i.on{background:var(--ink);color:#fff}
 @media(max-height:600px){.text{padding-bottom:6px}body{font-size:15px}.parent{font-size:14px;margin-top:6px;padding:5px 12px}h1{font-size:24px;margin-bottom:4px}}
-@media(max-height:460px){main>section{flex-direction:row;padding:0 12px}.room{height:100%}.text{flex:1}}
+@media(max-height:460px) and (min-width:500px){main>section{flex-direction:row;padding:0 12px}.room{height:100%}.text{flex:1}}
 </style></head><body>
-<header><b>My Day <small>Language Learning</small></b><button id="skip">Skip</button></header>
+<header><b>My Day <small>Language Learning</small></b></header>
 <main id="pages">
 <section aria-label="Page 1 of 6"><div class="room"><div class="stage" aria-hidden="true"></div></div><div class="text"><h1>Tap your day. Hear it in French.</h1><p>Every tap says a new short sentence and pays coins. Tap a bubble 4 times and a new web opens.</p><p class="parent"><b>For parents:</b> 200 everyday verbs, each in short sentences a child can repeat.</p></div></section>
 <section aria-label="Page 2 of 6"><div class="room"><div class="stage" aria-hidden="true"></div></div><div class="text"><h1>Stuck? Just hold EN.</h1><p>Hold it to see the English. Let go and the French comes back.</p><p class="parent"><b>For parents:</b> kids can help themselves, even if you don't speak French.</p></div></section>
@@ -86,7 +90,7 @@ footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 <section aria-label="Page 5 of 6"><div class="room"><div class="stage" aria-hidden="true"></div></div><div class="text"><h1>Relive your day. Beat your best.</h1><p>When time is up, your day plays back as a story. Tap the right picture for each sentence to add coins to your score.</p><p class="parent"><b>For parents:</b> one last recall of the verbs they just heard, in a minute or less.</p></div></section>
 <section aria-label="Page 6 of 6"><div class="room"><div class="stage" aria-hidden="true"></div></div><div class="text"><h1>One menu. Your way to play.</h1><p>Switch the tense, choose who is talking, or hide the words and just listen.</p><p class="parent"><b>For parents:</b> start with the past tense, then add more as your child improves.</p></div></section>
 </main>
-<footer><div id="far" role="progressbar" aria-label="Slides" aria-valuemin="1" aria-valuemax="6"><i></i></div><span id="left" aria-live="polite"></span><button id="next">Show me how</button></footer>
+<footer><div class="how"><div id="far" role="progressbar" aria-label="Slides" aria-valuemin="1" aria-valuemax="6"><i></i></div><span id="left" aria-live="polite"></span></div><button id="skip">Skip</button><button id="next">Show me how</button></footer>
 <script>
 {
 const $ = id => document.getElementById(id), pages = [...document.querySelectorAll('main > section')], still = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -189,6 +193,7 @@ function stage(k) { // the tools a scene works with; everything stops when anoth
 async function show(k) {
   if (k === page) return;
   page = k; run++;
+  if (k) grow();
   const left = pages.length - 1 - k;
   $('far').firstChild.style.width = (k + 1) / pages.length * 100 + '%';
   $('far').setAttribute('aria-valuenow', k + 1);
@@ -203,7 +208,21 @@ async function show(k) {
 const go = k => pages[k].scrollIntoView({ behavior: still ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
 // The app shows this page in a frame and closes it when it hears this. Opened on its own, it goes to the app.
 const end = () => parent === self ? location.href = './' : parent.postMessage('intro done', location.origin);
-$('next').addEventListener('click', () => page < pages.length - 1 ? go(page + 1) : end());
+// On the first visit this is a small card. The first use, anything but Skip, grows it to the full screen.
+let mini = location.hash === '#card' && parent !== self;
+document.body.classList.toggle('mini', mini);
+function grow() {
+  if (!mini) return;
+  mini = false;
+  document.body.classList.remove('mini');
+  parent.postMessage('intro grow', location.origin);
+}
+new ResizeObserver(() => { if (page > 0) $('pages').scrollTo({ left: page * $('pages').clientWidth, behavior: 'instant' }) }).observe($('pages'));
+document.addEventListener('click', e => { if (!e.target.closest('footer')) grow() });
+$('next').addEventListener('click', () => {
+  if (mini) { grow(); return setTimeout(() => go(1), still ? 60 : 450) }
+  page < pages.length - 1 ? go(page + 1) : end();
+});
 $('skip').addEventListener('click', end);
 addEventListener('keydown', e => { if (e.key === 'ArrowRight' && page < pages.length - 1) go(page + 1); if (e.key === 'ArrowLeft' && page) go(page - 1) });
 const watch = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) show(pages.indexOf(e.target)) }), { root: $('pages'), threshold: .6 });
