@@ -1699,5 +1699,43 @@
    "Govern",
    "Build"
   ]
+ },
+ {
+  "id": "44",
+  "book": "The Psychology of Selling",
+  "title": "Find Your Twenty Percent",
+  "chapter": "Time management",
+  "quote": "The idea of the 80/20 rule: a small share of what you do, around twenty percent, creates most of your results. (Brian Tracy)",
+  "passage": "From The Psychology of Selling by Brian Tracy",
+  "meaning": "Imagine you have ten chores on your list. One of them is studying for tomorrow's big test. The other nine are things like organizing your pencils and picking a new phone wallpaper. If you do the nine easy things first, you feel busy, but your grade doesn't change. If you study first, that one task matters more than all the others put together. Brian Tracy uses the 80/20 rule to explain this. About twenty percent of your activities produce about eighty percent of your results. In selling, a small group of customers usually brings in most of the money. In life, a few habits shape most of your health and happiness. Tracy says top performers aren't busier than everyone else. They're just clear about which few things matter most, and they do those first, before the easy, low-value stuff fills up the day.",
+  "example": "Think about your week building your show and your platform. Make a list of everything you do. Then ask, which two or three of these actually move the project forward? Maybe it's writing the next episode, meeting with a key partner or talking directly with early users. Those are your twenty percent. Put them first thing in your day, before email and social media. Look at your audience the same way. A small group of super fans likely creates most of your buzz, so spend real time on them. Here's a small practice for today. Circle the one task on your list that would make the biggest difference, and finish it before anything else. And a question to sit with. What do you spend a lot of time on that barely moves your life forward?",
+  "summary": "A few activities create most of your results; find your top twenty percent and do it first.",
+  "v": "20261228",
+  "tips": [
+   {
+    "type": "do",
+    "text": "Each morning, circle the one task that would make the biggest difference and do it first."
+   },
+   {
+    "type": "dont",
+    "text": "Don't confuse being busy with being productive."
+   },
+   {
+    "type": "do",
+    "text": "Spend extra time on the small group of fans or partners who bring the most value."
+   },
+   {
+    "type": "dont",
+    "text": "Don't start your day with email or social media."
+   },
+   {
+    "type": "do",
+    "text": "Once a week, list your activities and cut or delegate one low-value task."
+   }
+  ],
+  "chapters": [
+   "The 80/20 rule",
+   "Time management"
+  ]
  }
 ]
