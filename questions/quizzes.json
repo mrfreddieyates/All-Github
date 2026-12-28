@@ -213,5 +213,48 @@
 "au": "audio/q32-3.mp3"
 }
 ]
+},
+{
+"n": 33,
+"t": "2026-12-28T20:11:11Z",
+"title": "À la pharmacie",
+"qs": [
+{
+"p": "Qu'est-ce que tu as acheté à la pharmacie ?",
+"s": "Qu'est-ce que tu as acheté à la pharmacie ?",
+"pre": true,
+"o": [
+"What did you buy at the pharmacy?",
+"What did you forget at the pharmacy?"
+],
+"a": 0,
+"x": "tu as acheté = you bought (acheter); à la pharmacie = at the pharmacy.",
+"au": "audio/q33-1.mp3"
+},
+{
+"p": "Pourquoi est-ce que tu ne m'as pas dit que tu étais malade ?",
+"s": "Pourquoi est-ce que tu ne m'as pas dit que tu étais malade ?",
+"pre": true,
+"o": [
+"Why didn't you tell me you were tired?",
+"Why didn't you tell me you were sick?"
+],
+"a": 1,
+"x": "(B1) tu ne m'as pas dit = you didn't tell me (me = to me, before the verb); tu étais = you were (imparfait, a state in the past); malade = sick.",
+"au": "audio/q33-2.mp3"
+},
+{
+"p": "Quand est-ce que tu as vu le médecin ?",
+"s": "Quand est-ce que tu as vu le médecin ?",
+"pre": true,
+"o": [
+"When did you call the doctor?",
+"When did you see the doctor?"
+],
+"a": 1,
+"x": "tu as vu = you saw (voir); le médecin = the doctor.",
+"au": "audio/q33-3.mp3"
+}
+]
 }
 ]
