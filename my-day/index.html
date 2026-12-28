@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>My day</title>
+<title>My Day Language Learning</title>
 <link rel="icon" href="img/sun.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=27"></head><body>
+<link rel="stylesheet" href="style.css?v=28"></head><body>
 <div id="sky" aria-hidden="true"><b id="sun"></b>
 <svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
 <path class="far" d="M0 130Q150 60 330 110T700 80T1200 120V260H0Z"/>
 <g class="town"><path d="M420 180v-52l26-22 26 22v52zM480 180v-40l22-18 22 18v40zM532 180v-74l14-46 14 46v74zM568 180v-46l28-22 28 22v46zM636 180v-34l20-18 20 18v34zM690 180v-58l24-20 24 20v58zM748 180v-36l22-18 22 18v36z"/><path class="lit" d="M440 140h12v14h-12zM496 148h12v12h-12zM541 116h10v16h-10zM590 142h12v14h-12zM650 152h12v11h-12zM708 130h12v14h-12zM764 150h12v12h-12z"/></g>
 <path class="near" d="M0 190Q220 130 480 176T900 166T1200 186V260H0Z"/>
 <g class="tree"><ellipse cx="250" cy="142" rx="13" ry="42"/><ellipse cx="282" cy="150" rx="11" ry="34"/><ellipse cx="880" cy="140" rx="13" ry="42"/><ellipse cx="910" cy="150" rx="10" ry="32"/><ellipse cx="850" cy="152" rx="10" ry="30"/></g></svg></div>
-<header><a href="../" aria-label="Back to French practice">←</a><div><h1>My day</h1><p id="count"></p></div><button id="tag" aria-label="Change tense and form"></button><button id="open">Menu</button></header>
+<header><a href="../" aria-label="Back to French practice">←</a><div><h1>My Day <small>Language Learning</small></h1><p id="count"></p></div><button id="tag" aria-label="Change tense and form"></button><button id="open">Menu</button></header>
 <div id="day"><button id="clock" aria-label="Pick how long your day is"><span id="track"><img src="img/crescent-moon.svg" alt=""><i id="gone"></i><img id="sunny" src="img/sun-with-face.svg" alt=""></span><span id="left"></span></button>
 <button id="purse" aria-describedby="bt"><small id="goal"></small><span><img src="img/coin.svg" alt="Coins"><b id="coins">0</b></span></button></div>
 <main id="web" aria-label="Verb web"><svg id="strings" aria-hidden="true"></svg></main>
@@ -20,7 +20,7 @@
 <div id="more"><button id="slow">Slow</button><button id="tell">My day story</button><button id="slang" aria-pressed="false">Slang</button></div>
 </footer>
 <dialog id="menu" aria-labelledby="mt"><div class="row"><h2 id="mt">Menu</h2><button class="x" aria-label="Close">✕</button></div>
-<section><button id="trophy"><img src="img/trophy.svg" alt="">Leaderboard</button><button id="before"><img src="img/books.svg" alt="">Previous stories</button></section>
+<section><button id="trophy"><img src="img/trophy.svg" alt="">Leaderboard</button><button id="before"><img src="img/books.svg" alt="">Previous stories</button><button id="how"><img src="img/finger.svg" alt="">How to play</button></section>
 <section><h3>Tense</h3><div id="tense" class="pick"></div><p>Conditional mixes would, could, should, might, hope, probably and will.</p></section>
 <section><h3>Form</h3><div id="who" class="pick"></div><p id="note"></p></section>
 <section><h3>When you tap a bubble</h3><div id="mode" class="pick"><button data-m="tap">Tap and hear</button><button data-m="listen">Listen first</button><button data-m="speak">Say it yourself</button><button data-m="sound">Sound only</button></div></section>
@@ -51,4 +51,5 @@
 <div id="stage" role="group" aria-label="Pick the picture that fits"></div>
 <div id="status"><span id="sofar"></span><div id="bar" role="progressbar" aria-label="How far along the story is" aria-valuemin="0" aria-valuemax="100"><i></i></div><span id="whole"></span></div>
 <ol id="lines" lang="fr"></ol><div class="row"><button id="play">Play my day</button><button id="fresh">Start a new day</button></div></dialog>
-<script src="grammar.js?v=27"></script><script src="sound.js?v=27"></script><script src="app.js?v=27"></script></body></html>
+<dialog id="intro" aria-label="How to play"></dialog>
+<script src="grammar.js?v=28"></script><script src="sound.js?v=28"></script><script src="app.js?v=28"></script></body></html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to play My Day Language Learning</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#10264d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(#7fc9f2,#ffe0b0);color:var(--ink);font:500 17px/1.35 'Baloo 2',ui-rounded,system-ui,sans-serif}
+button{font:inherit;font-weight:700;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #d8264e;outline-offset:3px}
+header{display:flex;justify-content:space-between;align-items:center;padding:8px 12px 0 18px}
+header b{font-size:25px;font-weight:800;line-height:1}header small{display:block;font-size:14px;font-weight:700}
+#skip{background:#fff;border-radius:22px;min-height:44px;padding:0 20px}
+#pages{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}
+#pages::-webkit-scrollbar{display:none}
+main>section{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;min-height:0}
+.room{flex:1;width:100%;min-height:0;display:grid;place-items:center;container-type:size}
+.stage{position:relative;width:min(100cqw,100cqh,480px);aspect-ratio:1;container-type:inline-size}
+.text{width:100%;max-width:560px;padding:0 24px 10px;text-align:center}
+h1{font-size:clamp(25px,7.4vw,34px);line-height:1.05;font-weight:800;margin:0 0 8px;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.parent{margin-top:10px;padding:8px 14px;border-radius:18px;background:#fffffff0;font-size:15px;line-height:1.3}
+.parent b{color:#b3123c}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#fff;border-radius:24px 24px 0 0;padding:12px 18px max(12px,env(safe-area-inset-bottom))}
+#far{flex:0 0 100%;height:10px;border-radius:5px;background:#d5dcea;overflow:hidden}#far i{display:block;height:100%;width:0;border-radius:5px;background:#d8264e;transition:width .5s cubic-bezier(.45,.05,.25,1)}
+#left{font-weight:700;padding-left:4px}
+#next{background:var(--ink);color:#fff;border-radius:24px;min-height:50px;min-width:148px;padding:0 24px;font-size:18px}
+/* The pictures. One unit is 1% of the stage */
+.stage>*{position:absolute}
+.stage svg.web{inset:0;width:100%;height:100%}
+.web path{stroke:var(--ink);stroke-width:.9;fill:none;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .4s}
+.web.on path{stroke-dashoffset:0}
+.b{--c:#1d8fe0;left:var(--x);top:var(--y);width:var(--w);height:var(--w);margin:calc(var(--w)/-2) 0 0 calc(var(--w)/-2);border-radius:50%;background:color-mix(in srgb,var(--c) 13%,#fff);box-shadow:inset 0 0 0 1cqw var(--c),0 1.2cqw 0 #10264d22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6cqw;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+.b.on{transform:none}.b.say{transform:scale(1.09)}.b.press{transform:scale(.92);transition-duration:.12s}
+.b.mid{background:#ffe066}
+.b img{width:calc(var(--w)*.34);height:calc(var(--w)*.34)}.b .two img{width:calc(var(--w)*.27);height:calc(var(--w)*.27)}
+.b .two{display:flex}
+.b span{font-size:var(--f);line-height:1.1;font-weight:600;text-align:center;width:86%;transition:opacity .22s}
+.b span b{color:#b3123c;font-weight:800;display:block}
+.b span.eng{color:#0b5d8f;font-style:italic;font-weight:700}
+.b span.out{opacity:0}
+.pips{display:flex;gap:1.6cqw;font-style:normal}.pips i{width:2.8cqw;height:2.8cqw;border-radius:50%;background:#10264d2e}.pips i.on{background:var(--c)}
+.ring{left:var(--x);top:var(--y);width:var(--w);height:var(--w);margin:calc(var(--w)/-2) 0 0 calc(var(--w)/-2);border-radius:50%;border:1cqw solid #fff;opacity:0;pointer-events:none}
+.ring.go{animation:ring 1s ease-out 2}
+@keyframes ring{from{opacity:.95;transform:scale(.95)}to{opacity:0;transform:scale(1.4)}}
+.finger{width:17cqw;height:17cqw;left:50%;top:94%;margin:-1cqw 0 0 -8cqw;transition:left .75s cubic-bezier(.5,0,.3,1),top .75s cubic-bezier(.35,.1,.25,1),transform .16s;z-index:7;filter:drop-shadow(0 .8cqw 0 #10264d33)}
+.finger.press{transform:translateY(1.6cqw) scale(.88)}
+.small{--c:#1d8fe0;left:var(--x);top:var(--y);width:19cqw;height:19cqw;margin:-9.5cqw 0 0 -9.5cqw;border-radius:50%;display:grid;place-items:center;background:#fff;font-weight:800;font-size:6.6cqw;box-shadow:inset 0 0 0 .9cqw var(--c),0 1cqw 0 #10264d22;transition:background .15s,transform .15s;z-index:2}
+.small.eng{background:color-mix(in srgb,var(--c) 38%,#fff)}.small.press{background:#ffe066;transform:scale(.92)}
+.small svg{width:58%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .7s}
+.small.spin svg{transform:rotate(360deg)}
+.purse{left:50%;top:1%;transform:translateX(-50%);display:flex;align-items:center;gap:1.4cqw;background:var(--ink);color:#fff;border-radius:7cqw;padding:1cqw 5cqw;font-size:7.4cqw;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums}
+.purse i{font-style:normal}.purse img{width:7.4cqw;height:7.4cqw}
+.plus{font-weight:800;font-size:7.4cqw;line-height:1.3;color:#7a4a00;background:#ffe066;border-radius:5cqw;padding:0 3.4cqw;z-index:4;pointer-events:none;translate:-50% 0}
+.card{left:8%;top:15%;width:84%;height:83%;border-radius:7cqw;background:#fff;box-shadow:0 1.4cqw 0 #10264d22;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.5,.5,1);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4cqw}
+.card.on{transform:none}
+.card img{width:22cqw;height:22cqw}.card span{font-size:8cqw;font-weight:800;line-height:1.1}
+.card span.fr{color:#b3123c}
+.card div{display:flex;gap:4cqw;width:100%}
+.ear{flex:1;height:29cqw;border-radius:5cqw;display:grid;place-items:center;background:var(--on);transition:background .15s,opacity .3s,transform .15s,box-shadow .15s}
+.ear svg{width:15cqw;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ear svg .f{fill:#fff}
+.red{--on:#c8203f;--lit:#ff5a6e}.blue{--on:#1668b8;--lit:#38a8ff}
+.ear.lit{background:var(--lit);box-shadow:0 0 0 1.6cqw color-mix(in srgb,var(--lit) 45%,#fff)}
+.ear.lit .w{animation:wave .45s infinite alternate}
+@keyframes wave{from{opacity:.25}to{opacity:1}}
+.ear.no{opacity:.3}.ear.yes{background:#18804f;transform:scale(1.05)}
+.bar{left:8%;top:93%;width:84%;height:3.6cqw;border-radius:2cqw;background:#fff;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#18804f;border-radius:2cqw;transition:width 1.8s linear}
+.line{left:4%;top:18%;width:92%;height:25%;border-radius:6cqw;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:7.6cqw;line-height:1.15;font-weight:600;transition:opacity .22s}.line b{color:#b3123c;font-weight:800}.line.out{opacity:0}
+.line.now{box-shadow:0 0 0 1.4cqw #ffe066}
+.pic{top:62%;left:var(--x);width:28cqw;height:28cqw;margin:-12cqw 0 0 -14cqw;border-radius:6cqw;background:#fff;box-shadow:0 1.2cqw 0 #10264d22;display:grid;place-items:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.7,.5,1),background .2s,opacity .3s}.pic.on{transform:none}.pic img{width:19cqw;height:19cqw}.pic.yes{background:#bfe8c9;box-shadow:0 0 0 1.4cqw #18804f}.pic.no{opacity:.35}
+.chip{top:1%;border-radius:7cqw;padding:1.4cqw 5cqw;font-size:5.4cqw;font-weight:700;line-height:1.4;transition:transform .12s}.chip.press{transform:scale(.9)}
+.chip.tag{left:3%;background:#ffe066}.chip.open{right:3%;background:var(--ink);color:#fff}
+.sheet{left:3%;top:55%;width:94%;height:44%;border-radius:6cqw;background:#fff;box-shadow:0 1.2cqw 0 #10264d22;padding:4cqw 4cqw;transform:translateY(12%);opacity:0;transition:transform .35s,opacity .3s}.sheet.on{transform:none;opacity:1}
+.sheet .in{transition:opacity .2s;animation:in .25s}.sheet .in.out{opacity:0}@keyframes in{from{opacity:0}}
+.sheet h2{margin:0 0 2cqw;font-size:6cqw;line-height:1.1;font-weight:800}.sheet .in>div{display:flex;flex-wrap:wrap;gap:2.2cqw 1.7cqw;transition:opacity .2s}
+.sheet i{font-style:normal;font-weight:700;font-size:4.9cqw;line-height:1.2;padding:2.2cqw 3.2cqw;border:.6cqw solid var(--ink);border-radius:5cqw;transition:background .15s}.sheet i.on{background:var(--ink);color:#fff}
+@media(max-height:600px){.text{padding-bottom:6px}body{font-size:15px}.parent{font-size:14px;margin-top:6px;padding:5px 12px}h1{font-size:24px;margin-bottom:4px}}
+@media(max-height:460px){main>section{flex-direction:row;padding:0 12px}.room{height:100%}.text{flex:1}}
+</style></head><body>
+<header><b>My Day <small>Language Learning</small></b><button id="skip">Skip</button></header>
+<main id="pages">
+<section aria-label="Page 1 of 6"><div class="room"><div class="stage" aria-hidden="true"></div></div><div class="text"><h1>Tap your day. Hear it in French.</h1><p>Every tap says a new short sentence and pays coins. Tap a bubble 4 times and a new web opens.</p><p class="parent"><b>For parents:</b> 200 everyday verbs, each in short sentences a child can repeat.</p></div></section>
+<section aria-label="Page 2 of 6"><div class="room"><div class="stage" aria-hidden="true"></div></div><div class="text"><h1>Stuck? Just hold EN.</h1><p>Hold it to see the English. Let go and the French comes back.</p><p class="parent"><b>For parents:</b> kids can help themselves, even if you don't speak French.</p></div></section>
+<section aria-label="Page 3 of 6"><div class="room"><div class="stage" aria-hidden="true"></div></div><div class="text"><h1>Missed it? Play it again!</h1><p>Tap the arrows to hear the last sentence again. Repeats count as taps, so they pay coins too.</p><p class="parent"><b>For parents:</b> repeating earns coins, so kids have a reason to listen twice.</p></div></section>
+<section aria-label="Page 4 of 6"><div class="room"><div class="stage" aria-hidden="true"></div></div><div class="text"><h1>Surprise! What did you hear?</h1><p>A quiz can pop up at any moment. Play the sounds, pick the one that matches, and win up to 200 coins.</p><p class="parent"><b>For parents:</b> the answers are only spoken, so kids practice real listening.</p></div></section>
+<section aria-label="Page 5 of 6"><div class="room"><div class="stage" aria-hidden="true"></div></div><div class="text"><h1>Relive your day. Beat your best.</h1><p>When time is up, your day plays back as a story. Tap the right picture for each sentence to add coins to your score.</p><p class="parent"><b>For parents:</b> one last recall of the verbs they just heard, in a minute or less.</p></div></section>
+<section aria-label="Page 6 of 6"><div class="room"><div class="stage" aria-hidden="true"></div></div><div class="text"><h1>One menu. Your way to play.</h1><p>Switch the tense, choose who is talking, or hide the words and just listen.</p><p class="parent"><b>For parents:</b> start with the past tense, then add more as your child improves.</p></div></section>
+</main>
+<footer><div id="far" role="progressbar" aria-label="Slides" aria-valuemin="1" aria-valuemax="6"><i></i></div><span id="left" aria-live="polite"></span><button id="next">Show me how</button></footer>
+<script>
+{
+const $ = id => document.getElementById(id), pages = [...document.querySelectorAll('main > section')], still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const img = (n, c = '') => `<img class="${c}" src="img/${n}.svg" alt="">`;
+const words = (a, b = '') => `<b>${a}</b>${b}`;
+const bubble = (id, x, y, w, c, pics, text, o = {}) => `<div class="b ${o.mid ? 'mid' : ''}" data-id="${id}" style="--x:${x}%;--y:${y}%;--w:${w}cqw;--c:${c};--f:${o.f || w * .125}cqw"><div class="${pics.length > 1 ? 'two' : ''}">${pics.map(p => img(p)).join('')}</div><span>${text}</span>${o.pips ? '<em class="pips"><i></i><i></i><i></i><i></i></em>' : ''}</div><div class="ring" data-ring="${id}" style="--x:${x}%;--y:${y}%;--w:${w}cqw"></div>`;
+const ear = '<svg viewBox="0 0 24 24"><path class="f" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg>';
+const arrows = '<svg viewBox="0 0 24 24"><path d="M4.5 11a7.6 7.6 0 0 1 13-4.4L20 9M20 4v5h-5M19.5 13a7.6 7.6 0 0 1-13 4.4L4 15M4 20v-5h5"/></svg>';
+
+// One scene for each page. The hand glides, does one thing and glides back, so the end of a scene joins its start.
+const coin = n => `<div class="purse">${img('coin')}<i>${n}</i></div>`, hand = img('finger', 'finger');
+const say = [['Je me suis réveillé', 'à sept heures', ['automobile', 'bed', 'open-book'], 1, 12], ['J\'ai marché', 'sur la plage', ['footprints', 'door', 'automobile'], 0, 19]];
+const scenes = [{
+  draw: () => `<svg class="web" viewBox="0 0 100 100"><path pathLength="1" d="M50 50L20 21"/><path pathLength="1" d="M50 50L80 21"/><path pathLength="1" d="M50 50L20 79"/><path pathLength="1" d="M50 50L80 79"/></svg>`
+    + bubble('m', 50, 50, 37, '#0f9fb3', ['sun', 'bed'], words('Je me suis', '<b>réveillé</b>'), { mid: 1 })
+    + bubble('0', 19, 20, 33, '#1d8fe0', ['automobile'], words('J\'ai conduit')) + bubble('1', 81, 20, 33, '#1d8fe0', ['footprints'], words('J\'ai marché'))
+    + bubble('2', 19, 80, 33, '#4a55c9', ['open-book'], words('J\'ai lu')) + bubble('3', 81, 80, 33, '#18955f', ['door'], words('Je suis parti')) + hand,
+  async play(s) { // round the web, one tap on each bubble
+    for (const [id, x, y] of [['0', 20, 28], ['1', 82, 28], ['3', 82, 87], ['2', 20, 87]]) {
+      await s.glide(x, y); await s.tap(); s.plus('+2', x + 4, y - 25); await s.say(id, 750);
+    }
+  },
+}, {
+  draw: () => bubble('v', 50, 42, 66, '#1d8fe0', ['footprints'], words('J\'ai marché', 'sur la plage'), { f: 7.6 }) + `<div class="small eng" style="--x:27%;--y:75%">EN</div><div class="small rep" style="--x:73%;--y:75%">${arrows}</div>` + hand,
+  async play(s) { // hold, read, let go
+    await s.glide(28, 77);
+    s.q('.finger').add('press'); s.q('.small.eng').add('press'); await s.text('v', 'I walked on the beach', 'eng'); await s.wait(1500);
+    s.q('.finger').remove('press'); s.q('.small.eng').remove('press'); await s.text('v', words('J\'ai marché', 'sur la plage'));
+    await s.glide(50, 88); await s.wait(500);
+  },
+}, {
+  draw: () => coin(4) + bubble('v', 50, 47, 60, '#1d8fe0', ['footprints'], words('J\'ai marché', 'sur la plage'), { f: 7.4 }) + `<div class="small eng" style="--x:29%;--y:77%">EN</div><div class="small rep" style="--x:71%;--y:77%">${arrows}</div>` + hand,
+  async play(s) { // tap the arrows, and the sentence plays again
+    await s.glide(72, 79);
+    s.q('.small.rep').add('press', 'spin'); await s.tap(); s.q('.small.rep').remove('press');
+    s.plus('+2', 80, 24); s.el('.purse i').textContent = 6; await s.say('v', 1500);
+    await s.glide(50, 90); s.q('.small.rep').remove('spin'); s.el('.purse i').textContent = 4; await s.wait(500);
+  },
+}, {
+  draw: () => coin(7) + `<div class="card">${img('open-book')}<span>I read</span><div><i class="ear red">${ear}</i><i class="ear blue">${ear}</i></div></div>` + hand,
+  async play(s) { // hear one, hear the other, and the right one wins
+    for (const [c, x] of [['.red', 31], ['.blue', 71]]) { await s.glide(x, 84); await s.tap(); s.q(c).add('lit'); await s.wait(1000); s.q(c).remove('lit') }
+    await s.wait(250); await s.tap();
+    const t = s.el('.card span'), sum = s.el('.purse i');
+    s.q('.red').add('no'); s.q('.blue').add('yes'); t.className = 'fr'; t.textContent = 'J\'ai lu'; sum.textContent = 157; s.plus('+150', 50, 26);
+    await s.wait(1700);
+    s.q('.red').remove('no'); s.q('.blue').remove('yes'); t.className = ''; t.textContent = 'I read'; sum.textContent = 7;
+  },
+}, {
+  draw: () => coin(40) + `<div class="line now">${words(say[0][0], say[0][1])}</div>${say[0][2].map((p, i) => `<div class="pic" style="--x:${19 + i * 31}%">${img(p)}</div>`).join('')}<div class="bar"><i></i></div>` + hand,
+  async play(s) { // two sentences of the story, each with its picture
+    const line = s.el('.line'), pics = s.all('.pic'), bar = s.el('.bar i'), sum = s.el('.purse i');
+    for (const [k, [a, b, set, right, win]] of say.entries()) {
+      bar.style.width = (k + 1) * 50 + '%';
+      await s.wait(350); await s.glide(20 + right * 31, 74); await s.tap();
+      pics.forEach((p, i) => p.classList.add(i === right ? 'yes' : 'no')); s.plus('+' + win, 19 + right * 31, 45); sum.textContent = k ? 71 : 52;
+      await s.wait(1300);
+      const next = say[1 - k]; line.classList.add('out'); pics.forEach(p => p.classList.remove('on')); if (k) bar.style.width = 0; await s.wait(300);
+      line.innerHTML = words(next[0], next[1]); line.classList.remove('out'); if (k) sum.textContent = 40;
+      pics.forEach((p, i) => { p.firstChild.src = `img/${next[2][i]}.svg`; p.className = 'pic on' });
+    }
+  },
+}, {
+  draw: () => `<b class="chip tag">Past · I</b><b class="chip open">Menu</b>` + bubble('v', 50, 31, 41, '#ee6c12', ['fork-and-knife-with-plate'], words('J\'ai mangé'), { f: 5.4 }) + `<div class="sheet">${sheet(MENU[0])}</div>` + hand,
+  async play(s) { // tense, form, mode: one tap in each
+    const box = s.el('.stage'), card = s.el('.sheet');
+    for (const [n, row] of MENU.entries()) {
+      const to = card.querySelectorAll('i')[row[1].indexOf(row[3])], a = to.getBoundingClientRect(), b = box.getBoundingClientRect();
+      await s.glide((a.x + a.width * .6 - b.x) / b.width * 100, (a.y + a.height * .7 - b.y) / b.height * 100); await s.tap();
+      card.querySelectorAll('i').forEach(e => e.classList.toggle('on', e === to));
+      s.el('.tag').textContent = row[4]; await s.text('v', row[5]); await s.say('v', 1000);
+      card.firstElementChild.classList.add('out'); await s.wait(200); card.innerHTML = sheet(MENU[(n + 1) % 3]);
+    }
+    s.el('.tag').textContent = 'Past · I'; await s.text('v', words('J\'ai mangé'));
+  },
+}];
+const sheet = ([title, all, was]) => `<div class="in"><h2>${title}</h2><div>${all.map(t => `<i class="${t === was ? 'on' : ''}">${t}</i>`).join('')}</div></div>`;
+const MENU = [ // the section, its buttons, the one that is on, the one to press, the label and the words afterwards
+  ['Tense', ['Past', 'Present', 'Future', 'Command', 'Conditional'], 'Past', 'Future', 'Future · I', words('Je mangerai')],
+  ['Form', ['I', 'You', 'He', 'She', 'We', 'You all', 'They', 'They (women)'], 'I', 'She', 'Future · She', words('Elle mangera')],
+  ['When you tap a bubble', ['Tap and hear', 'Listen first', 'Say it yourself', 'Sound only'], 'Tap and hear', 'Sound only', 'Future · She', ''],
+];
+let run = 0, page = -1;
+function stage(k) { // the tools a scene works with; everything stops when another page takes over
+  const box = pages[k].querySelector('.stage'), mine = run;
+  const s = {
+    el: q => q === '.stage' ? box : box.querySelector(q), all: q => [...box.querySelectorAll(q)],
+    q: q => box.querySelector(q).classList, b: id => box.querySelector(`[data-id="${id}"]`).classList,
+    wait: ms => new Promise((ok, stop) => setTimeout(() => mine === run ? ok() : stop('left'), ms)),
+    async say(id, ms = 850) { const r = box.querySelector(`[data-ring="${id}"]`); r.classList.remove('go'); r.offsetWidth; r.classList.add('go'); s.b(id).add('say'); await s.wait(ms); s.b(id).remove('say'); r.classList.remove('go') },
+    async text(id, html, look = '') { const w = box.querySelector(`[data-id="${id}"] span`); w.classList.add('out'); await s.wait(230); w.innerHTML = html; w.className = look },
+    move(x, y) { const f = box.querySelector('.finger'); f.style.left = x + '%'; f.style.top = y + '%' },
+    async tap() { s.q('.finger').add('press'); await s.wait(170); s.q('.finger').remove('press') },
+    async glide(x, y) { s.move(x, y); await s.wait(800) },
+    async press(id) { s.q('.finger').add('press'); s.b(id).add('press'); await s.wait(130); s.q('.finger').remove('press'); s.b(id).remove('press') },
+    plus(t, x, y) { const e = document.createElement('b'); e.className = 'plus'; e.textContent = t; e.style.cssText = `left:${x}%;top:${y}%`; box.append(e); e.animate([{ transform: 'scale(.4)', opacity: 0 }, { transform: 'scale(1.15)', opacity: 1, offset: .2 }, { transform: 'none', opacity: 1, offset: .7 }, { transform: 'translateY(-60%)', opacity: 0 }], { duration: 1100, fill: 'forwards' }).onfinish = () => e.remove() },
+  };
+  return s;
+}
+async function show(k) {
+  if (k === page) return;
+  page = k; run++;
+  const left = pages.length - 1 - k;
+  $('far').firstChild.style.width = (k + 1) / pages.length * 100 + '%';
+  $('far').setAttribute('aria-valuenow', k + 1);
+  $('left').textContent = left ? `${left} more slide${left > 1 ? 's' : ''}` : 'Last slide';
+  $('next').textContent = ['Show me how', 'Got it!', 'Play on', 'I\'m ready', 'Let\'s do it', 'Start my day'][k];
+  const box = pages[k].querySelector('.stage');
+  if (still) { box.innerHTML = scenes[k].draw(); box.querySelectorAll('.b,.web,.card,.pic,.sheet').forEach(e => e.classList.add('on')); return }
+  try { box.innerHTML = scenes[k].draw(); const s = stage(k); await s.wait(80);
+    box.querySelectorAll('.b,.web,.card,.pic,.sheet').forEach(e => e.classList.add('on')); await s.wait(700);
+    for (let n = 1; ; n++) { await scenes[k].play(s); box.dataset.loop = n } } catch (e) { if (e !== 'left') throw e }
+}
+const go = k => pages[k].scrollIntoView({ behavior: still ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+// The app shows this page in a frame and closes it when it hears this. Opened on its own, it goes to the app.
+const end = () => parent === self ? location.href = './' : parent.postMessage('intro done', location.origin);
+$('next').addEventListener('click', () => page < pages.length - 1 ? go(page + 1) : end());
+$('skip').addEventListener('click', end);
+addEventListener('keydown', e => { if (e.key === 'ArrowRight' && page < pages.length - 1) go(page + 1); if (e.key === 'ArrowLeft' && page) go(page - 1) });
+const watch = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) show(pages.indexOf(e.target)) }), { root: $('pages'), threshold: .6 });
+pages.forEach(p => watch.observe(p));
+}
+</script></body></html>

@@ -1016,7 +1016,27 @@ $('swap').addEventListener('click', () => {
   $('swap').parentElement.hidden = true;
 });
 
-Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=27').then(r => r.json()))).then(([list, linking, times]) => {
+// ---- How to play: six slides, shown on the first visit and from the menu ----
+const SEEN = 'my-day-intro';
+let askAfter = false; // the page asks how long the day is once the slides are closed
+function howToPlay() {
+  const f = document.createElement('iframe');
+  f.src = 'intro.html?v=28';
+  f.title = 'How to play';
+  f.addEventListener('load', () => f.contentWindow?.focus());
+  $('intro').replaceChildren(f);
+  $('intro').showModal();
+}
+addEventListener('message', e => { if (e.origin === location.origin && e.data === 'intro done') $('intro').close() });
+$('intro').addEventListener('close', () => {
+  $('intro').replaceChildren();
+  try { localStorage.setItem(SEEN, 1) } catch (e) {}
+  if (askAfter) { askAfter = false; askTime() }
+});
+$('how').addEventListener('click', () => { $('menu').close(); quiet(); howToPlay() });
+try { if (!localStorage.getItem(SEEN)) howToPlay() } catch (e) {}
+
+Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=28').then(r => r.json()))).then(([list, linking, times]) => {
   links = linking.map((l, k) => ({ ...l, k }));
   Sound.setTimes(times);
   verbs = list;
@@ -1048,7 +1068,7 @@ Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=27').then(r 
   }
   me.quizIn = Math.min(me.quizIn, QUIZ_AFTER[1]) || nextQuiz();
   clock();
-  if (!me.day) askTime();
+  if (!me.day) { if ($('intro').open) askAfter = true; else askTime() }
   else if (me.day.ready) tip(`Tap a bubble to start your ${inMinutes(me.length)}`);
 }).catch(() => tip('The verbs did not load. Check your connection and refresh.'));
 }
