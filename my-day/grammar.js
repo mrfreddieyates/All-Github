@@ -53,7 +53,7 @@ const Grammar = (() => {
   const MIX = {
     want: ["Je veux", "I want to", 'wrapped-gift', '', ANY],
     have: ["Je dois", "I have to", 'spiral-calendar', '', ANY],
-    can: ["Je peux", "I can", 'flexed-biceps', '', ANY],
+    can: ["Je peux", "I can", 'mechanical-arm', '', ANY],
     like: ["J'aime", "I like to", 'red-heart', 'often', ANY],
     need: ["J'ai besoin de", "I need to", 'red-exclamation-mark', '', ANY],
     know: ["Je sais", "I know how to", 'light-bulb', 'untimed', 'conduire lire parler danser chanter jouer nager cuisiner ecrire faire skier reparer dessiner peindre nettoyer ecouter'],
