@@ -1737,5 +1737,43 @@
    "The 80/20 rule",
    "Time management"
   ]
+ },
+ {
+  "id": "45",
+  "book": "Abundance",
+  "title": "Inventing Isn't Enough",
+  "chapter": "Deploy",
+  "quote": "The idea that inventing something new is only half the job; the other half is getting it out into the world, at scale. (Ezra Klein and Derek Thompson)",
+  "passage": "From Abundance by Ezra Klein and Derek Thompson",
+  "meaning": "Imagine your class invents an amazing new recess game. Everyone who plays it loves it. But you only ever play it with five kids in one corner of the playground. The rest of the school never learns it. Was the game a success? Kind of, but not really, because almost nobody gets to enjoy it. Ezra Klein and Derek Thompson say the same thing happens with big ideas in the real world. Sometimes a country invents something great, like a new kind of clean energy, but then it gets stuck. It's slow and hard to build, approve or spread, so it never reaches most people. They argue that we need to care just as much about deploying, which means making, building and spreading good things widely, as we care about inventing them. An idea only changes the world when it actually reaches people.",
+  "example": "This is exactly the challenge of your show and your platform. Making a brilliant pilot or a smart app is the invention part. Getting it in front of millions of people is the deployment part, and it takes just as much planning. Think about distribution from day one. Who will carry your show? Which communities will your platform launch in first? How will people hear about it, try it and tell their friends? Don't save those questions for after it's finished. Here's a small practice for today. For your current project, write one page that answers, how will this reach its first thousand people? And a question to sit with. What good idea of yours is sitting on a shelf because you stopped at invention?",
+  "summary": "An idea only changes the world when it reaches people; plan how to spread it as carefully as you plan the idea.",
+  "v": "20261228",
+  "tips": [
+   {
+    "type": "do",
+    "text": "Plan how your project reaches its first thousand people before you finish it."
+   },
+   {
+    "type": "dont",
+    "text": "Don't assume a great idea will spread on its own."
+   },
+   {
+    "type": "do",
+    "text": "Pick one community or channel to launch in first and win there."
+   },
+   {
+    "type": "dont",
+    "text": "Don't leave distribution until after launch day."
+   },
+   {
+    "type": "do",
+    "text": "Revisit one old idea of yours and ask what it would take to get it out into the world."
+   }
+  ],
+  "chapters": [
+   "Deploy",
+   "Invent"
+  ]
  }
 ]
