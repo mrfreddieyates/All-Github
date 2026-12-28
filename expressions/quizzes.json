@@ -593,5 +593,90 @@
 "au": "audio/q28-6.mp3"
 }
 ]
+},
+{
+"n": 29,
+"t": "2026-12-28T02:23:44Z",
+"title": "L'hiver",
+"qs": [
+{
+"s": "Il neige !",
+"o": [
+"It's raining!",
+"It's snowing!",
+"It's windy!"
+],
+"a": 1,
+"x": "neiger = to snow, la neige = the snow. « Il pleut » = it's raining.",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q29-1.mp3"
+},
+{
+"s": "Mets ton manteau.",
+"o": [
+"Take off your coat.",
+"Hang up your coat.",
+"Put on your coat."
+],
+"a": 2,
+"x": "mettre = to put on (clothes). un manteau = a coat.",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q29-2.mp3"
+},
+{
+"s": "J'ai les mains gelées.",
+"o": [
+"My hands are frozen.",
+"My hands are dirty.",
+"I washed my hands."
+],
+"a": 0,
+"x": "gelé = frozen. In French you 'have the hands frozen'.",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q29-3.mp3"
+},
+{
+"s": "Ferme la porte !",
+"o": [
+"Open the door!",
+"Close the door!",
+"Knock on the door!"
+],
+"a": 1,
+"x": "fermer = to close, ouvrir = to open.",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q29-4.mp3"
+},
+{
+"s": "Un chocolat chaud ?",
+"o": [
+"A chocolate cake?",
+"A cold drink?",
+"A hot chocolate?"
+],
+"a": 2,
+"x": "chaud = hot, froid = cold. A classic winter drink in France.",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q29-5.mp3"
+},
+{
+"s": "On fait un bonhomme de neige ?",
+"o": [
+"Shall we make a snowman?",
+"Shall we go skiing?",
+"Is it snowing outside?"
+],
+"a": 0,
+"x": "un bonhomme de neige = a snowman (literally 'a little man of snow').",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q29-6.mp3"
+}
+]
 }
 ]
