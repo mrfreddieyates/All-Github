@@ -4,7 +4,7 @@ const DRAFT = location.search === '?questions'; // the test of the Questions but
 const KEY = DRAFT ? 'my-day-questions' : 'my-day', FIRST = 'se-reveiller', FIRST_FOUR = ['conduire', 'marcher', 'lire', 'partir'];
 // What to learn, and what stands in the middle at first. Verbs and Slang: the bubble tapped four times moves to the middle.
 // Mix: a helping verb stands there. Expressions: one of the ten verbs, with its expressions around it.
-const LEARN = { verbs: 'Verbs', mix: 'Mix', slang: 'Slang' };
+const LEARN = { verbs: 'Verbs', mix: 'Mix', expressions: 'Expressions', slang: 'Slang' };
 const START = { verbs: FIRST, mix: 'mix-want', expressions: 'avoir', slang: FIRST };
 const LEVELS = [['Everyday', 0], ['Colorful', 10], ['Small word, new meaning', 25]]; // and how many expressions to learn before it opens
 const TAPS = 4, SPEAK_SECONDS = 2.5, HOLD = 420, MEANING = 1200, FADE = 260, SMALL = .36, SIDE = .35, GLANCE = 1500, EPIC_HIT = 4.85, EDIT_HOLD = 4000, REVIEW_AFTER = 8, STARS = 20, AGAIN = 1200, LOSS = 10, TOP = 5, STORY_PRIZE = [5, 20], RESULTS_SECONDS = 8, LONGEST = 5;
@@ -1301,7 +1301,7 @@ const SEEN = 'my-day-intro';
 let askAfter = false; // the page asks how long the day is once the slides are closed
 function howToPlay(card = false) { // the first visit starts with a small card, which grows when it is used
   const f = document.createElement('iframe');
-  f.src = 'intro.html?v=35' + (card ? '#card' : '');
+  f.src = 'intro.html?v=36' + (card ? '#card' : '');
   $('intro').classList.toggle('full', !card);
   f.title = 'How to play';
   f.addEventListener('load', () => f.contentWindow?.focus());
@@ -1321,11 +1321,11 @@ $('intro').addEventListener('close', () => {
 $('how').addEventListener('click', () => { $('menu').close(); quiet(); howToPlay() });
 try { if (!localStorage.getItem(SEEN)) howToPlay(true) } catch (e) {}
 
-Promise.all(['verbs', 'links', 'times', 'expressions', 'questions'].map(f => fetch(f + '.json?v=35').then(r => r.json()))).then(([list, linking, times, sayings, asks]) => {
+Promise.all(['verbs', 'links', 'times', 'expressions', 'questions'].map(f => fetch(f + '.json?v=36').then(r => r.json()))).then(([list, linking, times, sayings, asks]) => {
   links = linking.map((l, k) => ({ ...l, k }));
   Sound.setTimes(times);
   verbs = list;
-  exprs = []; // Expressions come when they are recorded
+  exprs = sayings;
   byId = Object.fromEntries([...verbs, ...exprs, ...Grammar.helpers].map(v => [v.id, v]));
   for (const id in asks) byId[id].ask = asks[id];
   let old = {};
