@@ -781,5 +781,118 @@
 "pre": true
 }
 ]
+},
+{
+"n": 31,
+"title": "Les animaux",
+"t": "2026-12-29T00:07:00Z",
+"qs": [
+{
+"s": "Caresse le chat.",
+"o": [
+"Pet the cat.",
+"Feed the cat.",
+"Pet the dog."
+],
+"a": 0,
+"x": "caresser = to pet, to stroke → caresse. le chat = the cat. le chien = the dog. donner à manger = to feed.",
+"au": "audio/q31-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Brosse le chien.",
+"o": [
+"Wash the dog.",
+"Brush the dog.",
+"Walk the dog."
+],
+"a": 1,
+"x": "brosser = to brush → brosse. laver = to wash. promener = to walk (an animal).",
+"au": "audio/q31-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Change l'eau du poisson.",
+"o": [
+"Change the bird's water.",
+"Look at the fish's water.",
+"Change the fish's water."
+],
+"a": 2,
+"x": "changer = to change. l'eau du poisson = the fish's water. l'oiseau = the bird. regarder = to look at.",
+"au": "audio/q31-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Lance la balle au chien.",
+"o": [
+"Throw the ball to the dog.",
+"Give the ball to the dog.",
+"Throw the ball to the cat."
+],
+"a": 0,
+"x": "lancer = to throw → lance (donner = to give). la balle = the ball. au chien = to the dog. au chat = to the cat.",
+"au": "audio/q31-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ouvre la cage.",
+"o": [
+"Close the cage.",
+"Open the cage.",
+"Clean the cage."
+],
+"a": 1,
+"x": "ouvrir = to open → ouvre (fermer = to close). la cage = the cage. nettoyer = to clean.",
+"au": "audio/q31-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Appelez le vétérinaire.",
+"o": [
+"Pay the vet.",
+"Call the doctor.",
+"Call the vet."
+],
+"a": 2,
+"x": "appeler = to call; appelez is the polite or plural \"vous\" form. le vétérinaire = the vet. le médecin = the doctor. payer = to pay.",
+"au": "audio/q31-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "N'aie pas peur du chien.",
+"o": [
+"Don't be afraid of the dog.",
+"Don't be afraid of the cat.",
+"Don't run after the dog."
+],
+"a": 0,
+"lv": "A2",
+"x": "(A2) avoir peur de = to be afraid of. The command form of avoir is irregular: aie → n'aie pas peur = don't be afraid. courir après = to run after.",
+"au": "audio/q31-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Empêche le chat de monter sur la table.",
+"o": [
+"Help the cat climb on the table.",
+"Stop the cat from climbing on the table.",
+"Stop the cat from sleeping under the table."
+],
+"a": 1,
+"lv": "B1",
+"x": "(B1) empêcher quelqu'un de + verb = to stop someone from doing something. monter sur la table = to climb on the table. aider = to help. dormir sous = to sleep under.",
+"au": "audio/q31-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
