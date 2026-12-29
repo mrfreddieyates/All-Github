@@ -593,5 +593,90 @@
 "au": "audio/q34-6.mp3"
 }
 ]
+},
+{
+"n": 35,
+"title": "La panne de courant",
+"created": "2026-12-29T13:58:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Hier soir, il y a eu une panne de courant.",
+"o": [
+"Last night, there was a power cut.",
+"Last night, there was a big storm.",
+"This morning, there was a power cut."
+],
+"a": 0,
+"x": "hier soir = last night. une panne de courant = a power cut.",
+"au": "audio/q35-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "Je n'ai pas pu finir ma vidéo sur l'ordinateur.",
+"o": [
+"I could finish my video on the computer.",
+"I couldn't finish my video on the computer.",
+"I didn't want to watch my video on the computer."
+],
+"a": 1,
+"x": "je n'ai pas pu = I couldn't. finir = to finish. l'ordinateur = the computer.",
+"au": "audio/q35-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Alors, j'ai mangé une pizza froide avec une bougie.",
+"o": [
+"So, I made a hot pizza with my friend.",
+"So, I bought a cold pizza at the shop.",
+"So, I ate a cold pizza by candlelight."
+],
+"a": 2,
+"x": "alors = so. froid(e) = cold. une bougie = a candle.",
+"au": "audio/q35-3.mp3"
+},
+{
+"p": "Sentence 4: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai préparé des œufs et des crêpes.",
+"o": [
+"I made eggs and pancakes.",
+"I ate eggs and bread.",
+"I bought eggs and milk."
+],
+"a": 0,
+"x": "préparer → j'ai préparé. les œufs = eggs. les crêpes = pancakes.",
+"au": "audio/q35-4.mp3"
+},
+{
+"p": "Word 5: tap 🔊 and listen",
+"pre": true,
+"s": "dix",
+"o": [
+"Two.",
+"Ten.",
+"Six."
+],
+"a": 1,
+"x": "dix = ten, deux = two, six = six.",
+"au": "audio/q35-5.mp3"
+},
+{
+"p": "Word 6: tap 🔊 and listen",
+"pre": true,
+"s": "le jus",
+"o": [
+"The milk.",
+"The water.",
+"The juice."
+],
+"a": 2,
+"x": "le jus = juice.",
+"au": "audio/q35-6.mp3"
+}
+]
 }
 ]
