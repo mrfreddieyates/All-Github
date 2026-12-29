@@ -5,7 +5,11 @@ On each outer bubble, hold EN for the English, or tap the arrows to hear the las
 The menu changes the tense and the form (I, you, he, she, we, they).
 Future progressive (`going`) is the two-verb future: "je vais marcher", in English "I will be walking".
 In the present, every other sentence is "je suis en train de marcher", "I am walking" (`progressive` in `grammar.js`), with recordings in `present/now/`.
-`my-day/?mix` is a test of Mix, helping verbs with a second verb: "je veux marcher". The helping verbs are in `MIX` in `grammar.js`, recordings in `audio/forms/je/`.
+What to learn (menu): Verbs, Mix (a helping verb with a second verb, "je veux marcher": `MIX` in `grammar.js`, only "I", recordings in `audio/forms/je/`), Expressions (`tools/expressions.txt`, three levels) and Slang.
+
+My verbs (menu): every verb with a star (up to 20, seen more often) and an X (turned off, never shown or asked).
+
+`my-day/?questions` is a test of the Questions button: ten verbs from `tools/questions.txt`, in the present, with progress of its own. Three taps ask, the fourth answers the last question.
 
 - `grammar.js` puts a verb into any tense and form. `sound.js` plays every sound. `app.js` is the web itself.
 - `verbs.json`, `img/` and `audio/` are built by `tools/build.py` from the text files in `tools/`. Change the text there.

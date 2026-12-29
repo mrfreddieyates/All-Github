@@ -38,7 +38,7 @@ const Grammar = (() => {
   const TIMED = /heure|midi|minuit|\btôt|\btard|matin|ce soir|hier|semaine|fois|avant|après (le |la |l')?(café|sport|déjeuner|dîner|travail|match|film)|deux ans|un mois|année|minutes|jours|premier coup|sans dîner|vite$|cravate|chapeau|retard|week-end|dimanche|samedi|vacances/;
   // Which of the five sentences say it: the second and fourth, or the third and fifth if those fit better
   function progressive(v) {
-    if (NOT_NOW.includes(v.id)) return [];
+    if (v.expr || NOT_NOW.includes(v.id)) return [];
     const [a, b] = [[1, 3], [2, 4]].map(two => two.filter(i => !TIMED.test(v.rest[i])));
     return b.length > a.length ? b : a;
   }
@@ -99,7 +99,8 @@ const Grammar = (() => {
     ['tout seul', 'toute seule', 'tous seuls', 'toutes seules'], ['seul', 'seule', 'seuls', 'seules'],
     ['très fatigué', 'très fatiguée', 'très fatigués', 'très fatiguées'], ['tout habillé', 'tout habillée', 'tout habillés', 'tout habillées'],
     ['comme un fou', 'comme une folle', 'comme des fous', 'comme des folles'], ['très occupé', 'très occupée', 'très occupés', 'très occupées'],
-    ['surpris', 'surprise', 'surpris', 'surprises'], ['content', 'contente', 'contents', 'contentes'], ['malade hier', 'malade hier', 'malades hier', 'malades hier']
+    ['surpris', 'surprise', 'surpris', 'surprises'], ['content', 'contente', 'contents', 'contentes'], ['malade hier', 'malade hier', 'malades hier', 'malades hier'],
+    ['malade', 'malade', 'malades', 'malades'], ['amoureux', 'amoureuse', 'amoureux', 'amoureuses']
   ];
   const LATER = [['hier soir', 'ce soir'], ['hier', 'demain'], ['la semaine dernière', 'la semaine prochaine'], ['ce matin', 'demain matin']];
   const NOW = [['hier soir', 'ce soir'], ['hier', "aujourd'hui"], ['la semaine dernière', 'cette semaine']];
@@ -123,10 +124,12 @@ const Grammar = (() => {
   // i: which of the five sentences, or -1 for the pronoun and verb alone.
   // woman: a woman says "I", or is told what to do: "je suis allée"
   function say(v, i, tense = 'past', who = 'je', woman = false) {
+    if (talk(tense)) return ask(v, i, tense, form('present', who));
     const as = FORMS[form(tense, who)], f = woman && as.at < 2 ? { ...as, who: 1 } : as, n = f.at, you = f.poss === 'your';
     const [mixFr, mixEn, , how, ] = MIX[v.help || tense.slice(4)] || [], lead = mixFr?.replace('(e)', woman ? 'e' : '');
     if (v.help) return { start: lead, rest: '', text: lead, en: mixEn };
     if (i > 0 && how?.includes('untimed') && TIMED.test(v.rest[i])) i = 0;
+    if (v.expr && i < 0) i = 0; // an expression is never cut
     let rest = i < 0 ? '' : v.rest[i], start, en;
     const subject = verb => big(v.self ? f.fr + ' ' + join(f.se, verb) : join(f.fr, verb));
     const [past, ...more] = (i < 0 ? v.only : v.en[i]).split(' ').slice(1), base = i < 0 ? v.onlybase : v.base[i];
@@ -153,14 +156,14 @@ const Grammar = (() => {
       en = `${f.en} will ${base}`;
     } else if (tense === 'going') {
       start = big(join(f.fr, ALLER[n])) + ' ' + (v.self ? join(f.se, v.inf) : v.inf);
-      en = `${f.en} will ${PLAIN_WILL.includes(base) || PLAIN_VERBS.includes(v.id) ? base : 'be ' + ing(base)}`;
+      en = `${f.en} will ${v.state || PLAIN_WILL.includes(base) || PLAIN_VERBS.includes(v.id) ? base : 'be ' + ing(base)}`;
     } else if (tense === 'command') {
       const k = { tu: 0, nous: 1, vous: 2 }[f.fr];
       start = big(v.im[k]) + (v.self ? ['-toi', '-nous', '-vous'][k] : '');
       en = k === 1 ? `Let's ${base}` : big(base);
     } else {
       const kinds = Object.keys(MAYBE), turn = [...v.id].reduce((a, c) => a + c.charCodeAt(0), 0);
-      const kind = i < 1 ? 'would' : HELPERS.includes(v.id) ? ['might', 'probably', 'will', 'would'][i - 1] : kinds[1 + (turn + i) % 6];
+      const kind = i < 1 ? 'would' : v.state || v.calm || HELPERS.includes(v.id) ? ['might', 'probably', 'will', 'would'][i - 1] : kinds[1 + (turn + i) % 6];
       const m = MAYBE[kind];
       if (kind === 'would') start = subject(v.co[n]);
       else start = big(join(f.fr, m.fr[n])) + (m.more || '') + ' ' + (v.self ? join(f.se, v.inf) : v.inf);
@@ -179,22 +182,65 @@ const Grammar = (() => {
     }
     return { start, rest, text: `${start} ${rest}`.trim(), en: `${en} ${tail}`.trim() };
   }
+  // Questions (tools/questions.txt): v.ask has [question, English, answer, English], written for "tu" and "je".
+  // The answer is in the chosen form. "I" is asked with "you", "you" with "I" ("Where am I walking?") and "we" with
+  // "you all"; the others ask and answer about the same person. One voice asks, the other answers.
+  const talk = tense => tense === 'ask' || tense === 'answer';
+  const ASKER = { je: 'tu', tu: 'je', nous: 'vous', vous: 'nous' };
+  const er = s => ['e', 'es', 'e', 'ons', 'ez', 'ent'].map(e => s + e);
+  const ALSO = [ETRE, ['peux', 'peux', 'peut', 'pouvons', 'pouvez', 'peuvent'], er('travaill'), er('aim')];
+  // The questions a form has: those with "you and me" in them are only for "I"
+  const asks = (v, who) => [...v.ask.keys()].filter(i => who === 'je' || !/ (toi|moi|te) |^Qui travaille/.test(v.ask[i].join(' ')));
+  function ask(v, i, tense, who) {
+    const about = tense === 'answer', from = about ? 'je' : 'tu', to = FORMS[about ? who : ASKER[who] || who], old = FORMS[from];
+    let [text, en] = v.ask[i].slice(about ? 2 : 0);
+    // "I" and "you" are the two speakers, so whoever the sentence is about gives the ending
+    const woman = to.at > 1 ? to.who : +VOICES[speaker(v, who === 'je' ? 'answer' : 'ask')];
+    text = text.replace(/\b(seul|fatigué|malade)(?!\p{L})/u, w => w + (w === 'malade' ? ['', '', 's', 's'] : ['', 'e', 's', 'es'])[woman]);
+    let start = '';
+    if (to !== old) {
+      const verb = [v.pr, ...ALSO], conj = w => verb.find(t => t[old.at] === w)?.[to.at];
+      const mine = old.my.map((w, k) => [w, to.my[k]]);
+      text = text.replace(/(^|[ ,])(?:(qu)e )?(je |j'|tu )(ne |n')?(\p{L}+)/giu, (all, gap, que, s, ne, w) => {
+        const form = conj(w);
+        if (!form) return all;
+        const vowel = /^[aeéêiouh]/.test(form), part = ne ? `${to.fr} ${vowel ? "n'" : 'ne '}${form}` : join(to.fr, form);
+        const front = que ? (/^[ie]/.test(to.fr) ? "qu'" : 'que ') : '';
+        return gap + front + (/^[A-Z]/.test(s) ? big(part) : part);
+      }).replace(/parce que (?=[ie]l)/, "parce qu'");
+      for (const [a, b] of mine) text = text.replace(new RegExp(`(^|[ ])${a}(?= )`, 'g'), `$1${b}`);
+      const I = to.fr === 'je' ? 'I' : to.en.toLowerCase(), does = b => to.at === 2 ? he(b) : b;
+      en = about
+        ? en.replace(/\bI (\w+)/g, (_, b) => `${I} ${b === 'am' ? are(to) : does(b)}`)
+        : en.replace(/\b(are|do|have|can) you\b/gi, (_, a) => {
+          const low = a.toLowerCase(), b = low === 'are' ? are(to) : low === 'can' ? low : does(low);
+          return `${/^[A-Z]/.test(a) ? big(b) : b} ${I}${who === 'nous' ? ' all' : ''}`;
+        });
+      en = big(en.replace(about ? /\bmy\b/g : /\byour\b/g, to.poss));
+    }
+    if (about) start = text.match(new RegExp(`^((?:Oui|Non|Moi), )?(${to.fr} (?:ne )?|${to.fr} n'|j')\\S+( pas)?`, 'i'))[0];
+    return { start, rest: text.slice(start.length).trim(), text, en };
+  }
   // The two voices, a man and a woman. "I" (and "tu" commands) has a recording by both, in audio/<voice>/. Every other
   // form has one recording, in audio/forms/<form>/, and each verb keeps the same speaker in all of them.
   const VOICES = { tom: false, lea: true }; // true: a woman
-  const byAll = (tense, who) => !mixed(tense) && (who === 'je' || tense === 'command' && form(tense, who) === 'tu');
+  const byAll = (tense, who, v) => !v.expr && !mixed(tense) && !talk(tense) && (who === 'je' || tense === 'command' && form(tense, who) === 'tu');
   const allowed = v => Object.keys(VOICES).filter(k => !(v.man && VOICES[k]));
   function speaker(v, tense, who, wish) {
     const can = allowed(v);
-    if (byAll(tense, who)) return can.includes(wish) ? wish : can[0];
+    if (talk(tense)) return Object.keys(VOICES)[(v.id.length + (tense === 'ask')) % 2];
+    if (byAll(tense, who, v)) return can.includes(wish) ? wish : can[0];
+    if (v.turn !== undefined) return can[v.turn % can.length];
     return can[[...v.id].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7) % can.length];
   }
+  // An expression (tools/expressions.txt) has the tables of its verb and one speaker for all its forms, in audio/forms/.
   // Where a sentence is recorded: [voice or "forms", folder, place in the recording]
   function clip(v, i, tense, who, voice) {
-    const all = byAll(tense, who), folder = (all ? '' : form(tense, who) + '/') + (v.help ? v.id : tense), only = i < 0 && v.rest[0], k = tense === 'present' ? progressive(v).indexOf(i) : -1;
+    if (talk(tense)) return ['forms', form('present', who) + '/' + tense, asks(v, form('present', who)).indexOf(i)];
+    const all = byAll(tense, who, v), folder = (all ? '' : form(tense, who) + '/') + (v.help ? v.id : tense), only = i < 0 && v.rest[0] && !v.expr, k = tense === 'present' ? progressive(v).indexOf(i) : -1;
     if (k >= 0) return [all ? voice : 'forms', folder + '/now', k];
     return [all ? voice : 'forms', only ? folder + '/only' : folder, v.help ? 0 : Math.max(i, 0)];
   }
-  return { VOICES, allowed, byAll, speaker, clip, progressive, helpers, mixVerbs, TENSES, FORMS, form, say };
+  return { asks, VOICES, allowed, byAll, speaker, clip, progressive, helpers, mixVerbs, TENSES, FORMS, form, say };
 })();
 if (typeof module === 'object') module.exports = Grammar;
