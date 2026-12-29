@@ -1,0 +1,81 @@
+# The Questions draft: verb|question = English|answer = English. "tu" asks and "je" answers, in the present.
+parler|De quoi tu parles ? = What are you talking about?|Je parle de mon travail = I am talking about my job
+parler|Tu parles à qui ? = Who are you talking to?|Je parle à mon frère = I am talking to my brother
+parler|Combien de langues est-ce que tu parles ? = How many languages do you speak?|Je parle deux langues = I speak two languages
+parler|Est-ce que je peux te parler ? = Can I talk to you?|Oui, je parle avec toi ce soir = Yes, I will talk with you tonight
+parler|Pourquoi tu parles si fort ? = Why are you talking so loudly?|Je parle fort parce qu'il y a du bruit = I am talking loudly because it is noisy
+parler|Tu parles quelle langue à la maison ? = What language do you speak at home?|Je parle français à la maison = I speak French at home
+parler|Depuis quand est-ce que tu parles français ? = Since when have you spoken French?|Je parle français depuis janvier = I have spoken French since January
+parler|Comment est-ce que tu parles au bébé ? = How do you talk to the baby?|Je parle doucement au bébé = I talk softly to the baby
+marcher|Tu marches où ? = Where are you walking?|Je marche dans le parc = I am walking in the park
+marcher|Avec qui est-ce que tu marches ? = Who are you walking with?|Je marche avec ma sœur = I am walking with my sister
+marcher|Est-ce que tu marches tous les jours ? = Do you walk every day?|Oui, je marche tous les jours = Yes, I walk every day
+marcher|Jusqu'où est-ce que tu marches ? = How far are you walking?|Je marche jusqu'à la plage = I am walking to the beach
+marcher|Pourquoi tu marches si vite ? = Why are you walking so fast?|Je marche vite parce qu'il pleut = I am walking fast because it is raining
+marcher|Combien de temps est-ce que tu marches ? = How long do you walk?|Je marche pendant une heure = I walk for an hour
+marcher|Quand est-ce que tu marches ? = When do you walk?|Je marche le matin = I walk in the morning
+marcher|Est-ce que je peux marcher avec toi ? = Can I walk with you?|Oui, je marche avec toi = Yes, I will walk with you
+manger|Qu'est-ce que tu manges ? = What are you eating?|Je mange une pomme = I am eating an apple
+manger|Tu manges où ce soir ? = Where are you eating tonight?|Je mange au restaurant ce soir = I am eating at the restaurant tonight
+manger|À quelle heure est-ce que tu manges ? = What time do you eat?|Je mange à midi = I eat at noon
+manger|Avec quoi est-ce que tu manges ? = What are you eating with?|Je mange avec une fourchette = I am eating with a fork
+manger|Combien de fois par jour est-ce que tu manges ? = How many times a day do you eat?|Je mange trois fois par jour = I eat three times a day
+manger|Il y a deux gâteaux. Lequel est-ce que tu manges ? = There are two cakes. Which one are you eating?|Je mange le petit = I am eating the small one
+manger|Pourquoi est-ce que tu manges si tard ? = Why are you eating so late?|Je mange tard parce que je travaille beaucoup = I am eating late because I work a lot
+manger|Est-ce que tu peux manger avec moi ? = Can you eat with me?|Oui, je mange avec toi = Yes, I will eat with you
+partir|Tu pars avec qui ? = Who are you leaving with?|Je pars avec mon frère = I am leaving with my brother
+partir|Quand est-ce que tu pars ? = When are you leaving?|Je pars demain matin = I am leaving tomorrow morning
+partir|D'où est-ce que tu pars ? = Where are you leaving from?|Je pars de Paris = I am leaving from Paris
+partir|Pour combien de temps est-ce que tu pars ? = How long are you leaving for?|Je pars pour une semaine = I am leaving for a week
+partir|Pourquoi tu pars déjà ? = Why are you leaving already?|Je pars parce que je suis fatigué = I am leaving because I am tired
+partir|Est-ce que tu pars maintenant ? = Are you leaving now?|Oui, je pars maintenant = Yes, I am leaving now
+partir|Tu pars comment ? = How are you leaving?|Je pars en train = I am leaving by train
+partir|Quel jour est-ce que tu pars ? = What day are you leaving?|Je pars lundi = I am leaving on Monday
+travailler|Qui travaille aujourd'hui ? = Who is working today?|Moi, je travaille aujourd'hui = I am working today
+travailler|Pour qui est-ce que tu travailles ? = Who do you work for?|Je travaille pour mon oncle = I work for my uncle
+travailler|Tu travailles où ? = Where do you work?|Je travaille dans un café = I work in a café
+travailler|Jusqu'à quand est-ce que tu travailles ? = Until when are you working?|Je travaille jusqu'à vendredi = I am working until Friday
+travailler|Sur quoi est-ce que tu travailles ? = What are you working on?|Je travaille sur un livre = I am working on a book
+travailler|Combien d'heures est-ce que tu travailles ? = How many hours do you work?|Je travaille huit heures par jour = I work eight hours a day
+travailler|Est-ce que tu travailles le samedi ? = Do you work on Saturdays?|Non, je ne travaille pas le samedi = No, I do not work on Saturdays
+travailler|Depuis combien de temps est-ce que tu travailles ici ? = How long have you worked here?|Je travaille ici depuis deux ans = I have worked here for two years
+acheter|Qu'est-ce que tu achètes ? = What are you buying?|J'achète du pain = I am buying bread
+acheter|Pour qui est-ce que tu achètes ces fleurs ? = Who are you buying these flowers for?|J'achète ces fleurs pour ma mère = I am buying these flowers for my mother
+acheter|Combien de pommes est-ce que tu achètes ? = How many apples are you buying?|J'achète six pommes = I am buying six apples
+acheter|Voici deux chemises. Laquelle est-ce que tu achètes ? = Here are two shirts. Which one are you buying?|J'achète la bleue = I am buying the blue one
+acheter|Où est-ce que tu achètes ton café ? = Where do you buy your coffee?|J'achète mon café au marché = I buy my coffee at the market
+acheter|Pourquoi est-ce que tu achètes un vélo ? = Why are you buying a bike?|J'achète un vélo parce que j'aime le sport = I am buying a bike because I like sports
+acheter|Est-ce que tu achètes cette voiture ? = Are you buying this car?|Non, je n'achète pas cette voiture = No, I am not buying this car
+acheter|À qui est-ce que tu achètes ces tomates ? = Who are you buying these tomatoes from?|J'achète ces tomates à mon voisin = I am buying these tomatoes from my neighbor
+lire|Tu lis quoi ? = What are you reading?|Je lis un roman = I am reading a novel
+lire|À qui est-ce que tu lis cette histoire ? = Who are you reading this story to?|Je lis cette histoire à mon fils = I am reading this story to my son
+lire|Quel livre est-ce que tu lis ? = Which book are you reading?|Je lis un livre de cuisine = I am reading a cookbook
+lire|Quand est-ce que tu lis ? = When do you read?|Je lis avant de dormir = I read before going to sleep
+lire|Combien de livres est-ce que tu lis par mois ? = How many books do you read a month?|Je lis deux livres par mois = I read two books a month
+lire|Où est-ce que tu lis ? = Where do you read?|Je lis dans mon lit = I read in my bed
+lire|Pourquoi est-ce que tu lis ce livre ? = Why are you reading this book?|Je lis ce livre pour apprendre = I am reading this book to learn
+lire|Est-ce que tu peux lire sans lunettes ? = Can you read without glasses?|Oui, je lis sans lunettes = Yes, I read without glasses
+voyager|Comment est-ce que tu voyages ? = How do you travel?|Je voyage en train = I travel by train
+voyager|Avec qui est-ce que tu voyages ? = Who are you traveling with?|Je voyage avec mes amis = I am traveling with my friends
+voyager|Avec quoi est-ce que tu voyages ? = What do you travel with?|Je voyage avec un petit sac = I travel with a small bag
+voyager|Dans quel pays est-ce que tu voyages ? = What country are you traveling in?|Je voyage en Italie = I am traveling in Italy
+voyager|Combien de fois par an est-ce que tu voyages ? = How many times a year do you travel?|Je voyage deux fois par an = I travel twice a year
+voyager|Pourquoi est-ce que tu voyages seul ? = Why do you travel alone?|Je voyage seul parce que j'aime le calme = I travel alone because I like quiet
+voyager|Quand est-ce que tu voyages ? = When do you travel?|Je voyage en été = I travel in summer
+voyager|Est-ce que je peux voyager avec toi ? = Can I travel with you?|Oui, je voyage avec toi = Yes, I will travel with you
+appeler|Qui est-ce que tu appelles ? = Who are you calling?|J'appelle ma mère = I am calling my mother
+appeler|Pourquoi est-ce que tu appelles le médecin ? = Why are you calling the doctor?|J'appelle le médecin parce que je suis malade = I am calling the doctor because I am sick
+appeler|Quand est-ce que tu appelles ton père ? = When do you call your father?|J'appelle mon père le dimanche = I call my father on Sundays
+appeler|D'où est-ce que tu appelles ? = Where are you calling from?|J'appelle de la gare = I am calling from the train station
+appeler|À quelle heure est-ce que tu appelles Paul ? = What time are you calling Paul?|J'appelle Paul à huit heures = I am calling Paul at eight o'clock
+appeler|Est-ce que tu peux appeler un taxi ? = Can you call a taxi?|Oui, j'appelle un taxi = Yes, I am calling a taxi
+appeler|Combien de personnes est-ce que tu appelles ? = How many people are you calling?|J'appelle dix personnes = I am calling ten people
+appeler|Comment est-ce que tu appelles ton chien ? = What do you call your dog?|J'appelle mon chien Filou = I call my dog Filou
+attendre|Qu'est-ce que tu attends ? = What are you waiting for?|J'attends le bus = I am waiting for the bus
+attendre|Qui est-ce que tu attends ? = Who are you waiting for?|J'attends mon amie = I am waiting for my friend
+attendre|Où est-ce que tu attends ? = Where are you waiting?|J'attends devant le cinéma = I am waiting in front of the movie theater
+attendre|Depuis quand est-ce que tu attends ? = Since when have you been waiting?|J'attends depuis midi = I have been waiting since noon
+attendre|Jusqu'à quelle heure est-ce que tu attends ? = Until what time are you waiting?|J'attends jusqu'à six heures = I am waiting until six o'clock
+attendre|Combien de temps est-ce que tu attends le bus ? = How long do you wait for the bus?|J'attends le bus dix minutes = I wait ten minutes for the bus
+attendre|Quel train est-ce que tu attends ? = Which train are you waiting for?|J'attends le train de Lyon = I am waiting for the train from Lyon
+attendre|Est-ce que tu peux attendre ici ? = Can you wait here?|Oui, j'attends ici = Yes, I am waiting here

@@ -1,17 +1,20 @@
 {
 const $ = id => document.getElementById(id), web = $('web'), strings = $('strings');
-// my-day/?mix is the test of Mix: "I want" stays in the middle and the four verbs around it change. It keeps its own coins.
-const MIX = new URLSearchParams(location.search).has('mix');
-const KEY = MIX ? 'my-day-mix' : 'my-day', FIRST = MIX ? 'mix-want' : 'se-reveiller', FIRST_FOUR = MIX ? ['marcher', 'parler', 'conduire', 'manger'] : ['conduire', 'marcher', 'lire', 'partir'];
-if (MIX) { for (const t in Grammar.TENSES) delete Grammar.TENSES[t]; Grammar.TENSES.mix = 'Mix' }
-const TAPS = 4, SPEAK_SECONDS = 2.5, HOLD = 420, MEANING = 1200, FADE = 260, SMALL = .36, SIDE = .35, GLANCE = 1500, EPIC_HIT = 4.85, EDIT_HOLD = 4000, REVIEW_AFTER = 8, AGAIN = 1200, LOSS = 10, TOP = 5, STORY_PRIZE = [5, 20], RESULTS_SECONDS = 8, LONGEST = 5;
+const DRAFT = location.search === '?questions'; // the test of the Questions button, with progress of its own
+const KEY = DRAFT ? 'my-day-questions' : 'my-day', FIRST = 'se-reveiller', FIRST_FOUR = ['conduire', 'marcher', 'lire', 'partir'];
+// What to learn, and what stands in the middle at first. Verbs and Slang: the bubble tapped four times moves to the middle.
+// Mix: a helping verb stands there. Expressions: one of the ten verbs, with its expressions around it.
+const LEARN = { verbs: 'Verbs', mix: 'Mix', slang: 'Slang' };
+const START = { verbs: FIRST, mix: 'mix-want', expressions: 'avoir', slang: FIRST };
+const LEVELS = [['Everyday', 0], ['Colorful', 10], ['Small word, new meaning', 25]]; // and how many expressions to learn before it opens
+const TAPS = 4, SPEAK_SECONDS = 2.5, HOLD = 420, MEANING = 1200, FADE = 260, SMALL = .36, SIDE = .35, GLANCE = 1500, EPIC_HIT = 4.85, EDIT_HOLD = 4000, REVIEW_AFTER = 8, STARS = 20, AGAIN = 1200, LOSS = 10, TOP = 5, STORY_PRIZE = [5, 20], RESULTS_SECONDS = 8, LONGEST = 5;
 const TOPICS = { move: 'Getting around', food: 'Food', work: 'Work and study', home: 'Home', body: 'Body and care', people: 'People', feel: 'Thoughts and feelings', play: 'Fun', money: 'Money and things' };
 // Nobody orders these, so they stay out of the web while the tense is Command
 const NO_COMMAND = ['pouvoir', 'devoir', 'vouloir', 'savoir', 'avoir', 'etre', 'tomber', 'perdre', 'recevoir', 'entendre', 'casser', 'se-casser', 'se-barrer', 'se-tirer', 'paumer', 'bousiller', 'cramer', 'galerer', 'flipper', 'se-planter', 'detester'];
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-let verbs, byId, nodes = [], B = 160, size = {}, busy = false, last = null, turn = 0;
+let verbs, exprs, byId, nodes = [], B = 160, size = {}, busy = false, last = null, turn = 0;
 // What this browser remembers. seen: the web in which a verb was last tapped. learned: verbs tapped four times.
-let me = { now: FIRST, trail: [], four: [], story: [], seen: {}, learned: [], webs: 0, mode: 'tap', slang: false, tense: MIX ? 'mix' : 'past', who: 'je', kids: false,
+let me = { now: FIRST, trail: [], four: [], story: [], seen: {}, learned: [], webs: 0, mode: 'tap', learn: 'verbs', mixed: 0, tense: DRAFT ? 'present' : 'past', who: 'je', kids: false,
   // coins: the running total. midPaid: the middle bubble of this web has paid its coins. run: quizzes right in a row. extra: bonus coins for each tap. quizIn: taps until the next quiz. pics: emojis chosen by hand.
   // day: the timed day, in milliseconds, with what it earned. ready: it is set but starts with the next tap. length: minutes of the last one finished.
   coins: 0, run: 0, extra: 0, quizIn: 0, pics: {}, day: null, midPaid: false,
@@ -19,9 +22,11 @@ let me = { now: FIRST, trail: [], four: [], story: [], seen: {}, learned: [], we
   length: 0, missed: [], row: 0, bestRow: 0, best: [], days: {},
   // For each length in minutes: the high score, the score of the last time and how many timed days were finished
   high: {}, lastTime: {}, played: {},
+  stars: [], off: [], // chosen in the list of verbs: starred ones come up more often, and those turned off never
   picked: [], // verbs of this story whose picture was already asked: they pay once
   // voices: who says each verb now, for "I". saySelf: the story waits for the person to speak
   voices: {}, saySelf: false,
+  ask: DRAFT, reply: null, // questions on the bubbles, and the answer in the middle: { id, i }
   ended: 0, round: null }; // when the last timed day ended, until the next tap: its story can still win coins,
 // and they join its score. round: that day's { at, min, on, coins, high (the best before it), beaten }
 const running = () => me.day?.left > 0 && !me.day.ready;
@@ -31,7 +36,9 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)) } catch
 
 // A sentence to show or play, in the tense and form chosen in the menu
 // (-1 is the pronoun and verb alone: all of Kids mode)
-const now = (v, i) => spoken({ v, i: me.kids ? -1 : i, tense: MIX ? me.now : me.tense, who: me.who, voice: me.voices[v.id] });
+// While the Questions button is on: 100 and up are the questions of a verb, 200 and up their answers
+const asking = () => me.ask && me.learn === 'verbs';
+const now = (v, i) => i >= 100 ? spoken({ v, i: i % 100, tense: i < 200 ? 'ask' : 'answer', who: Grammar.form('present', me.who) }) : spoken({ v, i: me.kids || me.learn === 'expressions' && !v.expr ? -1 : i, tense: v.help ? v.id : me.learn === 'mix' ? me.now : me.tense, who: me.who, voice: me.voices[v.id] });
 const spoken = l => ({ ...l, voice: Grammar.speaker(l.v, l.tense, l.who, l.voice) });
 const words = l => Grammar.say(l.v, l.i, l.tense, l.who, Grammar.VOICES[l.voice]);
 // What to say in French, for "Say it yourself"
@@ -51,32 +58,67 @@ function mixVoices(four) {
   four.forEach((id, i) => { me.voices[id] = say[i] });
   return four;
 }
+const kindOf = v => v.expr ? 'expressions' : v.usual ? 'slang' : 'verbs';
+const allOf = kind => kind === 'expressions' ? exprs : verbs.filter(v => kindOf(v) === (kind === 'slang' ? 'slang' : 'verbs'));
+const learnedOf = kind => { const all = allOf(kind); return all.filter(v => me.learned.includes(v.id)).length };
+const level = () => LEVELS.filter(l => learnedOf('expressions') >= l[1]).length;
+const isOn = v => !me.off.includes(v.id) && !me.off.includes(v.expr), starred = v => me.stars.includes(v.id);
+// A list in a random order, where a verb with a star is in the first half
+const favored = list => shuffle(list).map(v => [v, Math.random() - (starred(v) ? .5 : 0)]).sort((a, b) => a[1] - b[1]).map(p => p[0]);
+// The verbs that can go around a helping verb
+const around = id => Grammar.mixVerbs(id).filter(v => isOn(byId[v]));
+// What stands in the middle at first, or the next best if that verb is turned off
+function startOf(kind) {
+  if (kind === 'mix') return START.mix;
+  if (kind === 'expressions') return sayings(START[kind]).length >= 4 ? START[kind] : nextVerb();
+  return isOn(byId[START[kind]]) ? START[kind] : favored(allOf(kind).filter(isOn))[0].id;
+}
+// The expressions of a verb: those of the open levels first, the ones tapped longest ago in front
+function sayings(id) {
+  const open = level(), locked = v => Math.max(0, v.level - open);
+  return shuffle(exprs.filter(v => v.expr === id && isOn(v) && !(me.tense === 'command' && v.calm)))
+    .sort((a, b) => locked(a) - locked(b) || starred(b) - starred(a) || (me.seen[a.id] ?? -1) - (me.seen[b.id] ?? -1)).map(v => v.id);
+}
+function nextVerb() { // the next of the ten verbs with four expressions to show: some have none for a command
+  const ten = [...new Set(exprs.map(v => v.expr))], at = ten.indexOf(me.now);
+  return [...ten.slice(at + 1), ...ten].find(id => sayings(id).length >= 4);
+}
 function pickFour(id) {
-  if (MIX) { // four verbs that haven't been around for a while
+  if (me.learn === 'expressions') return mixVoices(shuffle(sayings(id).slice(0, 4)));
+  if (me.learn === 'mix') { // four verbs that haven't been around for a while
     const recent = me.trail.slice(-4).flatMap(t => t.four.map(o => o.id));
-    const all = shuffle(Grammar.mixVerbs(id));
+    const all = favored(around(id).map(v => byId[v])).map(v => v.id);
     return mixVoices([...all.filter(v => !recent.includes(v)), ...all].filter((v, i, a) => a.indexOf(v) === i).slice(0, 4));
   }
   const used = new Set([id, ...me.trail.slice(-8).map(t => t.id)]), four = [];
-  const fits = v => v && !!v.usual === me.slang && !used.has(v.id) && !(me.tense === 'command' && NO_COMMAND.includes(v.id));
+  const fits = v => v && kindOf(v) === me.learn && isOn(v) && (!me.ask || v.ask) && !used.has(v.id) && !(me.tense === 'command' && NO_COMMAND.includes(v.id));
   const take = v => { used.add(v.id); four.push(v.id) };
   const near = id => { // the verbs that follow this one, or the slang words for them
     const ids = byId[id].next;
-    return me.slang ? verbs.filter(v => v.usual && (v.usual === id || ids.includes(v.usual))) : ids.map(i => byId[i]);
+    return me.learn === 'slang' ? verbs.filter(v => v.usual && (v.usual === id || ids.includes(v.usual))) : ids.map(i => byId[i]);
   };
   const further = near(id).flatMap(v => near(v.id));
-  for (const list of [near(id), further, byId[id].next.flatMap(near)]) for (const v of shuffle(list)) if (four.length < 2 && fits(v)) take(v);
+  for (const list of [near(id), further, byId[id].next.flatMap(near)]) for (const v of favored(list)) if (four.length < 2 && fits(v)) take(v);
+  // A verb with a star takes one of the other two places most of the time, but not in three webs running
+  const lately = me.trail.slice(-2).flatMap(t => t.four.map(o => o.id));
+  const star = shuffle(verbs.filter(v => starred(v) && fits(v) && !lately.includes(v.id)))[0];
+  if (star && Math.random() < .8) take(star);
   // Half the time, one of the random two is the verb that was tapped longest ago
   const old = verbs.filter(v => fits(v) && me.webs - me.seen[v.id] >= REVIEW_AFTER).sort((a, b) => me.seen[a.id] - me.seen[b.id])[0];
   if (old && four.length < 3 && Math.random() < .5) take(old);
   const rest = shuffle(verbs.filter(fits));
   for (const v of [...rest.filter(v => !(v.id in me.seen)), ...rest]) if (four.length < 4 && fits(v)) take(v);
+  if (four.length < 4) { // most verbs are turned off, so the last ones come back sooner
+    used.clear();
+    for (const v of [id, ...four]) used.add(v);
+    for (const v of shuffle(verbs.filter(fits))) if (four.length < 4) take(v);
+  }
   return mixVoices(shuffle(four));
 }
 
 // ---- Bubbles. Each one is pulled to its place by a spring, and its string follows it ----
 function bubble(id, role, slot = 0) {
-  const v = byId[id], el = document.createElement('button'), n = { v, el, role, slot, taps: 0, show: 0, skip: between(1, 4), saying: null, say: null, next: true, small: [], heard: false, x: 0, y: 0, s: 0, vx: 0, vy: 0, vs: 0, pluck: 0, at: 0, wait: 0, drift: Math.random() * 6 };
+  const v = byId[id], el = document.createElement('button'), n = { v, el, role, slot, taps: 0, show: 0, skip: between(1, 4), order: v.ask && shuffle(Grammar.asks(v, me.who)), saying: null, say: null, next: true, small: [], heard: false, x: 0, y: 0, s: 0, vx: 0, vy: 0, vs: 0, pluck: 0, at: 0, wait: 0, drift: Math.random() * 6 };
   el.className = 'b';
   el.type = 'button';
   el.dataset.t = v.topic;
@@ -86,19 +128,22 @@ function bubble(id, role, slot = 0) {
   strings.append(n.line);
   web.append(el);
   listen(n);
+  if (v.casual) { const c = document.createElement('small'); c.className = 'casual'; c.textContent = 'casual'; el.append(c) }
   if (role === 'kid') helpers(n);
   nodes.push(n);
   return n;
 }
 function remove(n) { n.el.remove(); n.line.remove(); n.small.forEach(s => s.remove()); nodes = nodes.filter(m => m !== n) }
 // The sentence on a bubble now. A verb has five, the shortest first, and a bubble uses four of them.
-const place = (n, k) => k < skipped(n) ? k : k + 1;
+const place = (n, k) => asking() && n.v.ask ? 100 + n.order[Math.min(k, n.order.length - 1)] : k < skipped(n) ? k : k + 1;
 // In the present, the sentence to skip is the one that lets "I walk" and "I am walking" take turns
 function skipped(n) {
   const [first] = me.tense === 'present' ? Grammar.progressive(n.v) : [];
   return first === undefined ? n.skip : first % 2 ? 4 : 1;
 }
-const showing = n => n.role !== 'kid' ? 0 : n.say ?? place(n, n.show);
+// The fourth tap answers the question that was just asked, and that answer moves to the middle
+const answers = n => asking() && n.v.ask && n.taps === TAPS - 1;
+const showing = n => n.role !== 'kid' ? n.role === 'mid' && me.reply?.id === n.v.id && asking() ? me.reply.i : 0 : n.say ?? (answers(n) ? place(n, Math.max(n.show - 1, 0)) + 100 : place(n, n.show));
 const previous = n => n.say ?? (n.show ? place(n, n.show - 1) : null); // the last sentence it said
 function draw(n, english = false) {
   const { el, v } = n, w = el.children[1], silent = n.role === 'kid' && me.mode === 'sound', hush = silent || n.role === 'kid' && me.mode !== 'tap' && !n.heard;
@@ -111,8 +156,8 @@ function draw(n, english = false) {
   w.className = 'words' + (english ? ' eng' : hush ? ' hush' : '');
   w.lang = english ? 'en' : 'fr';
   if (english || hush) w.textContent = text;
-  else { const b = document.createElement('b'); b.textContent = s.start; w.replaceChildren(b, s.rest && ' ' + s.rest) }
-  el.style.setProperty('--f', (text.length < 15 ? 1.3 : text.length < 27 ? 1.15 : text.length < 38 ? 1 : text.length < 50 ? .9 : .82) + 'em');
+  else { const b = document.createElement('b'); b.textContent = s.start; w.replaceChildren(...s.start ? [b, s.rest && ' ' + s.rest] : [s.rest.replace(' ?', '\u00a0?')]) }
+  el.style.setProperty('--f', (text.length < 15 ? 1.3 : text.length < 27 ? 1.15 : text.length < 38 ? i >= 100 && text.length > 30 ? .88 : 1 : text.length < 50 ? i >= 100 && !english ? .82 : .9 : i >= 100 ? .74 : .82) + 'em');
   el.setAttribute('aria-label', hush && !english ? 'Hidden sentence, tap to hear it' : text);
   el.children[2].innerHTML = n.role === 'kid' ? Array.from({ length: TAPS }, (_, k) => `<i class="${k < n.taps ? 'on' : ''}"></i>`).join('') : '';
 }
@@ -197,6 +242,7 @@ function kids(from) { // the four new bubbles shoot out of the middle, one after
     n.taps = o.taps;
     n.show = o.show ?? o.taps;
     n.skip = o.skip ??= n.skip;
+    if (n.order && me.ask) n.order = o.order ??= n.order;
     n.x = from.x; n.y = from.y;
     n.wait = t + i * quick;
     n.vx = (Math.random() - .5) * 900;
@@ -219,17 +265,28 @@ function restart() { // draws the web as it was remembered
   Sound.load(now(m.v, 0)).catch(() => {});
   look();
 }
+const tag = () => me.learn === 'mix' ? 'Mix · I' : asking() ? 'Present · ' + Grammar.FORMS[me.who].name : `${Grammar.TENSES[me.tense]} · ${Grammar.FORMS[Grammar.form(me.tense, me.who)].name}`;
+function about(kind) {
+  if (kind === 'mix') return 'Two verbs together, like “I want to walk”. Mix has its own tenses, and only “I” for now.';
+  if (kind === 'slang') return 'How friends really say it.';
+  if (kind === 'verbs') return '200 everyday verbs.';
+  const n = level(), next = LEVELS[n], got = learnedOf(kind);
+  return `Level ${n} of 3: ${LEVELS[n - 1][0]}. ` + (next ? `Learn ${next[1] - got} more to open “${next[0]}”.` : 'All levels are open.');
+}
 function look() {
-  const got = id => me.learned.filter(i => !!byId[i].usual === id).length, all = s => verbs.filter(v => !!v.usual === s).length;
-  $('count').textContent = `${got(false)} of ${all(false)} learned` + (me.slang || got(true) ? `\n${got(true)} of ${all(true)} slang` : '');
+  $('count').textContent = `${learnedOf(me.learn)} of ${allOf(me.learn).length} learned`;
   for (const b of $('mode').children) b.setAttribute('aria-pressed', b.dataset.m === me.mode);
-  $('slang').setAttribute('aria-pressed', me.slang);
+  $('learning').textContent = LEARN[me.learn] + ' ▾';
+  $('learning').setAttribute('aria-label', `What to learn: ${LEARN[me.learn]}`);
+  for (const b of $('learn').children) b.setAttribute('aria-pressed', b.dataset.k === me.learn);
+  $('about').textContent = about(me.learn);
   $('slow').disabled = !last;
-  const form = Grammar.FORMS[Grammar.form(me.tense, me.who)];
-  $('tag').textContent = `${Grammar.TENSES[me.tense]} · ${form.name}`;
-  for (const b of $('tense').children) b.setAttribute('aria-pressed', b.dataset.k === me.tense);
-  for (const b of $('who').children) b.setAttribute('aria-pressed', b.dataset.k === me.who);
-  $('note').textContent = me.tense === 'command' ? 'Commands exist for you, we and you all. The other forms show the "you" command.'
+  $('tag').textContent = tag();
+  const mix = me.learn === 'mix';
+  $('ask').setAttribute('aria-pressed', asking());
+  for (const b of $('tense').children) { b.setAttribute('aria-pressed', asking() ? b.dataset.k === 'present' : !mix && b.dataset.k === me.tense); b.disabled = mix || asking() }
+  for (const b of $('who').children) { b.setAttribute('aria-pressed', b.dataset.k === (mix ? 'je' : me.who)); b.disabled = mix && b.dataset.k !== 'je' }
+  $('note').textContent = !mix && !asking() && me.tense === 'command' ? 'Commands exist for you, we and you all. The other forms show the "you" command.'
     : '';
   $('kids').checked = me.kids;
   showScore();
@@ -238,10 +295,12 @@ function tip(text) { const s = document.createElement('span'); s.textContent = t
 function clear(kid) { nodes.filter(n => n.role === 'kid' && n !== kid).forEach(n => { n.role = 'gone'; n.at = performance.now(); setTimeout(() => remove(n), 240) }) }
 
 // The first 8 helping verbs in order, then mostly those, sometimes one of the next 12 and now and then one of the last 20
-function nextHelper() {
-  if (me.webs < 7) return Grammar.helpers[me.webs + 1].id;
+function nextHelper() { // one that still has four verbs to go with it
+  const some = Grammar.helpers.filter(h => around(h.id).length >= 4);
+  while (++me.mixed < 8) if (some.includes(Grammar.helpers[me.mixed])) return Grammar.helpers[me.mixed].id;
   const lucky = Math.random(), group = lucky < .55 ? 0 : lucky < .83 ? 1 : 2, recent = [me.now, ...me.trail.slice(-5).map(t => t.id)];
-  return shuffle(Grammar.helpers.filter(h => h.group === group && !recent.includes(h.id)))[0].id;
+  const fresh = some.filter(h => !recent.includes(h.id));
+  return shuffle(fresh.some(h => h.group === group) ? fresh.filter(h => h.group === group) : fresh)[0].id;
 }
 async function grow(n) {
   const m = nodes.find(k => k.role === 'mid');
@@ -250,7 +309,9 @@ async function grow(n) {
   clear(n);
   me.trail.push({ id: me.now, four: me.four.map(o => ({ id: o.id, taps: 0 })) });
   me.trail = me.trail.slice(-12);
-  me.now = MIX ? nextHelper() : n.v.id;
+  const was = level(), stays = me.learn === 'mix' || me.learn === 'expressions';
+  me.now = me.learn === 'mix' ? nextHelper() : me.learn === 'expressions' ? nextVerb() : n.v.id;
+  me.reply = asking() && n.say >= 200 ? { id: n.v.id, i: n.say } : null;
   me.midPaid = false;
   me.webs++;
   if (!me.learned.includes(n.v.id)) me.learned.push(n.v.id);
@@ -259,13 +320,14 @@ async function grow(n) {
   nodes.filter(k => k.role === 'old').forEach(k => k.slot++);
   m.role = 'old'; m.slot = 0;
   nodes.filter(k => k.role === 'old' && k.slot > 11).forEach(remove);
-  if (MIX) { clear(); n = bubble(me.now, 'mid'); [n.x, n.y] = [size.cx, size.cy]; measure() }
+  if (stays) { clear(); n = bubble(me.now, 'mid'); [n.x, n.y] = [size.cx, size.cy]; measure() }
   n.role = 'mid'; n.taps = n.show = 0; n.say = null;
   draw(m); draw(n);
   look();
   await pause(still.matches ? 0 : 430);
   const gap = kids(n);
   for (let i = 0; i < 4; i++) { Sound.pop(1 + i * .16, .22); await pause(gap) }
+  if (level() > was) { tip(`New level: ${LEVELS[level() - 1][0]}!`); Sound.jackpot() }
 }
 function coins(n) {
   if (still.matches) return;
@@ -343,16 +405,18 @@ const QUIZ_AFTER = [10, 18]; // coin taps
 const nextQuiz = () => between(...QUIZ_AFTER);
 const anyOpen = () => !!document.querySelector('dialog[open]');
 function questions(count) { // pronoun and verb only, from bubbles tapped before
-  const known = [...new Map(me.story.map(([id, , tense, who]) => [id, { v: byId[id], i: -1, tense, who }])).values()];
-  const older = verbs.filter(v => v.id in me.seen && !known.some(k => k.v === v)).map(v => ({ v, i: -1, tense: me.tense, who: me.who }));
+  const known = [...new Map(me.story.map(([id, , tense, who]) => [id, { v: byId[id], i: -1, tense: tense === 'answer' ? 'present' : tense, who }])).values()].filter(k => isOn(k.v));
+  const older = (me.learn === 'mix' ? [] : allOf(me.learn)).filter(v => v.id in me.seen && isOn(v) && !(me.tense === 'command' && v.calm) && !known.some(k => k.v === v)).map(v => ({ v, i: -1, tense: me.tense, who: me.who }));
   // A verb that was missed in an earlier quiz is asked first
-  const again = me.missed.slice(0, 1).map(([id, tense, who]) => ({ v: byId[id], i: -1, tense, who, again: true }));
-  return [...again, ...shuffle((known.length < 4 ? [...known, ...(MIX ? [] : older)] : known).filter(k => k.v !== again[0]?.v))].slice(0, count).map(right => {
+  const again = me.missed.filter(([id]) => isOn(byId[id])).slice(0, 1).map(([id, tense, who]) => ({ v: byId[id], i: -1, tense, who, again: true }));
+  return [...again, ...shuffle((known.length < 4 ? [...known, ...older] : known).filter(k => k.v !== again[0]?.v)).sort((a, b) => Math.random() < .7 ? starred(b.v) - starred(a.v) : 0)].slice(0, count).map(right => {
     right.voice = VOICES[0];
-    const a = words(right), differs = l => { const b = words(l); return b.text !== a.text && b.en !== a.en && l.v.onlybase !== right.v.onlybase && (l.v.usual || l.v.id) !== (right.v.usual || right.v.id) };
+    const a = words(right), differs = l => { const b = words(l); return b.text !== a.text && b.en !== a.en && (l.v.expr || l.v.onlybase !== right.v.onlybase) && (l.v.usual || l.v.id) !== (right.v.usual || right.v.id) };
     const same = l => ({ ...l, tense: right.tense, who: right.who, voice: VOICES[0] });
     // One voice says both sounds if it can, so that the voice gives nothing away
-    const others = [...shuffle([...known, ...older]), ...shuffle(verbs.map(v => ({ v, i: -1 })))].map(same).filter(l => !MIX || Grammar.mixVerbs(l.tense).includes(l.v.id)).filter(differs), all = Grammar.byAll(right.tense, right.who);
+    // The wrong answer is of the same kind: an expression, a verb that goes with this helping verb, or any verb
+    const mix = right.tense.startsWith('mix-') && Grammar.mixVerbs(right.tense), kin = v => isOn(v) && !!v.expr === !!right.v.expr && !(right.tense === 'command' && v.calm) && (!mix || mix.includes(v.id));
+    const others = [...shuffle([...known, ...older]), ...shuffle((right.v.expr ? exprs : verbs).map(v => ({ v, i: -1 })))].filter(l => kin(l.v)).map(same).filter(differs), all = Grammar.byAll(right.tense, right.who, right.v);
     const voice = all ? shuffle(Grammar.allowed(right.v))[0] : spoken(right).voice, fits = l => all ? Grammar.allowed(l.v).includes(voice) : spoken(l).voice === voice;
     const wrong = others.find(fits) || others[0];
     right.voice = wrong.voice = voice;
@@ -436,8 +500,9 @@ async function quiz() {
 }
 
 // On the final score: customize the game, let the app pick at random, or go on as it is
-const label = () => [Grammar.TENSES[me.tense], Grammar.FORMS[Grammar.form(me.tense, me.who)].name, $('mode').querySelector(`[data-m=${me.mode}]`).textContent].join(' · ');
-function play({ tense, who, mode }) {
+const label = () => [...me.learn === 'expressions' || me.learn === 'slang' ? [LEARN[me.learn]] : [], tag(), $('mode').querySelector(`[data-m=${me.mode}]`).textContent].join(' · ');
+function play({ learn = me.learn, tense, who, mode }) {
+  setLearn(learn);
   change('who', who);
   change('tense', tense);
   setMode(mode);
@@ -460,15 +525,17 @@ function whatNext(box) { // resolves with what to tell the person once they have
   });
 }
 function customize() { // resolves with false if the box is closed without playing
-  const want = { tense: me.tense, who: Grammar.form(me.tense, me.who), mode: me.mode }, picks = [...$('custom').querySelectorAll('.pick')];
+  const want = { learn: me.learn, tense: me.tense, who: Grammar.form(me.tense, me.who), mode: me.mode }, picks = [...$('custom').querySelectorAll('.pick')];
   const show = () => {
     want.who = Grammar.form(want.tense, want.who);
     for (const p of picks) for (const b of p.children) {
       const v = b.dataset.k || b.dataset.m;
-      b.setAttribute('aria-pressed', v === want[p.dataset.key]);
-      b.disabled = p.dataset.key === 'who' && Grammar.form(want.tense, v) !== v;
+      const key = p.dataset.key, mix = want.learn === 'mix';
+      b.setAttribute('aria-pressed', mix && key === 'who' ? v === 'je' : !(mix && key === 'tense') && v === want[key]);
+      b.disabled = mix ? key === 'tense' || key === 'who' && v !== 'je' : key === 'who' && Grammar.form(want.tense, v) !== v;
     }
-    $('cnote').textContent = want.tense === 'command' ? 'Commands exist only for you, we and you all.' : '';
+    $('cabout').textContent = about(want.learn);
+    $('cnote').textContent = want.learn !== 'mix' && want.tense === 'command' ? 'Commands exist only for you, we and you all.' : '';
   };
   for (const p of picks) {
     p.replaceChildren(...[...$(p.dataset.key).children].map(b => b.cloneNode(true)));
@@ -487,9 +554,10 @@ function customize() { // resolves with false if the box is closed without playi
 // ---- A tap ----
 function heard(l) {
   const { v, i, tense, who, voice } = last = l;
+  const aside = tense === 'ask' || tense === 'answer' && /^(Oui|Non|Moi)/.test(words(l).text); // not a sentence for the story
   me.seen[v.id] = me.webs;
   const s = me.story, end = s[s.length - 1];
-  if (!v.help && (!end || end.join() !== [v.id, i, tense, who, voice].join())) s.push([v.id, i, tense, who, voice]);
+  if (!v.help && !aside && !(me.learn === 'expressions' && !v.expr) && (!end || end.join() !== [v.id, i, tense, who, voice].join())) s.push([v.id, i, tense, who, voice]);
   if (s.length > 300) s.shift();
   Sound.readySlow(l);
   save();
@@ -505,7 +573,7 @@ async function tap(n, repeat = false) { // repeat: the small bubble that says th
     if (me.day) me.day.ready = false;
     Object.assign(me, { story: [], picked: [], ended: 0 });
   }
-  const old = repeat ? previous(n) : null, i0 = old ?? showing(n), l = now(n.v, i0); // what the bubble says is what it shows
+  const old = repeat && !(n.role === 'kid' && !n.saying && answers(n)) ? previous(n) : null, i0 = old ?? showing(n), l = now(n.v, i0); // what the bubble says is what it shows
   const again = !!n.saying && !repeat;
   if (again) { // tapped again before the words changed: the same sentence once more. It is still the same tap, so it wins nothing.
     n.el.children[1].classList.remove('fade');
@@ -561,7 +629,7 @@ async function tap(n, repeat = false) { // repeat: the small bubble that says th
     // The words stay a moment, fade, and the next sentence takes their place
     if (mine === turn) await pause(me.mode === 'tap' || me.mode === 'sound' ? 450 : 1500);
     if (n.saying !== saying) return;
-    const words = n.el.children[1].classList, same = me.kids || me.mode === 'sound'; // nothing to fade
+    const words = n.el.children[1].classList, same = me.kids && !asking() || me.mode === 'sound'; // nothing to fade
     if (!same) { words.add('fade'); await pause(still.matches ? 0 : FADE) }
     if (n.saying !== saying) return;
     words.remove('fade');
@@ -642,6 +710,7 @@ async function goBack(n) {
 
 // ---- Buttons ----
 for (const [k, name] of Object.entries(Grammar.TENSES)) $('tense').insertAdjacentHTML('beforeend', `<button data-k="${k}">${name}</button>`);
+for (const [k, name] of Object.entries(LEARN)) $('learn').insertAdjacentHTML('beforeend', `<button data-k="${k}">${name}</button>`);
 for (const [k, f] of Object.entries(Grammar.FORMS)) $('who').insertAdjacentHTML('beforeend', `<button data-k="${k}">${f.name}<small lang="fr">${f.fr}</small></button>`);
 $('colors').innerHTML = Object.entries(TOPICS).map(([k, name]) => `<li data-t="${k}"><i></i>${name}</li>`).join('');
 const quiet = () => { speaking?.go(); turn++; Sound.hush() };
@@ -649,7 +718,16 @@ for (const id of ['open', 'tag']) $(id).addEventListener('click', () => { if (!b
 function change(key, value) {
   if (value === undefined || me[key] === value) return;
   me[key] = value;
-  if (me.tense === 'command' && me.four.some(o => NO_COMMAND.includes(o.id))) {
+  if (asking() && key === 'who') { // every form has its own questions
+    me.reply = null;
+    me.four = me.four.map(o => ({ id: o.id, taps: 0 }));
+    restart();
+  } else if (me.learn === 'expressions' && me.four.some(o => me.tense === 'command' && byId[o.id].calm)) {
+    if (sayings(me.now).length < 4) me.now = nextVerb();
+    me.trail = [];
+    me.four = pickFour(me.now).map(id => ({ id, taps: 0 }));
+    restart();
+  } else if (me.tense === 'command' && me.four.some(o => NO_COMMAND.includes(o.id))) {
     me.four = pickFour(me.now).map(id => ({ id, taps: 0 }));
     clear();
     kids(nodes.find(n => n.role === 'mid'));
@@ -674,21 +752,35 @@ function setMode(mode) {
   save();
 }
 $('slow').addEventListener('click', () => { if (last && !busy) { speaking?.go(); turn++; Sound.slow(last) } });
-$('slang').hidden = MIX; // no slang in the test yet
-$('slang').addEventListener('click', () => {
+$('learning').addEventListener('click', () => $('open').click());
+$('learn').addEventListener('click', e => { const k = e.target.closest('button')?.dataset.k; if (k && !busy) setLearn(k) });
+$('ask').hidden = !DRAFT;
+$('more').classList.toggle('four', DRAFT);
+$('ask').addEventListener('click', () => {
   if (busy) return;
-  speaking?.go();
-  turn++;
-  Sound.hush();
-  me.slang = !me.slang;
+  quiet();
+  const on = !asking();
+  if (me.learn !== 'verbs') setLearn('verbs');
+  Object.assign(me, { ask: on, reply: null, trail: [], midPaid: false });
   me.four = pickFour(me.now).map(id => ({ id, taps: 0 }));
-  Sound.pop();
-  clear();
-  kids(nodes.find(n => n.role === 'mid'));
-  tip(me.slang ? 'Slang on: how friends really say it' : 'Slang off');
-  look();
+  last = null;
+  restart();
   save();
+  tip(on ? 'Questions on: three questions, then the answer' : 'Questions off');
 });
+function setLearn(kind) { // a new web: what was tapped stays in the story of the day
+  if (me.learn === kind) return;
+  quiet();
+  const stay = byId[me.now] && kindOf(byId[me.now]) !== 'expressions' && !byId[me.now].help && ['verbs', 'slang'].includes(kind);
+  me.learn = kind;
+  me.ask = false;
+  if (!stay || !['verbs', 'slang'].includes(kind)) me.now = startOf(kind);
+  Object.assign(me, { trail: [], midPaid: false, four: pickFour(me.now).map(id => ({ id, taps: 0 })) });
+  last = null;
+  restart();
+  save();
+  tip(kind === 'expressions' ? 'The verb stays in the middle. Tap its expressions' : kind === 'mix' ? 'The helper verb stays in the middle' : kind === 'slang' ? 'Slang: how friends really say it' : 'Tap a bubble 4 times to open a new web');
+}
 let telling = 0;
 const HOW = {
   speak: `Tap Play. You have ${SPEAK_SECONDS} seconds to say each sentence in French.`,
@@ -876,6 +968,99 @@ $('before').addEventListener('click', () => {
   $('menu').close();
   $('past').showModal();
 });
+// ---- The list of all verbs: a star for the ones to practice more, an X for the ones to leave out ----
+let shown = 'verbs', changed = false;
+const infinitive = v => words({ v, i: v.expr ? 0 : -1, tense: 'future', who: 'je', voice: VOICES[0] }).en.replace(/^I will /, 'to ').replace(/\bmyself\b/, 'yourself').replace(/\bmy\b/, 'your').replace(/\bPaul\b/, 'someone');
+const plain = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const commands = v => !(v.calm || NO_COMMAND.includes(v.id));
+function enough() { // to fill every web, also with commands and with Mix
+  const ten = [...new Set(exprs.map(v => v.expr))].filter(id => exprs.filter(v => v.expr === id && isOn(v) && commands(v)).length >= 4);
+  return ['verbs', 'slang'].every(k => allOf(k).filter(v => isOn(v) && commands(v)).length >= 10) && (ten.length >= 2 || !exprs.length) && Grammar.helpers.filter(h => around(h.id).length >= 4).length >= 10;
+}
+function row(v) {
+  const li = document.createElement('li'), t = document.createElement('span'), fr = document.createElement('b'), en = document.createElement('small');
+  fr.textContent = v.v; fr.lang = 'fr';
+  en.textContent = infinitive(v);
+  t.append(fr, en);
+  const button = (text, name, on, act) => {
+    const b = document.createElement('button');
+    b.textContent = text;
+    b.setAttribute('aria-label', name);
+    b.setAttribute('aria-pressed', on);
+    b.addEventListener('click', act);
+    return b;
+  };
+  const again = () => { changed = true; save(); const l = row(v); li.replaceWith(l); return l };
+  const star = button(starred(v) ? '★' : '☆', `Star ${v.v}`, starred(v), () => {
+    if (!starred(v) && me.stars.length >= STARS) return $('vnote').textContent = `You have ${STARS} stars already. Take one off first.`;
+    me.stars = starred(v) ? me.stars.filter(i => i !== v.id) : [...me.stars, v.id];
+    me.off = me.off.filter(i => i !== v.id || !starred(v));
+    again().querySelector('button').focus();
+    tally();
+  });
+  const cross = button('✕', `Turn off ${v.v}`, me.off.includes(v.id), () => {
+    const was = [me.off, me.stars];
+    if (me.off.includes(v.id)) me.off = me.off.filter(i => i !== v.id);
+    else { me.off = [...me.off, v.id]; me.stars = me.stars.filter(i => i !== v.id) }
+    if (!enough()) { [me.off, me.stars] = was; return $('vnote').textContent = 'The app needs this one to fill the web. Turn another one back on first.' }
+    again().lastChild.focus();
+    tally();
+  });
+  star.className = 'star'; cross.className = 'cross';
+  li.className = me.off.includes(v.id) ? 'off' : '';
+  li.append(image(v.pic[0]), t, star, cross);
+  return li;
+}
+function tally() {
+  $('vnote').textContent = `${me.stars.length} of ${STARS} stars · ${me.off.length} turned off`;
+  $('allon').disabled = !me.off.length;
+  $('nostars').disabled = !me.stars.length;
+}
+function listVerbs() {
+  const q = plain($('find').value.trim()), everything = [...verbs, ...exprs];
+  const list = (q ? everything : shown === 'stars' ? everything.filter(starred) : shown === 'off' ? everything.filter(v => me.off.includes(v.id)) : allOf(shown))
+    .filter(v => !q || plain(v.v).includes(q) || infinitive(v).toLowerCase().includes(q)).sort((a, b) => plain(a.v.replace(/^(se |s')/, '')).localeCompare(plain(b.v.replace(/^(se |s')/, ''))));
+  for (const b of $('kinds').children) b.setAttribute('aria-pressed', !q && b.dataset.k === shown);
+  $('vrows').replaceChildren(...list.map(row));
+  $('vrows').scrollTop = 0;
+  $('norows').hidden = list.length > 0;
+  $('norows').textContent = q ? 'No verb found.' : shown === 'stars' ? 'Tap ☆ next to a verb to see it more often.' : 'Tap ✕ next to a verb to leave it out.';
+  tally();
+}
+for (const [k, name] of [...Object.entries(LEARN).filter(([k]) => k !== 'mix'), ['stars', '★ Starred'], ['off', '✕ Off']]) $('kinds').insertAdjacentHTML('beforeend', `<button data-k="${k}">${name}</button>`);
+$('kinds').addEventListener('click', e => { const k = e.target.closest('button')?.dataset.k; if (k) { shown = k; $('find').value = ''; listVerbs() } });
+$('find').addEventListener('input', listVerbs);
+$('allon').addEventListener('click', () => { me.off = []; changed = true; save(); listVerbs() });
+$('nostars').addEventListener('click', () => { me.stars = []; changed = true; save(); listVerbs() });
+$('mylist').addEventListener('click', () => {
+  if (busy) return;
+  quiet();
+  shown = me.learn === 'mix' ? 'verbs' : me.learn;
+  $('find').value = '';
+  changed = false;
+  $('menu').close();
+  $('verbs').showModal();
+  listVerbs();
+});
+$('verbs').addEventListener('close', () => { if (changed) sweep() });
+function sweep() { // takes the verbs that were turned off out of this web and the ones before it
+  const gone = id => !isOn(byId[id]);
+  const swap = (id, four) => { const fresh = pickFour(id).filter(i => !four.some(o => o.id === i)); return four.map(o => gone(o.id) ? { id: fresh.pop() || pickFour(id)[0], taps: 0 } : o) };
+  const middle = byId[me.now].help ? around(me.now).length < 4 : gone(me.now) || me.learn === 'expressions' && sayings(me.now).length < 4;
+  const kept = me.trail.length;
+  me.trail = me.trail.filter(t => !gone(t.id) && !t.four?.some(o => gone(o.id)));
+  if (middle) {
+    me.now = me.learn === 'mix' ? nextHelper() : me.learn === 'expressions' ? nextVerb() : me.four.find(o => !gone(o.id))?.id || startOf(me.learn);
+    me.midPaid = false;
+    me.four = pickFour(me.now).map(id => ({ id, taps: 0 }));
+  } else if (me.four.some(o => gone(o.id))) {
+    me.four = swap(me.now, me.four);
+    if (new Set(me.four.map(o => o.id)).size < 4) me.four = pickFour(me.now).map(id => ({ id, taps: 0 }));
+  } else if (me.trail.length === kept) return;
+  last = null;
+  restart();
+  save();
+}
 // A previous story, by its place in the list, the oldest first. It repeats by itself until "Stop", also after Older and Newer.
 let shelf = 0;
 function replay(k) {
@@ -956,7 +1141,7 @@ function finale(r) {
   })();
 }
 $('finale').addEventListener('close', () => { endMusic?.(); endMusic = null });
-for (const d of [$('story'), $('menu'), $('time'), $('edit'), $('done'), $('board'), $('past'), $('custom')]) {
+for (const d of [$('story'), $('menu'), $('time'), $('edit'), $('done'), $('board'), $('past'), $('verbs'), $('custom')]) {
   d.querySelector('.x').addEventListener('click', () => d.close());
   d.addEventListener('click', e => { if (e.target === d) d.close() });
 }
@@ -968,10 +1153,11 @@ function newDay(minutes) { // the verbs learned and the coins stay
   leave();
   $('time').close();
   Sound.wake();
-  Object.assign(me, { now: FIRST, midPaid: false, trail: [], picked: [], ended: 0, story: MIX ? [] : [[FIRST, 0, me.tense, me.who]] });
-  me.voices[FIRST] = shuffle(VOICES)[0];
-  if (me.story[0]) me.story[0][4] = me.voices[FIRST];
-  me.four = pickFour(FIRST).map(id => ({ id, taps: 0 }));
+  const now = startOf(me.learn);
+  Object.assign(me, { now, midPaid: false, trail: [], picked: [], ended: 0, story: now === FIRST ? [[FIRST, 0, me.tense, me.who]] : [] });
+  me.voices[now] = shuffle(VOICES)[0];
+  if (me.story[0]) me.story[0][4] = me.voices[now];
+  me.four = pickFour(now).map(id => ({ id, taps: 0 }));
   last = null;
   me.day = dayOf(minutes);
   save();
@@ -1115,7 +1301,7 @@ const SEEN = 'my-day-intro';
 let askAfter = false; // the page asks how long the day is once the slides are closed
 function howToPlay(card = false) { // the first visit starts with a small card, which grows when it is used
   const f = document.createElement('iframe');
-  f.src = 'intro.html?v=34' + (card ? '#card' : '');
+  f.src = 'intro.html?v=35' + (card ? '#card' : '');
   $('intro').classList.toggle('full', !card);
   f.title = 'How to play';
   f.addEventListener('load', () => f.contentWindow?.focus());
@@ -1133,13 +1319,15 @@ $('intro').addEventListener('close', () => {
   if (askAfter) { askAfter = false; askTime() }
 });
 $('how').addEventListener('click', () => { $('menu').close(); quiet(); howToPlay() });
-try { if (!MIX && !localStorage.getItem(SEEN)) howToPlay(true) } catch (e) {}
+try { if (!localStorage.getItem(SEEN)) howToPlay(true) } catch (e) {}
 
-Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=34').then(r => r.json()))).then(([list, linking, times]) => {
+Promise.all(['verbs', 'links', 'times', 'expressions', 'questions'].map(f => fetch(f + '.json?v=35').then(r => r.json()))).then(([list, linking, times, sayings, asks]) => {
   links = linking.map((l, k) => ({ ...l, k }));
   Sound.setTimes(times);
-  verbs = MIX ? list.filter(v => Grammar.helpers.some(h => Grammar.mixVerbs(h.id).includes(v.id))) : list;
-  byId = Object.fromEntries([...verbs, ...MIX ? Grammar.helpers : []].map(v => [v.id, v]));
+  verbs = list;
+  exprs = []; // Expressions come when they are recorded
+  byId = Object.fromEntries([...verbs, ...exprs, ...Grammar.helpers].map(v => [v.id, v]));
+  for (const id in asks) byId[id].ask = asks[id];
   let old = {};
   try { old = JSON.parse(localStorage.getItem(KEY)) || {}; if (byId[old.now] && old.four.every(o => byId[o.id])) Object.assign(me, old) } catch (e) {}
   // The first version kept only the verb of each step, and everything was in the past with "je"
@@ -1151,10 +1339,13 @@ Promise.all(['verbs', 'links', 'times'].map(f => fetch(f + '.json?v=34').then(r 
   if (me.day?.left <= 0) me.length ||= me.day.all / 60000; // finished in an older version of the page
   me.length = Math.min(me.length, LONGEST); // there was a 10 minute day once
   if (me.length && !running()) me.day = { ...dayOf(me.length), ready: true };
-  if (!me.four.length) { me.four = FIRST_FOUR.map(id => ({ id, taps: 0 })); me.story = MIX ? [] : [[FIRST, 0, me.tense, me.who, VOICES[0]]] }
+  if (!me.four.length) { me.four = (DRAFT ? pickFour(FIRST) : FIRST_FOUR).map(id => ({ id, taps: 0 })); me.story = [[FIRST, 0, me.tense, me.who, VOICES[0]]] }
+  if (me.slang && !old.learn) me.learn = 'slang'; // Slang was a switch of its own once
+  delete me.slang;
   delete me.women;
   if (!old.voices || Object.values(old.voices).some(n => n in OLD_VOICES)) mixVoices(me.four.map(o => o.id));
   restart();
+  if (location.search === '?mix') setLearn('mix'); // the link of the first test
   const ro = new ResizeObserver(measure);
   ro.observe(web);
   tip(me.webs ? 'Hold EN to see the English' : 'Tap a bubble 4 times. Hold EN for English');

@@ -61,7 +61,7 @@ organized:organize prepared:prepare promised:promise received:receive refused:re
 smiled:smile succeeded:succeed tasted:taste typed:type used:use wasted:waste wrestled:wrestle struggled:struggle tossed:toss passed:pass
 kissed:kiss crossed:cross yelled:yell pulled:pull filled:fill called:call missed:miss messed:mess crashed:crash pushed:push washed:wash brushed:brush finished:finish
 fished:fish discussed:discuss hated:hate continued:continue introduced:introduce served:serve apologized:apologize tinkered:tinker chilled:chill dressed:dress
-bored:bore repaired:repair celebrated:celebrate relaxed:relax changed:change smelled:smell added:add breathed:breathe phoned:phone preferred:prefer shuffled:shuffle skied:ski hoped:hope""".split())
+bored:bore repaired:repair celebrated:celebrate relaxed:relax changed:change smelled:smell added:add breathed:breathe phoned:phone preferred:prefer shuffled:shuffle skied:ski hoped:hope agreed:agree arranged:arrange sided:side cared:care""".split())
 
 
 # English for the pronoun and verb alone, where the past verb by itself is not enough
@@ -115,6 +115,47 @@ def read():
     return verbs
 
 
+def questions(verbs):
+    """{verb: [[question, English, answer, English], ...]} for the Questions draft."""
+    ids, out = {v['v']: v['id'] for v in verbs}, {}
+    for l in open(f'{HERE}/questions.txt', encoding='utf-8'):
+        if l[0] != '#':
+            v, q, a = l.strip().split('|')
+            out.setdefault(ids[v], []).append([*q.split(' = '), *a.split(' = ')])
+    return out
+
+
+def anyone(name):
+    """The name of an expression in the list of verbs: "prendre son temps", not "prendre mon temps"."""
+    for x, y in ((r'\bmon\b', 'son'), (r'\bma\b', 'sa'), (r'\bmes\b', 'ses'), (r'\bà Paul\b', "à quelqu'un"), (r'\bPaul\b', "quelqu'un")):
+        name = re.sub(x, y, name)
+    return name
+
+
+def expressions(verbs):
+    """The expressions of the ten most useful verbs, in the same shape as the verbs, with the tables of their verb."""
+    table, out = {v['v']: v for v in verbs}, []
+    for l in open(f'{HERE}/expressions.txt', encoding='utf-8'):
+        if l[0] == '#':
+            continue
+        p = l.strip().split('|')
+        self, name = p[0].startswith('se '), p[0].removeprefix('se ')
+        v, pairs = table[name], [x.split(' = ') for x in p[5:]]
+        e = {'id': f"x-{slug(p[0])}-{slug(pairs[0][0].lower())}", 'v': anyone(f'{p[0]} {pairs[0][0]}'), 'expr': v['id'], 'level': int(p[1]), 'topic': p[3], 'pic': p[4].split(','), 'pics': v['pics'],
+             'start': v['start'], 'rest': [a for a, _ in pairs], 'en': ['I ' + b for _, b in pairs], 'pp': v['pp'], 'inf': v['inf'], **{t: v[t] for t in ('pr', 'fu', 'co', 'im') if t in v}}
+        e['base'] = [plain(x.split()[1]) for x in e['en']]
+        if self:
+            e['self'] = 1
+        for how in p[2].split():
+            e[{'casual': 'casual', 'state': 'state', 'no-command': 'calm'}[how]] = 1
+        out.append(e)
+    for n, e in enumerate(out):
+        e['turn'] = n % 2
+        e['next'] = [o['id'] for o in out if o['expr'] == e['expr'] and o is not e]
+    assert len({e['id'] for e in out}) == len(out)
+    return out
+
+
 def one_core():
     import onnxruntime as ort
     o = ort.SessionOptions()
@@ -146,7 +187,7 @@ def say(text, name):
     import numpy as np
     for a, b in SOUND:
         text = re.sub(rf'\b{a}(?=s?\b)', b, text)
-    c, rate = (piper if name == 'tom' else kokoro)(text if text.endswith(',') else text + '.')
+    c, rate = (piper if name == 'tom' else kokoro)(text if text[-1] in ',?' else text + '.')
     raw = np.asarray(c, 'f4').tobytes()
     trim = 'silenceremove=start_periods=1:start_silence=0.05:start_threshold=-50dB,areverse,'
     out = subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'f32le', '-ar', str(rate), '-ac', '1', '-i', '-', '-af', trim * 2 + 'loudnorm=I=-17:TP=-1.5',
@@ -181,13 +222,16 @@ if __name__ == '__main__':
     icons = {**d['icons'], **{a: d['icons'][b['parent']] for a, b in d.get('aliases', {}).items() if b['parent'] in d['icons']}}
     os.makedirs(OUT + '/img', exist_ok=True)
     mix = json.loads(subprocess.run(['node', '-p', f'JSON.stringify(require("{OUT}/grammar.js").helpers.map(h => h.pic[0]))'], capture_output=True, check=True, text=True).stdout)
-    for i in {i for v in verbs for i in v['pic'] + v['pics']} | set(mix):
+    exprs = expressions(verbs)
+    for i in {i for v in verbs + exprs for i in v['pic'] + v['pics']} | set(mix):
         w, h = icons[i].get('width', d.get('width', 32)), icons[i].get('height', d.get('height', 32))
         open(f'{OUT}/img/{i}.svg', 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}">{icons[i]["body"]}</svg>')
     write('verbs', verbs)
+    write('expressions', exprs)
+    write('questions', questions(verbs))
     links = [dict(zip(('fr', 'en', 'place'), l.strip().split('|'))) for l in open(HERE + '/links.txt', encoding='utf-8') if l[0] != '#']
     write('links', links)
-    todo = json.loads(subprocess.run(['node', HERE + '/sentences.js', OUT + '/verbs.json'], capture_output=True, check=True, text=True).stdout)
+    todo = json.loads(subprocess.run(['node', HERE + '/sentences.js', OUT + '/verbs.json', OUT + '/expressions.json'], capture_output=True, check=True, text=True).stdout)
     todo = [[name, '.', 'links', name, [l['fr'] + ',' for l in links]] for name in VOICES] + todo
     if len(sys.argv) > 2:  # only these voices
         todo = [x for x in todo if x[3] in sys.argv[2:]]
