@@ -25,7 +25,8 @@ const wonder = (v, w, when) => {
 };
 for (const w in G.FORMS) for (const v of exprs) wonder(v, w, 'present');
 for (const h of G.helpers) for (const v of verbs.filter(v => G.mixVerbs(h.id).includes(v.id))) wonder(v, 'je', h.id);
-for (const w in G.FORMS) for (const t in G.TENSES) for (const v of exprs) {
+const skip = ['subjunctive', 'pluperfect', 'unreal']; // not for expressions, to keep the site under 1 GB (VERBS_ONLY in app.js)
+for (const w in G.FORMS) for (const t in G.TENSES) if (!skip.includes(t)) for (const v of exprs) {
   if (t === 'command' && (v.calm || !['tu', 'nous', 'vous'].includes(w))) continue;
   const voice = G.speaker(v, t, w);
   if (all) for (let i = 0; i < 5; i++) { const s = G.say(v, i, t, w, G.VOICES[voice]); console.log([v.id, t, w, s.text, s.en].join(' | ')) }

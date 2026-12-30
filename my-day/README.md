@@ -12,7 +12,7 @@ My verbs (menu): every verb with a star (up to 50, seen more often) and an X (tu
 Questions (button at the bottom): taps 1 to 3 ask the same question and the fourth answers it. A verb asks its next question when it comes back in a later web.
 In Verbs, ten verbs have questions (`tools/questions.txt` for the present, `tools/questions-tenses.txt` for the other tenses in `ASKED`). In Expressions (present) and Mix, `wonder` in `grammar.js` makes up to three questions from the five sentences, and one of those sentences is the answer.
 
-Tenses: the imperfect takes turns between "I was walking" and "I used to walk"; the subjunctive comes after "il faut que", "il est possible que" and similar.
+Tenses: the imperfect takes turns between "I was walking" and "I used to walk"; the subjunctive comes after "il faut que", "il est possible que" and similar. The subjunctive, past perfect and past conditional have no recordings for Expressions (`VERBS_ONLY` in `app.js`), to save space.
 Edit emoji (hold a bubble for 3 seconds, or in the menu): four emojis for the verb (`tools/pictures.txt`) and four for the words after it (`tools/words.txt`).
 Game types (menu): Tap and hear, Listen first, Say it yourself, Sound only and Read mode (the English shows while the French plays).
 
