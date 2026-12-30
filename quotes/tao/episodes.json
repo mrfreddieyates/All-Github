@@ -2269,5 +2269,42 @@
    "Adult friendships",
    "Let them, then let me"
   ]
+ },
+ {
+  "id": "59",
+  "book": "the Tao Te Ching",
+  "title": "Big Things Start Small",
+  "chapter": "Chapter 64",
+  "quote": "The tree which fills the arms grew from the tiniest sprout; the tower of nine storeys rose from a small heap of earth; the journey of a thousand li commenced with a single step.",
+  "passage": "Tao Te Ching, Chapter 64, translated by James Legge",
+  "meaning": "Think about a giant oak tree, so wide you couldn't wrap your arms around it. It didn't start that way. It started as a tiny acorn, a little sprout that could have been stepped on. A tall tower started as one pile of dirt and one brick. And a really long trip, the old Chinese word li is a measure of distance, starts with just one step out the door. Lao Tzu is saying that every huge thing begins small. That's encouraging, because it means you don't have to do everything at once. You just have to start. But it's also a warning. Small problems grow too. A little lie, a small bad habit or a tiny crack in a friendship can grow big if you ignore it. So pay attention to small beginnings, both the good ones you want to grow and the bad ones you want to stop early.",
+  "example": "Your TV show and your social platform are giant oak trees in the making. Some days it can feel overwhelming, like there's too much to do. Lao Tzu would say, plant today's sprout. Write one scene, make one call or fix one feature. Those small steps add up into something huge. Use the other half of the lesson too. If you notice a small problem, like a team member who seems frustrated or a bug users keep mentioning, deal with it now, while it's still small and easy. Here's a small practice for today. Pick your biggest goal and take the smallest possible first step toward it before you go to bed. And a question to sit with. What small seed did you plant in the past that has grown into something big in your life today?",
+  "summary": "Every big thing starts small: take the first step on your goals, and fix small problems before they grow.",
+  "v": "20261230",
+  "tips": [
+   {
+    "type": "do",
+    "text": "Take the smallest possible first step on your biggest goal today."
+   },
+   {
+    "type": "dont",
+    "text": "Don't wait until you can do everything at once."
+   },
+   {
+    "type": "do",
+    "text": "Fix small problems while they're still small."
+   },
+   {
+    "type": "dont",
+    "text": "Don't ignore little warning signs in your team or your project."
+   },
+   {
+    "type": "do",
+    "text": "Look back once a month at how your small steps have added up."
+   }
+  ],
+  "chapters": [
+   "Chapter 64"
+  ]
  }
 ]
