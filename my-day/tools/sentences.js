@@ -45,5 +45,5 @@ for (const w in G.FORMS) for (const t in G.TENSES) for (const v of verbs) {
 }
 // What was added last is recorded last
 const NEW = ['imperfect', 'subjunctive', 'pluperfect', 'unreal'], place = Object.fromEntries(exprs.map((v, n) => [v.id, n < 60 ? 0 : n < 90 ? 1 : n < 152 ? 2 : 3]));
-const turn = x => /^x-/.test(x[2]) && /imperfect/.test(x[1]) ? 12 : 10 * (1 + NEW.indexOf(x[1].split('/').find(p => NEW.includes(p)))) + (place[x[2]] || 0) + (/ask-mix/.test(x[1]) || /ask$/.test(x[1]) && place[x[2]] !== undefined ? 15 : /(ask|answer)-/.test(x[1]) ? 14 : 0);
+const turn = x => /^x-/.test(x[2]) && /imperfect/.test(x[1]) ? 12 : (/^x-/.test(x[2]) && /subjunctive|pluperfect|unreal/.test(x[1]) ? 40 : 0) + 10 * (1 + NEW.indexOf(x[1].split('/').find(p => NEW.includes(p)))) + (place[x[2]] || 0) + (/ask-mix/.test(x[1]) || /ask$/.test(x[1]) && place[x[2]] !== undefined ? 15 : /(ask|answer)-/.test(x[1]) ? 14 : 0);
 if (!all) console.log(JSON.stringify(out.sort((a, b) => turn(a) - turn(b))));
