@@ -1,0 +1,321 @@
+# The questions of questions.txt in the other tenses, for "tu" and "je": tense|verb|question = English|answer = English
+past|parler|De quoi tu as parlé ? = What did you talk about?|J'ai parlé de mon travail = I talked about my job
+past|parler|Tu as parlé à qui ? = Who did you talk to?|J'ai parlé à mon frère = I talked to my brother
+past|parler|Combien de temps est-ce que tu as parlé ? = How long did you talk?|J'ai parlé pendant dix minutes = I talked for ten minutes
+past|parler|Est-ce que tu as parlé à ton chef ? = Did you talk to your boss?|Oui, j'ai parlé à mon chef = Yes, I talked to my boss
+past|parler|Pourquoi tu as parlé si fort ? = Why did you talk so loudly?|J'ai parlé fort parce qu'il y avait du bruit = I talked loudly because it was noisy
+past|parler|Tu as parlé quelle langue avec Paul ? = What language did you speak with Paul?|J'ai parlé français avec Paul = I spoke French with Paul
+past|parler|Quand est-ce que tu as parlé à Paul ? = When did you talk to Paul?|J'ai parlé à Paul lundi matin = I talked to Paul on Monday morning
+past|parler|Comment est-ce que tu as parlé au bébé ? = How did you talk to the baby?|J'ai parlé doucement au bébé = I talked softly to the baby
+past|marcher|Tu as marché où ? = Where did you walk?|J'ai marché dans le parc = I walked in the park
+past|marcher|Avec qui est-ce que tu as marché ? = Who did you walk with?|J'ai marché avec ma sœur = I walked with my sister
+past|marcher|Est-ce que tu as marché tous les jours ? = Did you walk every day?|Oui, j'ai marché tous les jours = Yes, I walked every day
+past|marcher|Jusqu'où est-ce que tu as marché ? = How far did you walk?|J'ai marché jusqu'à la plage = I walked to the beach
+past|marcher|Pourquoi tu as marché si vite ? = Why did you walk so fast?|J'ai marché vite parce qu'il pleuvait = I walked fast because it was raining
+past|marcher|Combien de temps est-ce que tu as marché ? = How long did you walk?|J'ai marché pendant une heure = I walked for an hour
+past|marcher|Quand est-ce que tu as marché ? = When did you walk?|J'ai marché le matin = I walked in the morning
+past|marcher|Est-ce que tu as marché avec ton chien ? = Did you walk with your dog?|Oui, j'ai marché avec mon chien = Yes, I walked with my dog
+past|manger|Qu'est-ce que tu as mangé ? = What did you eat?|J'ai mangé une pomme = I ate an apple
+past|manger|Tu as mangé où hier soir ? = Where did you eat last night?|J'ai mangé au restaurant hier soir = I ate at the restaurant last night
+past|manger|À quelle heure est-ce que tu as mangé ? = What time did you eat?|J'ai mangé à midi = I ate at noon
+past|manger|Avec quoi est-ce que tu as mangé ? = What did you eat with?|J'ai mangé avec une fourchette = I ate with a fork
+past|manger|Combien de biscuits est-ce que tu as mangés ? = How many cookies did you eat?|J'ai mangé trois biscuits = I ate three cookies
+past|manger|Il y avait deux gâteaux. Lequel est-ce que tu as mangé ? = There were two cakes. Which one did you eat?|J'ai mangé le petit = I ate the small one
+past|manger|Pourquoi est-ce que tu as mangé si tard ? = Why did you eat so late?|J'ai mangé tard parce que je travaillais beaucoup = I ate late because I was working a lot
+past|manger|Est-ce que tu as mangé avec Paul ? = Did you eat with Paul?|Oui, j'ai mangé avec Paul = Yes, I ate with Paul
+past|partir|Tu es parti avec qui ? = Who did you leave with?|Je suis parti avec mon frère = I left with my brother
+past|partir|Quand est-ce que tu es parti ? = When did you leave?|Je suis parti hier matin = I left yesterday morning
+past|partir|D'où est-ce que tu es parti ? = Where did you leave from?|Je suis parti de Paris = I left from Paris
+past|partir|Pour combien de temps est-ce que tu es parti ? = How long did you leave for?|Je suis parti pour une semaine = I left for a week
+past|partir|Pourquoi est-ce que tu es parti si tôt ? = Why did you leave so early?|Je suis parti tôt parce que j'étais fatigué = I left early because I was tired
+past|partir|Est-ce que tu es parti en vacances ? = Did you leave on vacation?|Oui, je suis parti en vacances = Yes, I left on vacation
+past|partir|Tu es parti comment ? = How did you leave?|Je suis parti en train = I left by train
+past|partir|Quel jour est-ce que tu es parti ? = What day did you leave?|Je suis parti lundi = I left on Monday
+past|travailler|Qui a travaillé hier ? = Who worked yesterday?|Moi, j'ai travaillé hier = I worked yesterday
+past|travailler|Pour qui est-ce que tu as travaillé ? = Who did you work for?|J'ai travaillé pour mon oncle = I worked for my uncle
+past|travailler|Tu as travaillé où ? = Where did you work?|J'ai travaillé dans un café = I worked in a café
+past|travailler|Jusqu'à quand est-ce que tu as travaillé ? = Until when did you work?|J'ai travaillé jusqu'à vendredi = I worked until Friday
+past|travailler|Sur quoi est-ce que tu as travaillé ? = What did you work on?|J'ai travaillé sur un livre = I worked on a book
+past|travailler|Combien d'heures est-ce que tu as travaillé ? = How many hours did you work?|J'ai travaillé huit heures par jour = I worked eight hours a day
+past|travailler|Est-ce que tu as travaillé samedi ? = Did you work on Saturday?|Non, je n'ai pas travaillé samedi = No, I did not work on Saturday
+past|travailler|Pendant combien de temps est-ce que tu as travaillé ici ? = How long did you work here?|J'ai travaillé ici pendant deux ans = I worked here for two years
+past|acheter|Qu'est-ce que tu as acheté ? = What did you buy?|J'ai acheté du pain = I bought bread
+past|acheter|Pour qui est-ce que tu as acheté ces fleurs ? = Who did you buy these flowers for?|J'ai acheté ces fleurs pour ma mère = I bought these flowers for my mother
+past|acheter|Combien de pommes est-ce que tu as achetées ? = How many apples did you buy?|J'ai acheté six pommes = I bought six apples
+past|acheter|Voici deux chemises. Laquelle est-ce que tu as achetée ? = Here are two shirts. Which one did you buy?|J'ai acheté la bleue = I bought the blue one
+past|acheter|Où est-ce que tu as acheté ton café ? = Where did you buy your coffee?|J'ai acheté mon café au marché = I bought my coffee at the market
+past|acheter|Pourquoi est-ce que tu as acheté un vélo ? = Why did you buy a bike?|J'ai acheté un vélo parce que j'aimais le sport = I bought a bike because I liked sports
+past|acheter|Est-ce que tu as acheté cette voiture ? = Did you buy this car?|Non, je n'ai pas acheté cette voiture = No, I did not buy this car
+past|acheter|À qui est-ce que tu as acheté ces tomates ? = Who did you buy these tomatoes from?|J'ai acheté ces tomates à mon voisin = I bought these tomatoes from my neighbor
+past|lire|Tu as lu quoi ? = What did you read?|J'ai lu un roman = I read a novel
+past|lire|À qui est-ce que tu as lu cette histoire ? = Who did you read this story to?|J'ai lu cette histoire à mon fils = I read this story to my son
+past|lire|Quel livre est-ce que tu as lu ? = Which book did you read?|J'ai lu un livre de cuisine = I read a cookbook
+past|lire|Quand est-ce que tu as lu ? = When did you read?|J'ai lu avant de dormir = I read before going to sleep
+past|lire|Combien de livres est-ce que tu as lus en vacances ? = How many books did you read on vacation?|J'ai lu deux livres en vacances = I read two books on vacation
+past|lire|Où est-ce que tu as lu ? = Where did you read?|J'ai lu dans mon lit = I read in my bed
+past|lire|Pourquoi est-ce que tu as lu ce livre ? = Why did you read this book?|J'ai lu ce livre pour apprendre = I read this book to learn
+past|lire|Est-ce que tu as lu le journal ? = Did you read the newspaper?|Oui, j'ai lu le journal = Yes, I read the newspaper
+past|voyager|Comment est-ce que tu as voyagé ? = How did you travel?|J'ai voyagé en train = I traveled by train
+past|voyager|Avec qui est-ce que tu as voyagé ? = Who did you travel with?|J'ai voyagé avec mes amis = I traveled with my friends
+past|voyager|Avec quoi est-ce que tu as voyagé ? = What did you travel with?|J'ai voyagé avec un petit sac = I traveled with a small bag
+past|voyager|Dans quel pays est-ce que tu as voyagé ? = What country did you travel in?|J'ai voyagé en Italie = I traveled in Italy
+past|voyager|Combien de temps est-ce que tu as voyagé ? = How long did you travel?|J'ai voyagé pendant deux semaines = I traveled for two weeks
+past|voyager|Pourquoi est-ce que tu as voyagé seul ? = Why did you travel alone?|J'ai voyagé seul parce que j'aimais le calme = I traveled alone because I liked quiet
+past|voyager|Quand est-ce que tu as voyagé ? = When did you travel?|J'ai voyagé en été = I traveled in summer
+past|voyager|Est-ce que tu as voyagé avec un chien ? = Did you travel with a dog?|Non, je n'ai pas voyagé avec un chien = No, I did not travel with a dog
+past|appeler|Qui est-ce que tu as appelé ? = Who did you call?|J'ai appelé ma mère = I called my mother
+past|appeler|Pourquoi est-ce que tu as appelé le médecin ? = Why did you call the doctor?|J'ai appelé le médecin parce que j'étais malade = I called the doctor because I was sick
+past|appeler|Quand est-ce que tu as appelé ton père ? = When did you call your father?|J'ai appelé mon père dimanche = I called my father on Sunday
+past|appeler|D'où est-ce que tu as appelé ? = Where did you call from?|J'ai appelé de la gare = I called from the train station
+past|appeler|À quelle heure est-ce que tu as appelé Paul ? = What time did you call Paul?|J'ai appelé Paul à huit heures = I called Paul at eight o'clock
+past|appeler|Est-ce que tu as appelé un taxi ? = Did you call a taxi?|Oui, j'ai appelé un taxi = Yes, I called a taxi
+past|appeler|Combien de personnes est-ce que tu as appelées ? = How many people did you call?|J'ai appelé dix personnes = I called ten people
+past|appeler|Comment est-ce que tu as appelé ton chien ? = What did you call your dog?|J'ai appelé mon chien Filou = I called my dog Filou
+past|attendre|Qu'est-ce que tu as attendu ? = What did you wait for?|J'ai attendu le bus = I waited for the bus
+past|attendre|Qui est-ce que tu as attendu ? = Who did you wait for?|J'ai attendu mon amie = I waited for my friend
+past|attendre|Où est-ce que tu as attendu ? = Where did you wait?|J'ai attendu devant le cinéma = I waited in front of the movie theater
+past|attendre|Avec qui est-ce que tu as attendu ? = Who did you wait with?|J'ai attendu avec ma sœur = I waited with my sister
+past|attendre|Jusqu'à quelle heure est-ce que tu as attendu ? = Until what time did you wait?|J'ai attendu jusqu'à six heures = I waited until six o'clock
+past|attendre|Combien de temps est-ce que tu as attendu le bus ? = How long did you wait for the bus?|J'ai attendu le bus dix minutes = I waited ten minutes for the bus
+past|attendre|Quel train est-ce que tu as attendu ? = Which train did you wait for?|J'ai attendu le train de Lyon = I waited for the train from Lyon
+past|attendre|Est-ce que tu as attendu dehors ? = Did you wait outside?|Oui, j'ai attendu dehors = Yes, I waited outside
+going|parler|De quoi tu vas parler ? = What will you be talking about?|Je vais parler de mon travail = I will be talking about my job
+going|parler|Tu vas parler à qui ? = Who will you be talking to?|Je vais parler à mon frère = I will be talking to my brother
+going|parler|Combien de temps est-ce que tu vas parler ? = How long will you be talking?|Je vais parler pendant dix minutes = I will be talking for ten minutes
+going|parler|Est-ce que tu vas parler à ton chef ? = Will you be talking to your boss?|Oui, je vais parler à mon chef = Yes, I will be talking to my boss
+going|parler|Pourquoi tu vas parler si fort ? = Why will you be talking so loudly?|Je vais parler fort parce qu'il y a du bruit = I will be talking loudly because it is noisy
+going|parler|Tu vas parler quelle langue avec Paul ? = What language will you be speaking with Paul?|Je vais parler français avec Paul = I will be speaking French with Paul
+going|parler|Quand est-ce que tu vas parler à Paul ? = When will you be talking to Paul?|Je vais parler à Paul lundi matin = I will be talking to Paul on Monday morning
+going|parler|Comment est-ce que tu vas parler au bébé ? = How will you be talking to the baby?|Je vais parler doucement au bébé = I will be talking softly to the baby
+going|marcher|Tu vas marcher où ? = Where will you be walking?|Je vais marcher dans le parc = I will be walking in the park
+going|marcher|Avec qui est-ce que tu vas marcher ? = Who will you be walking with?|Je vais marcher avec ma sœur = I will be walking with my sister
+going|marcher|Est-ce que tu vas marcher tous les jours ? = Will you be walking every day?|Oui, je vais marcher tous les jours = Yes, I will be walking every day
+going|marcher|Jusqu'où est-ce que tu vas marcher ? = How far will you be walking?|Je vais marcher jusqu'à la plage = I will be walking to the beach
+going|marcher|Pourquoi tu vas marcher si vite ? = Why will you be walking so fast?|Je vais marcher vite parce qu'il pleut = I will be walking fast because it is raining
+going|marcher|Combien de temps est-ce que tu vas marcher ? = How long will you be walking?|Je vais marcher pendant une heure = I will be walking for an hour
+going|marcher|Quand est-ce que tu vas marcher ? = When will you be walking?|Je vais marcher le matin = I will be walking in the morning
+going|marcher|Est-ce que tu vas marcher avec ton chien ? = Will you be walking with your dog?|Oui, je vais marcher avec mon chien = Yes, I will be walking with my dog
+going|manger|Qu'est-ce que tu vas manger ? = What will you be eating?|Je vais manger une pomme = I will be eating an apple
+going|manger|Tu vas manger où ce soir ? = Where will you be eating tonight?|Je vais manger au restaurant ce soir = I will be eating at the restaurant tonight
+going|manger|À quelle heure est-ce que tu vas manger ? = What time will you be eating?|Je vais manger à midi = I will be eating at noon
+going|manger|Avec quoi est-ce que tu vas manger ? = What will you be eating with?|Je vais manger avec une fourchette = I will be eating with a fork
+going|manger|Combien de biscuits est-ce que tu vas manger ? = How many cookies will you be eating?|Je vais manger trois biscuits = I will be eating three cookies
+going|manger|Il y a deux gâteaux. Lequel est-ce que tu vas manger ? = There are two cakes. Which one will you be eating?|Je vais manger le petit = I will be eating the small one
+going|manger|Pourquoi est-ce que tu vas manger si tard ? = Why will you be eating so late?|Je vais manger tard parce que je travaille beaucoup = I will be eating late because I work a lot
+going|manger|Est-ce que tu vas manger avec Paul ? = Will you be eating with Paul?|Oui, je vais manger avec Paul = Yes, I will be eating with Paul
+going|partir|Tu vas partir avec qui ? = Who will you be leaving with?|Je vais partir avec mon frère = I will be leaving with my brother
+going|partir|Quand est-ce que tu vas partir ? = When will you be leaving?|Je vais partir demain matin = I will be leaving tomorrow morning
+going|partir|D'où est-ce que tu vas partir ? = Where will you be leaving from?|Je vais partir de Paris = I will be leaving from Paris
+going|partir|Pour combien de temps est-ce que tu vas partir ? = How long will you be leaving for?|Je vais partir pour une semaine = I will be leaving for a week
+going|partir|Pourquoi est-ce que tu vas partir si tôt ? = Why will you be leaving so early?|Je vais partir tôt parce que je suis fatigué = I will be leaving early because I am tired
+going|partir|Est-ce que tu vas partir en vacances ? = Will you be leaving on vacation?|Oui, je vais partir en vacances = Yes, I will be leaving on vacation
+going|partir|Tu vas partir comment ? = How will you be leaving?|Je vais partir en train = I will be leaving by train
+going|partir|Quel jour est-ce que tu vas partir ? = What day will you be leaving?|Je vais partir lundi = I will be leaving on Monday
+going|travailler|Qui va travailler demain ? = Who will be working tomorrow?|Moi, je vais travailler demain = I will be working tomorrow
+going|travailler|Pour qui est-ce que tu vas travailler ? = Who will you be working for?|Je vais travailler pour mon oncle = I will be working for my uncle
+going|travailler|Tu vas travailler où ? = Where will you be working?|Je vais travailler dans un café = I will be working in a café
+going|travailler|Jusqu'à quand est-ce que tu vas travailler ? = Until when will you be working?|Je vais travailler jusqu'à vendredi = I will be working until Friday
+going|travailler|Sur quoi est-ce que tu vas travailler ? = What will you be working on?|Je vais travailler sur un livre = I will be working on a book
+going|travailler|Combien d'heures est-ce que tu vas travailler ? = How many hours will you be working?|Je vais travailler huit heures par jour = I will be working eight hours a day
+going|travailler|Est-ce que tu vas travailler samedi ? = Will you be working on Saturday?|Non, je ne vais pas travailler samedi = No, I will not be working on Saturday
+going|travailler|Pendant combien de temps est-ce que tu vas travailler ici ? = How long will you be working here?|Je vais travailler ici pendant deux ans = I will be working here for two years
+going|acheter|Qu'est-ce que tu vas acheter ? = What will you be buying?|Je vais acheter du pain = I will be buying bread
+going|acheter|Pour qui est-ce que tu vas acheter ces fleurs ? = Who will you be buying these flowers for?|Je vais acheter ces fleurs pour ma mère = I will be buying these flowers for my mother
+going|acheter|Combien de pommes est-ce que tu vas acheter ? = How many apples will you be buying?|Je vais acheter six pommes = I will be buying six apples
+going|acheter|Voici deux chemises. Laquelle est-ce que tu vas acheter ? = Here are two shirts. Which one will you be buying?|Je vais acheter la bleue = I will be buying the blue one
+going|acheter|Où est-ce que tu vas acheter ton café ? = Where will you be buying your coffee?|Je vais acheter mon café au marché = I will be buying my coffee at the market
+going|acheter|Pourquoi est-ce que tu vas acheter un vélo ? = Why will you be buying a bike?|Je vais acheter un vélo parce que j'aime le sport = I will be buying a bike because I like sports
+going|acheter|Est-ce que tu vas acheter cette voiture ? = Will you be buying this car?|Non, je ne vais pas acheter cette voiture = No, I will not be buying this car
+going|acheter|À qui est-ce que tu vas acheter ces tomates ? = Who will you be buying these tomatoes from?|Je vais acheter ces tomates à mon voisin = I will be buying these tomatoes from my neighbor
+going|lire|Tu vas lire quoi ? = What will you be reading?|Je vais lire un roman = I will be reading a novel
+going|lire|À qui est-ce que tu vas lire cette histoire ? = Who will you be reading this story to?|Je vais lire cette histoire à mon fils = I will be reading this story to my son
+going|lire|Quel livre est-ce que tu vas lire ? = Which book will you be reading?|Je vais lire un livre de cuisine = I will be reading a cookbook
+going|lire|Quand est-ce que tu vas lire ? = When will you be reading?|Je vais lire avant de dormir = I will be reading before going to sleep
+going|lire|Combien de livres est-ce que tu vas lire en vacances ? = How many books will you be reading on vacation?|Je vais lire deux livres en vacances = I will be reading two books on vacation
+going|lire|Où est-ce que tu vas lire ? = Where will you be reading?|Je vais lire dans mon lit = I will be reading in my bed
+going|lire|Pourquoi est-ce que tu vas lire ce livre ? = Why will you be reading this book?|Je vais lire ce livre pour apprendre = I will be reading this book to learn
+going|lire|Est-ce que tu vas lire le journal ? = Will you be reading the newspaper?|Oui, je vais lire le journal = Yes, I will be reading the newspaper
+going|voyager|Comment est-ce que tu vas voyager ? = How will you be traveling?|Je vais voyager en train = I will be traveling by train
+going|voyager|Avec qui est-ce que tu vas voyager ? = Who will you be traveling with?|Je vais voyager avec mes amis = I will be traveling with my friends
+going|voyager|Avec quoi est-ce que tu vas voyager ? = What will you be traveling with?|Je vais voyager avec un petit sac = I will be traveling with a small bag
+going|voyager|Dans quel pays est-ce que tu vas voyager ? = What country will you be traveling in?|Je vais voyager en Italie = I will be traveling in Italy
+going|voyager|Combien de temps est-ce que tu vas voyager ? = How long will you be traveling?|Je vais voyager pendant deux semaines = I will be traveling for two weeks
+going|voyager|Pourquoi est-ce que tu vas voyager seul ? = Why will you be traveling alone?|Je vais voyager seul parce que j'aime le calme = I will be traveling alone because I like quiet
+going|voyager|Quand est-ce que tu vas voyager ? = When will you be traveling?|Je vais voyager en été = I will be traveling in summer
+going|voyager|Est-ce que tu vas voyager avec un chien ? = Will you be traveling with a dog?|Non, je ne vais pas voyager avec un chien = No, I will not be traveling with a dog
+going|appeler|Qui est-ce que tu vas appeler ? = Who will you be calling?|Je vais appeler ma mère = I will be calling my mother
+going|appeler|Pourquoi est-ce que tu vas appeler le médecin ? = Why will you be calling the doctor?|Je vais appeler le médecin parce que je suis malade = I will be calling the doctor because I am sick
+going|appeler|Quand est-ce que tu vas appeler ton père ? = When will you be calling your father?|Je vais appeler mon père dimanche = I will be calling my father on Sunday
+going|appeler|D'où est-ce que tu vas appeler ? = Where will you be calling from?|Je vais appeler de la gare = I will be calling from the train station
+going|appeler|À quelle heure est-ce que tu vas appeler Paul ? = What time will you be calling Paul?|Je vais appeler Paul à huit heures = I will be calling Paul at eight o'clock
+going|appeler|Est-ce que tu vas appeler un taxi ? = Will you be calling a taxi?|Oui, je vais appeler un taxi = Yes, I will be calling a taxi
+going|appeler|Combien de personnes est-ce que tu vas appeler ? = How many people will you be calling?|Je vais appeler dix personnes = I will be calling ten people
+going|appeler|Comment est-ce que tu vas appeler ton chien ? = What will you be calling your dog?|Je vais appeler mon chien Filou = I will be calling my dog Filou
+going|attendre|Qu'est-ce que tu vas attendre ? = What will you be waiting for?|Je vais attendre le bus = I will be waiting for the bus
+going|attendre|Qui est-ce que tu vas attendre ? = Who will you be waiting for?|Je vais attendre mon amie = I will be waiting for my friend
+going|attendre|Où est-ce que tu vas attendre ? = Where will you be waiting?|Je vais attendre devant le cinéma = I will be waiting in front of the movie theater
+going|attendre|Avec qui est-ce que tu vas attendre ? = Who will you be waiting with?|Je vais attendre avec ma sœur = I will be waiting with my sister
+going|attendre|Jusqu'à quelle heure est-ce que tu vas attendre ? = Until what time will you be waiting?|Je vais attendre jusqu'à six heures = I will be waiting until six o'clock
+going|attendre|Combien de temps est-ce que tu vas attendre le bus ? = How long will you be waiting for the bus?|Je vais attendre le bus dix minutes = I will be waiting ten minutes for the bus
+going|attendre|Quel train est-ce que tu vas attendre ? = Which train will you be waiting for?|Je vais attendre le train de Lyon = I will be waiting for the train from Lyon
+going|attendre|Est-ce que tu vas attendre dehors ? = Will you be waiting outside?|Oui, je vais attendre dehors = Yes, I will be waiting outside
+conditional|parler|De quoi tu parlerais ? = What would you talk about?|Je parlerais de mon travail = I would talk about my job
+conditional|parler|Tu parlerais à qui ? = Who would you talk to?|Je parlerais à mon frère = I would talk to my brother
+conditional|parler|Combien de temps est-ce que tu parlerais ? = How long would you talk?|Je parlerais pendant dix minutes = I would talk for ten minutes
+conditional|parler|Est-ce que tu parlerais à ton chef ? = Would you talk to your boss?|Oui, je parlerais à mon chef = Yes, I would talk to my boss
+conditional|parler|Pourquoi tu parlerais si fort ? = Why would you talk so loudly?|Je parlerais fort parce qu'il y a du bruit = I would talk loudly because it is noisy
+conditional|parler|Tu parlerais quelle langue avec Paul ? = What language would you speak with Paul?|Je parlerais français avec Paul = I would speak French with Paul
+conditional|parler|Quand est-ce que tu parlerais à Paul ? = When would you talk to Paul?|Je parlerais à Paul lundi matin = I would talk to Paul on Monday morning
+conditional|parler|Comment est-ce que tu parlerais au bébé ? = How would you talk to the baby?|Je parlerais doucement au bébé = I would talk softly to the baby
+conditional|marcher|Tu marcherais où ? = Where would you walk?|Je marcherais dans le parc = I would walk in the park
+conditional|marcher|Avec qui est-ce que tu marcherais ? = Who would you walk with?|Je marcherais avec ma sœur = I would walk with my sister
+conditional|marcher|Est-ce que tu marcherais tous les jours ? = Would you walk every day?|Oui, je marcherais tous les jours = Yes, I would walk every day
+conditional|marcher|Jusqu'où est-ce que tu marcherais ? = How far would you walk?|Je marcherais jusqu'à la plage = I would walk to the beach
+conditional|marcher|Pourquoi tu marcherais si vite ? = Why would you walk so fast?|Je marcherais vite parce qu'il pleut = I would walk fast because it is raining
+conditional|marcher|Combien de temps est-ce que tu marcherais ? = How long would you walk?|Je marcherais pendant une heure = I would walk for an hour
+conditional|marcher|Quand est-ce que tu marcherais ? = When would you walk?|Je marcherais le matin = I would walk in the morning
+conditional|marcher|Est-ce que tu marcherais avec ton chien ? = Would you walk with your dog?|Oui, je marcherais avec mon chien = Yes, I would walk with my dog
+conditional|manger|Qu'est-ce que tu mangerais ? = What would you eat?|Je mangerais une pomme = I would eat an apple
+conditional|manger|Tu mangerais où ce soir ? = Where would you eat tonight?|Je mangerais au restaurant ce soir = I would eat at the restaurant tonight
+conditional|manger|À quelle heure est-ce que tu mangerais ? = What time would you eat?|Je mangerais à midi = I would eat at noon
+conditional|manger|Avec quoi est-ce que tu mangerais ? = What would you eat with?|Je mangerais avec une fourchette = I would eat with a fork
+conditional|manger|Combien de biscuits est-ce que tu mangerais ? = How many cookies would you eat?|Je mangerais trois biscuits = I would eat three cookies
+conditional|manger|Il y a deux gâteaux. Lequel est-ce que tu mangerais ? = There are two cakes. Which one would you eat?|Je mangerais le petit = I would eat the small one
+conditional|manger|Pourquoi est-ce que tu mangerais si tard ? = Why would you eat so late?|Je mangerais tard parce que je travaille beaucoup = I would eat late because I work a lot
+conditional|manger|Est-ce que tu mangerais avec Paul ? = Would you eat with Paul?|Oui, je mangerais avec Paul = Yes, I would eat with Paul
+conditional|partir|Tu partirais avec qui ? = Who would you leave with?|Je partirais avec mon frère = I would leave with my brother
+conditional|partir|Quand est-ce que tu partirais ? = When would you leave?|Je partirais demain matin = I would leave tomorrow morning
+conditional|partir|D'où est-ce que tu partirais ? = Where would you leave from?|Je partirais de Paris = I would leave from Paris
+conditional|partir|Pour combien de temps est-ce que tu partirais ? = How long would you leave for?|Je partirais pour une semaine = I would leave for a week
+conditional|partir|Pourquoi est-ce que tu partirais si tôt ? = Why would you leave so early?|Je partirais tôt parce que je suis fatigué = I would leave early because I am tired
+conditional|partir|Est-ce que tu partirais en vacances ? = Would you leave on vacation?|Oui, je partirais en vacances = Yes, I would leave on vacation
+conditional|partir|Tu partirais comment ? = How would you leave?|Je partirais en train = I would leave by train
+conditional|partir|Quel jour est-ce que tu partirais ? = What day would you leave?|Je partirais lundi = I would leave on Monday
+conditional|travailler|Qui travaillerait dimanche ? = Who would work on Sunday?|Moi, je travaillerais dimanche = I would work on Sunday
+conditional|travailler|Pour qui est-ce que tu travaillerais ? = Who would you work for?|Je travaillerais pour mon oncle = I would work for my uncle
+conditional|travailler|Tu travaillerais où ? = Where would you work?|Je travaillerais dans un café = I would work in a café
+conditional|travailler|Jusqu'à quand est-ce que tu travaillerais ? = Until when would you work?|Je travaillerais jusqu'à vendredi = I would work until Friday
+conditional|travailler|Sur quoi est-ce que tu travaillerais ? = What would you work on?|Je travaillerais sur un livre = I would work on a book
+conditional|travailler|Combien d'heures est-ce que tu travaillerais ? = How many hours would you work?|Je travaillerais huit heures par jour = I would work eight hours a day
+conditional|travailler|Est-ce que tu travaillerais samedi ? = Would you work on Saturday?|Non, je ne travaillerais pas samedi = No, I would not work on Saturday
+conditional|travailler|Pendant combien de temps est-ce que tu travaillerais ici ? = How long would you work here?|Je travaillerais ici pendant deux ans = I would work here for two years
+conditional|acheter|Qu'est-ce que tu achèterais ? = What would you buy?|J'achèterais du pain = I would buy bread
+conditional|acheter|Pour qui est-ce que tu achèterais ces fleurs ? = Who would you buy these flowers for?|J'achèterais ces fleurs pour ma mère = I would buy these flowers for my mother
+conditional|acheter|Combien de pommes est-ce que tu achèterais ? = How many apples would you buy?|J'achèterais six pommes = I would buy six apples
+conditional|acheter|Voici deux chemises. Laquelle est-ce que tu achèterais ? = Here are two shirts. Which one would you buy?|J'achèterais la bleue = I would buy the blue one
+conditional|acheter|Où est-ce que tu achèterais ton café ? = Where would you buy your coffee?|J'achèterais mon café au marché = I would buy my coffee at the market
+conditional|acheter|Pourquoi est-ce que tu achèterais un vélo ? = Why would you buy a bike?|J'achèterais un vélo parce que j'aime le sport = I would buy a bike because I like sports
+conditional|acheter|Est-ce que tu achèterais cette voiture ? = Would you buy this car?|Non, je n'achèterais pas cette voiture = No, I would not buy this car
+conditional|acheter|À qui est-ce que tu achèterais ces tomates ? = Who would you buy these tomatoes from?|J'achèterais ces tomates à mon voisin = I would buy these tomatoes from my neighbor
+conditional|lire|Tu lirais quoi ? = What would you read?|Je lirais un roman = I would read a novel
+conditional|lire|À qui est-ce que tu lirais cette histoire ? = Who would you read this story to?|Je lirais cette histoire à mon fils = I would read this story to my son
+conditional|lire|Quel livre est-ce que tu lirais ? = Which book would you read?|Je lirais un livre de cuisine = I would read a cookbook
+conditional|lire|Quand est-ce que tu lirais ? = When would you read?|Je lirais avant de dormir = I would read before going to sleep
+conditional|lire|Combien de livres est-ce que tu lirais en vacances ? = How many books would you read on vacation?|Je lirais deux livres en vacances = I would read two books on vacation
+conditional|lire|Où est-ce que tu lirais ? = Where would you read?|Je lirais dans mon lit = I would read in my bed
+conditional|lire|Pourquoi est-ce que tu lirais ce livre ? = Why would you read this book?|Je lirais ce livre pour apprendre = I would read this book to learn
+conditional|lire|Est-ce que tu lirais le journal ? = Would you read the newspaper?|Oui, je lirais le journal = Yes, I would read the newspaper
+conditional|voyager|Comment est-ce que tu voyagerais ? = How would you travel?|Je voyagerais en train = I would travel by train
+conditional|voyager|Avec qui est-ce que tu voyagerais ? = Who would you travel with?|Je voyagerais avec mes amis = I would travel with my friends
+conditional|voyager|Avec quoi est-ce que tu voyagerais ? = What would you travel with?|Je voyagerais avec un petit sac = I would travel with a small bag
+conditional|voyager|Dans quel pays est-ce que tu voyagerais ? = What country would you travel in?|Je voyagerais en Italie = I would travel in Italy
+conditional|voyager|Combien de temps est-ce que tu voyagerais ? = How long would you travel?|Je voyagerais pendant deux semaines = I would travel for two weeks
+conditional|voyager|Pourquoi est-ce que tu voyagerais seul ? = Why would you travel alone?|Je voyagerais seul parce que j'aime le calme = I would travel alone because I like quiet
+conditional|voyager|Quand est-ce que tu voyagerais ? = When would you travel?|Je voyagerais en été = I would travel in summer
+conditional|voyager|Est-ce que tu voyagerais avec un chien ? = Would you travel with a dog?|Non, je ne voyagerais pas avec un chien = No, I would not travel with a dog
+conditional|appeler|Qui est-ce que tu appellerais ? = Who would you call?|J'appellerais ma mère = I would call my mother
+conditional|appeler|Pourquoi est-ce que tu appellerais le médecin ? = Why would you call the doctor?|J'appellerais le médecin parce que je suis malade = I would call the doctor because I am sick
+conditional|appeler|Quand est-ce que tu appellerais ton père ? = When would you call your father?|J'appellerais mon père dimanche = I would call my father on Sunday
+conditional|appeler|D'où est-ce que tu appellerais ? = Where would you call from?|J'appellerais de la gare = I would call from the train station
+conditional|appeler|À quelle heure est-ce que tu appellerais Paul ? = What time would you call Paul?|J'appellerais Paul à huit heures = I would call Paul at eight o'clock
+conditional|appeler|Est-ce que tu appellerais un taxi ? = Would you call a taxi?|Oui, j'appellerais un taxi = Yes, I would call a taxi
+conditional|appeler|Combien de personnes est-ce que tu appellerais ? = How many people would you call?|J'appellerais dix personnes = I would call ten people
+conditional|appeler|Comment est-ce que tu appellerais ton chien ? = What would you call your dog?|J'appellerais mon chien Filou = I would call my dog Filou
+conditional|attendre|Qu'est-ce que tu attendrais ? = What would you wait for?|J'attendrais le bus = I would wait for the bus
+conditional|attendre|Qui est-ce que tu attendrais ? = Who would you wait for?|J'attendrais mon amie = I would wait for my friend
+conditional|attendre|Où est-ce que tu attendrais ? = Where would you wait?|J'attendrais devant le cinéma = I would wait in front of the movie theater
+conditional|attendre|Avec qui est-ce que tu attendrais ? = Who would you wait with?|J'attendrais avec ma sœur = I would wait with my sister
+conditional|attendre|Jusqu'à quelle heure est-ce que tu attendrais ? = Until what time would you wait?|J'attendrais jusqu'à six heures = I would wait until six o'clock
+conditional|attendre|Combien de temps est-ce que tu attendrais le bus ? = How long would you wait for the bus?|J'attendrais le bus dix minutes = I would wait ten minutes for the bus
+conditional|attendre|Quel train est-ce que tu attendrais ? = Which train would you wait for?|J'attendrais le train de Lyon = I would wait for the train from Lyon
+conditional|attendre|Est-ce que tu attendrais dehors ? = Would you wait outside?|Oui, j'attendrais dehors = Yes, I would wait outside
+future|parler|De quoi tu parleras ? = What will you talk about?|Je parlerai de mon travail = I will talk about my job
+future|parler|Tu parleras à qui ? = Who will you talk to?|Je parlerai à mon frère = I will talk to my brother
+future|parler|Combien de temps est-ce que tu parleras ? = How long will you talk?|Je parlerai pendant dix minutes = I will talk for ten minutes
+future|parler|Est-ce que tu parleras à ton chef ? = Will you talk to your boss?|Oui, je parlerai à mon chef = Yes, I will talk to my boss
+future|parler|Pourquoi tu parleras si fort ? = Why will you talk so loudly?|Je parlerai fort parce qu'il y a du bruit = I will talk loudly because it is noisy
+future|parler|Tu parleras quelle langue avec Paul ? = What language will you speak with Paul?|Je parlerai français avec Paul = I will speak French with Paul
+future|parler|Quand est-ce que tu parleras à Paul ? = When will you talk to Paul?|Je parlerai à Paul lundi matin = I will talk to Paul on Monday morning
+future|parler|Comment est-ce que tu parleras au bébé ? = How will you talk to the baby?|Je parlerai doucement au bébé = I will talk softly to the baby
+future|marcher|Tu marcheras où ? = Where will you walk?|Je marcherai dans le parc = I will walk in the park
+future|marcher|Avec qui est-ce que tu marcheras ? = Who will you walk with?|Je marcherai avec ma sœur = I will walk with my sister
+future|marcher|Est-ce que tu marcheras tous les jours ? = Will you walk every day?|Oui, je marcherai tous les jours = Yes, I will walk every day
+future|marcher|Jusqu'où est-ce que tu marcheras ? = How far will you walk?|Je marcherai jusqu'à la plage = I will walk to the beach
+future|marcher|Pourquoi tu marcheras si vite ? = Why will you walk so fast?|Je marcherai vite parce qu'il pleut = I will walk fast because it is raining
+future|marcher|Combien de temps est-ce que tu marcheras ? = How long will you walk?|Je marcherai pendant une heure = I will walk for an hour
+future|marcher|Quand est-ce que tu marcheras ? = When will you walk?|Je marcherai le matin = I will walk in the morning
+future|marcher|Est-ce que tu marcheras avec ton chien ? = Will you walk with your dog?|Oui, je marcherai avec mon chien = Yes, I will walk with my dog
+future|manger|Qu'est-ce que tu mangeras ? = What will you eat?|Je mangerai une pomme = I will eat an apple
+future|manger|Tu mangeras où ce soir ? = Where will you eat tonight?|Je mangerai au restaurant ce soir = I will eat at the restaurant tonight
+future|manger|À quelle heure est-ce que tu mangeras ? = What time will you eat?|Je mangerai à midi = I will eat at noon
+future|manger|Avec quoi est-ce que tu mangeras ? = What will you eat with?|Je mangerai avec une fourchette = I will eat with a fork
+future|manger|Combien de biscuits est-ce que tu mangeras ? = How many cookies will you eat?|Je mangerai trois biscuits = I will eat three cookies
+future|manger|Il y a deux gâteaux. Lequel est-ce que tu mangeras ? = There are two cakes. Which one will you eat?|Je mangerai le petit = I will eat the small one
+future|manger|Pourquoi est-ce que tu mangeras si tard ? = Why will you eat so late?|Je mangerai tard parce que je travaille beaucoup = I will eat late because I work a lot
+future|manger|Est-ce que tu mangeras avec Paul ? = Will you eat with Paul?|Oui, je mangerai avec Paul = Yes, I will eat with Paul
+future|partir|Tu partiras avec qui ? = Who will you leave with?|Je partirai avec mon frère = I will leave with my brother
+future|partir|Quand est-ce que tu partiras ? = When will you leave?|Je partirai demain matin = I will leave tomorrow morning
+future|partir|D'où est-ce que tu partiras ? = Where will you leave from?|Je partirai de Paris = I will leave from Paris
+future|partir|Pour combien de temps est-ce que tu partiras ? = How long will you leave for?|Je partirai pour une semaine = I will leave for a week
+future|partir|Pourquoi est-ce que tu partiras si tôt ? = Why will you leave so early?|Je partirai tôt parce que je suis fatigué = I will leave early because I am tired
+future|partir|Est-ce que tu partiras en vacances ? = Will you leave on vacation?|Oui, je partirai en vacances = Yes, I will leave on vacation
+future|partir|Tu partiras comment ? = How will you leave?|Je partirai en train = I will leave by train
+future|partir|Quel jour est-ce que tu partiras ? = What day will you leave?|Je partirai lundi = I will leave on Monday
+future|travailler|Qui travaillera demain ? = Who will work tomorrow?|Moi, je travaillerai demain = I will work tomorrow
+future|travailler|Pour qui est-ce que tu travailleras ? = Who will you work for?|Je travaillerai pour mon oncle = I will work for my uncle
+future|travailler|Tu travailleras où ? = Where will you work?|Je travaillerai dans un café = I will work in a café
+future|travailler|Jusqu'à quand est-ce que tu travailleras ? = Until when will you work?|Je travaillerai jusqu'à vendredi = I will work until Friday
+future|travailler|Sur quoi est-ce que tu travailleras ? = What will you work on?|Je travaillerai sur un livre = I will work on a book
+future|travailler|Combien d'heures est-ce que tu travailleras ? = How many hours will you work?|Je travaillerai huit heures par jour = I will work eight hours a day
+future|travailler|Est-ce que tu travailleras samedi ? = Will you work on Saturday?|Non, je ne travaillerai pas samedi = No, I will not work on Saturday
+future|travailler|Pendant combien de temps est-ce que tu travailleras ici ? = How long will you work here?|Je travaillerai ici pendant deux ans = I will work here for two years
+future|acheter|Qu'est-ce que tu achèteras ? = What will you buy?|J'achèterai du pain = I will buy bread
+future|acheter|Pour qui est-ce que tu achèteras ces fleurs ? = Who will you buy these flowers for?|J'achèterai ces fleurs pour ma mère = I will buy these flowers for my mother
+future|acheter|Combien de pommes est-ce que tu achèteras ? = How many apples will you buy?|J'achèterai six pommes = I will buy six apples
+future|acheter|Voici deux chemises. Laquelle est-ce que tu achèteras ? = Here are two shirts. Which one will you buy?|J'achèterai la bleue = I will buy the blue one
+future|acheter|Où est-ce que tu achèteras ton café ? = Where will you buy your coffee?|J'achèterai mon café au marché = I will buy my coffee at the market
+future|acheter|Pourquoi est-ce que tu achèteras un vélo ? = Why will you buy a bike?|J'achèterai un vélo parce que j'aime le sport = I will buy a bike because I like sports
+future|acheter|Est-ce que tu achèteras cette voiture ? = Will you buy this car?|Non, je n'achèterai pas cette voiture = No, I will not buy this car
+future|acheter|À qui est-ce que tu achèteras ces tomates ? = Who will you buy these tomatoes from?|J'achèterai ces tomates à mon voisin = I will buy these tomatoes from my neighbor
+future|lire|Tu liras quoi ? = What will you read?|Je lirai un roman = I will read a novel
+future|lire|À qui est-ce que tu liras cette histoire ? = Who will you read this story to?|Je lirai cette histoire à mon fils = I will read this story to my son
+future|lire|Quel livre est-ce que tu liras ? = Which book will you read?|Je lirai un livre de cuisine = I will read a cookbook
+future|lire|Quand est-ce que tu liras ? = When will you read?|Je lirai avant de dormir = I will read before going to sleep
+future|lire|Combien de livres est-ce que tu liras en vacances ? = How many books will you read on vacation?|Je lirai deux livres en vacances = I will read two books on vacation
+future|lire|Où est-ce que tu liras ? = Where will you read?|Je lirai dans mon lit = I will read in my bed
+future|lire|Pourquoi est-ce que tu liras ce livre ? = Why will you read this book?|Je lirai ce livre pour apprendre = I will read this book to learn
+future|lire|Est-ce que tu liras le journal ? = Will you read the newspaper?|Oui, je lirai le journal = Yes, I will read the newspaper
+future|voyager|Comment est-ce que tu voyageras ? = How will you travel?|Je voyagerai en train = I will travel by train
+future|voyager|Avec qui est-ce que tu voyageras ? = Who will you travel with?|Je voyagerai avec mes amis = I will travel with my friends
+future|voyager|Avec quoi est-ce que tu voyageras ? = What will you travel with?|Je voyagerai avec un petit sac = I will travel with a small bag
+future|voyager|Dans quel pays est-ce que tu voyageras ? = What country will you travel in?|Je voyagerai en Italie = I will travel in Italy
+future|voyager|Combien de temps est-ce que tu voyageras ? = How long will you travel?|Je voyagerai pendant deux semaines = I will travel for two weeks
+future|voyager|Pourquoi est-ce que tu voyageras seul ? = Why will you travel alone?|Je voyagerai seul parce que j'aime le calme = I will travel alone because I like quiet
+future|voyager|Quand est-ce que tu voyageras ? = When will you travel?|Je voyagerai en été = I will travel in summer
+future|voyager|Est-ce que tu voyageras avec un chien ? = Will you travel with a dog?|Non, je ne voyagerai pas avec un chien = No, I will not travel with a dog
+future|appeler|Qui est-ce que tu appelleras ? = Who will you call?|J'appellerai ma mère = I will call my mother
+future|appeler|Pourquoi est-ce que tu appelleras le médecin ? = Why will you call the doctor?|J'appellerai le médecin parce que je suis malade = I will call the doctor because I am sick
+future|appeler|Quand est-ce que tu appelleras ton père ? = When will you call your father?|J'appellerai mon père dimanche = I will call my father on Sunday
+future|appeler|D'où est-ce que tu appelleras ? = Where will you call from?|J'appellerai de la gare = I will call from the train station
+future|appeler|À quelle heure est-ce que tu appelleras Paul ? = What time will you call Paul?|J'appellerai Paul à huit heures = I will call Paul at eight o'clock
+future|appeler|Est-ce que tu appelleras un taxi ? = Will you call a taxi?|Oui, j'appellerai un taxi = Yes, I will call a taxi
+future|appeler|Combien de personnes est-ce que tu appelleras ? = How many people will you call?|J'appellerai dix personnes = I will call ten people
+future|appeler|Comment est-ce que tu appelleras ton chien ? = What will you call your dog?|J'appellerai mon chien Filou = I will call my dog Filou
+future|attendre|Qu'est-ce que tu attendras ? = What will you wait for?|J'attendrai le bus = I will wait for the bus
+future|attendre|Qui est-ce que tu attendras ? = Who will you wait for?|J'attendrai mon amie = I will wait for my friend
+future|attendre|Où est-ce que tu attendras ? = Where will you wait?|J'attendrai devant le cinéma = I will wait in front of the movie theater
+future|attendre|Avec qui est-ce que tu attendras ? = Who will you wait with?|J'attendrai avec ma sœur = I will wait with my sister
+future|attendre|Jusqu'à quelle heure est-ce que tu attendras ? = Until what time will you wait?|J'attendrai jusqu'à six heures = I will wait until six o'clock
+future|attendre|Combien de temps est-ce que tu attendras le bus ? = How long will you wait for the bus?|J'attendrai le bus dix minutes = I will wait ten minutes for the bus
+future|attendre|Quel train est-ce que tu attendras ? = Which train will you wait for?|J'attendrai le train de Lyon = I will wait for the train from Lyon
+future|attendre|Est-ce que tu attendras dehors ? = Will you wait outside?|Oui, j'attendrai dehors = Yes, I will wait outside

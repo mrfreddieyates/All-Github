@@ -61,7 +61,7 @@ organized:organize prepared:prepare promised:promise received:receive refused:re
 smiled:smile succeeded:succeed tasted:taste typed:type used:use wasted:waste wrestled:wrestle struggled:struggle tossed:toss passed:pass
 kissed:kiss crossed:cross yelled:yell pulled:pull filled:fill called:call missed:miss messed:mess crashed:crash pushed:push washed:wash brushed:brush finished:finish
 fished:fish discussed:discuss hated:hate continued:continue introduced:introduce served:serve apologized:apologize tinkered:tinker chilled:chill dressed:dress
-bored:bore repaired:repair celebrated:celebrate relaxed:relax changed:change smelled:smell added:add breathed:breathe phoned:phone preferred:prefer shuffled:shuffle skied:ski hoped:hope agreed:agree arranged:arrange sided:side cared:care""".split())
+bored:bore repaired:repair celebrated:celebrate relaxed:relax changed:change smelled:smell added:add breathed:breathe phoned:phone preferred:prefer shuffled:shuffle skied:ski hoped:hope agreed:agree arranged:arrange sided:side cared:care faced:face stood:stand meant:mean cast:cast laid:lay shut:shut split:split caused:cause settled:settle realized:realize posed:pose muted:mute filed:file""".split())
 
 
 # English for the pronoun and verb alone, where the past verb by itself is not enough
@@ -88,7 +88,7 @@ def read():
     verbs = texts()
     ids = {v['v']: v['id'] for v in verbs}
     picture = {v['v']: v['pic'] for v in verbs}
-    assert len(set(ids.values())) == len(verbs) == 240, len(verbs)
+    assert len(set(ids.values())) == len(verbs) == 242, len(verbs)
     assert sum('usual' in v for v in verbs) == 40
     for v in verbs:
         assert len(v['rest']) == 5, v
@@ -116,12 +116,13 @@ def read():
 
 
 def questions(verbs):
-    """{verb: [[question, English, answer, English], ...]} for the Questions draft."""
+    """{verb: {tense: [[question, English, answer, English], ...]}} for the Questions button."""
     ids, out = {v['v']: v['id'] for v in verbs}, {}
-    for l in open(f'{HERE}/questions.txt', encoding='utf-8'):
-        if l[0] != '#':
-            v, q, a = l.strip().split('|')
-            out.setdefault(ids[v], []).append([*q.split(' = '), *a.split(' = ')])
+    for name in ('questions', 'questions-tenses'):
+        for l in open(f'{HERE}/{name}.txt', encoding='utf-8'):
+            if l[0] != '#':
+                tense, v, q, a = (('present|' if name == 'questions' else '') + l.strip()).split('|')
+                out.setdefault(ids[v], {}).setdefault(tense, []).append([*q.split(' = '), *a.split(' = ')])
     return out
 
 
@@ -224,7 +225,7 @@ def record(job):
             a = say(s, name)
             long.append(round(len(a) / RATE, 2))
             parts += [a, np.zeros(int(GAP * RATE), 'f4')]
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '26k', '-abr', '1', '-cutoff', '8000', mp3], input=np.concatenate(parts).tobytes(), check=True)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-ar','16000','-b:a','18k','-abr','1', mp3], input=np.concatenate(parts).tobytes(), check=True)
     return place, verb, long
 
 

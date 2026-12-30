@@ -199,3 +199,5 @@ bâiller: se coucher, dormir, se lever, s'endormir, se reposer
 soigner: aider, nourrir, se reposer, caresser, pleurer
 vivre: voyager, être, travailler, apprendre, rêver
 réussir: fêter, essayer, finir, gagner, sourire
+manquer: attendre, arriver, courir, oublier, perdre
+poser: prendre, mettre, garder, demander, porter

@@ -4,7 +4,7 @@
 <link rel="icon" href="img/sun.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=38"></head><body>
+<link rel="stylesheet" href="style.css?v=39"></head><body>
 <div id="sky" aria-hidden="true"><b id="sun"></b>
 <svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
 <path class="far" d="M0 130Q150 60 330 110T700 80T1200 120V260H0Z"/>
@@ -21,13 +21,15 @@
 </footer>
 <dialog id="menu" aria-labelledby="mt"><div class="row"><h2 id="mt">Menu</h2><button class="x" aria-label="Close">✕</button></div>
 <section><h3>What to learn</h3><div id="learn" class="pick"></div><p id="about"></p></section>
-<section><button id="trophy"><img src="img/trophy.svg" alt="">Leaderboard</button><button id="mylist"><img src="img/star.svg" alt="">My verbs</button><button id="before"><img src="img/books.svg" alt="">Previous stories</button><button id="how"><img src="img/finger.svg" alt="">How to play</button></section>
 <section><h3>Tense</h3><div id="tense" class="pick"></div><p>Conditional mixes would, could, should, might, hope, probably and will.</p></section>
 <section><h3>Form</h3><div id="who" class="pick"></div><p id="note"></p></section>
+<details id="rest"><summary>More settings</summary>
+<section><button id="trophy"><img src="img/trophy.svg" alt="">Leaderboard</button><button id="mylist"><img src="img/star.svg" alt="">My verbs</button><button id="before"><img src="img/books.svg" alt="">Previous stories</button><button id="emoji"><img src="img/artist-palette.svg" alt="">Edit emoji</button><button id="how"><img src="img/finger.svg" alt="">How to play</button></section>
 <section><h3>When you tap a bubble</h3><div id="mode" class="pick"><button data-m="tap">Tap and hear</button><button data-m="listen">Listen first</button><button data-m="speak">Say it yourself</button><button data-m="sound">Sound only</button><button data-m="read">Read mode</button></div></section>
+<section><h3>Text size</h3><div id="text" class="pick"><button data-k="0">Regular</button><button data-k="1">Large</button><button data-k="2">Extra large</button></div></section>
 <section><label class="row"><span><b>Kids mode</b><br>Every tap says only the pronoun and verb</span><input type="checkbox" role="switch" id="kids"></label></section>
 <section><h3>Bubble colors</h3><ul id="colors"></ul></section>
-<section><p>Voices: Siwis, made with <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> (Apache 2.0), and <a href="https://git.bksp.space/Tjiho/French-tts-model-piper">Tom</a> (AGPL 3.0), made with <a href="https://github.com/rhasspy/piper">Piper</a>. Both are free and open source.</p></section></dialog>
+<section><p>Voices: Siwis, made with <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> (Apache 2.0), and <a href="https://git.bksp.space/Tjiho/French-tts-model-piper">Tom</a> (AGPL 3.0), made with <a href="https://github.com/rhasspy/piper">Piper</a>. Both are free and open source.</p></section></details></dialog>
 <dialog id="time" aria-labelledby="tt"><div class="row"><h2 id="tt">How long is your day?</h2><button class="x" aria-label="Close">✕</button></div>
 <p id="streak"></p><div id="long" class="pick"><button data-min="1">1 minute</button><button data-min="2">2 minutes</button><button data-min="3">3 minutes</button><button data-min="4">4 minutes</button><button data-min="5">5 minutes</button></div>
 <button id="stay">Play without a timer</button></dialog>
@@ -40,7 +42,7 @@
 <section><h3>Best timed sessions</h3><ol id="sessions"></ol></section>
 <section><h3>Best days</h3><ol id="real"></ol><p>A day runs from 5:00 AM to 4:59 AM.</p></section>
 <section><p id="rows"></p></section></dialog>
-<dialog id="edit" aria-labelledby="et"><h2 id="et"></h2><div id="two"><button id="swap">Edit emoji</button><button class="x">Cancel</button></div><div id="four"></div></dialog>
+<dialog id="edit" aria-labelledby="et"><h2 id="et"></h2><div id="two"><button id="swap">Edit emoji</button><button id="keep"></button><button class="x">Cancel</button></div><div id="four"></div><p id="knote" role="status"></p></dialog>
 <dialog id="quiz" aria-labelledby="qt"><div class="row"><h2 id="qt">Surprise quiz</h2><p id="qn"></p></div>
 <div id="ask"><div id="qpic"></div><p id="qen"></p></div><p id="rule">Which sound is right? If the first one you play is right, choose it. Playing the other one counts as wrong.</p>
 <div id="two-sounds"></div><button id="choose" disabled>Choose this one</button><p id="verdict" aria-live="polite"></p><button id="onward">Next question</button></dialog>
@@ -63,4 +65,4 @@
 <div id="status"><span id="sofar"></span><div id="bar" role="progressbar" aria-label="How far along the story is" aria-valuemin="0" aria-valuemax="100"><i></i></div><span id="whole"></span></div>
 <ol id="lines" lang="fr"></ol><p id="which"></p><div class="row"><button id="older">‹ Previous</button><button id="play">Play my day</button><button id="newer">Next ›</button><button id="fresh">Start a new day</button></div></dialog>
 <dialog id="intro" aria-label="How to play"></dialog>
-<script src="grammar.js?v=38"></script><script src="sound.js?v=38"></script><script src="app.js?v=38"></script></body></html>
+<script src="grammar.js?v=39"></script><script src="sound.js?v=39"></script><script src="app.js?v=39"></script></body></html>
