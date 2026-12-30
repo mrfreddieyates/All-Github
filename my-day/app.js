@@ -38,7 +38,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)) } catch
 // A sentence to show or play, in the tense and form chosen in the menu
 // (-1 is the pronoun and verb alone: all of Kids mode)
 // While the Questions button is on: 100 and up are the questions of a verb, 200 and up their answers
-const asking = () => me.ask && me.learn === 'verbs';
+const asking = () => me.ask && me.learn !== 'slang';
 const askable = v => !!(v.ask || v.expr || me.learn === 'mix' && !v.help);
 // Questions have some of the tenses; with the others they are in the present
 const asked = () => me.learn === 'mix' ? me.now : ASKED().includes(me.tense) ? me.tense : 'present';
@@ -799,7 +799,7 @@ $('questions').addEventListener('click', () => {
   if (busy) return;
   quiet();
   const on = !asking();
-  if (me.learn !== 'verbs') setLearn('verbs');
+  if (me.learn === 'slang') setLearn('verbs');
   Object.assign(me, { ask: on, reply: null, trail: [], midPaid: false });
   me.four = pickFour(me.now).map(id => ({ id, taps: 0 }));
   last = null;
@@ -813,7 +813,7 @@ function setLearn(kind) { // a new web: what was tapped stays in the story of th
   const stay = byId[me.now] && kindOf(byId[me.now]) !== 'expressions' && !byId[me.now].help && ['verbs', 'slang'].includes(kind);
   me.learn = kind;
   if (without(kind, me.tense)) me.tense = 'past';
-  if (kind !== 'verbs') me.ask = false;
+  if (kind === 'slang') me.ask = false;
   me.reply = null;
   if (!stay || !['verbs', 'slang'].includes(kind)) me.now = startOf(kind);
   Object.assign(me, { trail: [], midPaid: false, four: pickFour(me.now).map(id => ({ id, taps: 0 })) });
@@ -1388,7 +1388,7 @@ const SEEN = 'my-day-intro';
 let askAfter = false; // the page asks how long the day is once the slides are closed
 function howToPlay(card = false) { // the first visit starts with a small card, which grows when it is used
   const f = document.createElement('iframe');
-  f.src = 'intro.html?v=44' + (card ? '#card' : '');
+  f.src = 'intro.html?v=45' + (card ? '#card' : '');
   $('intro').classList.toggle('full', !card);
   f.title = 'How to play';
   f.addEventListener('load', () => f.contentWindow?.focus());
@@ -1408,7 +1408,7 @@ $('intro').addEventListener('close', () => {
 $('how').addEventListener('click', () => { $('menu').close(); quiet(); howToPlay() });
 try { if (!localStorage.getItem(SEEN)) howToPlay(true) } catch (e) {}
 
-Promise.all(['verbs', 'links', 'times', 'expressions', 'questions', 'words'].map(f => fetch(f + '.json?v=44').then(r => r.json()))).then(([list, linking, times, sayings, asks, icons]) => {
+Promise.all(['verbs', 'links', 'times', 'expressions', 'questions', 'words'].map(f => fetch(f + '.json?v=45').then(r => r.json()))).then(([list, linking, times, sayings, asks, icons]) => {
   meanings = icons;
   links = linking.map((l, k) => ({ ...l, k }));
   Sound.setTimes(times);
