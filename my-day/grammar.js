@@ -2,7 +2,7 @@
 // A verb in verbs.json has: start and rest (past, "je"), en (English, "I", past), base (the plain English verb of each
 // en), only and onlybase (the same for the pronoun and verb alone), inf, self ("se" verbs), pp, pr/fu/co (present, future, conditional: je tu il nous vous ils), im (command: tu nous vous).
 const Grammar = (() => {
-  const TENSES = { past: 'Past', present: 'Present', future: 'Future', going: 'Future progressive', command: 'Command', conditional: 'Conditional', imperfect: 'Imperfect' };
+  const TENSES = { past: 'Past', present: 'Present', future: 'Future', going: 'Future progressive', command: 'Command', conditional: 'Conditional', imperfect: 'Imperfect', subjunctive: 'Subjunctive' };
   // at: place in the verb tables. my: the words for mon, ma, mes. me: the word after "chez". who: which adjective ending.
   const FORMS = {
     je: { name: 'I', at: 0, fr: 'je', se: 'me', en: 'I', my: ['mon', 'ma', 'mes'], me: 'moi', poss: 'my', self: 'myself', who: 0 },

@@ -225,7 +225,7 @@ def record(job):
             a = say(s, name)
             long.append(round(len(a) / RATE, 2))
             parts += [a, np.zeros(int(GAP * RATE), 'f4')]
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-ar','16000','-b:a','18k','-abr','1', mp3], input=np.concatenate(parts).tobytes(), check=True)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-ar','16000','-b:a','16k','-abr','1', mp3], input=np.concatenate(parts).tobytes(), check=True)
     return place, verb, long
 
 

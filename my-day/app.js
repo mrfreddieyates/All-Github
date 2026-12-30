@@ -45,7 +45,7 @@ const asked = () => me.learn === 'mix' ? me.now : ASKED().includes(me.tense) ? m
 const ASKED = () => me.learn === 'verbs' ? Grammar.ASKED : ['present'];
 const now = (v, i) => i >= 100 ? spoken({ v, i: i % 100, tense: (i < 200 ? 'ask' : 'answer') + (asked() === 'present' ? '' : '-' + asked()), who: Grammar.form('present', me.who) }) : spoken({ v, i: me.kids || me.learn === 'expressions' && !v.expr ? -1 : i, tense: v.help ? v.id : asking() ? asked() : me.learn === 'mix' ? me.now : me.tense, who: me.who, voice: me.voices[v.id] });
 // To keep the site small, expressions have no recordings in these tenses
-const VERBS_ONLY = [], without = (learn, tense) => learn === 'expressions' && VERBS_ONLY.includes(tense);
+const VERBS_ONLY = ['subjunctive'], without = (learn, tense) => learn === 'expressions' && VERBS_ONLY.includes(tense);
 const spoken = l => ({ ...l, voice: Grammar.speaker(l.v, l.tense, l.who, l.voice) });
 const words = l => Grammar.say(l.v, l.i, l.tense, l.who, Grammar.VOICES[l.voice]);
 // What to say in French, for "Say it yourself"
@@ -1388,7 +1388,7 @@ const SEEN = 'my-day-intro';
 let askAfter = false; // the page asks how long the day is once the slides are closed
 function howToPlay(card = false) { // the first visit starts with a small card, which grows when it is used
   const f = document.createElement('iframe');
-  f.src = 'intro.html?v=45' + (card ? '#card' : '');
+  f.src = 'intro.html?v=46' + (card ? '#card' : '');
   $('intro').classList.toggle('full', !card);
   f.title = 'How to play';
   f.addEventListener('load', () => f.contentWindow?.focus());
@@ -1408,7 +1408,7 @@ $('intro').addEventListener('close', () => {
 $('how').addEventListener('click', () => { $('menu').close(); quiet(); howToPlay() });
 try { if (!localStorage.getItem(SEEN)) howToPlay(true) } catch (e) {}
 
-Promise.all(['verbs', 'links', 'times', 'expressions', 'questions', 'words'].map(f => fetch(f + '.json?v=45').then(r => r.json()))).then(([list, linking, times, sayings, asks, icons]) => {
+Promise.all(['verbs', 'links', 'times', 'expressions', 'questions', 'words'].map(f => fetch(f + '.json?v=46').then(r => r.json()))).then(([list, linking, times, sayings, asks, icons]) => {
   meanings = icons;
   links = linking.map((l, k) => ({ ...l, k }));
   Sound.setTimes(times);

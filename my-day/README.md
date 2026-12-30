@@ -23,7 +23,7 @@ Game types (menu): Tap and hear, Listen first, Say it yourself, Sound only and R
 - `tools/pictures.txt` lists emojis for each verb, best first. `tools/links.txt` lists the linking words in My day story.
 - Recordings: two free, open-source voices: Siwis (`lea`) from Kokoro-82M (Apache 2.0) and Tom (`tom`) from Piper (AGPL 3.0). "I" ("you" for commands) has
   both, in `audio/<voice>/`, and in each web they say two verbs each. The other forms are in `audio/forms/`, where each verb
-  keeps one speaker. The spelling follows the voice ("allé", "allée"). The recordings are small on purpose (16 kHz, about 18 kbit/s): the site has to stay under 1 GB. `times.json` says how long each sentence lasts.
+  keeps one speaker. The spelling follows the voice ("allé", "allée"). The recordings are small on purpose (16 kHz, 16 to 18 kbit/s): the site has to stay under 1 GB. `times.json` says how long each sentence lasts.
   `grammar.js` decides who speaks.
 - Pictures: Fluent Emoji by Microsoft, MIT licence.
 - `intro.html` holds the six animated slides about how to play. `app.js` shows them in a frame on the first visit and from the menu.
