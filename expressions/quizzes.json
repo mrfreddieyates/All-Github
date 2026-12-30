@@ -678,5 +678,90 @@
 "au": "audio/q29-6.mp3"
 }
 ]
+},
+{
+"n": 30,
+"t": "2026-12-30T13:23:37Z",
+"title": "Le dîner",
+"qs": [
+{
+"s": "À table !",
+"o": [
+"Dinner's ready!",
+"Under the table!",
+"Set the table!"
+],
+"a": 0,
+"x": "Literally 'to the table!'. Called out when the meal is served.",
+"p": "Expression 1: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q30-1.mp3"
+},
+{
+"s": "Tu peux mettre la table ?",
+"o": [
+"Can you clean the table?",
+"Can you set the table?",
+"Can you sit at the table?"
+],
+"a": 1,
+"x": "mettre la table = to set the table (plates, glasses, forks).",
+"p": "Expression 2: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q30-2.mp3"
+},
+{
+"s": "Goûte !",
+"o": [
+"Eat!",
+"Cook!",
+"Taste it!"
+],
+"a": 2,
+"x": "goûter = to taste. Also « le goûter » = the afternoon snack.",
+"p": "Expression 3: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q30-3.mp3"
+},
+{
+"s": "Ça sent le brûlé !",
+"o": [
+"Something's burning!",
+"It smells good!",
+"It's too hot!"
+],
+"a": 0,
+"x": "sentir = to smell. le brûlé = something burnt.",
+"p": "Expression 4: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q30-4.mp3"
+},
+{
+"s": "Encore un peu ?",
+"o": [
+"Is that enough?",
+"A little more?",
+"Again?"
+],
+"a": 1,
+"x": "encore = more / again. un peu = a little. Offered at the table.",
+"p": "Expression 5: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q30-5.mp3"
+},
+{
+"s": "Je n'ai plus faim.",
+"o": [
+"I'm still hungry.",
+"I'm not hungry yet.",
+"I'm full."
+],
+"a": 2,
+"x": "(A2) ne… plus = no longer. Literally 'I'm no longer hungry'.",
+"p": "Expression 6: tap 🔊 and listen",
+"pre": true,
+"au": "audio/q30-6.mp3"
+}
+]
 }
 ]
