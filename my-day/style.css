@@ -108,7 +108,7 @@ dialog .x{width:44px;padding:0;border-color:transparent}
 #lines em{font-style:normal;color:#0b5d8f;font-weight:600}
 #record{font-weight:600;text-align:center}
 #fuse{display:block;height:6px;border-radius:3px;background:#f59a5b;transform-origin:left}
-#trophy,#before,#mylist,#how{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}#before,#mylist,#how{margin-top:8px}#trophy img,#before img,#mylist img,#how img{width:26px;height:26px}
+#trophy,#before,#emoji,#mylist,#how{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}#before,#emoji,#mylist,#how{margin-top:8px}#trophy img,#before img,#emoji img,#mylist img,#how img{width:26px;height:26px}
 #board ol{list-style:none;margin:0;padding:0;counter-reset:n}
 #board li{display:flex;gap:10px;align-items:baseline;padding:7px 12px;border-radius:12px;counter-increment:n}
 #board li::before{content:counter(n);font-weight:800;width:1.2em}#board li span{flex:1}#board li b{font-variant-numeric:tabular-nums}
@@ -179,3 +179,12 @@ header div{flex:1 0 auto}#tag{flex:0 1 auto}
 #more.four{grid-template-columns:repeat(4,auto)}#more.four button{padding:4px 7px;font-size:14px}#more [hidden]{display:none}
 @media(max-width:400px){#more.four{gap:5px}#more.four button{padding:4px;font-size:13px}}
 #four h3{grid-column:1/-1;margin:0}#four h3+button~h3{margin-top:4px}#four .red{color:#b8123a}
+
+/* More settings, text size and Save */
+#rest summary{list-style:none;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border:2px solid #10264d;border-radius:16px;font-size:17px;font-weight:700;cursor:pointer}
+#rest summary::-webkit-details-marker{display:none}#rest summary::after{content:"▾"}#rest[open] summary::after{content:"▴"}#rest[open] summary{margin-bottom:16px}
+#web[data-text="1"] .b:not(.old) .pics img{height:3em;width:3em}#web[data-text="1"] .b:not(.old) .pics img+img{height:2.1em;width:2.1em}
+#web[data-text="2"] .b:not(.old) .pics img{height:2.2em;width:2.2em}#web[data-text="2"] .b:not(.old) .pics img+img{display:none}
+#web:not([data-text="0"]) .words{width:82%;line-height:1.08}
+#two[hidden]{display:none}#keep[aria-pressed=true]{background:#ffe066}#knote{margin:0;text-align:center}#knote:empty{display:none}
+#four .which{grid-column:1/-1;display:flex;align-items:center;gap:12px;text-align:left;font-size:17px}#four .which img{width:40px;height:40px;margin:0;flex:none}

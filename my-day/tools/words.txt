@@ -296,3 +296,52 @@ rien: person-shrugging, white-circle, zipper-mouth-face | quiet
 droit: straight-ruler, right-arrow, compass | place
 point: hourglass-not-done, round-pushpin, door | time
 quelqu lui elle toi moi eux: bust-in-silhouette, busts-in-silhouette | people
+soif: droplet, cup-with-straw | drink
+rouleau: roll-of-paper, yawning-face, weary-face | bad
+retour: house, counterclockwise-arrows-button | travel
+peurs peur: face-screaming-in-fear, fearful-face, ghost | bad
+jambes: leg, running-shoe, dashing-away | sport
+course: running-shoe, chequered-flag, sports-medal | sport
+fond: fire, rocket, flexed-biceps | speed
+tour: game-die, counterclockwise-arrows-button, hourglass-not-done | fun
+nues: cloud, astonished-face, exploding-head | what
+boule: zany-face, crystal-ball, face-with-spiral-eyes | fun
+infos savoir nouvelles: newspaper, magnifying-glass-tilted-left, megaphone | idea
+mieux: glowing-star, chart-increasing, sparkles | good
+crier: megaphone, speaking-head, angry-face | bad
+renfort secours: flexed-biceps, raising-hands, ring-buoy | people
+bêtises: zany-face, clown-face, speech-balloon | fun
+tante: woman, two-hearts, house | family
+héros: person-superhero, trophy, star | good
+piano: musical-keyboard, musical-notes | music
+tranquilles tranquille: person-in-lotus-position, relieved-face | quiet
+avance: stopwatch, alarm-clock, watch | time
+destination: round-pushpin, world-map, chequered-flag | place
+fanfare baraque: party-popper, trumpet, drum | music
+fins: trophy, bullseye, chequered-flag | good
+métier: briefcase, necktie | work
+fait: bullseye, light-bulb | idea
+sujet: speech-balloon, open-book | what
+disque: optical-disk, musical-notes | music
+camp: counterclockwise-arrows-button, crossed-flags, handshake | people
+vie: seedling, globe-showing-europe-africa, red-heart | nature
+coche: sailboat, worried-face | bad
+bol: four-leaf-clover, game-die | bad
+ancre nice: anchor, sailboat | sea
+son: speaker-high-volume, bell, headphone | music
+passé: hourglass-done, scroll, framed-picture | time
+visite: door, waving-hand | people
+croûte: sandwich, bread, cheese-wedge | food
+ambiance: party-popper, pensive-face, musical-notes | fun
+routine: calendar, counterclockwise-arrows-button, alarm-clock | time
+rythme: musical-notes, drum, headphone | music
+campagne: tractor, cow-face, deciduous-tree | nature
+artiste: artist-palette, paintbrush, framed-picture | fun
+conditions limites: clipboard, raised-hand, stop-sign | paper
+poire: pear, coin | food
+enfant: child, boy, girl | family
+mariés mariage: ring, wedding, person-with-veil | good
+joueurs: soccer-ball, stadium, sports-medal | sport
+plainte commissariat: clipboard, police-officer, balance-scale | paper
+jugement: balance-scale, judge, thinking-face | idea
+arrêt: bus-stop, stop-sign | city

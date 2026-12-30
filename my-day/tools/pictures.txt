@@ -199,3 +199,5 @@ bâiller: sleepy-face, tired-face, zzz, weary-face, hot-beverage, bed
 soigner: stethoscope, pill, thermometer, face-with-thermometer, hospital, health-worker
 vivre: house, cityscape, beating-heart, world-map, houses, globe-showing-americas
 réussir: trophy, check-mark, star, 1st-place-medal, raising-hands, graduation-cap
+manquer: hourglass-done, station, telephone-receiver, bus-stop, movie-camera, disappointed-face
+poser: key, mobile-phone, open-book, red-question-mark, chair, luggage
