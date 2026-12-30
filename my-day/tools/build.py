@@ -125,6 +125,24 @@ def questions(verbs):
     return out
 
 
+def words():
+    """{French word: up to five emojis} for Edit emoji, from words.txt."""
+    groups, out = {}, {}
+    for l in open(f'{HERE}/words.txt', encoding='utf-8'):
+        if l[0] == '#':
+            continue
+        if ' = ' in l:
+            name, icons = l.strip().split(' = ')
+            groups[name] = icons.split(', ')
+        else:
+            names, rest = l.strip().split(':')
+            own, group = rest.split('|')
+            own = [x.strip() for x in own.split(',') if x.strip()]
+            for w in names.split():
+                out[w] = (own + [x for x in groups[group.strip()] if x not in own])[:5]
+    return out
+
+
 def anyone(name):
     """The name of an expression in the list of verbs: "prendre son temps", not "prendre mon temps"."""
     for x, y in ((r'\bmon\b', 'son'), (r'\bma\b', 'sa'), (r'\bmes\b', 'ses'), (r'\bà Paul\b', "à quelqu'un"), (r'\bPaul\b', "quelqu'un")):
@@ -206,7 +224,7 @@ def record(job):
             a = say(s, name)
             long.append(round(len(a) / RATE, 2))
             parts += [a, np.zeros(int(GAP * RATE), 'f4')]
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-b:a', '32k' if place[0] == 'forms' else '40k', mp3], input=np.concatenate(parts).tobytes(), check=True)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(RATE), '-ac', '1', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '26k', '-abr', '1', '-cutoff', '8000', mp3], input=np.concatenate(parts).tobytes(), check=True)
     return place, verb, long
 
 
@@ -223,12 +241,14 @@ if __name__ == '__main__':
     os.makedirs(OUT + '/img', exist_ok=True)
     mix = json.loads(subprocess.run(['node', '-p', f'JSON.stringify(require("{OUT}/grammar.js").helpers.map(h => h.pic[0]))'], capture_output=True, check=True, text=True).stdout)
     exprs = expressions(verbs)
-    for i in {i for v in verbs + exprs for i in v['pic'] + v['pics']} | set(mix):
+    more = words()
+    for i in {i for v in verbs + exprs for i in v['pic'] + v['pics']} | set(mix) | {i for l in more.values() for i in l}:
         w, h = icons[i].get('width', d.get('width', 32)), icons[i].get('height', d.get('height', 32))
         open(f'{OUT}/img/{i}.svg', 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}">{icons[i]["body"]}</svg>')
     write('verbs', verbs)
     write('expressions', exprs)
     write('questions', questions(verbs))
+    write('words', more)
     links = [dict(zip(('fr', 'en', 'place'), l.strip().split('|'))) for l in open(HERE + '/links.txt', encoding='utf-8') if l[0] != '#']
     write('links', links)
     todo = json.loads(subprocess.run(['node', HERE + '/sentences.js', OUT + '/verbs.json', OUT + '/expressions.json'], capture_output=True, check=True, text=True).stdout)

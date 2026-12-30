@@ -178,3 +178,4 @@ header div{flex:1 0 auto}#tag{flex:0 1 auto}
 @media(max-height:460px){#verbs>p:first-of-type{display:none}#verbs[open]{gap:5px}}
 #more.four{grid-template-columns:repeat(4,auto)}#more.four button{padding:4px 7px;font-size:14px}#more [hidden]{display:none}
 @media(max-width:400px){#more.four{gap:5px}#more.four button{padding:4px;font-size:13px}}
+#four h3{grid-column:1/-1;margin:0}#four h3+button~h3{margin-top:4px}#four .red{color:#b8123a}

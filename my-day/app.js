@@ -284,7 +284,7 @@ function look() {
   $('slow').disabled = !last;
   $('tag').textContent = tag();
   const mix = me.learn === 'mix';
-  $('ask').setAttribute('aria-pressed', asking());
+  $('questions').setAttribute('aria-pressed', asking());
   for (const b of $('tense').children) { b.setAttribute('aria-pressed', asking() ? b.dataset.k === 'present' : !mix && b.dataset.k === me.tense); b.disabled = mix || asking() }
   for (const b of $('who').children) { b.setAttribute('aria-pressed', b.dataset.k === (mix ? 'je' : me.who)); b.disabled = mix && b.dataset.k !== 'je' }
   $('note').textContent = !mix && !asking() && me.tense === 'command' ? 'Commands exist for you, we and you all. The other forms show the "you" command.'
@@ -761,7 +761,7 @@ function setMode(mode) {
 $('slow').addEventListener('click', () => { if (last && !busy) { speaking?.go(); turn++; Sound.slow(last) } });
 $('learning').addEventListener('click', () => $('open').click());
 $('learn').addEventListener('click', e => { const k = e.target.closest('button')?.dataset.k; if (k && !busy) setLearn(k) });
-$('ask').addEventListener('click', () => {
+$('questions').addEventListener('click', () => {
   if (busy) return;
   quiet();
   const on = !asking();
@@ -1270,22 +1270,33 @@ $('purse').addEventListener('click', () => { if (!busy) showBoard() });
 $('trophy').addEventListener('click', () => { $('menu').close(); showBoard() });
 
 // ---- Edit emoji ----
-let editing;
+let editing, meanings = {}; // meanings: the emojis of the words in the sentences (words.json)
 function askEdit(n) {
   quiet();
-  editing = n;
-  $('et').textContent = words(now(n.v, 0)).text;
+  editing = { v: n.v, i: showing(n) };
+  $('et').textContent = words(now(n.v, editing.i)).text;
   $('two').hidden = false;
   $('four').replaceChildren();
   $('edit').showModal();
 }
+// Four emojis for the words after the verb, taken in turns from each word. Short sentences borrow from the verb's others.
+function wordPics(v, i, not) {
+  const out = [], add = p => { if (p && out.length < 4 && !out.includes(p) && !not.includes(p)) out.push(p) };
+  const from = text => {
+    const lists = (text.toLowerCase().match(/[\p{L}-]+/gu) || []).map(w => meanings[w]).filter(Boolean);
+    for (let k = 0; k < 5; k++) for (const l of lists) add(l[k]);
+  };
+  from(words(now(v, i)).rest);
+  for (let k = 1; k < 5; k++) from(v.rest[k]);
+  v.pics.forEach(add);
+  return out;
+}
 $('swap').addEventListener('click', () => {
-  const { v } = editing, mine = me.pics[v.id];
+  const { v, i } = editing, mine = me.pics[v.id], s = words(now(v, i));
   // Four that fit the verb. After a change, the first emoji is offered again in place of the chosen one.
   const four = v.pics.slice(0, 4);
   if (mine) four[four.includes(mine) ? four.indexOf(mine) : 3] = v.pic[0];
-  $('et').textContent = 'Pick an emoji';
-  $('four').replaceChildren(...four.map(p => {
+  const pick = p => {
     const b = document.createElement('button');
     b.append(image(p));
     b.setAttribute('aria-label', p.replaceAll('-', ' '));
@@ -1297,7 +1308,10 @@ $('swap').addEventListener('click', () => {
       $('edit').close();
     });
     return b;
-  }));
+  };
+  const title = (text, red) => { const h = document.createElement('h3'); h.textContent = text; h.className = red ? 'red' : ''; h.lang = 'fr'; return h };
+  $('et').textContent = 'Pick an emoji';
+  $('four').replaceChildren(title(s.start || v.v, true), ...four.map(pick), title(!s.start ? s.text : s.rest || v.rest.find((r, k) => k && r)), ...wordPics(v, i, [...four, mine]).map(pick));
   $('swap').parentElement.hidden = true;
 });
 
@@ -1306,7 +1320,7 @@ const SEEN = 'my-day-intro';
 let askAfter = false; // the page asks how long the day is once the slides are closed
 function howToPlay(card = false) { // the first visit starts with a small card, which grows when it is used
   const f = document.createElement('iframe');
-  f.src = 'intro.html?v=37' + (card ? '#card' : '');
+  f.src = 'intro.html?v=38' + (card ? '#card' : '');
   $('intro').classList.toggle('full', !card);
   f.title = 'How to play';
   f.addEventListener('load', () => f.contentWindow?.focus());
@@ -1326,7 +1340,8 @@ $('intro').addEventListener('close', () => {
 $('how').addEventListener('click', () => { $('menu').close(); quiet(); howToPlay() });
 try { if (!localStorage.getItem(SEEN)) howToPlay(true) } catch (e) {}
 
-Promise.all(['verbs', 'links', 'times', 'expressions', 'questions'].map(f => fetch(f + '.json?v=37').then(r => r.json()))).then(([list, linking, times, sayings, asks]) => {
+Promise.all(['verbs', 'links', 'times', 'expressions', 'questions', 'words'].map(f => fetch(f + '.json?v=38').then(r => r.json()))).then(([list, linking, times, sayings, asks, icons]) => {
+  meanings = icons;
   links = linking.map((l, k) => ({ ...l, k }));
   Sound.setTimes(times);
   verbs = list;
@@ -1351,7 +1366,7 @@ Promise.all(['verbs', 'links', 'times', 'expressions', 'questions'].map(f => fet
   if (!old.voices || Object.values(old.voices).some(n => n in OLD_VOICES)) mixVoices(me.four.map(o => o.id));
   restart();
   if (location.search === '?mix') setLearn('mix'); // the link of the first test
-  if (location.search === '?questions' && !asking()) $('ask').click(); // the link of the first test
+  if (location.search === '?questions' && !asking()) $('questions').click(); // the link of the first test
   const ro = new ResizeObserver(measure);
   ro.observe(web);
   tip(me.webs ? 'Hold EN to see the English' : 'Tap a bubble 4 times. Hold EN for English');

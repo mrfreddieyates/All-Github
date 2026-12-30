@@ -1,0 +1,298 @@
+# Emojis for the words after the verb, for "Edit emoji".  word word ...: its own emojis | the group that fills up to four
+# Groups first, each with "= emojis"
+time = alarm-clock, hourglass-done, calendar, stopwatch, watch
+morning = sunrise, sun, rooster, hot-beverage, sun-with-face
+night = crescent-moon, night-with-stars, milky-way, full-moon, sleeping-face
+family = people-hugging, red-heart, house, two-hearts, busts-in-silhouette
+people = busts-in-silhouette, handshake, waving-hand, speech-balloon, people-hugging
+home = house, couch-and-lamp, door, bed, key
+food = fork-and-knife-with-plate, face-savoring-food, cooking, shopping-cart, pot-of-food
+sweet = birthday-cake, shortcake, cookie, chocolate-bar, face-savoring-food
+drink = cup-with-straw, clinking-glasses, tropical-drink, beverage-box, droplet
+work = briefcase, office-building, necktie, chart-increasing, laptop
+study = open-book, graduation-cap, pencil, school, memo
+phone = mobile-phone, telephone-receiver, speech-balloon, bell, mobile-phone-with-arrow
+road = automobile, motorway, vertical-traffic-light, world-map, fuel-pump
+city = cityscape, houses, bus-stop, bridge-at-night, classical-building
+travel = airplane, luggage, world-map, passport-control, camera
+nature = deciduous-tree, herb, sunflower, leaf-fluttering-in-wind, butterfly
+sea = water-wave, beach-with-umbrella, sailboat, fish, spiral-shell
+animal = paw-prints, dog-face, cat-face, bird, bone
+clothes = t-shirt, jeans, dress, shopping-bags, sewing-needle
+body = hand-with-fingers-splayed, ear, eyes, leg, flexed-biceps
+clean = sponge, soap, bubbles, broom, sparkles
+money = money-bag, coin, credit-card, euro-banknote, money-with-wings
+fun = party-popper, balloon, confetti-ball, star-struck, sparkles
+music = musical-notes, microphone, headphone, guitar, musical-score
+sport = soccer-ball, trophy, running-shoe, sports-medal, stadium
+screen = television, clapper-board, popcorn, movie-camera, ticket
+paper = page-facing-up, memo, newspaper, envelope, file-folder
+idea = light-bulb, thinking-face, thought-balloon, brain, sparkles
+good = thumbs-up, smiling-face-with-smiling-eyes, sparkles, star, check-mark-button
+bad = worried-face, crying-face, broken-heart, thumbs-down, face-with-head-bandage
+ill = face-with-thermometer, pill, stethoscope, thermometer, sneezing-face
+speed = dashing-away, high-voltage, rocket, racing-car, stopwatch
+many = plus, input-numbers, hundred-points, bar-chart, keycap-10
+place = round-pushpin, world-map, compass, house, magnifying-glass-tilted-left
+weather = sun-behind-cloud, cloud-with-rain, umbrella-with-rain-drops, snowflake, rainbow
+tool = hammer, wrench, toolbox, screwdriver, nut-and-bolt
+quiet = shushing-face, relieved-face, person-in-lotus-position, dove, muted-speaker
+what = red-question-mark, thinking-face, thought-balloon, magnifying-glass-tilted-left, speech-balloon
+# Words
+matin matinée petit-déjeuner: | morning
+petit-déjeuner: croissant, hot-beverage | morning
+soir soirée nuit minuit lune étoiles: | night
+lune: crescent-moon, full-moon | night
+étoiles: star, glowing-star | night
+soirée: party-popper | night
+midi déjeuner: sun, fork-and-knife-with-plate, one-oclock, sandwich | food
+heure heures temps longtemps minutes demi-heure tôt tard avant après hier avant-hier aujourd demain dernier dernière début fin pause: | time
+semaine jour jours journée mois an ans année date week-end lundi vendredi samedi dimanche janvier: calendar, tear-off-calendar, spiral-calendar | time
+été: sun, beach-with-umbrella, sunglasses | weather
+hiver: snowflake, snowman, scarf | weather
+anniversaire: birthday-cake, wrapped-gift, balloon | fun
+noël: christmas-tree, santa-claus, wrapped-gift | fun
+mère maman: woman, bouquet | family
+père papa: man, necktie | family
+frère: boy, man | family
+sœur: girl, woman | family
+parents famille cousins cousine: | family
+fille: girl, ribbon | family
+fils: boy, soccer-ball | family
+grand-mère: old-woman, glasses | family
+grand-père: old-man, glasses | family
+oncle: man, hammer | family
+bébé: baby, baby-bottle, teddy-bear | family
+enfants: children-crossing, child, teddy-bear | family
+ami amis amie pote potes paul marie: smiling-face-with-smiling-eyes | people
+voisin voisine: houses, waving-hand | people
+gens personnes équipe groupe club monde invités classe: busts-in-silhouette | people
+collègue collègues chef client serveur: necktie, office-building | work
+professeur: man-teacher, school | study
+médecin docteur dentiste: health-worker, stethoscope, hospital | ill
+dents: tooth, toothbrush | clean
+acteur: performing-arts, star-struck | screen
+chanteur: man-singer, microphone | music
+maison chez appartement appart loyer: house, houses | home
+chambre lit draps: bed, person-in-bed | home
+salon canapé: couch-and-lamp, television | home
+cuisine four poêle recette cuisiner: cooking, pot-of-food | food
+porte: door, key | home
+fenêtre fenêtres rideaux: window, sun | home
+clé clés: key, old-key, locked | home
+table chaise chaises: chair, fork-and-knife-with-plate | home
+mur bouton: brick, paintbrush | home
+sol: broom, bucket | clean
+bain douche baignoire: bathtub, shower, bubbles | clean
+salle: bathtub, door | home
+miroir: mirror, sparkles | home
+lampe lumière bougie: light-bulb, candle, flashlight | home
+frigo glace: ice, snowflake | food
+glace: ice-cream, soft-ice-cream, ice | sweet
+poubelle poubelles: wastebasket, litter-in-bin-sign | clean
+serviettes: basket, soap | clean
+cave escalier étage ascenseur colline: ladder, elevator, up-arrow | home
+toit: house, ladder | home
+garage: automobile, wrench | road
+jardin plantes herbe pelouse arbre feuilles forêt bois: deciduous-tree, potted-plant, seedling | nature
+fleur fleurs roses: bouquet, tulip, rose | nature
+parc: deciduous-tree, national-park | nature
+montagne alpes: mountain, snow-capped-mountain, hiking-boot | nature
+rivière pont: bridge-at-night, water-wave | nature
+mer plage sable piscine vague: beach-with-umbrella, water-wave | sea
+soleil: sun, sunglasses | weather
+pluie pleut parapluie météo vent neige froid frais: cloud-with-rain, umbrella-with-rain-drops | weather
+neige: snowflake, snowman | weather
+froid froide frais: cold-face, snowflake | weather
+chaud chaude chaudement chaleur: hot-face, fire, thermometer | weather
+feu: fire, fire-engine | weather
+eau: droplet, potable-water, water-wave | drink
+café: hot-beverage, teapot | drink
+thé: teacup-without-handle, teapot | drink
+lait: glass-of-milk, cow-face | drink
+jus orange: tangerine, beverage-box | drink
+vin bouteille: wine-glass, bottle-with-popping-cork | drink
+verre bar: clinking-glasses, wine-glass | drink
+pain boulangerie: bread, baguette-bread, croissant | food
+gâteau gâteaux dessert: shortcake, birthday-cake | sweet
+chocolat: chocolate-bar, hot-beverage | sweet
+sucre: candy, honey-pot | sweet
+pizza pizzas: pizza, cheese-wedge | food
+pâtes: spaghetti, tomato | food
+soupe: steaming-bowl, spoon | food
+salade légumes: green-salad, carrot, broccoli | food
+tomates: tomato, red-apple | food
+pomme pommes fruits: red-apple, green-apple, grapes, banana | food
+fromage: cheese-wedge, bread | food
+poulet: poultry-leg, chicken | food
+poisson: fish, fishing-pole | food
+œufs: egg, cooking | food
+sel: salt, cooking | food
+chips: french-fries, popcorn | food
+dîner repas plat restaurant resto assiette restes: fork-and-knife-with-plate, candle | food
+couteau fourchette vaisselle lave-vaisselle: fork-and-knife, kitchen-knife, spoon | food
+faim: hamburger, drooling-face | food
+courses magasin chariot: shopping-cart, shopping-bags | food
+marché: basket, tomato | food
+pourboire addition prix euros argent monnaie salaire fortune budget facture banque portefeuille: euro-banknote, coin | money
+banque: bank, atm-sign | money
+gros super trop très beaucoup: hundred-points, red-exclamation-mark | good
+voiture chemin route rue autoroute parking garer: automobile, motorway | road
+taxi: taxi, oncoming-taxi | road
+bus: bus, bus-stop | road
+camion: delivery-truck, automobile | road
+moto: motorcycle, automobile | road
+vélo: bicycle, person-biking | road
+train gare métro: high-speed-train, locomotive, station, metro | travel
+avion aéroport vol: airplane, airplane-departure, airplane-arrival | travel
+voyage vacances valise passeport billet: luggage, airplane | travel
+hôtel: hotel, bed | travel
+france français paris lyon: baguette-bread, tokyo-tower | travel
+italie: pizza, spaghetti | travel
+pays: globe-showing-europe-africa, world-map | travel
+ville quartier village banc place: cityscape, houses | city
+musée château: classical-building, castle, framed-picture | city
+église: church, bell | city
+coin côté endroit ici près devant loin partout dehors milieu bord gauche droite sous dans: round-pushpin, compass | place
+chien filou: dog-face, dog, bone | animal
+chat: cat-face, cat, paw-prints | animal
+oiseau oiseaux canards: bird, duck | animal
+cheval: horse-face, horse-racing | animal
+lapin: rabbit-face, carrot | animal
+mouche: fly, bug | animal
+chats: cat-face, cat, paw-prints | animal
+chemise pull pantalon veste manteau vêtements linge habillé pyjama tissu costume: t-shirt, coat, jeans | clothes
+chaussures baskets: running-shoe, mans-shoe, high-heeled-shoe | clothes
+chapeau: top-hat, billed-cap | clothes
+cravate: necktie, t-shirt | clothes
+gant: gloves, scarf | clothes
+lunettes: glasses, sunglasses, eyes | clothes
+robe: dress, high-heeled-shoe | clothes
+parfum odeur: nose, tulip | body
+bijou montre: watch, gem-stone | clothes
+main mains: raised-hand, handshake | body
+pied pieds: foot, footprints | body
+tête: thinking-face, brain, exploding-head | body
+visage: smiling-face, soap | body
+yeux vue regard: eyes, eye, glasses | body
+nez: nose, sneezing-face | body
+genou: leg, bone | body
+langue: tongue, mouth | body
+cheveux: person-getting-haircut, scissors | body
+barbe: man-beard, razor, scissors | body
+voix fort bruit: loudspeaker, speaker-high-volume | music
+malade rhume fil: | ill
+fil: thread, sewing-needle | tool
+travail boulot bureau réunion travaille travailler projet dossier contrat cv client: briefcase, office-building | work
+ordinateur code clavier application site e-mails: laptop, desktop-computer, keyboard | work
+fichier document formulaire papier papiers liste version contrat: | paper
+journal journaux article: newspaper, rolled-up-newspaper | paper
+lettre page carnet mot mots phrase poème: envelope, memo, pencil | paper
+message sms appel appeler téléphone numéro: | phone
+photo photos: camera, framed-picture, selfie | screen
+vidéo vidéos télé film films série épisodes cinéma: | screen
+livre livres roman bibliothèque: open-book, books, bookmark | study
+examen école cours question règles leçon calculs professeur: | study
+question questions: red-question-mark, raised-hand | what
+réponse solution: light-bulb, check-mark-button | idea
+stylo: pen, pencil | study
+dessin tableau couleurs: artist-palette, crayon, framed-picture | fun
+bleu bleue: blue-square, blue-heart, blue-circle | good
+rouge: red-square, red-heart, red-circle | good
+noir: black-square-button, black-heart, black-circle | good
+vert verte: green-heart, green-circle, leafy-green | good
+blanc blanche: white-heart, white-circle, dove | good
+idée raison secret rêve: light-bulb, thought-balloon | idea
+secret: shushing-face, locked | idea
+histoire conte: open-book, castle | study
+blague: rolling-on-the-floor-laughing, face-with-tears-of-joy, clown-face | fun
+vérité promesse parole: pinching-hand, handshake, scroll | good
+fête mariage invitation: party-popper, wrapped-gift | fun
+mariage: ring, wedding, person-with-veil, bouquet | fun
+cadeau cadeaux colis paquet boîte: wrapped-gift, package, ribbon | fun
+carte cartes: joker, world-map | fun
+jeu dés: game-die, video-game, joker | fun
+ballon: soccer-ball, balloon, basketball | sport
+football match stade sport premier victoire but: | sport
+musique chanson guitare concert radio karaoké danser: | music
+chanson: musical-note, microphone | music
+nouvelle nouvelles: newspaper, megaphone, bell | paper
+sac poches: backpack, handbag, shopping-bags | clothes
+adresse affiche: round-pushpin, house | place
+problème erreur danger peur dispute difficile: warning, worried-face | bad
+panne: wrench, automobile | tool
+retard: alarm-clock, person-running | time
+patience calme silence courage: | quiet
+fatigué fatigue sommeil dormir coucher: sleeping-face, yawning-face, person-in-bed | night
+content bonne bon bien belle beau joie plaisir chance: | good
+chance: four-leaf-clover, crossed-fingers | good
+surpris: astonished-face, face-with-open-mouth | good
+occupé: laptop, telephone-receiver | work
+seul seule: person-standing, headphone | quiet
+amour amoureux foudre cœur: red-heart, heart-with-arrow, smiling-face-with-heart-eyes, two-hearts | family
+triste larme pleurer: crying-face, loudly-crying-face | bad
+rire: face-with-tears-of-joy, rolling-on-the-floor-laughing | fun
+vite: | speed
+lentement doucement: snail, turtle | quiet
+pain-au-chocolat: croissant, chocolate-bar | food
+dix deux trois cinq six sept huit neuf onze quinze vingt trente cent cinquante deuxième troisième quatre combien compte numéro kilos kilomètres poids fois: input-numbers, abacus | many
+merci bonjour poliment: folded-hands, waving-hand | people
+non: cross-mark, thumbs-down, no-entry | bad
+oui: check-mark-button, thumbs-up, ok-hand | good
+qui: bust-in-silhouette, busts-in-silhouette, red-question-mark, thinking-face | what
+quoi quel quelle comment pourquoi lequel laquelle: | what
+quand: calendar, alarm-clock, red-question-mark, thinking-face | time
+où: round-pushpin, compass, red-question-mark, world-map | place
+machine vis planche: | tool
+boulot: briefcase, laptop | work
+magie miracle surprise: magic-wand, top-hat, sparkles | fun
+terre: globe-showing-europe-africa, seedling | nature
+conseil conseils excuses discours: speech-balloon, light-bulb | people
+revoir partir: waving-hand, door | people
+corde caillou poids: rock, knot | tool
+balle: tennis, baseball | sport
+aspirateur éponge: broom, sponge | clean
+chandelle: candle, fire | night
+queue file: people-hugging, busts-in-silhouette, ticket | people
+mouches: fly, bug | animal
+futur avenir pire différence: crystal-ball, thought-balloon | idea
+terrasse: sun, chair | home
+dame: old-woman, handbag | people
+rendez-vous suite énergie résultats: | time
+rendez-vous: calendar, handshake | time
+réveil: alarm-clock, bell, rooster | morning
+énergie: high-voltage, battery, flexed-biceps | good
+nom avis: name-badge, speech-balloon | paper
+ligne: laptop, mobile-phone, globe-with-meridians | screen
+attention danger prévenir: warning, raised-hand, eyes | what
+aide guide: handshake, sos-button, palms-up-together | people
+manger faim: hamburger, face-savoring-food | food
+nager: person-swimming, water-wave | sea
+courir marcher: person-running, person-walking, footprints | sport
+chanter: microphone, musical-notes | music
+fumer: cigarette, no-smoking | bad
+lire: open-book, books | study
+finir résultats tout: check-mark-button, chequered-flag | good
+payer: credit-card, coin | money
+répondre dire écouter: speech-balloon, ear, telephone-receiver | people
+comprendre penser voir: thinking-face, light-bulb, eyes | idea
+entrer sortir partir rester revenir: door, waving-hand | home
+essayer travailler: flexed-biceps, crossed-fingers | good
+attendre: hourglass-not-done, bus-stop | time
+ranger: broom, basket | clean
+frapper: raised-fist, door | home
+offre: wrapped-gift, label | money
+détail: magnifying-glass-tilted-left, eyes | idea
+fou: zany-face, exploding-head, clown-face | fun
+flemme: sloth, couch-and-lamp, yawning-face | night
+aise accord: smiling-face, thumbs-up, ok-hand, handshake | good
+semblant bizarre: performing-arts, zany-face, thinking-face | fun
+air: leaf-fluttering-in-wind, dashing-away, wind-face | nature
+courant: newspaper, megaphone, light-bulb | idea
+nord: compass, world-map, snowflake | place
+coup: flexed-biceps, high-voltage, collision | good
+debout: person-standing, leg | body
+rien: person-shrugging, white-circle, zipper-mouth-face | quiet
+droit: straight-ruler, right-arrow, compass | place
+point: hourglass-not-done, round-pushpin, door | time
+quelqu lui elle toi moi eux: bust-in-silhouette, busts-in-silhouette | people
