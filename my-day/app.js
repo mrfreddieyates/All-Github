@@ -1388,7 +1388,7 @@ const SEEN = 'my-day-intro';
 let askAfter = false; // the page asks how long the day is once the slides are closed
 function howToPlay(card = false) { // the first visit starts with a small card, which grows when it is used
   const f = document.createElement('iframe');
-  f.src = 'intro.html?v=43' + (card ? '#card' : '');
+  f.src = 'intro.html?v=44' + (card ? '#card' : '');
   $('intro').classList.toggle('full', !card);
   f.title = 'How to play';
   f.addEventListener('load', () => f.contentWindow?.focus());
@@ -1408,7 +1408,7 @@ $('intro').addEventListener('close', () => {
 $('how').addEventListener('click', () => { $('menu').close(); quiet(); howToPlay() });
 try { if (!localStorage.getItem(SEEN)) howToPlay(true) } catch (e) {}
 
-Promise.all(['verbs', 'links', 'times', 'expressions', 'questions', 'words'].map(f => fetch(f + '.json?v=43').then(r => r.json()))).then(([list, linking, times, sayings, asks, icons]) => {
+Promise.all(['verbs', 'links', 'times', 'expressions', 'questions', 'words'].map(f => fetch(f + '.json?v=44').then(r => r.json()))).then(([list, linking, times, sayings, asks, icons]) => {
   meanings = icons;
   links = linking.map((l, k) => ({ ...l, k }));
   Sound.setTimes(times);
