@@ -4,7 +4,7 @@
 <link rel="icon" href="img/sun.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=36"></head><body>
+<link rel="stylesheet" href="style.css?v=37"></head><body>
 <div id="sky" aria-hidden="true"><b id="sun"></b>
 <svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
 <path class="far" d="M0 130Q150 60 330 110T700 80T1200 120V260H0Z"/>
@@ -17,14 +17,14 @@
 <main id="web" aria-label="Verb web"><svg id="strings" aria-hidden="true"></svg></main>
 <p id="say" aria-live="polite"></p>
 <footer>
-<div id="more"><button id="slow">Slow</button><button id="tell">My day story</button><button id="ask" hidden aria-pressed="false">Questions</button><button id="learning">Verbs</button></div>
+<div id="more" class="four"><button id="slow">Slow</button><button id="tell">My day story</button><button id="ask" aria-pressed="false">Questions</button><button id="learning">Verbs</button></div>
 </footer>
 <dialog id="menu" aria-labelledby="mt"><div class="row"><h2 id="mt">Menu</h2><button class="x" aria-label="Close">✕</button></div>
 <section><h3>What to learn</h3><div id="learn" class="pick"></div><p id="about"></p></section>
 <section><button id="trophy"><img src="img/trophy.svg" alt="">Leaderboard</button><button id="mylist"><img src="img/star.svg" alt="">My verbs</button><button id="before"><img src="img/books.svg" alt="">Previous stories</button><button id="how"><img src="img/finger.svg" alt="">How to play</button></section>
 <section><h3>Tense</h3><div id="tense" class="pick"></div><p>Conditional mixes would, could, should, might, hope, probably and will.</p></section>
 <section><h3>Form</h3><div id="who" class="pick"></div><p id="note"></p></section>
-<section><h3>When you tap a bubble</h3><div id="mode" class="pick"><button data-m="tap">Tap and hear</button><button data-m="listen">Listen first</button><button data-m="speak">Say it yourself</button><button data-m="sound">Sound only</button></div></section>
+<section><h3>When you tap a bubble</h3><div id="mode" class="pick"><button data-m="tap">Tap and hear</button><button data-m="listen">Listen first</button><button data-m="speak">Say it yourself</button><button data-m="sound">Sound only</button><button data-m="read">Read mode</button></div></section>
 <section><label class="row"><span><b>Kids mode</b><br>Every tap says only the pronoun and verb</span><input type="checkbox" role="switch" id="kids"></label></section>
 <section><h3>Bubble colors</h3><ul id="colors"></ul></section>
 <section><p>Voices: Siwis, made with <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> (Apache 2.0), and <a href="https://git.bksp.space/Tjiho/French-tts-model-piper">Tom</a> (AGPL 3.0), made with <a href="https://github.com/rhasspy/piper">Piper</a>. Both are free and open source.</p></section></dialog>
@@ -63,4 +63,4 @@
 <div id="status"><span id="sofar"></span><div id="bar" role="progressbar" aria-label="How far along the story is" aria-valuemin="0" aria-valuemax="100"><i></i></div><span id="whole"></span></div>
 <ol id="lines" lang="fr"></ol><p id="which"></p><div class="row"><button id="older">‹ Previous</button><button id="play">Play my day</button><button id="newer">Next ›</button><button id="fresh">Start a new day</button></div></dialog>
 <dialog id="intro" aria-label="How to play"></dialog>
-<script src="grammar.js?v=36"></script><script src="sound.js?v=36"></script><script src="app.js?v=36"></script></body></html>
+<script src="grammar.js?v=37"></script><script src="sound.js?v=37"></script><script src="app.js?v=37"></script></body></html>

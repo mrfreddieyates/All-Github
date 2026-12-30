@@ -9,7 +9,7 @@ What to learn (menu): Verbs, Mix (a helping verb with a second verb, "je veux ma
 
 My verbs (menu): every verb with a star (up to 20, seen more often) and an X (turned off, never shown or asked).
 
-`my-day/?questions` is a test of the Questions button: ten verbs from `tools/questions.txt`, in the present, with progress of its own. Three taps ask, the fourth answers the last question.
+Questions (button at the bottom): taps 1 to 3 ask the same question and the fourth answers it. A verb asks its next question when it comes back in a later web. Verbs and questions are in `tools/questions.txt`.
 
 - `grammar.js` puts a verb into any tense and form. `sound.js` plays every sound. `app.js` is the web itself.
 - `verbs.json`, `img/` and `audio/` are built by `tools/build.py` from the text files in `tools/`. Change the text there.

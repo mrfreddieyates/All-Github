@@ -1,7 +1,6 @@
 {
 const $ = id => document.getElementById(id), web = $('web'), strings = $('strings');
-const DRAFT = location.search === '?questions'; // the test of the Questions button, with progress of its own
-const KEY = DRAFT ? 'my-day-questions' : 'my-day', FIRST = 'se-reveiller', FIRST_FOUR = ['conduire', 'marcher', 'lire', 'partir'];
+const KEY = 'my-day', FIRST = 'se-reveiller', FIRST_FOUR = ['conduire', 'marcher', 'lire', 'partir'];
 // What to learn, and what stands in the middle at first. Verbs and Slang: the bubble tapped four times moves to the middle.
 // Mix: a helping verb stands there. Expressions: one of the ten verbs, with its expressions around it.
 const LEARN = { verbs: 'Verbs', mix: 'Mix', expressions: 'Expressions', slang: 'Slang' };
@@ -14,7 +13,7 @@ const NO_COMMAND = ['pouvoir', 'devoir', 'vouloir', 'savoir', 'avoir', 'etre', '
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let verbs, exprs, byId, nodes = [], B = 160, size = {}, busy = false, last = null, turn = 0;
 // What this browser remembers. seen: the web in which a verb was last tapped. learned: verbs tapped four times.
-let me = { now: FIRST, trail: [], four: [], story: [], seen: {}, learned: [], webs: 0, mode: 'tap', learn: 'verbs', mixed: 0, tense: DRAFT ? 'present' : 'past', who: 'je', kids: false,
+let me = { now: FIRST, trail: [], four: [], story: [], seen: {}, learned: [], webs: 0, mode: 'tap', learn: 'verbs', mixed: 0, tense: 'past', who: 'je', kids: false,
   // coins: the running total. midPaid: the middle bubble of this web has paid its coins. run: quizzes right in a row. extra: bonus coins for each tap. quizIn: taps until the next quiz. pics: emojis chosen by hand.
   // day: the timed day, in milliseconds, with what it earned. ready: it is set but starts with the next tap. length: minutes of the last one finished.
   coins: 0, run: 0, extra: 0, quizIn: 0, pics: {}, day: null, midPaid: false,
@@ -26,7 +25,8 @@ let me = { now: FIRST, trail: [], four: [], story: [], seen: {}, learned: [], we
   picked: [], // verbs of this story whose picture was already asked: they pay once
   // voices: who says each verb now, for "I". saySelf: the story waits for the person to speak
   voices: {}, saySelf: false,
-  ask: DRAFT, reply: null, // questions on the bubbles, and the answer in the middle: { id, i }
+  // ask: questions on the bubbles. reply: the answer in the middle, { id, i }. asked: how many questions of each verb are done
+  ask: false, reply: null, asked: {},
   ended: 0, round: null }; // when the last timed day ended, until the next tap: its story can still win coins,
 // and they join its score. round: that day's { at, min, on, coins, high (the best before it), beaten }
 const running = () => me.day?.left > 0 && !me.day.ready;
@@ -38,7 +38,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)) } catch
 // (-1 is the pronoun and verb alone: all of Kids mode)
 // While the Questions button is on: 100 and up are the questions of a verb, 200 and up their answers
 const asking = () => me.ask && me.learn === 'verbs';
-const now = (v, i) => i >= 100 ? spoken({ v, i: i % 100, tense: i < 200 ? 'ask' : 'answer', who: Grammar.form('present', me.who) }) : spoken({ v, i: me.kids || me.learn === 'expressions' && !v.expr ? -1 : i, tense: v.help ? v.id : me.learn === 'mix' ? me.now : me.tense, who: me.who, voice: me.voices[v.id] });
+const now = (v, i) => i >= 100 ? spoken({ v, i: i % 100, tense: i < 200 ? 'ask' : 'answer', who: Grammar.form('present', me.who) }) : spoken({ v, i: me.kids || me.learn === 'expressions' && !v.expr ? -1 : i, tense: v.help ? v.id : asking() ? 'present' : me.learn === 'mix' ? me.now : me.tense, who: me.who, voice: me.voices[v.id] });
 const spoken = l => ({ ...l, voice: Grammar.speaker(l.v, l.tense, l.who, l.voice) });
 const words = l => Grammar.say(l.v, l.i, l.tense, l.who, Grammar.VOICES[l.voice]);
 // What to say in French, for "Say it yourself"
@@ -118,7 +118,7 @@ function pickFour(id) {
 
 // ---- Bubbles. Each one is pulled to its place by a spring, and its string follows it ----
 function bubble(id, role, slot = 0) {
-  const v = byId[id], el = document.createElement('button'), n = { v, el, role, slot, taps: 0, show: 0, skip: between(1, 4), order: v.ask && shuffle(Grammar.asks(v, me.who)), saying: null, say: null, next: true, small: [], heard: false, x: 0, y: 0, s: 0, vx: 0, vy: 0, vs: 0, pluck: 0, at: 0, wait: 0, drift: Math.random() * 6 };
+  const v = byId[id], el = document.createElement('button'), n = { v, el, role, slot, taps: 0, show: 0, skip: between(1, 4), saying: null, say: null, next: true, small: [], heard: false, x: 0, y: 0, s: 0, vx: 0, vy: 0, vs: 0, pluck: 0, at: 0, wait: 0, drift: Math.random() * 6 };
   el.className = 'b';
   el.type = 'button';
   el.dataset.t = v.topic;
@@ -135,18 +135,20 @@ function bubble(id, role, slot = 0) {
 }
 function remove(n) { n.el.remove(); n.line.remove(); n.small.forEach(s => s.remove()); nodes = nodes.filter(m => m !== n) }
 // The sentence on a bubble now. A verb has five, the shortest first, and a bubble uses four of them.
-const place = (n, k) => asking() && n.v.ask ? 100 + n.order[Math.min(k, n.order.length - 1)] : k < skipped(n) ? k : k + 1;
+const place = (n, k) => asking() && n.v.ask ? 100 + question(n.v) : k < skipped(n) ? k : k + 1;
 // In the present, the sentence to skip is the one that lets "I walk" and "I am walking" take turns
 function skipped(n) {
   const [first] = me.tense === 'present' ? Grammar.progressive(n.v) : [];
   return first === undefined ? n.skip : first % 2 ? 4 : 1;
 }
+// One question at a time: the same for three taps. The next one comes when the verb is back in a later web.
+function question(v) { const list = Grammar.asks(v, Grammar.form('present', me.who)); return list[((me.asked[v.id] || 0) + v.id.length) % list.length] } // verbs don't all start with "what"
 // The fourth tap answers the question that was just asked, and that answer moves to the middle
 const answers = n => asking() && n.v.ask && n.taps === TAPS - 1;
-const showing = n => n.role !== 'kid' ? n.role === 'mid' && me.reply?.id === n.v.id && asking() ? me.reply.i : 0 : n.say ?? (answers(n) ? place(n, Math.max(n.show - 1, 0)) + 100 : place(n, n.show));
+const showing = n => n.role !== 'kid' ? n.role === 'mid' && me.reply?.id === n.v.id && asking() ? me.reply.i : 0 : n.say ?? place(n, n.show) + (answers(n) ? 100 : 0);
 const previous = n => n.say ?? (n.show ? place(n, n.show - 1) : null); // the last sentence it said
 function draw(n, english = false) {
-  const { el, v } = n, w = el.children[1], silent = n.role === 'kid' && me.mode === 'sound', hush = silent || n.role === 'kid' && me.mode !== 'tap' && !n.heard;
+  const { el, v } = n, w = el.children[1], silent = n.role === 'kid' && me.mode === 'sound', hush = silent || n.role === 'kid' && ['listen', 'speak'].includes(me.mode) && !n.heard;
   const i = english && hush ? previous(n) ?? showing(n) : showing(n); // with the words hidden, the English is for the sentence just heard
   if (n.role === 'mid') n.small.splice(0).forEach(s => s.remove());
   el.classList.toggle('mid', n.role === 'mid');
@@ -242,7 +244,6 @@ function kids(from) { // the four new bubbles shoot out of the middle, one after
     n.taps = o.taps;
     n.show = o.show ?? o.taps;
     n.skip = o.skip ??= n.skip;
-    if (n.order && me.ask) n.order = o.order ??= n.order;
     n.x = from.x; n.y = from.y;
     n.wait = t + i * quick;
     n.vx = (Math.random() - .5) * 900;
@@ -312,6 +313,7 @@ async function grow(n) {
   const was = level(), stays = me.learn === 'mix' || me.learn === 'expressions';
   me.now = me.learn === 'mix' ? nextHelper() : me.learn === 'expressions' ? nextVerb() : n.v.id;
   me.reply = asking() && n.say >= 200 ? { id: n.v.id, i: n.say } : null;
+  if (me.reply) me.asked[n.v.id] = (me.asked[n.v.id] || 0) + 1;
   me.midPaid = false;
   me.webs++;
   if (!me.learned.includes(n.v.id)) me.learned.push(n.v.id);
@@ -587,6 +589,10 @@ async function tap(n, repeat = false) { // repeat: the small bubble that says th
     heard(l);
     tip('');
     if (n.role === 'old') goBack(n);
+    else if (me.mode === 'read') { // the English while the French is spoken
+      draw(n, true);
+      return Sound.say(l).then(() => { if (mine === turn && n.role === 'mid') draw(n) });
+    }
     return Sound.say(l);
   }
   if (!n.saying) n.next = old === null; // a repeat doesn't move on to the next sentence
@@ -617,19 +623,20 @@ async function tap(n, repeat = false) { // repeat: the small bubble that says th
   }
   heard(l);
   const meaning = me.mode === 'sound' && i === TAPS; // "Sound only": the fourth tap shows the English
-  if (meaning) draw(n, true);
+  const reading = me.mode === 'read'; // "Read mode": the English while the French is spoken
+  if (meaning || reading) draw(n, true);
   // If another bubble was tapped meanwhile, that one speaks
   if (mine === turn) await Sound.say(l);
   if (n.saying !== saying) return; // tapped again meanwhile: that tap goes on from here
   n.heard = true;
   if (meaning) await pause(MEANING);
-  else if (n.role === 'kid') draw(n);
+  else if (n.role === 'kid' && !reading) draw(n);
   if (i === TAPS) { tip(''); n.saying = null; await grow(n); busy = false }
   else {
     // The words stay a moment, fade, and the next sentence takes their place
-    if (mine === turn) await pause(me.mode === 'tap' || me.mode === 'sound' ? 450 : 1500);
+    if (mine === turn) await pause(me.mode !== 'listen' && me.mode !== 'speak' ? 450 : 1500);
     if (n.saying !== saying) return;
-    const words = n.el.children[1].classList, same = me.kids && !asking() || me.mode === 'sound'; // nothing to fade
+    const words = n.el.children[1].classList, same = me.mode !== 'read' && (asking() ? i < TAPS - 1 : me.kids) || me.mode === 'sound'; // nothing to fade
     if (!same) { words.add('fade'); await pause(still.matches ? 0 : FADE) }
     if (n.saying !== saying) return;
     words.remove('fade');
@@ -746,7 +753,7 @@ $('mode').addEventListener('click', e => {
 function setMode(mode) {
   speaking?.go();
   me.mode = mode;
-  tip({ tap: 'Tap a bubble 4 times to open a new web', listen: 'The French shows after you hear it', speak: 'Tap a bubble, then say it out loud', sound: 'Tap to listen. The 4th tap shows the English' }[me.mode]);
+  tip({ tap: 'Tap a bubble 4 times to open a new web', listen: 'The French shows after you hear it', speak: 'Tap a bubble, then say it out loud', sound: 'Tap to listen. The 4th tap shows the English', read: 'Read the French, then tap to hear it and see the English' }[me.mode]);
   nodes.forEach(n => draw(n));
   look();
   save();
@@ -754,8 +761,6 @@ function setMode(mode) {
 $('slow').addEventListener('click', () => { if (last && !busy) { speaking?.go(); turn++; Sound.slow(last) } });
 $('learning').addEventListener('click', () => $('open').click());
 $('learn').addEventListener('click', e => { const k = e.target.closest('button')?.dataset.k; if (k && !busy) setLearn(k) });
-$('ask').hidden = !DRAFT;
-$('more').classList.toggle('four', DRAFT);
 $('ask').addEventListener('click', () => {
   if (busy) return;
   quiet();
@@ -766,7 +771,7 @@ $('ask').addEventListener('click', () => {
   last = null;
   restart();
   save();
-  tip(on ? 'Questions on: three questions, then the answer' : 'Questions off');
+  tip(on ? 'Questions on: hear one question 3 times, then its answer' : 'Questions off');
 });
 function setLearn(kind) { // a new web: what was tapped stays in the story of the day
   if (me.learn === kind) return;
@@ -1301,7 +1306,7 @@ const SEEN = 'my-day-intro';
 let askAfter = false; // the page asks how long the day is once the slides are closed
 function howToPlay(card = false) { // the first visit starts with a small card, which grows when it is used
   const f = document.createElement('iframe');
-  f.src = 'intro.html?v=36' + (card ? '#card' : '');
+  f.src = 'intro.html?v=37' + (card ? '#card' : '');
   $('intro').classList.toggle('full', !card);
   f.title = 'How to play';
   f.addEventListener('load', () => f.contentWindow?.focus());
@@ -1321,7 +1326,7 @@ $('intro').addEventListener('close', () => {
 $('how').addEventListener('click', () => { $('menu').close(); quiet(); howToPlay() });
 try { if (!localStorage.getItem(SEEN)) howToPlay(true) } catch (e) {}
 
-Promise.all(['verbs', 'links', 'times', 'expressions', 'questions'].map(f => fetch(f + '.json?v=36').then(r => r.json()))).then(([list, linking, times, sayings, asks]) => {
+Promise.all(['verbs', 'links', 'times', 'expressions', 'questions'].map(f => fetch(f + '.json?v=37').then(r => r.json()))).then(([list, linking, times, sayings, asks]) => {
   links = linking.map((l, k) => ({ ...l, k }));
   Sound.setTimes(times);
   verbs = list;
@@ -1339,13 +1344,14 @@ Promise.all(['verbs', 'links', 'times', 'expressions', 'questions'].map(f => fet
   if (me.day?.left <= 0) me.length ||= me.day.all / 60000; // finished in an older version of the page
   me.length = Math.min(me.length, LONGEST); // there was a 10 minute day once
   if (me.length && !running()) me.day = { ...dayOf(me.length), ready: true };
-  if (!me.four.length) { me.four = (DRAFT ? pickFour(FIRST) : FIRST_FOUR).map(id => ({ id, taps: 0 })); me.story = [[FIRST, 0, me.tense, me.who, VOICES[0]]] }
+  if (!me.four.length) { me.four = FIRST_FOUR.map(id => ({ id, taps: 0 })); me.story = [[FIRST, 0, me.tense, me.who, VOICES[0]]] }
   if (me.slang && !old.learn) me.learn = 'slang'; // Slang was a switch of its own once
   delete me.slang;
   delete me.women;
   if (!old.voices || Object.values(old.voices).some(n => n in OLD_VOICES)) mixVoices(me.four.map(o => o.id));
   restart();
   if (location.search === '?mix') setLearn('mix'); // the link of the first test
+  if (location.search === '?questions' && !asking()) $('ask').click(); // the link of the first test
   const ro = new ResizeObserver(measure);
   ro.observe(web);
   tip(me.webs ? 'Hold EN to see the English' : 'Tap a bubble 4 times. Hold EN for English');
