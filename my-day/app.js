@@ -44,6 +44,8 @@ const askable = v => !!(v.ask || v.expr || me.learn === 'mix' && !v.help);
 const asked = () => me.learn === 'mix' ? me.now : ASKED().includes(me.tense) ? me.tense : 'present';
 const ASKED = () => me.learn === 'verbs' ? Grammar.ASKED : ['present'];
 const now = (v, i) => i >= 100 ? spoken({ v, i: i % 100, tense: (i < 200 ? 'ask' : 'answer') + (asked() === 'present' ? '' : '-' + asked()), who: Grammar.form('present', me.who) }) : spoken({ v, i: me.kids || me.learn === 'expressions' && !v.expr ? -1 : i, tense: v.help ? v.id : asking() ? asked() : me.learn === 'mix' ? me.now : me.tense, who: me.who, voice: me.voices[v.id] });
+// To keep the site small, expressions have no recordings in these tenses
+const VERBS_ONLY = [], without = (learn, tense) => learn === 'expressions' && VERBS_ONLY.includes(tense);
 const spoken = l => ({ ...l, voice: Grammar.speaker(l.v, l.tense, l.who, l.voice) });
 const words = l => Grammar.say(l.v, l.i, l.tense, l.who, Grammar.VOICES[l.voice]);
 // What to say in French, for "Say it yourself"
@@ -305,7 +307,7 @@ function look() {
   $('tag').textContent = tag();
   const mix = me.learn === 'mix';
   $('questions').setAttribute('aria-pressed', asking());
-  for (const b of $('tense').children) { b.setAttribute('aria-pressed', !mix && b.dataset.k === (asking() ? asked() : me.tense)); b.disabled = mix || asking() && !ASKED().includes(b.dataset.k) }
+  for (const b of $('tense').children) { b.setAttribute('aria-pressed', !mix && b.dataset.k === (asking() ? asked() : me.tense)); b.disabled = mix || without(me.learn, b.dataset.k) || asking() && !ASKED().includes(b.dataset.k) }
   for (const b of $('who').children) { b.setAttribute('aria-pressed', b.dataset.k === (mix ? 'je' : me.who)); b.disabled = mix && b.dataset.k !== 'je' }
   $('note').textContent = !mix && !asking() && me.tense === 'command' ? 'Commands exist for you, we and you all. The other forms show the "you" command.'
     : '';
@@ -534,7 +536,7 @@ function play({ learn = me.learn, tense, who, mode }) {
 function randomGame() { // always different from the game now
   const any = list => list[between(0, list.length - 1)], before = label();
   do {
-    const tense = any(Object.keys(Grammar.TENSES)), who = any(Object.keys(Grammar.FORMS).filter(f => Grammar.form(tense, f) === f));
+    const tense = any(Object.keys(Grammar.TENSES).filter(t => !without(me.learn, t))), who = any(Object.keys(Grammar.FORMS).filter(f => Grammar.form(tense, f) === f));
     play({ tense, who, mode: any([...$('mode').children]).dataset.m });
   } while (label() === before);
 }
@@ -551,12 +553,13 @@ function whatNext(box) { // resolves with what to tell the person once they have
 function customize() { // resolves with false if the box is closed without playing
   const want = { learn: me.learn, tense: me.tense, who: Grammar.form(me.tense, me.who), mode: me.mode }, picks = [...$('custom').querySelectorAll('.pick')];
   const show = () => {
+    if (without(want.learn, want.tense)) want.tense = 'past';
     want.who = Grammar.form(want.tense, want.who);
     for (const p of picks) for (const b of p.children) {
       const v = b.dataset.k || b.dataset.m;
       const key = p.dataset.key, mix = want.learn === 'mix';
       b.setAttribute('aria-pressed', mix && key === 'who' ? v === 'je' : !(mix && key === 'tense') && v === want[key]);
-      b.disabled = mix ? key === 'tense' || key === 'who' && v !== 'je' : key === 'who' && Grammar.form(want.tense, v) !== v;
+      b.disabled = mix ? key === 'tense' || key === 'who' && v !== 'je' : key === 'tense' ? without(want.learn, v) : key === 'who' && Grammar.form(want.tense, v) !== v;
     }
     $('cabout').textContent = about(want.learn);
     $('cnote').textContent = want.learn !== 'mix' && want.tense === 'command' ? 'Commands exist only for you, we and you all.' : '';
@@ -809,6 +812,7 @@ function setLearn(kind) { // a new web: what was tapped stays in the story of th
   quiet();
   const stay = byId[me.now] && kindOf(byId[me.now]) !== 'expressions' && !byId[me.now].help && ['verbs', 'slang'].includes(kind);
   me.learn = kind;
+  if (without(kind, me.tense)) me.tense = 'past';
   if (kind !== 'verbs') me.ask = false;
   me.reply = null;
   if (!stay || !['verbs', 'slang'].includes(kind)) me.now = startOf(kind);
@@ -1384,7 +1388,7 @@ const SEEN = 'my-day-intro';
 let askAfter = false; // the page asks how long the day is once the slides are closed
 function howToPlay(card = false) { // the first visit starts with a small card, which grows when it is used
   const f = document.createElement('iframe');
-  f.src = 'intro.html?v=42' + (card ? '#card' : '');
+  f.src = 'intro.html?v=43' + (card ? '#card' : '');
   $('intro').classList.toggle('full', !card);
   f.title = 'How to play';
   f.addEventListener('load', () => f.contentWindow?.focus());
@@ -1404,7 +1408,7 @@ $('intro').addEventListener('close', () => {
 $('how').addEventListener('click', () => { $('menu').close(); quiet(); howToPlay() });
 try { if (!localStorage.getItem(SEEN)) howToPlay(true) } catch (e) {}
 
-Promise.all(['verbs', 'links', 'times', 'expressions', 'questions', 'words'].map(f => fetch(f + '.json?v=42').then(r => r.json()))).then(([list, linking, times, sayings, asks, icons]) => {
+Promise.all(['verbs', 'links', 'times', 'expressions', 'questions', 'words'].map(f => fetch(f + '.json?v=43').then(r => r.json()))).then(([list, linking, times, sayings, asks, icons]) => {
   meanings = icons;
   links = linking.map((l, k) => ({ ...l, k }));
   Sound.setTimes(times);
