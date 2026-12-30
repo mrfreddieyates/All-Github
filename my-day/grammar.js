@@ -229,7 +229,7 @@ const Grammar = (() => {
   // The answer is in the chosen form. "I" is asked with "you", "you" with "I" ("Where am I walking?") and "we" with
   // "you all"; the others ask and answer about the same person. One voice asks, the other answers.
   // tense: "ask" or "answer" for the present, "ask-past" and so on for the others in ASKED
-  const ASKED = ['present'];
+  const ASKED = ['present', 'past', 'going', 'conditional', 'future'];
   const talk = tense => /^(ask|answer)/.test(tense), time = tense => tense.replace(/^(ask|answer)-?/, '') || 'present', isAnswer = tense => tense.startsWith('answer');
   const ASKER = { je: 'tu', tu: 'je', nous: 'vous', vous: 'nous' };
   const er = s => ['e', 'es', 'e', 'ons', 'ez', 'ent'].map(e => s + e);
