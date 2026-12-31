@@ -13,6 +13,7 @@ const SLOW = .8;             // speed of the voice while the pop-up shows
 const ROOM = 6;              // nouns the four verbs on the screen should have between them
 const POINTS = [[10, 20], [5, 15], [0, 10]]; // this many right in a row: points for a verb that fits
 const BEST = 10;             // more points when it is a best fit
+const NOTE = 50;              // characters in a "sounds like" note
 const STORY_LINES = 10, STORY_PRIZE = [5, 20], PICK = 4000;
 const COLORS = ['#ff8474', '#ffab4a', '#ffdf4d', '#6fd986', '#3fd0ca', '#6aaeff', '#b38cff', '#ff8fcb']; // bubbles of the sound mode
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -22,8 +23,8 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
 
 // What this browser remembers. mode: pictures or sound. high: best score for each length (for the sound mode: s1, s2...). seen and shown: how often each noun and verb came by.
 // open: how many nouns are in the game. right: right answers since the last ones opened. story: [noun, verb] pairs of the last day.
-// from: how many nouns the game began with
-let me = { mode: 'pictures', min: 2, high: {}, seen: {}, shown: {}, open: FIRST, right: 0, story: [] };
+// from: how many nouns the game began with. notes: what each noun or verb sounds like, typed in by the player
+let me = { mode: 'pictures', min: 2, high: {}, seen: {}, shown: {}, open: FIRST, right: 0, story: [], notes: {} };
 try { me = { ...me, ...JSON.parse(localStorage.getItem(KEY)) } } catch (e) {}
 if (!me.from) { // the game used to begin with 20 nouns
   if (me.open === 20 && !me.pairs?.length) { me.open = FIRST; me.right = 0 }
@@ -272,7 +273,8 @@ function show(n, v) {
   if (bestFit(n, v)) en.append(make('b', 'best', 'Best fit'));
   line.lang = 'fr';
   card.getAnimations().forEach(a => a.cancel());
-  card.replaceChildren(make('div', 'meet', ring, ...rays, verb, noun), line, en);
+  const notes = [v, n].filter(w => me.notes[w.fr]).map(w => { const b = make('b', '', curly(w.fr)); b.lang = 'fr'; return make('p', '', b, ' sounds like ', make('q', '', me.notes[w.fr])) });
+  card.replaceChildren(make('div', 'meet', ring, ...rays, verb, noun), line, en, ...(notes.length ? [make('div', 'notes', ...notes)] : []));
   card.hidden = false;
   const mine = round.showing = {};
   round.hold = 10; // at most: it ends with the voice
@@ -546,23 +548,61 @@ function closeStory() {
 
 // ---- Buttons ----
 function lengths() { for (const b of $('long').children) b.setAttribute('aria-pressed', +b.dataset.min === me.min) }
+let tab = me.mode;
 function modes() {
-  const ear = me.mode === 'sound', ball = $('demo').querySelector('.ball');
-  for (const b of $('modes').children) b.setAttribute('aria-pressed', b.dataset.mode === me.mode);
-  $('st').textContent = ear ? 'Drag each sound to its verb' : 'Drag each picture to its verb';
+  const ear = me.mode === 'sound', notes = tab === 'notes', ball = $('demo').querySelector('.ball');
+  for (const b of $('modes').children) b.setAttribute('aria-pressed', b.dataset.mode === tab);
+  $('st').textContent = notes ? 'What does it sound like?' : ear ? 'Drag each sound to its verb' : 'Drag each picture to its verb';
   $('how').textContent = ear ? 'Listen: the bubbles only have a sound, and each has its own color. The picture shows when you match it. Tap a bubble or a verb to hear it again.'
     : 'You hear each thing as it floats down. Pick a verb that makes sense: you can wash a plate, but you can’t sweep it. Tap a bubble or a verb to hear it again.';
+  $('game').hidden = notes;
+  $('notes').hidden = !notes;
+  $('start').classList.toggle('tall', notes);
+  if (notes) listNotes();
   ball.classList.toggle('ear', ear);
   paint(ball.firstElementChild, ear ? 'SPEAKER' : 'fork-and-knife-with-plate');
 }
+function listNotes() { // every verb and noun, each with a note of up to 50 characters that is saved while it is typed
+  if ($('list').children.length || !nouns.length) return;
+  const title = t => { const h = document.createElement('h3'); h.textContent = t; return h };
+  const row = w => {
+    const d = document.createElement('div'), hear = document.createElement('button'), words = document.createElement('span'), fr = document.createElement('b'), en = document.createElement('small'), note = document.createElement('input');
+    d.className = 'word';
+    d.dataset.find = plain(w.fr + ' ' + w.en);
+    fr.textContent = curly(w.fr);
+    fr.lang = 'fr';
+    en.textContent = w.en;
+    words.append(fr, en);
+    hear.append(picture(w.pic), words, picture('SPEAKER'));
+    hear.addEventListener('click', () => Sound.say(w.fr));
+    note.maxLength = NOTE;
+    note.value = me.notes[w.fr] || '';
+    note.placeholder = 'Sounds like…';
+    note.setAttribute('aria-label', `${w.fr} sounds like`);
+    note.autocomplete = 'off';
+    note.enterKeyHint = 'done';
+    note.addEventListener('keydown', e => { if (e.key === 'Enter') note.blur() });
+    note.addEventListener('input', () => { const t = note.value.trim(); if (t) me.notes[w.fr] = t; else delete me.notes[w.fr]; save() });
+    d.append(hear, note);
+    return d;
+  };
+  $('list').append(title('Verbs'), ...verbs.map(row), title('Nouns'), ...nouns.map(row));
+}
+const plain = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replaceAll('’', "'").toLowerCase();
+function find() {
+  const t = plain($('find').value.trim());
+  for (const d of $('list').children) d.hidden = !!t && !d.dataset.find?.includes(t);
+}
 function menu() {
+  tab = me.mode;
   lengths();
   modes();
   $('again').hidden = !me.story.length;
   if (!$('start').open) $('start').showModal();
 }
 $('long').addEventListener('click', e => { const m = +e.target.dataset.min; if (m) { me.min = m; save(); lengths() } });
-$('modes').addEventListener('click', e => { const m = e.target.closest('button')?.dataset.mode; if (m) { me.mode = m; save(); modes() } });
+$('modes').addEventListener('click', e => { const m = e.target.closest('button')?.dataset.mode; if (!m) return; tab = m; if (m !== 'notes') { me.mode = m; save() } modes() });
+$('find').addEventListener('input', find);
 $('play').addEventListener('click', begin);
 $('again').addEventListener('click', () => { Sound.wake(); if (round) round.pays = false; story() });
 $('hear').addEventListener('click', () => { Sound.wake(); $('done').close(); story() });
@@ -578,7 +618,7 @@ $('story').addEventListener('close', closeStory);
 $('start').addEventListener('cancel', e => e.preventDefault());
 $('done').addEventListener('cancel', e => { e.preventDefault(); $('done').close(); menu() });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { halt(); if ($('story').open) $('story').close() } });
-addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('contextmenu', e => { if (e.target.tagName !== 'INPUT') e.preventDefault() });
 
 // ---- Loading ----
 const version = document.currentScript.src.split('?')[1] || '';
