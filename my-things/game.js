@@ -71,15 +71,31 @@ function putVerb(slot, v) {
   });
   me.shown[v.fr] = (me.shown[v.fr] || 0) + 1;
   if (old) old.replaceWith(el); else $('verbs').append(el);
+  s.pluck = performance.now();
   if (!still.matches) el.animate([{ transform: 'scale(.4)', opacity: 0 }, { transform: 'scale(1.06)', opacity: 1, offset: .7 }, { transform: 'none' }], 320);
 }
 function dealVerbs() {
-  $('verbs').replaceChildren();
+  $('verbs').querySelectorAll('.card').forEach(c => c.remove());
   let four, best = -Infinity;
   for (let k = 0; k < 400; k++) { const f = shuffle(verbs).slice(0, SLOTS), w = worth(f) + Math.random() * 3; if (w > best) { best = w; four = f } }
   board = [];
   four.forEach((v, i) => putVerb(i, v));
 }
+// The boxes float a little, each at its own pace, and a string ties each one to the circle in the middle
+const strings = [...$('strings').children];
+function float4(now) {
+  const box = $('verbs'), hub = $('hub'), cx = hub.offsetLeft + hub.offsetWidth / 2, cy = hub.offsetTop + hub.offsetHeight / 2;
+  board.forEach((s, i) => {
+    const t = now / 1000, calm = still.matches ? 0 : 1, dx = calm * Math.sin(t * (.9 + i * .13) + i * 2) * 2.5, dy = calm * Math.sin(t * (1.5 + i * .17) + i * 1.7) * 4;
+    s.el.style.translate = `${dx}px ${dy}px`;
+    const x = s.el.offsetLeft + s.el.offsetWidth / 2 + dx, y = s.el.offsetTop + s.el.offsetHeight / 2 + dy, long = Math.hypot(x - cx, y - cy) || 1;
+    const age = (now - s.pluck) / 1000, swing = calm * 26 * Math.exp(-age * 3) * Math.sin(age * 30); // a match plucks the string
+    strings[i].setAttribute('d', `M${cx} ${cy}Q${(x + cx) / 2 - (y - cy) / long * swing} ${(y + cy) / 2 + (x - cx) / long * swing} ${x} ${y}`);
+  });
+  box.classList.toggle('ready', board.length > 0);
+  requestAnimationFrame(float4);
+}
+requestAnimationFrame(float4);
 function changeVerbs() { // a verb that had its nouns makes room for another, one at a time
   const i = board.findIndex(s => s.left <= 0);
   if (i < 0 || bubbles.some(b => b.held)) return; // never while a bubble is on its way to a verb
@@ -198,6 +214,7 @@ function match(b, s) {
   const r = s.el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top;
   leave(b, t => [{ transform: t, opacity: 1 }, { transform: t.replace(/scale\(.*/, 'scale(.15)'), opacity: .2 }], 200);
   flash(s, 'yes');
+  s.pluck = performance.now();
   float('+' + won, x, y);
   if (round.run % 5) Sound.coin(); else { Sound.jackpot(); burst(x, y) }
   tell(b.n, s.v);
@@ -279,7 +296,19 @@ function begin() {
   count();
   score();
   clock();
+  countdown();
+}
+async function countdown() { // 3, 2, 1 on the screen, with the verbs already there to read
+  const c = $('three');
+  for (const n of [3, 2, 1]) {
+    c.textContent = n;
+    if (!still.matches) c.animate([{ transform: 'scale(.4)', opacity: 0 }, { transform: 'scale(1.1)', opacity: 1, offset: .2 }, { transform: 'scale(1)', opacity: 1, offset: .8 }, { transform: 'scale(.9)', opacity: .2 }], 1000);
+    Sound.pop(1.5 - n * .2, .25);
+    await pause(1000);
+  }
+  c.textContent = '';
   go(true);
+  if (document.hidden) halt();
 }
 function go(yes) {
   on = yes;
