@@ -22,19 +22,20 @@ const between = (a, b) => a + (Math.random() * (b - a + 1) | 0);
 const shuffle = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 const pause = ms => new Promise(r => setTimeout(r, ms));
 
-// What this browser remembers. mode: pictures or sound. high: best score for each length (for the sound mode: s1, s2...). seen and shown: how often each noun and verb came by.
+// What this browser remembers. mode: pictures or sound. high: best score for each length (for the sound mode: s1, s2...). seen: how often each noun came by. due: the verbs that wait for their turn on the screen.
 // open: how many nouns are in the game. right: right answers since the last ones opened. story: [noun, verb] pairs of the last day.
-// from: how many nouns the game began with. notes: what each noun or verb sounds like, typed in by the player.
+// from: how many nouns the game began with. notes: what each noun or verb sounds like, typed in by the player, and noted: when.
 // rounds: how many were played. learn: for each noun, right and wrong count its matches and its misses (a wrong verb, or it fell off the screen),
 // row the matches since the last miss, and last and due the rounds in which its pop-up showed and may show again
-let me = { mode: 'pictures', min: 2, high: {}, seen: {}, shown: {}, open: FIRST, right: 0, story: [], notes: {}, rounds: 0, learn: {} };
+const FRESH = { mode: 'pictures', min: 2, high: {}, seen: {}, open: FIRST, right: 0, story: [], notes: {}, noted: {}, rounds: 0, learn: {} };
+let me = structuredClone(FRESH);
 try { me = { ...me, ...JSON.parse(localStorage.getItem(KEY)) } } catch (e) {}
 if (!me.from) { // the game used to begin with 20 nouns
   if (me.open === 20 && !me.pairs?.length) { me.open = FIRST; me.right = 0 }
   me.from = FIRST;
   delete me.pairs;
 }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)) } catch (e) {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)) } catch (e) {} Login.changed() };
 
 let verbs = [], nouns = [], links = [], art = {};
 let bubbles = [], board = [], waiting = [], round = null, on = false, before = 0;
@@ -62,14 +63,17 @@ function worth(four) {
   if (!own || list.length < 5) return own + list.length - 1000; // too few nouns: only if there is nothing better
   const easy = list.filter(n => four.filter(v => n.yes[v.id]).length > 3).length / 2; // any verb would do
   const top = list.filter(n => four.some(v => bestFit(n, v))).length / list.length; // a best fit to find
-  return Math.min(ROOM, list.length) * 2 + Math.min(2, own) * 6 + list.reduce((sum, n) => sum + 9 / (1 + (me.seen[n.fr] || 0) - fewest) ** 2, 0) - easy + top * 12 - four.reduce((sum, v) => sum + (me.shown[v.fr] || 0), 0) / 4;
+  return Math.min(ROOM, list.length) * 2 + Math.min(2, own) * 6 + list.reduce((sum, n) => sum + 9 / (1 + (me.seen[n.fr] || 0) - fewest) ** 2, 0) - easy + top * 12;
 }
+// Every verb gets its turn: the ones in this list have not been on the screen yet since the last time all 12 were. It goes on from day to day
+const turns = () => { if (!me.due?.length) me.due = verbs.map(v => v.id).filter(id => !board.some(s => s?.v.id === id)); return me.due };
+const fresh = set => set.filter(v => turns().includes(v.id)).length;
 // New verbs for these places on the board. Every noun in the air keeps a natural verb
 function newVerbs(slots) {
   const now = board.map(s => s.v), stay = now.filter((v, i) => !slots.includes(i)), air = bubbles.map(b => b.n), could = verbs.filter(v => !now.includes(v) && !round.rest.get(v)?.size), due = v => [...round.rest.values()].some(others => others.has(v));
   const sets = slots.length === 1 ? could.map(v => [v]) : could.flatMap((v, i) => could.slice(i + 1).map(w => [v, w]));
   return sets.filter(set => air.every(n => fits(n, [...stay, ...set])))
-    .map(set => ({ slots, set, worth: worth([...stay, ...set]) + (set.filter(v => !round.used.has(v)).length * 12 + set.filter(due).length * 8) / set.length + Math.random() * 3 }));
+    .map(set => ({ slots, set, worth: worth([...stay, ...set]) + (fresh(set) * 60 + set.filter(due).length * 8) / set.length + slots.reduce((sum, i) => sum + board[i].from - round.left, 0) / slots.length / 2 + Math.random() * 3 }));
 }
 function putVerb(slot, v) {
   const old = board[slot]?.el, el = document.createElement('button'), text = document.createElement('span');
@@ -77,7 +81,7 @@ function putVerb(slot, v) {
   text.textContent = curly(v.fr);
   text.lang = 'fr';
   el.append(picture(v.pic), text);
-  const s = board[slot] = { v, el, text, left: Math.max(0, ...board.map(s => s ? s.left + 1 : 0)) };
+  const s = board[slot] = { v, el, text, from: round.left, left: Math.max(0, ...board.map(s => s ? s.left + 1 : 0)) };
   el.addEventListener('click', () => { // hear it again, with the English
     if (!on) return;
     Sound.say(v.fr);
@@ -87,8 +91,7 @@ function putVerb(slot, v) {
     clearTimeout(s.back);
     s.back = setTimeout(() => { el.classList.remove('eng'); text.textContent = curly(v.fr); text.lang = 'fr' }, 1300);
   });
-  me.shown[v.fr] = (me.shown[v.fr] || 0) + 1;
-  round.used.add(v);
+  me.due = turns().filter(id => id !== v.id);
   round.rest.delete(v);
   round.rest.forEach(others => others.delete(v));
   if (old) old.replaceWith(el); else $('verbs').append(el);
@@ -97,9 +100,9 @@ function putVerb(slot, v) {
 }
 function dealVerbs() {
   $('verbs').querySelectorAll('.card').forEach(c => c.remove());
-  let four, best = -Infinity;
-  for (let k = 0; k < 400; k++) { const f = shuffle(verbs).slice(0, SLOTS), w = worth(f) + Math.random() * 3; if (w > best) { best = w; four = f } }
   board = [];
+  let four, best = -Infinity;
+  for (let k = 0; k < 400; k++) { const f = shuffle(verbs).slice(0, SLOTS), w = worth(f) + fresh(f) * 60 + Math.random() * 3; if (w > best) { best = w; four = f } }
   four.forEach((v, i) => putVerb(i, v));
 }
 // The boxes float a little, each at its own pace, and a string ties each one to the circle in the middle
@@ -133,8 +136,12 @@ function changeVerbs(dt) { // every 25 to 45 seconds 1 or 2 new verbs, and a new
   change.slots.forEach((slot, i) => putVerb(slot, change.set[i]));
   Sound.pop(1.7, .2);
   if (worn >= 0) return;
-  round.turn = between(...TURN);
-  round.swap = between(1, 2);
+  plan();
+}
+function plan() { // when the next verbs come, and how many: sooner and 2 at once while many still wait for their turn
+  const wait = Math.ceil(me.due.length / 2), soon = round.left / (wait + 1);
+  round.turn = wait > 1 ? Math.max(TURN[0], Math.min(TURN[1], soon)) : between(...TURN);
+  round.swap = wait > 1 ? 2 : between(1, 2);
 }
 
 // ---- The bubbles ----
@@ -431,11 +438,12 @@ function begin() {
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
   field.replaceChildren();
   bubbles = []; waiting = [];
-  round = { ear: me.mode === 'sound', key: (me.mode === 'sound' ? 's' : '') + me.min, min: me.min, left: me.min * 60, points: 0, run: 0, rush: 0, pace: 1, used: new Set(), hits: new Map(), rest: new Map(), retry: 0, turn: between(...TURN), swap: between(1, 2), met: new Set(), showing: null, best: 0, got: 0, since: EVERY - .6, hold: 0, lately: [], story: [] };
+  round = { ear: me.mode === 'sound', key: (me.mode === 'sound' ? 's' : '') + me.min, min: me.min, left: me.min * 60, points: 0, run: 0, rush: 0, pace: 1, hits: new Map(), rest: new Map(), retry: 0, turn: 0, swap: 1, met: new Set(), showing: null, best: 0, got: 0, since: EVERY - .6, hold: 0, lately: [], story: [] };
   me.rounds++;
   save();
   tip();
   dealVerbs();
+  plan();
   count();
   score();
   clock();
@@ -499,6 +507,7 @@ function over() {
   $('record').textContent = rank() ? 'New best score!' : round.points ? `Best for ${round.min} min: ${me.high[round.key]}` : 'No matches this time. Try again!';
   Sound.jackpot();
   $('done').showModal();
+  Login.send();
 }
 function rank() { // true for a new high score
   const better = round.points > (me.high[round.key] || 0);
@@ -607,6 +616,34 @@ function closeStory() {
   menu();
 }
 
+// ---- Login: login.js keeps this progress in a Google Sheet, so that it comes along to other browsers ----
+// Two copies of the progress become one, and nothing learned is lost: the most of each count, and the newest of each note
+function both(a, b) {
+  const most = (x = {}, y = {}) => Object.fromEntries([...new Set([...Object.keys(x), ...Object.keys(y)])].map(k => [k, Math.max(x[k] || 0, y[k] || 0)]));
+  const learn = { ...a.learn }, notes = {}, noted = most(a.noted, b.noted), ahead = (b.rounds || 0) > (a.rounds || 0) ? b : a;
+  for (const [k, l] of Object.entries(b.learn || {})) if (!learn[k] || l.right + l.wrong > learn[k].right + learn[k].wrong) learn[k] = l;
+  for (const k of new Set([...Object.keys(a.notes || {}), ...Object.keys(b.notes || {})])) {
+    const t = ((b.noted?.[k] || 0) > (a.noted?.[k] || 0) || !(a.noted?.[k] || a.notes?.[k]) ? b : a).notes?.[k];
+    if (t) notes[k] = t;
+  }
+  const open = Math.max(a.open || FIRST, b.open || FIRST);
+  return { ...b, ...a, high: most(a.high, b.high), seen: most(a.seen, b.seen), learn, notes, noted, open,
+    right: Math.max(...[a, b].filter(m => m.open === open).map(m => m.right || 0), 0), rounds: Math.max(a.rounds || 0, b.rounds || 0), story: ahead.story?.length ? ahead.story : a.story || [] };
+}
+Login.start({
+  read: () => me,
+  // from: the progress in the sheet. mine: whether what this browser has belongs to the same person
+  take(from, mine) {
+    me = mine ? both(me, from) : { ...structuredClone(FRESH), from: FIRST, ...from };
+    try { localStorage.setItem(KEY, JSON.stringify(me)) } catch (e) {}
+    lengths();
+    if (tab !== 'notes') tab = me.mode;
+    modes();
+    count();
+    $('again').hidden = !me.story.length;
+  },
+});
+
 // ---- Buttons ----
 function lengths() { for (const b of $('long').children) b.setAttribute('aria-pressed', +b.dataset.min === me.min) }
 let tab = me.mode;
@@ -634,7 +671,7 @@ function noteField(w) { // what this word sounds like, in up to 50 characters. I
   note.autocomplete = 'off';
   note.enterKeyHint = 'done';
   note.addEventListener('keydown', e => { if (e.key === 'Enter') note.blur() });
-  note.addEventListener('input', () => { const t = note.value.trim(); if (t) me.notes[w.fr] = t; else delete me.notes[w.fr]; save() });
+  note.addEventListener('input', () => { const t = note.value.trim(); if (t) me.notes[w.fr] = t; else delete me.notes[w.fr]; me.noted[w.fr] = Date.now(); save() });
   return note;
 }
 function listNotes() { // every verb and noun with its note
@@ -687,6 +724,7 @@ for (const e of ['pointerup', 'click']) $('menu').addEventListener(e, () => {
   halt('corner');
 });
 $('corner').addEventListener('click', e => {
+  if (e.target.closest('.login')) return; // it opens over this menu, and the day keeps waiting
   const to = e.target.closest('button')?.dataset.go;
   if (to && e.target.closest('button').getAttribute('aria-pressed') !== 'true') {
     if (to !== 'notes') { me.mode = to; save() }
