@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id), field = $('field');
 const KEY = 'my-things';
 const SECONDS = [4, 6];      // how long a bubble takes to come down
-const EVERY = 2, MOST = 5;   // a new bubble every 2 seconds, and never more than 5 at a time
+const EVERY = 4, MOST = 5;   // a new bubble every 4 seconds, and never more than 5 at a time
 const SLOTS = 4;             // verbs on the screen
 const STAY = [4, 6];         // nouns a verb gets before another verb takes its place
 const FIRST = 20, NEXT = 10; // nouns to begin with, and how many open each time
