@@ -6,6 +6,7 @@ const FASTER = .1, TOP = 10; // each right answer in a row makes the bubbles thi
 const EVERY = 4, MOST = 5;   // a new bubble every 4 seconds, and never more than 5 at a time
 const SLOTS = 4;             // verbs on the screen
 const TURN = [25, 45];       // seconds until 1 or 2 of the verbs make room for others from the list
+const ENOUGH = 5;            // a verb with more matches than this rests until all the others have been on the screen
 const FIRST = 15, NEXT = 5;  // nouns to begin with, and how many open each time
 const TO_OPEN = 10;          // right answers that open the next nouns
 const LINGER = 2.1;          // seconds that the pop-up stays after the voice
@@ -63,10 +64,10 @@ function worth(four) {
 }
 // New verbs for these places on the board. Every noun in the air keeps a natural verb
 function newVerbs(slots) {
-  const now = board.map(s => s.v), stay = now.filter((v, i) => !slots.includes(i)), air = bubbles.map(b => b.n), could = verbs.filter(v => !now.includes(v));
+  const now = board.map(s => s.v), stay = now.filter((v, i) => !slots.includes(i)), air = bubbles.map(b => b.n), could = verbs.filter(v => !now.includes(v) && !round.rest.get(v)?.size), due = v => [...round.rest.values()].some(others => others.has(v));
   const sets = slots.length === 1 ? could.map(v => [v]) : could.flatMap((v, i) => could.slice(i + 1).map(w => [v, w]));
   return sets.filter(set => air.every(n => fits(n, [...stay, ...set])))
-    .map(set => ({ slots, set, worth: worth([...stay, ...set]) + set.filter(v => !round.used.has(v)).length * 12 / set.length + Math.random() * 3 }));
+    .map(set => ({ slots, set, worth: worth([...stay, ...set]) + (set.filter(v => !round.used.has(v)).length * 12 + set.filter(due).length * 8) / set.length + Math.random() * 3 }));
 }
 function putVerb(slot, v) {
   const old = board[slot]?.el, el = document.createElement('button'), text = document.createElement('span');
@@ -86,6 +87,8 @@ function putVerb(slot, v) {
   });
   me.shown[v.fr] = (me.shown[v.fr] || 0) + 1;
   round.used.add(v);
+  round.rest.delete(v);
+  round.rest.forEach(others => others.delete(v));
   if (old) old.replaceWith(el); else $('verbs').append(el);
   s.pluck = performance.now();
   if (!still.matches) el.animate([{ transform: 'scale(.4)', opacity: 0 }, { transform: 'scale(1.06)', opacity: 1, offset: .7 }, { transform: 'none' }], 320);
@@ -112,14 +115,22 @@ function float4(now) {
   requestAnimationFrame(float4);
 }
 requestAnimationFrame(float4);
-function changeVerbs(dt) { // every 25 to 45 seconds, 1 or 2 new verbs
-  if ((round.turn -= dt) > 0 || bubbles.some(b => b.held)) return; // never while a bubble is on its way to a verb
+function changeVerbs(dt) { // every 25 to 45 seconds 1 or 2 new verbs, and a new one for a verb with enough matches
+  round.turn -= dt;
+  const worn = board.findIndex(s => round.hits.get(s.v) > ENOUGH);
+  if (worn < 0 && round.turn > 0 || round.hold > 0 || (round.retry -= dt) > 0 || bubbles.some(b => b.held)) return; // never while a bubble is on its way to a verb
   const one = [[0], [1], [2], [3]], two = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]];
   const best = places => places.flatMap(newVerbs).sort((a, b) => b.worth - a.worth).find(c => c.worth > -500);
-  const change = round.swap > 1 && best(two) || best(one);
-  if (!change) return void (round.turn = .3); // each would leave a bubble in the air without a verb: try again in a moment
+  const change = worn >= 0 ? best([[worn]]) : round.swap > 1 && best(two) || best(one);
+  if (!change) return void (round.retry = .3); // each would leave a bubble in the air without a verb: try again in a moment
+  if (worn >= 0) {
+    const v = board[worn].v;
+    round.hits.delete(v);
+    round.rest.set(v, new Set(verbs.filter(o => !board.some(s => s.v === o)))); // these have to come first
+  }
   change.slots.forEach((slot, i) => putVerb(slot, change.set[i]));
   Sound.pop(1.7, .2);
+  if (worn >= 0) return;
   round.turn = between(...TURN);
   round.swap = between(1, 2);
 }
@@ -243,6 +254,7 @@ function match(b, s) {
   round.rush = Math.min(TOP, round.rush + 1);
   round.best = Math.max(round.best, round.run);
   round.got++;
+  round.hits.set(s.v, (round.hits.get(s.v) || 0) + 1);
   round.story.push([b.n.fr, s.v.id]);
   const top = bestFit(b.n, s.v), won = POINTS.find(p => round.run >= p[0])[1] + (top ? BEST : 0);
   round.points += won;
@@ -394,7 +406,7 @@ function begin() {
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
   field.replaceChildren();
   bubbles = []; waiting = [];
-  round = { ear: me.mode === 'sound', key: (me.mode === 'sound' ? 's' : '') + me.min, min: me.min, left: me.min * 60, points: 0, run: 0, rush: 0, pace: 1, used: new Set(), turn: between(...TURN), swap: between(1, 2), met: new Set(), showing: null, best: 0, got: 0, since: EVERY - .6, hold: 0, lately: [], story: [] };
+  round = { ear: me.mode === 'sound', key: (me.mode === 'sound' ? 's' : '') + me.min, min: me.min, left: me.min * 60, points: 0, run: 0, rush: 0, pace: 1, used: new Set(), hits: new Map(), rest: new Map(), retry: 0, turn: between(...TURN), swap: between(1, 2), met: new Set(), showing: null, best: 0, got: 0, since: EVERY - .6, hold: 0, lately: [], story: [] };
   tip();
   dealVerbs();
   count();
