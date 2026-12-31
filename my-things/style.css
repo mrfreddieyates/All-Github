@@ -95,8 +95,8 @@ dialog[open]{display:flex;flex-direction:column;gap:12px}
 #start.tall{height:calc(100dvh - 24px);overflow:hidden}
 #notes{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
 #notes>p{font-size:15px;line-height:1.25}
-#notes input,.note{width:100%;min-height:44px;padding:4px 12px;border:2px solid #b9c6da;border-radius:14px;background:#fff;color:#111;font-family:inherit;font-size:17px;font-weight:500;line-height:1.2;user-select:text;-webkit-user-select:text;touch-action:auto}
-#notes input:focus,.note:focus{outline:0;border-color:#10264d;background:#fffbe6}
+#notes input,#login input,.note{width:100%;min-height:44px;padding:4px 12px;border:2px solid #b9c6da;border-radius:14px;background:#fff;color:#111;font-family:inherit;font-size:17px;font-weight:500;line-height:1.2;user-select:text;-webkit-user-select:text;touch-action:auto}
+#notes input:focus,#login input:focus,.note:focus{outline:0;border-color:#10264d;background:#fffbe6}
 #find{flex:none}
 #list{flex:1;min-height:0;overflow-y:auto;margin:0 -20px -20px;padding:0 20px 20px;-webkit-overflow-scrolling:touch}
 #list h3{margin:10px 0 4px}
@@ -151,3 +151,13 @@ dialog .x{width:44px;padding:0;border-color:transparent}
 @media(max-height:460px){h1 small{display:none}#verbs{grid-template-columns:1fr 1fr 58px 1fr 1fr;gap:18px;max-width:1000px}#verbs .card{min-height:62px;font-size:16px;padding:2px 4px}#verbs .card.long{font-size:13px;line-height:1}#verbs .card .pic{width:22px;height:22px}#verbs .card:nth-of-type(3){grid-column:4}#hub{width:54px;height:54px;margin:-27px 0 0 -27px;font-size:18px}header{padding-top:4px;padding-bottom:4px}#say{height:36px}#demo{display:none}dialog[open]{gap:9px;padding:14px 18px}#modes{margin:-14px -18px 2px}#modes button{flex-direction:row;gap:6px;min-height:40px}#notes>p{display:none}#corner>div{gap:6px;padding:12px 16px}#corner [data-go]{min-height:44px}#corner .big{min-height:46px}#corner h2{display:none}#show .notes{margin:6px -14px -8px;padding:4px 12px 6px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){#demo .ball,#stage button{animation:none}#bar i{transition:none}}
 @media(max-width:350px){h1{font-size:22px}h1 small{font-size:12px}#pause,#menu{padding:2px 12px}#verbs{column-gap:52px}#verbs .card{font-size:16px}#verbs .card.long{font-size:15px}}
+.login{display:flex;align-items:center;justify-content:center;gap:10px;flex:none;font-weight:700}
+#corner .login{justify-content:flex-start;gap:12px;min-height:52px;font-size:18px;border-color:#b9c6da;text-align:left}
+.login span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.login .pic{width:24px;height:24px}
+.login[hidden],#login [hidden]{display:none}
+#form,#inside{display:flex;flex-direction:column;gap:12px}
+#form label{display:flex;flex-direction:column;gap:3px;font-weight:700}
+#login{overflow-y:auto}
+#told:empty{display:none}
+#told{font-weight:700}
