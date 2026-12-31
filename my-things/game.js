@@ -1,13 +1,14 @@
 {
 const $ = id => document.getElementById(id), field = $('field');
 const KEY = 'my-things';
-const SECONDS = [4, 6];      // how long a bubble takes to come down
+const SECONDS = [11, 14];    // how long a bubble takes to come down at first
+const FASTER = .1, TOP = 10; // each right answer in a row makes the bubbles this much faster, up to 10 of them
 const EVERY = 4, MOST = 5;   // a new bubble every 4 seconds, and never more than 5 at a time
 const SLOTS = 4;             // verbs on the screen
 const STAY = [4, 6];         // nouns a verb gets before another verb takes its place
 const FIRST = 15, NEXT = 5;  // nouns to begin with, and how many open each time
 const TO_OPEN = 10;          // right answers that open the next nouns
-const SHOW = 2.8;            // seconds that a new combination stays big on the screen, while the bubbles wait
+const SLOW = .8;             // speed of the voice while the pop-up shows
 const ROOM = 6;              // nouns the four verbs on the screen should have between them
 const POINTS = [[10, 20], [5, 15], [0, 10]]; // this many right in a row: points for a match
 const STORY_LINES = 10, STORY_PRIZE = [5, 20], PICK = 4000;
@@ -18,10 +19,14 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
 
 // What this browser remembers. high: best score for each length. seen and shown: how often each noun and verb came by.
 // open: how many nouns are in the game. right: right answers since the last ones opened. story: [noun, verb] pairs of the last day.
-// pairs: every combination matched so far
-let me = { min: 2, high: {}, seen: {}, shown: {}, open: FIRST, right: 0, story: [], pairs: [] };
+// from: how many nouns the game began with
+let me = { min: 2, high: {}, seen: {}, shown: {}, open: FIRST, right: 0, story: [] };
 try { me = { ...me, ...JSON.parse(localStorage.getItem(KEY)) } } catch (e) {}
-if (me.open === 20 && !me.pairs.length) { me.open = FIRST; me.right = 0 } // the game used to begin with 20 nouns
+if (!me.from) { // the game used to begin with 20 nouns
+  if (me.open === 20 && !me.pairs?.length) { me.open = FIRST; me.right = 0 }
+  me.from = FIRST;
+  delete me.pairs;
+}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)) } catch (e) {} };
 
 let verbs = [], nouns = [], links = [], art = {};
@@ -210,6 +215,7 @@ function tell(n, v) { // the word is shown now, in its sentence, with the Englis
 }
 function match(b, s) {
   round.run++;
+  round.rush = Math.min(TOP, round.rush + 1);
   round.best = Math.max(round.best, round.run);
   round.got++;
   round.story.push([b.n.fr, s.v.id]);
@@ -223,25 +229,57 @@ function match(b, s) {
   float('+' + won, x, y);
   if (round.run % 5) Sound.coin(); else { Sound.jackpot(); burst(x, y) }
   tell(b.n, s.v);
-  const pair = b.n.fr + '|' + s.v.id;
-  if (!me.pairs.includes(pair)) { me.pairs.push(pair); show(b.n, s.v) }
-  Sound.say(b.n.yes[s.v.id][0]);
+  if (round.met.has(b.n)) Sound.say(b.n.yes[s.v.id][0]);
+  else { round.met.add(b.n); show(b.n, s.v) }
   learn();
 }
-// A combination matched for the first time: the verb and the noun, each big with its picture
+// The first match of a noun in this round: the verb and the noun roll in, bump together, and their words
+// light up while the voice says them slowly. The bubbles wait until it is done.
 function show(n, v) {
-  const [french, english] = n.yes[v.id];
-  const part = (pic, text, kind) => { const d = document.createElement('div'), b = document.createElement('b'); d.className = kind; b.textContent = curly(text); b.lang = 'fr'; d.append(picture(pic), b); return d };
-  const en = document.createElement('p');
-  en.textContent = english;
-  $('show').replaceChildren(part(v.pic, v.fr, 'verb'), part(n.pic, french.slice(v.fr.length + 1), 'noun'), en);
-  $('show').hidden = false;
-  round.hold = SHOW;
-  if (!still.matches) [...$('show').children].forEach((e, i) => e.animate([{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }], { duration: 340, delay: i * 160, fill: 'backwards' }));
+  const [french, english] = n.yes[v.id], card = $('show'), make = (tag, name, ...inside) => { const e = document.createElement(tag); e.className = name; e.append(...inside); return e };
+  const verb = make('div', 'disc verb', picture(v.pic)), noun = make('div', 'disc noun', picture(n.pic)), ring = make('i', 'ring');
+  const rays = [...Array(10)].map(() => make('i', 'ray'));
+  const words = (text, kind) => make('span', kind, ...curly(text).split(' ').flatMap((w, i) => i ? [' ', make('b', '', w)] : [make('b', '', w)]));
+  const line = make('p', 'line', words(v.fr, 'verb'), ' ', words(french.slice(v.fr.length + 1), 'noun')), en = make('p', 'en', english);
+  line.lang = 'fr';
+  card.getAnimations().forEach(a => a.cancel());
+  card.replaceChildren(make('div', 'meet', ring, ...rays, verb, noun), line, en);
+  card.hidden = false;
+  const mine = round.showing = {};
+  round.hold = 8; // at most: it ends with the voice
+  if (!still.matches) {
+    const roll = (el, side) => el.animate([
+      { transform: `translateX(${side * 190}px) rotate(${side * 300}deg)`, opacity: 0, easing: 'cubic-bezier(.5,0,.9,.6)' },
+      { transform: `translateX(${side * -9}px) rotate(0deg) scale(.86,1.12)`, opacity: 1, offset: .5, easing: 'ease-out' },
+      { transform: `translateX(${side * 15}px) rotate(${side * 14}deg) scale(1.06,.96)`, offset: .72, easing: 'ease-in-out' },
+      { transform: 'none' }], { duration: 760, fill: 'backwards' });
+    roll(verb, -1);
+    roll(noun, 1);
+    ring.animate([{ transform: 'scale(.2)', opacity: 1 }, { transform: 'scale(2.1)', opacity: 0 }], { duration: 620, delay: 370, fill: 'forwards', easing: 'ease-out' });
+    rays.forEach((r, i) => { const turn = `rotate(${i * 36 + 18}deg)`; r.animate([{ transform: `${turn} translateY(-24px) scaleY(.2)`, opacity: 1 }, { transform: `${turn} translateY(-74px) scaleY(1)`, opacity: 1, offset: .5 }, { transform: `${turn} translateY(-100px) scaleY(.1)`, opacity: 0 }], { duration: 560, delay: 370, fill: 'forwards', easing: 'ease-out' }) });
+    card.animate([{ transform: 'scale(.1,.3)', opacity: 0 }, { transform: 'scale(1.06,.94)', opacity: 1, offset: .6 }, { transform: 'none', opacity: 1 }], { duration: 340, delay: 360, fill: 'backwards', easing: 'ease-out', pseudoElement: '::before' });
+    let at = 480;
+    for (const w of line.querySelectorAll('b')) {
+      w.animate([{ transform: 'translateY(16px) rotate(-7deg)', opacity: 0 }, { transform: 'translateY(-5px) rotate(2deg) scale(1.12)', opacity: 1, offset: .55 }, { transform: 'none', opacity: 1 }], { duration: 380, delay: at, fill: 'backwards', easing: 'ease-out' });
+      at += 90 + w.textContent.length * 55 / SLOW;
+    }
+    en.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: at, fill: 'backwards' });
+  }
+  setTimeout(async () => {
+    if (!on || round.showing !== mine) return;
+    await Sound.say(french, SLOW);
+    if (round.showing === mine) round.hold = Math.min(round.hold, .6);
+  }, still.matches ? 0 : 420);
 }
 function shown() { // the bubbles fall again
+  const card = $('show');
   round.hold = 0;
-  $('show').hidden = true;
+  if (round.showing) {
+    round.showing = null;
+    const gone = () => { if (!round.showing) card.hidden = true };
+    if (still.matches || !on) gone();
+    else card.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(1.06)', opacity: 1, offset: .3 }, { transform: 'translateY(40px) scale(.2)', opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).onfinish = gone;
+  }
   if (round.news) news();
 }
 function news() {
@@ -270,7 +308,7 @@ function count() {
   $('count').textContent = `${me.open} of ${nouns.length} things` + (me.open < nouns.length ? ` · ${TO_OPEN - me.right} right to open more` : '');
 }
 function miss(b, s) { // the wrong verb: no points, and the bubble goes back up and keeps falling
-  round.run = 0;
+  round.run = round.rush = 0;
   again(b.n);
   Sound.wrong();
   flash(s, 'no');
@@ -280,6 +318,7 @@ function miss(b, s) { // the wrong verb: no points, and the bubble goes back up 
 const again = n => { me.seen[n.fr] = Math.max(0, (me.seen[n.fr] || 0) - 1) }; // it comes back sooner
 function landed(b) { // nobody caught it: it fades away and comes back later
   again(b.n);
+  round.rush = Math.max(0, round.rush - 2); // too fast: a little slower again
   Sound.land();
   leave(b, t => [{ transform: t, opacity: .7 }, { transform: t.replace(/scale\(.*/, 'scale(1.15)'), opacity: .3, offset: .3 }, { transform: t.replace(/scale\(.*/, 'scale(1.3)'), opacity: 0 }], 600);
 }
@@ -318,7 +357,7 @@ function begin() {
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
   field.replaceChildren();
   bubbles = []; waiting = [];
-  round = { min: me.min, left: me.min * 60, points: 0, run: 0, best: 0, got: 0, since: EVERY - .6, hold: 0, lately: [], story: [] };
+  round = { min: me.min, left: me.min * 60, points: 0, run: 0, rush: 0, pace: 1, met: new Set(), showing: null, best: 0, got: 0, since: EVERY - .6, hold: 0, lately: [], story: [] };
   tip();
   dealVerbs();
   count();
@@ -350,12 +389,13 @@ function frame(now) {
   const dt = Math.min(.05, (now - before) / 1000), m = measure();
   before = now;
   round.left = Math.max(0, round.left - dt);
-  const fall = round.hold > 0 ? 0 : dt; // the day goes on while a new combination shows, but the bubbles wait
+  round.pace += (1 + round.rush * FASTER - round.pace) * Math.min(1, dt * 2);
+  const fall = round.hold > 0 ? 0 : dt; // the day goes on while the pop-up shows, but the bubbles wait
   if (round.hold > 0 && (round.hold -= dt) <= 0) shown();
   round.since += fall;
   clock();
   for (const b of [...bubbles]) {
-    b.t += fall;
+    b.t += fall * round.pace;
     if (b.held) { const r = m.d / 2, y = r + 2 + Math.min(1, b.t / b.life) * Math.max(0, m.floor - m.d); b.dy = b.held.dy === undefined ? b.held.by - y : b.held.by + b.held.dy - y } // it stays under the finger
     else { b.dx *= Math.exp(-dt * 12); b.dy *= Math.exp(-dt * 12) }
     place(b, m, now);
