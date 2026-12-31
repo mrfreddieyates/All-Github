@@ -51,6 +51,12 @@ h1 small{display:block;font-size:14px;line-height:1.2;font-weight:600}
 .b.held{z-index:4;cursor:grabbing;box-shadow:inset 0 0 0 3px #ffe066,0 14px 26px #10264d55}
 .b.no{box-shadow:inset 0 0 0 4px #c21844,0 6px 14px #10264d30}
 .b.out{pointer-events:none}
+.b.ear,#demo .ball.ear{background:radial-gradient(circle at 36% 30%,#ffffffb8,#fff0 46%),var(--c,#6fd986)}
+.b.found{z-index:4;background:#fff;box-shadow:inset 0 0 0 6px var(--c),0 6px 14px #10264d30}
+.b.talk::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:4px solid #10264d;animation:talk .7s ease-out infinite}
+.talk .wave{animation:wave .7s ease-in-out infinite}.talk .wave+.wave{animation-delay:.15s}
+@keyframes talk{from{transform:scale(.92);opacity:.8}to{transform:scale(1.18);opacity:0}}
+@keyframes wave{50%{opacity:.15}}
 #say{margin:0;height:46px;padding:0 10px 4px;display:grid;place-items:center;text-align:center;font-weight:600;font-size:17px;line-height:1.1;pointer-events:none}
 #say span{background:#fffffff0;border-radius:18px;padding:5px 14px}#say span:empty{display:none}
 #say b,#lines b{font-weight:800;color:#b3123c}#say small{font-size:15px;color:#0b5d8f;margin-left:.4em}
@@ -70,7 +76,12 @@ h1 small{display:block;font-size:14px;line-height:1.2;font-weight:600}
 .coin{position:fixed;left:0;top:0;z-index:5;width:20px;height:20px;border-radius:50%;background:#ffcf33;box-shadow:inset 0 0 0 3px #e59a00;pointer-events:none}
 dialog{border:0;border-radius:24px;padding:20px;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);background:#fff}
 dialog[open]{display:flex;flex-direction:column;gap:12px}
+#modes{display:grid;grid-template-columns:1fr 1fr;flex:none;gap:0;margin:-20px -20px 4px;background:#dbe3f0}
+#modes button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border:0;border-radius:0;background:none;font-size:18px;font-weight:700;color:#4a5b7c}
+#modes [aria-pressed=true]{background:#fff;color:#10264d;font-weight:800;box-shadow:inset 0 5px 0 #ffc21f}
+#modes .pic{width:26px;height:26px}
 dialog::backdrop{background:#0b1a4988}
+#st:focus{outline:none}
 dialog h2{margin:0;font-size:27px;font-weight:800;line-height:1.1}
 dialog h3{margin:0;font-size:18px;font-weight:800;line-height:1.2}
 dialog p{margin:0}
@@ -107,6 +118,6 @@ dialog .x{width:44px;padding:0;border-color:transparent}
 #lines{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1;min-height:0;font-size:18px;line-height:1.2}
 #lines li{padding:8px 12px;border-radius:14px}#lines li:last-child{background:#fff3c4}#lines small{display:block;font-size:15px;color:#0b5d8f}
 [hidden]{display:none!important}
-@media(max-height:460px){h1 small{display:none}#verbs{grid-template-columns:1fr 1fr 58px 1fr 1fr;gap:18px;max-width:1000px}#verbs .card{min-height:62px;font-size:16px;padding:2px 4px}#verbs .card.long{font-size:13px;line-height:1}#verbs .card .pic{width:22px;height:22px}#verbs .card:nth-of-type(3){grid-column:4}#hub{width:54px;height:54px;margin:-27px 0 0 -27px;font-size:18px}header{padding-top:4px;padding-bottom:4px}#say{height:36px}#demo{display:none}dialog[open]{gap:9px;padding:14px 18px}}
+@media(max-height:460px){h1 small{display:none}#verbs{grid-template-columns:1fr 1fr 58px 1fr 1fr;gap:18px;max-width:1000px}#verbs .card{min-height:62px;font-size:16px;padding:2px 4px}#verbs .card.long{font-size:13px;line-height:1}#verbs .card .pic{width:22px;height:22px}#verbs .card:nth-of-type(3){grid-column:4}#hub{width:54px;height:54px;margin:-27px 0 0 -27px;font-size:18px}header{padding-top:4px;padding-bottom:4px}#say{height:36px}#demo{display:none}dialog[open]{gap:9px;padding:14px 18px}#modes{margin:-14px -18px 2px}#modes button{min-height:44px}}
 @media(prefers-reduced-motion:reduce){#demo .ball,#stage button{animation:none}#bar i{transition:none}}
 @media(max-width:350px){#verbs{column-gap:52px}#verbs .card{font-size:16px}#verbs .card.long{font-size:15px}}

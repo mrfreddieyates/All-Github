@@ -14,15 +14,16 @@ const ROOM = 6;              // nouns the four verbs on the screen should have b
 const POINTS = [[10, 20], [5, 15], [0, 10]]; // this many right in a row: points for a verb that fits
 const BEST = 10;             // more points when it is a best fit
 const STORY_LINES = 10, STORY_PRIZE = [5, 20], PICK = 4000;
+const COLORS = ['#ff8474', '#ffab4a', '#ffdf4d', '#6fd986', '#3fd0ca', '#6aaeff', '#b38cff', '#ff8fcb']; // bubbles of the sound mode
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const between = (a, b) => a + (Math.random() * (b - a + 1) | 0);
 const shuffle = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 const pause = ms => new Promise(r => setTimeout(r, ms));
 
-// What this browser remembers. high: best score for each length. seen and shown: how often each noun and verb came by.
+// What this browser remembers. mode: pictures or sound. high: best score for each length (for the sound mode: s1, s2...). seen and shown: how often each noun and verb came by.
 // open: how many nouns are in the game. right: right answers since the last ones opened. story: [noun, verb] pairs of the last day.
 // from: how many nouns the game began with
-let me = { min: 2, high: {}, seen: {}, shown: {}, open: FIRST, right: 0, story: [] };
+let me = { mode: 'pictures', min: 2, high: {}, seen: {}, shown: {}, open: FIRST, right: 0, story: [] };
 try { me = { ...me, ...JSON.parse(localStorage.getItem(KEY)) } } catch (e) {}
 if (!me.from) { // the game used to begin with 20 nouns
   if (me.open === 20 && !me.pairs?.length) { me.open = FIRST; me.right = 0 }
@@ -144,12 +145,18 @@ function drop() {
   el.className = 'b';
   el.setAttribute('aria-label', n.fr);
   el.lang = 'fr';
-  el.append(picture(n.pic));
+  if (round.ear) { // only a speaker, on a color that no other bubble has now
+    el.classList.add('ear');
+    const free = COLORS.filter(c => !bubbles.some(b => b.color === c));
+    el.color = free[Math.random() * free.length | 0];
+    el.style.setProperty('--c', el.color);
+  }
+  el.append(picture(round.ear ? 'SPEAKER' : n.pic));
   // Lanes across the screen: take the emptiest one
   const lanes = Math.max(2, Math.min(7, Math.floor(W / (d + 6)))), wide = Math.min(W, lanes * (d + 40)), at = k => (W - wide) / 2 + wide * (k + .5) / lanes;
   const crowd = k => bubbles.reduce((sum, b) => sum + (Math.abs(b.x - at(k)) < d ? 2 - b.t / b.life : 0), 0);
   const lane = shuffle([...Array(lanes).keys()]).sort((a, b) => crowd(a) - crowd(b))[0];
-  const b = { n, el, x: at(lane), y: 0, dx: 0, dy: 0, t: 0, life: SECONDS[0] + Math.random() * (SECONDS[1] - SECONDS[0]), sway: Math.random() * 6, held: null };
+  const b = { n, el, color: el.color, x: at(lane), y: 0, dx: 0, dy: 0, t: 0, life: SECONDS[0] + Math.random() * (SECONDS[1] - SECONDS[0]), sway: Math.random() * 6, held: null };
   bubbles.push(b);
   waiting.push(b);
   field.append(el);
@@ -158,6 +165,11 @@ function drop() {
   me.seen[n.fr] = (me.seen[n.fr] || 0) + 1;
   round.lately = [...round.lately, n].slice(-4);
   round.since = 0;
+}
+function speak(b) { // the bubble that is heard shows it
+  field.querySelectorAll('.talk').forEach(e => e.classList.remove('talk'));
+  b.el.classList.add('talk');
+  Sound.say(b.n.fr).then(() => { if (Sound.free()) b.el.classList.remove('talk') });
 }
 function place(b, m, now) {
   const r = m.d / 2, p = Math.min(1, b.t / b.life);
@@ -196,7 +208,7 @@ function grab(b) {
     if (!on || b.over) return;
     const s = !lost && h.far > 8 ? under(h.px, h.py) : null;
     if (s) return b.n.yes[s.v.id] ? match(b, s) : miss(b, s);
-    if (h.far <= 8 && !lost) { waiting = waiting.filter(w => w !== b); Sound.say(b.n.fr) } // a tap says it again
+    if (h.far <= 8 && !lost) { waiting = waiting.filter(w => w !== b); speak(b) } // a tap says it again
     b.t = Math.min(b.t, b.life - .7); // let go over nothing: a moment to catch it again
   };
   el.addEventListener('pointerup', e => release(e, false));
@@ -235,7 +247,11 @@ function match(b, s) {
   round.points += won;
   score();
   const r = s.el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top;
-  leave(b, t => [{ transform: t, opacity: 1 }, { transform: t.replace(/scale\(.*/, 'scale(.15)'), opacity: .2 }], 200);
+  if (round.ear) { // now the picture shows
+    b.el.replaceChildren(picture(b.n.pic));
+    b.el.classList.add('found');
+    leave(b, t => [{ transform: t }, { transform: t.replace(/scale\(.*/, 'scale(1.25)'), offset: .15 }, { transform: t.replace(/scale\(.*/, 'scale(1.1)'), opacity: 1, offset: .75 }, { transform: t.replace(/scale\(.*/, 'scale(.15)'), opacity: 0 }], 1100);
+  } else leave(b, t => [{ transform: t, opacity: 1 }, { transform: t.replace(/scale\(.*/, 'scale(.15)'), opacity: .2 }], 200);
   flash(s, 'yes');
   s.pluck = performance.now();
   float((top ? 'Best fit! +' : '+') + won, x, y);
@@ -361,7 +377,7 @@ function burst(x, y) {
 
 // ---- The day ----
 function score() {
-  const high = me.high[round.min] || 0;
+  const high = me.high[round.key] || 0;
   $('points').textContent = round.points;
   $('goal').textContent = !high ? 'Points' : round.points > high ? 'New best!' : `Best ${high}`;
 }
@@ -376,7 +392,7 @@ function begin() {
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
   field.replaceChildren();
   bubbles = []; waiting = [];
-  round = { min: me.min, left: me.min * 60, points: 0, run: 0, rush: 0, pace: 1, used: new Set(), turn: between(...TURN), swap: between(1, 2), met: new Set(), showing: null, best: 0, got: 0, since: EVERY - .6, hold: 0, lately: [], story: [] };
+  round = { ear: me.mode === 'sound', key: (me.mode === 'sound' ? 's' : '') + me.min, min: me.min, left: me.min * 60, points: 0, run: 0, rush: 0, pace: 1, used: new Set(), turn: between(...TURN), swap: between(1, 2), met: new Set(), showing: null, best: 0, got: 0, since: EVERY - .6, hold: 0, lately: [], story: [] };
   tip();
   dealVerbs();
   count();
@@ -422,7 +438,7 @@ function frame(now) {
   }
   changeVerbs(dt);
   if (round.since >= EVERY && bubbles.length < MOST) drop();
-  if (waiting.length && !(round.hold > 0) && Sound.free()) Sound.say(waiting.shift().n.fr);
+  if (waiting.length && !(round.hold > 0) && Sound.free()) speak(waiting.shift());
   if (round.left <= 0) return over();
   requestAnimationFrame(frame);
 }
@@ -438,13 +454,13 @@ function over() {
   $('row').textContent = round.best;
   round.pays = me.story.length > 0;
   $('hear').hidden = !round.pays;
-  $('record').textContent = rank() ? 'New best score!' : round.points ? `Best for ${round.min} min: ${me.high[round.min]}` : 'No matches this time. Try again!';
+  $('record').textContent = rank() ? 'New best score!' : round.points ? `Best for ${round.min} min: ${me.high[round.key]}` : 'No matches this time. Try again!';
   Sound.jackpot();
   $('done').showModal();
 }
 function rank() { // true for a new high score
-  const better = round.points > (me.high[round.min] || 0);
-  if (better) me.high[round.min] = round.points;
+  const better = round.points > (me.high[round.key] || 0);
+  if (better) me.high[round.key] = round.points;
   save();
   return better;
 }
@@ -530,12 +546,23 @@ function closeStory() {
 
 // ---- Buttons ----
 function lengths() { for (const b of $('long').children) b.setAttribute('aria-pressed', +b.dataset.min === me.min) }
+function modes() {
+  const ear = me.mode === 'sound', ball = $('demo').querySelector('.ball');
+  for (const b of $('modes').children) b.setAttribute('aria-pressed', b.dataset.mode === me.mode);
+  $('st').textContent = ear ? 'Drag each sound to its verb' : 'Drag each picture to its verb';
+  $('how').textContent = ear ? 'Listen: the bubbles only have a sound, and each has its own color. The picture shows when you match it. Tap a bubble or a verb to hear it again.'
+    : 'You hear each thing as it floats down. Pick a verb that makes sense: you can wash a plate, but you can’t sweep it. Tap a bubble or a verb to hear it again.';
+  ball.classList.toggle('ear', ear);
+  paint(ball.firstElementChild, ear ? 'SPEAKER' : 'fork-and-knife-with-plate');
+}
 function menu() {
   lengths();
+  modes();
   $('again').hidden = !me.story.length;
   if (!$('start').open) $('start').showModal();
 }
 $('long').addEventListener('click', e => { const m = +e.target.dataset.min; if (m) { me.min = m; save(); lengths() } });
+$('modes').addEventListener('click', e => { const m = e.target.closest('button')?.dataset.mode; if (m) { me.mode = m; save(); modes() } });
 $('play').addEventListener('click', begin);
 $('again').addEventListener('click', () => { Sound.wake(); if (round) round.pays = false; story() });
 $('hear').addEventListener('click', () => { Sound.wake(); $('done').close(); story() });
@@ -564,6 +591,7 @@ Promise.all([get('words'), get('pictures'), get('audio').catch(() => [])]).then(
   Sound.addClips(audio);
   get('sentences').then(Sound.addClips).catch(() => {}); // they load while the first bubbles fall
   document.querySelectorAll('[data-pic]').forEach(e => paint(e, e.dataset.pic));
+  modes();
   count();
   $('play').disabled = false;
   $('play').textContent = 'Play';
