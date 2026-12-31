@@ -5,7 +5,8 @@ const SECONDS = [11, 14];    // how long a bubble takes to come down at first
 const FASTER = .1, TOP = 10; // each right answer in a row makes the bubbles this much faster, up to 10 of them
 const EVERY = 4, MOST = 5;   // a new bubble every 4 seconds, and never more than 5 at a time
 const SLOTS = 4;             // verbs on the screen
-const STAY = [4, 6];         // nouns a verb gets before another verb takes its place
+const LIST = 'NRLEPVBMDUJG'; // the 12 verbs in the game, by their letters in tools/words.txt
+const TURN = [25, 45];       // seconds until 1 or 2 of the verbs make room for others from the list
 const FIRST = 15, NEXT = 5;  // nouns to begin with, and how many open each time
 const TO_OPEN = 10;          // right answers that open the next nouns
 const SLOW = .8;             // speed of the voice while the pop-up shows
@@ -44,22 +45,24 @@ const least = (list, count) => shuffle(list).sort((a, b) => (count[a.fr] || 0) -
 
 // ---- The verbs at the bottom ----
 // words.json says for each noun which verbs sound natural with it (yes) and which are possible but odd (odd).
-// A noun only comes down while one of its natural verbs is there and none of the odd ones, so wrong is always really wrong.
+// A noun only comes down while one of its natural verbs is there. An odd one gives no points, but does not count as wrong.
 const inPlay = () => nouns.slice(0, me.open);
-const fits = (n, four) => four.some(v => n.yes[v.id]) && !four.some(v => n.odd.includes(v.id));
+const fits = (n, four) => four.some(v => n.yes[v.id]);
 const playable = four => inPlay().filter(n => fits(n, four));
 // How good four verbs are together: the nouns that came by least count most, and each verb needs nouns of its own
 function worth(four) {
   const list = playable(four), fewest = Math.min(...inPlay().map(n => me.seen[n.fr] || 0)), own = Math.min(...four.map(v => list.filter(n => n.yes[v.id]).length));
   if (!own || list.length < 5) return own + list.length - 1000; // too few nouns: only if there is nothing better
   const easy = list.filter(n => four.filter(v => n.yes[v.id]).length > 2).length; // nearly any verb would do
-  return Math.min(ROOM, list.length) * 2 + Math.min(2, own) * 6 + list.reduce((sum, n) => sum + 9 / (1 + (me.seen[n.fr] || 0) - fewest) ** 2, 0) - easy - four.reduce((sum, v) => sum + (me.shown[v.fr] || 0), 0) / 4;
+  const odd = list.reduce((sum, n) => sum + four.filter(v => n.odd.includes(v.id)).length, 0) / list.length; // better few odd ones
+  return Math.min(ROOM, list.length) * 2 + Math.min(2, own) * 6 + list.reduce((sum, n) => sum + 9 / (1 + (me.seen[n.fr] || 0) - fewest) ** 2, 0) - easy - odd * 4 - four.reduce((sum, v) => sum + (me.shown[v.fr] || 0), 0) / 4;
 }
-function newVerb(slot) { // one that leaves every noun in the air a natural verb, and is not an odd one for it
-  const rest = board.filter((s, i) => i !== slot).map(s => s.v), air = bubbles.map(b => b.n);
-  const could = verbs.filter(v => v !== board[slot].v && !rest.includes(v) && air.every(n => fits(n, [...rest, v])));
-  const best = could.map(v => [worth([...rest, v]) + Math.random() * 3, v]).sort((a, b) => b[0] - a[0])[0];
-  return best?.[0] > -500 ? best[1] : null;
+// New verbs for these places on the board. Every noun in the air keeps a natural verb
+function newVerbs(slots) {
+  const now = board.map(s => s.v), stay = now.filter((v, i) => !slots.includes(i)), air = bubbles.map(b => b.n), could = verbs.filter(v => !now.includes(v));
+  const sets = slots.length === 1 ? could.map(v => [v]) : could.flatMap((v, i) => could.slice(i + 1).map(w => [v, w]));
+  return sets.filter(set => air.every(n => fits(n, [...stay, ...set])))
+    .map(set => ({ slots, set, worth: worth([...stay, ...set]) + set.filter(v => !round.used.has(v)).length * 12 / set.length + Math.random() * 3 }));
 }
 function putVerb(slot, v) {
   const old = board[slot]?.el, el = document.createElement('button'), text = document.createElement('span');
@@ -67,7 +70,7 @@ function putVerb(slot, v) {
   text.textContent = curly(v.fr);
   text.lang = 'fr';
   el.append(picture(v.pic), text);
-  const s = board[slot] = { v, el, text, left: between(...STAY) };
+  const s = board[slot] = { v, el, text, left: Math.max(0, ...board.map(s => s ? s.left + 1 : 0)) };
   el.addEventListener('click', () => { // hear it again, with the English
     if (!on) return;
     Sound.say(v.fr);
@@ -78,6 +81,7 @@ function putVerb(slot, v) {
     s.back = setTimeout(() => { el.classList.remove('eng'); text.textContent = curly(v.fr); text.lang = 'fr' }, 1300);
   });
   me.shown[v.fr] = (me.shown[v.fr] || 0) + 1;
+  round.used.add(v);
   if (old) old.replaceWith(el); else $('verbs').append(el);
   s.pluck = performance.now();
   if (!still.matches) el.animate([{ transform: 'scale(.4)', opacity: 0 }, { transform: 'scale(1.06)', opacity: 1, offset: .7 }, { transform: 'none' }], 320);
@@ -104,11 +108,16 @@ function float4(now) {
   requestAnimationFrame(float4);
 }
 requestAnimationFrame(float4);
-function changeVerbs() { // a verb that had its nouns makes room for another, one at a time
-  const i = board.findIndex(s => s.left <= 0);
-  if (i < 0 || bubbles.some(b => b.held)) return; // never while a bubble is on its way to a verb
-  const v = newVerb(i);
-  if (v) putVerb(i, v); else board[i].left = 2;
+function changeVerbs(dt) { // every 25 to 45 seconds, 1 or 2 new verbs
+  if ((round.turn -= dt) > 0 || bubbles.some(b => b.held)) return; // never while a bubble is on its way to a verb
+  const one = [[0], [1], [2], [3]], two = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]];
+  const best = places => places.flatMap(newVerbs).sort((a, b) => b.worth - a.worth).find(c => c.worth > -500);
+  const change = round.swap > 1 && best(two) || best(one);
+  if (!change) return void (round.turn = .3); // each would leave a bubble in the air without a verb: try again in a moment
+  change.slots.forEach((slot, i) => putVerb(slot, change.set[i]));
+  Sound.pop(1.7, .2);
+  round.turn = between(...TURN);
+  round.swap = between(1, 2);
 }
 
 // ---- The bubbles ----
@@ -307,13 +316,17 @@ function openMore() { // the new nouns come a few times more than the others at 
 function count() {
   $('count').textContent = `${me.open} of ${nouns.length} things` + (me.open < nouns.length ? ` · ${TO_OPEN - me.right} right to open more` : '');
 }
-function miss(b, s) { // the wrong verb: no points, and the bubble goes back up and keeps falling
+function miss(b, s) { // no points, and the bubble goes back up and keeps falling
+  b.el.classList.add('no');
+  setTimeout(() => b.el.classList.remove('no'), 500);
+  if (b.n.odd.includes(s.v.id)) { // one can say it, but another verb here is what people say: the streak goes on
+    tip('Possible, but not the best fit');
+    return Sound.land();
+  }
   round.run = round.rush = 0;
   again(b.n);
   Sound.wrong();
   flash(s, 'no');
-  b.el.classList.add('no');
-  setTimeout(() => b.el.classList.remove('no'), 500);
 }
 const again = n => { me.seen[n.fr] = Math.max(0, (me.seen[n.fr] || 0) - 1) }; // it comes back sooner
 function landed(b) { // nobody caught it: it fades away and comes back later
@@ -357,7 +370,7 @@ function begin() {
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
   field.replaceChildren();
   bubbles = []; waiting = [];
-  round = { min: me.min, left: me.min * 60, points: 0, run: 0, rush: 0, pace: 1, met: new Set(), showing: null, best: 0, got: 0, since: EVERY - .6, hold: 0, lately: [], story: [] };
+  round = { min: me.min, left: me.min * 60, points: 0, run: 0, rush: 0, pace: 1, used: new Set(), turn: between(...TURN), swap: between(1, 2), met: new Set(), showing: null, best: 0, got: 0, since: EVERY - .6, hold: 0, lately: [], story: [] };
   tip();
   dealVerbs();
   count();
@@ -401,7 +414,7 @@ function frame(now) {
     place(b, m, now);
     if (b.t >= b.life && !b.held) landed(b);
   }
-  changeVerbs();
+  changeVerbs(dt);
   if (round.since >= EVERY && bubbles.length < MOST) drop();
   if (waiting.length && !(round.hold > 0) && Sound.free()) Sound.say(waiting.shift().n.fr);
   if (round.left <= 0) return over();
@@ -537,7 +550,7 @@ addEventListener('contextmenu', e => e.preventDefault());
 const get = name => fetch(name + '.json').then(r => { if (!r.ok) throw Error(r.status); return r.json() });
 Promise.all([get('words'), get('pictures'), get('audio').catch(() => [])]).then(([words, pictures, audio]) => { // without the recordings the device's voice reads
   art = Object.fromEntries(pictures);
-  verbs = words.filter(w => w.verb);
+  verbs = words.filter(w => LIST.includes(w.id));
   nouns = words.filter(w => w.yes);
   links = words.filter(w => w.link);
   Sound.setClips(audio);
