@@ -9,6 +9,7 @@ const LIST = 'NRLEPVBMDUJG'; // the 12 verbs in the game, by their letters in to
 const TURN = [25, 45];       // seconds until 1 or 2 of the verbs make room for others from the list
 const FIRST = 15, NEXT = 5;  // nouns to begin with, and how many open each time
 const TO_OPEN = 10;          // right answers that open the next nouns
+const LINGER = 2.1;          // seconds that the pop-up stays after the voice
 const SLOW = .8;             // speed of the voice while the pop-up shows
 const ROOM = 6;              // nouns the four verbs on the screen should have between them
 const POINTS = [[10, 20], [5, 15], [0, 10]]; // this many right in a row: points for a match
@@ -255,7 +256,7 @@ function show(n, v) {
   card.replaceChildren(make('div', 'meet', ring, ...rays, verb, noun), line, en);
   card.hidden = false;
   const mine = round.showing = {};
-  round.hold = 8; // at most: it ends with the voice
+  round.hold = 10; // at most: it ends with the voice
   if (!still.matches) {
     const roll = (el, side) => el.animate([
       { transform: `translateX(${side * 190}px) rotate(${side * 300}deg)`, opacity: 0, easing: 'cubic-bezier(.5,0,.9,.6)' },
@@ -272,12 +273,18 @@ function show(n, v) {
       w.animate([{ transform: 'translateY(16px) rotate(-7deg)', opacity: 0 }, { transform: 'translateY(-5px) rotate(2deg) scale(1.12)', opacity: 1, offset: .55 }, { transform: 'none', opacity: 1 }], { duration: 380, delay: at, fill: 'backwards', easing: 'ease-out' });
       at += 90 + w.textContent.length * 55 / SLOW;
     }
+    // The verb keeps moving: its picture and its words swell and shake a little, again and again
+    const alive = (el, size, tilt, delay) => el.animate([
+      { transform: 'none' }, { transform: `scale(${size}) rotate(${-tilt}deg)`, offset: .12 }, { transform: `scale(${size}) rotate(${tilt}deg)`, offset: .24 },
+      { transform: `scale(${size}) rotate(${-tilt * .8}deg)`, offset: .36 }, { transform: `scale(${size}) rotate(${tilt * .6}deg)`, offset: .48 }, { transform: 'none', offset: .64 }, { transform: 'none' }], { duration: 1000, delay, iterations: Infinity, easing: 'ease-in-out' });
+    alive(verb, 1.12, 6, 800);
+    line.querySelectorAll('.verb b').forEach(w => alive(w, 1.05, 2, at));
     en.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: at, fill: 'backwards' });
   }
   setTimeout(async () => {
     if (!on || round.showing !== mine) return;
     await Sound.say(french, SLOW);
-    if (round.showing === mine) round.hold = Math.min(round.hold, .6);
+    if (round.showing === mine) round.hold = Math.min(round.hold, LINGER);
   }, still.matches ? 0 : 420);
 }
 function shown() { // the bubbles fall again
@@ -285,7 +292,7 @@ function shown() { // the bubbles fall again
   round.hold = 0;
   if (round.showing) {
     round.showing = null;
-    const gone = () => { if (!round.showing) card.hidden = true };
+    const gone = () => { if (!round.showing) { card.hidden = true; card.replaceChildren() } };
     if (still.matches || !on) gone();
     else card.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(1.06)', opacity: 1, offset: .3 }, { transform: 'translateY(40px) scale(.2)', opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' }).onfinish = gone;
   }

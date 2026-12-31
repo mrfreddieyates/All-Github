@@ -32,7 +32,7 @@ h1 small{display:block;font-size:14px;line-height:1.2;font-weight:600}
 #show[hidden]{display:none}
 #show .meet{position:relative;display:flex;justify-content:center;height:92px;margin-top:-44px}
 #show .disc{display:grid;place-items:center;width:92px;height:92px;border-radius:50%;border:5px solid #10264d;background:#fff}
-#show .disc.verb{margin-right:-7px}#show .disc.noun{margin-left:-7px;background:#ffe066}
+#show .disc.verb{z-index:1;margin-right:-7px}#show .disc.noun{margin-left:-7px;background:#ffe066}
 #show .disc .pic{width:56px;height:56px}
 #show .ring,#show .ray{position:absolute;left:50%;top:50%;opacity:0;pointer-events:none}
 #show .ring{width:90px;height:90px;margin:-45px;border-radius:50%;border:7px solid #ffe066}
