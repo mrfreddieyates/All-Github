@@ -1,4 +1,4 @@
-// Every sound of the game. The French comes from audio.json: one short recording for each noun, verb and sentence.
+// Every sound of the game. The French comes from audio.json (nouns and verbs) and sentences.json: one short recording for each.
 // The device's own French voice only steps in when a recording is missing. The pops and coins are made here, note by note.
 const Sound = (() => {
   // On an iPhone, "playback" lets the page be heard with the silent switch on
@@ -110,5 +110,5 @@ const Sound = (() => {
     [523, 659, 784, 1047, 1319, 1568, 2093].forEach((f, i) => tone(t + i * .07, .32, .16, 'triangle', f, f));
     for (let i = 0; i < 16; i++) { const at = t + .18 + i * .062, f = 2100 + Math.random() * 1500; tone(at + .04, .24, .1, 'sine', f * 1.34, f * 1.34) }
   }
-  return { wake, say, slower, hush, free: () => !voice, pop, coin, wrong, land, jackpot, setClips: list => { clips = new Map(list) }, has: t => clips.has(t) };
+  return { wake, say, slower, hush, free: () => !voice, pop, coin, wrong, land, jackpot, addClips: list => list.forEach(([t, c]) => clips.set(t, c)), has: t => clips.has(t) };
 })();

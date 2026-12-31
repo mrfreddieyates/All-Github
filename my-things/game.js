@@ -5,14 +5,14 @@ const SECONDS = [11, 14];    // how long a bubble takes to come down at first
 const FASTER = .1, TOP = 10; // each right answer in a row makes the bubbles this much faster, up to 10 of them
 const EVERY = 4, MOST = 5;   // a new bubble every 4 seconds, and never more than 5 at a time
 const SLOTS = 4;             // verbs on the screen
-const LIST = 'NRLEPVBMDUJG'; // the 12 verbs in the game, by their letters in tools/words.txt
 const TURN = [25, 45];       // seconds until 1 or 2 of the verbs make room for others from the list
 const FIRST = 15, NEXT = 5;  // nouns to begin with, and how many open each time
 const TO_OPEN = 10;          // right answers that open the next nouns
 const LINGER = 2.1;          // seconds that the pop-up stays after the voice
 const SLOW = .8;             // speed of the voice while the pop-up shows
 const ROOM = 6;              // nouns the four verbs on the screen should have between them
-const POINTS = [[10, 20], [5, 15], [0, 10]]; // this many right in a row: points for a match
+const POINTS = [[10, 20], [5, 15], [0, 10]]; // this many right in a row: points for a verb that fits
+const BEST = 10;             // more points when it is a best fit
 const STORY_LINES = 10, STORY_PRIZE = [5, 20], PICK = 4000;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const between = (a, b) => a + (Math.random() * (b - a + 1) | 0);
@@ -45,18 +45,19 @@ const curly = t => t.replaceAll("'", '’');
 const least = (list, count) => shuffle(list).sort((a, b) => (count[a.fr] || 0) - (count[b.fr] || 0))[0];
 
 // ---- The verbs at the bottom ----
-// words.json says for each noun which verbs sound natural with it (yes) and which are possible but odd (odd).
-// A noun only comes down while one of its natural verbs is there. An odd one gives no points, but does not count as wrong.
+// words.json has for each noun every verb that makes sense with it (yes): the sentence, its English, and a 1 for a best fit.
+// All of them score. Any other verb makes no sense with the noun. A noun only comes down while one of its verbs is there.
 const inPlay = () => nouns.slice(0, me.open);
+const bestFit = (n, v) => !!n.yes[v.id]?.[2];
 const fits = (n, four) => four.some(v => n.yes[v.id]);
 const playable = four => inPlay().filter(n => fits(n, four));
 // How good four verbs are together: the nouns that came by least count most, and each verb needs nouns of its own
 function worth(four) {
   const list = playable(four), fewest = Math.min(...inPlay().map(n => me.seen[n.fr] || 0)), own = Math.min(...four.map(v => list.filter(n => n.yes[v.id]).length));
   if (!own || list.length < 5) return own + list.length - 1000; // too few nouns: only if there is nothing better
-  const easy = list.filter(n => four.filter(v => n.yes[v.id]).length > 2).length; // nearly any verb would do
-  const odd = list.reduce((sum, n) => sum + four.filter(v => n.odd.includes(v.id)).length, 0) / list.length; // better few odd ones
-  return Math.min(ROOM, list.length) * 2 + Math.min(2, own) * 6 + list.reduce((sum, n) => sum + 9 / (1 + (me.seen[n.fr] || 0) - fewest) ** 2, 0) - easy - odd * 4 - four.reduce((sum, v) => sum + (me.shown[v.fr] || 0), 0) / 4;
+  const easy = list.filter(n => four.filter(v => n.yes[v.id]).length > 3).length / 2; // any verb would do
+  const top = list.filter(n => four.some(v => bestFit(n, v))).length / list.length; // a best fit to find
+  return Math.min(ROOM, list.length) * 2 + Math.min(2, own) * 6 + list.reduce((sum, n) => sum + 9 / (1 + (me.seen[n.fr] || 0) - fewest) ** 2, 0) - easy + top * 12 - four.reduce((sum, v) => sum + (me.shown[v.fr] || 0), 0) / 4;
 }
 // New verbs for these places on the board. Every noun in the air keeps a natural verb
 function newVerbs(slots) {
@@ -127,7 +128,8 @@ function nextNoun() { // a noun that came by least, for a verb that still waits 
   const list = fresh.length ? fresh : all, s = shuffle(board.filter(s => list.some(n => n.yes[s.v.id]))).sort((a, b) => b.left - a.left)[0];
   if (!s) return null;
   s.left--;
-  return least(list.filter(n => n.yes[s.v.id]), me.seen);
+  const some = list.filter(n => n.yes[s.v.id]), top = some.filter(n => four.some(v => bestFit(n, v)));
+  return least(top.length && Math.random() < .8 ? top : some, me.seen); // mostly one with a best fit on the screen
 }
 function measure() {
   const W = field.clientWidth, H = field.clientHeight;
@@ -229,14 +231,14 @@ function match(b, s) {
   round.best = Math.max(round.best, round.run);
   round.got++;
   round.story.push([b.n.fr, s.v.id]);
-  const won = POINTS.find(p => round.run >= p[0])[1];
+  const top = bestFit(b.n, s.v), won = POINTS.find(p => round.run >= p[0])[1] + (top ? BEST : 0);
   round.points += won;
   score();
   const r = s.el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top;
   leave(b, t => [{ transform: t, opacity: 1 }, { transform: t.replace(/scale\(.*/, 'scale(.15)'), opacity: .2 }], 200);
   flash(s, 'yes');
   s.pluck = performance.now();
-  float('+' + won, x, y);
+  float((top ? 'Best fit! +' : '+') + won, x, y);
   if (round.run % 5) Sound.coin(); else { Sound.jackpot(); burst(x, y) }
   tell(b.n, s.v);
   if (round.met.has(b.n)) Sound.say(b.n.yes[s.v.id][0]);
@@ -251,6 +253,7 @@ function show(n, v) {
   const rays = [...Array(10)].map(() => make('i', 'ray'));
   const words = (text, kind) => make('span', kind, ...curly(text).split(' ').flatMap((w, i) => i ? [' ', make('b', '', w)] : [make('b', '', w)]));
   const line = make('p', 'line', words(v.fr, 'verb'), ' ', words(french.slice(v.fr.length + 1), 'noun')), en = make('p', 'en', english);
+  if (bestFit(n, v)) en.append(make('b', 'best', 'Best fit'));
   line.lang = 'fr';
   card.getAnimations().forEach(a => a.cancel());
   card.replaceChildren(make('div', 'meet', ring, ...rays, verb, noun), line, en);
@@ -323,13 +326,9 @@ function openMore() { // the new nouns come a few times more than the others at 
 function count() {
   $('count').textContent = `${me.open} of ${nouns.length} things` + (me.open < nouns.length ? ` · ${TO_OPEN - me.right} right to open more` : '');
 }
-function miss(b, s) { // no points, and the bubble goes back up and keeps falling
+function miss(b, s) { // it makes no sense: no points, and the bubble goes back up and keeps falling
   b.el.classList.add('no');
   setTimeout(() => b.el.classList.remove('no'), 500);
-  if (b.n.odd.includes(s.v.id)) { // one can say it, but another verb here is what people say: the streak goes on
-    tip('Possible, but not the best fit');
-    return Sound.land();
-  }
   round.run = round.rush = 0;
   again(b.n);
   Sound.wrong();
@@ -347,7 +346,7 @@ function float(text, x, y) {
   p.className = 'plus';
   p.textContent = text;
   document.body.append(p);
-  const at = up => `translate(${x - 28}px,${y - (still.matches ? 20 : up)}px)`;
+  const at = up => `translate(${Math.max(8, Math.min(innerWidth - p.offsetWidth - 8, x - p.offsetWidth / 2))}px,${y - (still.matches ? 20 : up)}px)`;
   p.animate([{ transform: at(10) }, { transform: at(56), opacity: 1, offset: .6 }, { transform: at(70), opacity: 0 }], 900).onfinish = () => p.remove();
 }
 function burst(x, y) {
@@ -453,8 +452,9 @@ function halt() { if (on) { go(false); shown(); $('paused').showModal() } }
 
 // ---- My day story: hear each sentence of the day again and recall its noun ----
 let telling = 0;
-function three(n, v) { // the noun and two that do not go with the verb at all
-  return shuffle([n, ...shuffle(inPlay().filter(o => o !== n && !o.yes[v.id] && !o.odd.includes(v.id))).slice(0, 2)]);
+function three(n, v) { // the noun and two others, if possible ones that make no sense with the verb
+  const others = shuffle(inPlay().filter(o => o !== n)).sort((a, b) => !!a.yes[v.id] - !!b.yes[v.id]);
+  return shuffle([n, ...others.slice(0, 2)]);
 }
 async function story() {
   const t = ++telling, pays = !!round?.pays, byName = Object.fromEntries(nouns.map(n => [n.fr, n]));
@@ -554,13 +554,15 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { hal
 addEventListener('contextmenu', e => e.preventDefault());
 
 // ---- Loading ----
-const get = name => fetch(name + '.json').then(r => { if (!r.ok) throw Error(r.status); return r.json() });
+const version = document.currentScript.src.split('?')[1] || '';
+const get = name => fetch(`${name}.json?${version}`).then(r => { if (!r.ok) throw Error(r.status); return r.json() });
 Promise.all([get('words'), get('pictures'), get('audio').catch(() => [])]).then(([words, pictures, audio]) => { // without the recordings the device's voice reads
   art = Object.fromEntries(pictures);
-  verbs = words.filter(w => LIST.includes(w.id));
+  verbs = words.filter(w => w.verb);
   nouns = words.filter(w => w.yes);
   links = words.filter(w => w.link);
-  Sound.setClips(audio);
+  Sound.addClips(audio);
+  get('sentences').then(Sound.addClips).catch(() => {}); // they load while the first bubbles fall
   document.querySelectorAll('[data-pic]').forEach(e => paint(e, e.dataset.pic));
   count();
   $('play').disabled = false;
