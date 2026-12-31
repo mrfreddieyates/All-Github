@@ -34,8 +34,31 @@ const Sound = (() => {
     return c;
   }
   function hush() { const v = voice; voice = null; v?.stop() }
+  // The same recording, slower but not lower: short overlapping pieces, each laid where it best continues the last one
+  function slower(b, speed) {
+    const x = b.getChannelData(0), hop = Math.round(b.sampleRate * .015), size = hop * 2, reach = Math.round(b.sampleRate * .009);
+    const long = Math.ceil(x.length / speed), c = ctx.createBuffer(1, long + size, b.sampleRate), y = c.getChannelData(0);
+    let last = 0;
+    for (let k = 0; k * hop < long; k++) {
+      let from = Math.round(k * hop * speed);
+      if (k) {
+        const next = last + hop;
+        let best = -Infinity, pick = from;
+        for (let p = Math.max(0, from - reach); p <= from + reach; p += 3) {
+          let same = 0, power = 1e-6;
+          for (let i = 0; i < size; i += 5) { const v = x[p + i] || 0; same += v * (x[next + i] || 0); power += v * v }
+          same /= Math.sqrt(power);
+          if (same > best) { best = same; pick = p }
+        }
+        from = pick;
+      }
+      for (let i = 0; i < size; i++) y[k * hop + i] += (x[from + i] || 0) * (k || i >= hop ? .5 - .5 * Math.cos(Math.PI * i / hop) : 1);
+      last = from;
+    }
+    return c;
+  }
   // Says one text. The promise ends when it does: true if it was heard to the end
-  function say(text) {
+  function say(text, speed = 1) {
     hush();
     wake();
     return new Promise(done => {
@@ -43,10 +66,11 @@ const Sound = (() => {
       const end = () => { if (voice === me) { voice = null; clearTimeout(me.timer); done(true) } };
       const read = () => {
         if (voice !== me) return;
-        me.timer = setTimeout(end, 1500 + text.length * 110);
+        me.timer = setTimeout(end, (1500 + text.length * 110) / speed);
         try {
           const u = new SpeechSynthesisUtterance(text), v = speechSynthesis.getVoices().find(v => /^fr/i.test(v.lang));
           u.lang = 'fr-FR';
+          u.rate = speed;
           if (v) u.voice = v;
           u.onend = end;
           me.spoken = true;
@@ -57,7 +81,7 @@ const Sound = (() => {
       decoded(text).then(b => {
         if (voice !== me) return;
         const s = me.src = ctx.createBufferSource();
-        s.buffer = b;
+        s.buffer = speed < 1 ? b = slower(b, speed) : b;
         s.connect(out);
         s.onended = end;
         s.start();
@@ -86,5 +110,5 @@ const Sound = (() => {
     [523, 659, 784, 1047, 1319, 1568, 2093].forEach((f, i) => tone(t + i * .07, .32, .16, 'triangle', f, f));
     for (let i = 0; i < 16; i++) { const at = t + .18 + i * .062, f = 2100 + Math.random() * 1500; tone(at + .04, .24, .1, 'sine', f * 1.34, f * 1.34) }
   }
-  return { wake, say, hush, free: () => !voice, pop, coin, wrong, land, jackpot, setClips: list => { clips = new Map(list) }, has: t => clips.has(t) };
+  return { wake, say, slower, hush, free: () => !voice, pop, coin, wrong, land, jackpot, setClips: list => { clips = new Map(list) }, has: t => clips.has(t) };
 })();
