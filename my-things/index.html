@@ -4,13 +4,13 @@
 <meta name="claude:search" content="My Things is a French vocabulary game about house cleaning, in the past tense. Pictures of nouns float down in bubbles and are said aloud, and you drag each one to a verb that sounds natural with it, such as the plate to J'ai lavé. New nouns open as you get more right. A story at the end asks you to recall the nouns. Sunny sky with hills, bubbles and round lettering.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11"></head><body>
+<link rel="stylesheet" href="style.css?v=12"></head><body>
 <div id="sky" aria-hidden="true"><b id="sun"></b>
 <svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
 <path class="far" d="M0 130Q150 60 330 110T700 80T1200 120V260H0Z"/>
 <g class="town"><path d="M420 180v-52l26-22 26 22v52zM480 180v-40l22-18 22 18v40zM532 180v-74l14-46 14 46v74zM568 180v-46l28-22 28 22v46zM636 180v-34l20-18 20 18v34zM690 180v-58l24-20 24 20v58zM748 180v-36l22-18 22 18v36z"/><path class="lit" d="M440 140h12v14h-12zM496 148h12v12h-12zM541 116h10v16h-10zM590 142h12v14h-12zM650 152h12v11h-12zM708 130h12v14h-12zM764 150h12v12h-12z"/></g>
 <path class="near" d="M0 190Q220 130 480 176T900 166T1200 186V260H0Z"/></svg></div>
-<header><h1>My Things <small>French, past tense</small></h1><button id="pause" disabled>Pause</button></header>
+<header><h1>My Things <small>French, past tense</small></h1><button id="pause" disabled>Pause</button><button id="menu" disabled aria-haspopup="dialog"><i></i>Menu</button></header>
 <div id="day"><div id="clock"><span id="track"><span class="pic moon" data-pic="crescent-moon"></span><i id="gone"></i><span class="pic" id="sunny" data-pic="sun-with-face"></span></span><span id="left">2:00</span></div>
 <div id="purse"><small id="goal">Points</small><span><span class="pic" data-pic="coin"></span><b id="points">0</b></span></div></div>
 <p id="count"></p>
@@ -20,6 +20,7 @@
 
 <dialog id="start" aria-labelledby="st"><div id="modes" role="group" aria-label="Game mode"><button data-mode="pictures"><span class="pic" data-pic="framed-picture"></span>Pictures</button><button data-mode="sound"><span class="pic" data-pic="SPEAKER"></span>Sound only</button><button data-mode="notes"><span class="pic" data-pic="speaking-head"></span>Sounds like</button></div>
 <h2 id="st" tabindex="-1" autofocus>Drag each picture to its verb</h2>
+<button id="back" hidden>Back to my game</button>
 <div id="game"><div id="demo" aria-hidden="true"><span class="ball"><span class="pic" data-pic="fork-and-knife-with-plate"></span></span><span class="card" lang="fr"><span class="pic" data-pic="bubbles"></span>J’ai lavé</span></div>
 <p id="how"></p>
 <h3 id="hl">How long is your day?</h3><div id="long" class="pick" role="group" aria-labelledby="hl"><button data-min="1">1 min</button><button data-min="2">2 min</button><button data-min="3">3 min</button><button data-min="5">5 min</button></div>
@@ -27,6 +28,10 @@
 <p class="fine">Voice: Siwis, from the free and open source Kokoro (Apache 2.0). Pictures: Fluent Emoji by Microsoft (MIT) and our own.</p></div>
 <div id="notes" hidden><p>Write what a word sounds like to you. Your note shows in the pop-up when you first match that word in a game. Notes are saved in this browser only.</p>
 <input id="find" type="search" placeholder="Find a word" aria-label="Find a word" autocomplete="off"><div id="list"></div></div></dialog>
+
+<dialog id="corner" aria-labelledby="ct"><div><h2 id="ct">Menu</h2><h3>Type of game</h3>
+<button data-go="pictures"><span class="pic" data-pic="framed-picture"></span>Pictures</button><button data-go="sound"><span class="pic" data-pic="SPEAKER"></span>Sound only</button>
+<h3>Your notes</h3><button data-go="notes"><span class="pic" data-pic="speaking-head"></span>Add “sounds like”</button><button class="big">Keep playing</button></div></dialog>
 
 <dialog id="paused" aria-labelledby="pt"><h2 id="pt">Paused</h2><button id="resume" class="big">Keep playing</button><button id="finish">End this day</button></dialog>
 
@@ -38,4 +43,4 @@
 <div id="stage" role="group" aria-label="Pick the noun you heard"></div>
 <div id="status"><span id="sofar"></span><div id="bar"><i></i></div><b id="gain"></b></div>
 <ol id="lines"></ol><button id="tell" class="big">Play the story again</button></dialog>
-<script src="sound.js?v=11"></script><script src="game.js?v=11"></script></body></html>
+<script src="sound.js?v=12"></script><script src="game.js?v=12"></script></body></html>

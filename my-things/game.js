@@ -428,7 +428,7 @@ async function countdown() { // 3, 2, 1 on the screen, with the verbs already th
 }
 function go(yes) {
   on = yes;
-  $('pause').disabled = !yes;
+  $('pause').disabled = $('menu').disabled = !yes;
   if (!yes) return Sound.hush();
   before = performance.now();
   requestAnimationFrame(frame);
@@ -458,6 +458,7 @@ function frame(now) {
 }
 function over() {
   go(false);
+  round.live = false;
   round.news = false;
   shown();
   bubbles.forEach(b => b.el.remove());
@@ -478,7 +479,7 @@ function rank() { // true for a new high score
   save();
   return better;
 }
-function halt() { if (on) { go(false); shown(); $('paused').showModal() } }
+function halt(where = 'paused') { if (on) { go(false); shown(); round.live = true; $(where).showModal() } } // live: the day can go on
 
 // ---- My day story: hear each sentence of the day again and recall its noun ----
 let telling = 0;
@@ -605,8 +606,9 @@ function find() {
   const t = plain($('find').value.trim());
   for (const d of $('list').children) d.hidden = !!t && !d.dataset.find?.includes(t);
 }
-function menu() {
-  tab = me.mode;
+function menu(first = me.mode) {
+  tab = first;
+  $('back').hidden = !round?.live;
   lengths();
   modes();
   $('again').hidden = !me.story.length;
@@ -620,14 +622,31 @@ $('again').addEventListener('click', () => { Sound.wake(); if (round) round.pays
 $('hear').addEventListener('click', () => { Sound.wake(); $('done').close(); story() });
 $('tell').addEventListener('click', story);
 $('replay').addEventListener('click', () => { $('done').close(); menu() });
-for (const e of ['pointerup', 'click']) $('pause').addEventListener(e, halt); // right after a fast swipe, some browsers leave out the click
+for (const e of ['pointerup', 'click']) $('pause').addEventListener(e, () => halt()); // right after a fast swipe, some browsers leave out the click
 $('show').addEventListener('click', () => { if (on) shown() }); // a tap goes on sooner
+// The menu in the corner: the day waits behind it, and goes on when it closes without a choice
+for (const e of ['pointerup', 'click']) $('menu').addEventListener(e, () => {
+  for (const b of $('corner').querySelectorAll('[data-go]')) b.setAttribute('aria-pressed', b.dataset.go === (round?.ear ? 'sound' : 'pictures'));
+  halt('corner');
+});
+$('corner').addEventListener('click', e => {
+  const to = e.target.closest('button')?.dataset.go;
+  if (to && e.target.closest('button').getAttribute('aria-pressed') !== 'true') {
+    if (to !== 'notes') { me.mode = to; save() }
+    $('corner').close('left');
+    menu(to);
+  } else if (e.target === $('corner') || e.target.closest('button')) $('corner').close(''); // a tap beside it, too
+});
+$('corner').addEventListener('close', () => { if ($('corner').returnValue !== 'left') carryOn(); $('corner').returnValue = '' });
+$('back').addEventListener('click', () => { $('start').close(); carryOn() });
+function carryOn() { if (round?.live && !on) { Sound.wake(); go(true) } }
 $('resume').addEventListener('click', () => $('paused').close());
 $('finish').addEventListener('click', () => { round.ended = true; $('paused').close() });
 $('paused').addEventListener('close', () => { if (!round || on || !round.left) return; Sound.wake(); if (round.ended) over(); else go(true) });
 $('story').querySelector('.x').addEventListener('click', () => $('story').close());
 $('story').addEventListener('close', closeStory);
 $('start').addEventListener('cancel', e => e.preventDefault());
+$('corner').addEventListener('cancel', () => { $('corner').returnValue = '' });
 $('done').addEventListener('cancel', e => { e.preventDefault(); $('done').close(); menu() });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { halt(); if ($('story').open) $('story').close() } });
 addEventListener('contextmenu', e => { if (e.target.tagName !== 'INPUT') e.preventDefault() });
