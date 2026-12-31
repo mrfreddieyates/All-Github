@@ -494,6 +494,7 @@ async function story() {
   let right = 0, won = 0, deck = [];
   $('tell').hidden = true;
   $('lines').replaceChildren();
+  $('lines').classList.remove('review');
   $('gain').textContent = '';
   if (!$('story').open) $('story').showModal();
   for (const [k, { n, v }] of list.entries()) {
@@ -551,6 +552,26 @@ async function story() {
   $('stage').textContent = `You recalled ${right} of ${list.length} noun${list.length === 1 ? '' : 's'}.` + (won ? ` +${won} points!` : '');
   if (right) Sound.jackpot();
   $('tell').hidden = false;
+  review(list);
+}
+function review(list) { // after the story, each line can be heard again and its noun can get a note
+  const lines = $('lines');
+  lines.classList.add('review');
+  [...lines.children].forEach((li, k) => {
+    const { n, v } = list[k], hear = document.createElement('button'), row = document.createElement('div');
+    hear.className = 'hear';
+    hear.setAttribute('aria-label', 'Hear this line again');
+    hear.append(picture('SPEAKER'));
+    hear.addEventListener('click', () => {
+      lines.querySelectorAll('.talk').forEach(l => l.classList.remove('talk'));
+      li.classList.add('talk');
+      Sound.say(n.yes[v.id][0]).then(() => { if (Sound.free()) li.classList.remove('talk') });
+    });
+    row.className = 'again';
+    row.append(picture(n.pic), noteField(n));
+    li.append(hear, row);
+  });
+  lines.scrollTop = 0;
 }
 function closeStory() {
   telling++;
@@ -575,11 +596,26 @@ function modes() {
   ball.classList.toggle('ear', ear);
   paint(ball.firstElementChild, ear ? 'SPEAKER' : 'fork-and-knife-with-plate');
 }
-function listNotes() { // every verb and noun, each with a note of up to 50 characters that is saved while it is typed
+function noteField(w) { // what this word sounds like, in up to 50 characters. It is saved while it is typed
+  const note = document.createElement('input');
+  note.className = 'note';
+  note.name = w.fr;
+  note.maxLength = NOTE;
+  note.value = me.notes[w.fr] || '';
+  note.placeholder = 'Sounds like…';
+  note.setAttribute('aria-label', `${w.fr} sounds like`);
+  note.autocomplete = 'off';
+  note.enterKeyHint = 'done';
+  note.addEventListener('keydown', e => { if (e.key === 'Enter') note.blur() });
+  note.addEventListener('input', () => { const t = note.value.trim(); if (t) me.notes[w.fr] = t; else delete me.notes[w.fr]; save() });
+  return note;
+}
+function listNotes() { // every verb and noun with its note
+  for (const f of $('list').querySelectorAll('.note')) f.value = me.notes[f.name] || ''; // the day review can change them too
   if ($('list').children.length || !nouns.length) return;
   const title = t => { const h = document.createElement('h3'); h.textContent = t; return h };
   const row = w => {
-    const d = document.createElement('div'), hear = document.createElement('button'), words = document.createElement('span'), fr = document.createElement('b'), en = document.createElement('small'), note = document.createElement('input');
+    const d = document.createElement('div'), hear = document.createElement('button'), words = document.createElement('span'), fr = document.createElement('b'), en = document.createElement('small');
     d.className = 'word';
     d.dataset.find = plain(w.fr + ' ' + w.en);
     fr.textContent = curly(w.fr);
@@ -588,15 +624,7 @@ function listNotes() { // every verb and noun, each with a note of up to 50 char
     words.append(fr, en);
     hear.append(picture(w.pic), words, picture('SPEAKER'));
     hear.addEventListener('click', () => Sound.say(w.fr));
-    note.maxLength = NOTE;
-    note.value = me.notes[w.fr] || '';
-    note.placeholder = 'Sounds like…';
-    note.setAttribute('aria-label', `${w.fr} sounds like`);
-    note.autocomplete = 'off';
-    note.enterKeyHint = 'done';
-    note.addEventListener('keydown', e => { if (e.key === 'Enter') note.blur() });
-    note.addEventListener('input', () => { const t = note.value.trim(); if (t) me.notes[w.fr] = t; else delete me.notes[w.fr]; save() });
-    d.append(hear, note);
+    d.append(hear, noteField(w));
     return d;
   };
   $('list').append(title('Verbs'), ...verbs.map(row), title('Nouns'), ...nouns.map(row));
