@@ -256,5 +256,48 @@
 "au": "audio/q33-3.mp3"
 }
 ]
+},
+{
+"n": 34,
+"t": "2026-12-31T19:11:02Z",
+"title": "Le Nouvel An",
+"qs": [
+{
+"p": "Avec qui est-ce que tu as fêté le Nouvel An ?",
+"s": "Avec qui est-ce que tu as fêté le Nouvel An ?",
+"pre": true,
+"o": [
+"Where did you celebrate New Year's?",
+"Who did you celebrate New Year's with?"
+],
+"a": 1,
+"x": "avec qui = with whom; tu as fêté = you celebrated (fêter); le Nouvel An = New Year's.",
+"au": "audio/q34-1.mp3"
+},
+{
+"p": "Qu'est-ce que vous avez mangé à minuit ?",
+"s": "Qu'est-ce que vous avez mangé à minuit ?",
+"pre": true,
+"o": [
+"What did you eat at midnight?",
+"What did you drink at midnight?"
+],
+"a": 0,
+"x": "vous avez mangé = you ate (manger, polite or plural you); à minuit = at midnight.",
+"au": "audio/q34-2.mp3"
+},
+{
+"p": "Quand est-ce que tu es rentré à la maison ?",
+"s": "Quand est-ce que tu es rentré à la maison ?",
+"pre": true,
+"o": [
+"When did you leave the house?",
+"When did you come back home?"
+],
+"a": 1,
+"x": "tu es rentré = you came back home (rentrer takes être); à la maison = home.",
+"au": "audio/q34-3.mp3"
+}
+]
 }
 ]
