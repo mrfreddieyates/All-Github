@@ -5,8 +5,9 @@ const SECONDS = [4, 6];      // how long a bubble takes to come down
 const EVERY = 4, MOST = 5;   // a new bubble every 4 seconds, and never more than 5 at a time
 const SLOTS = 4;             // verbs on the screen
 const STAY = [4, 6];         // nouns a verb gets before another verb takes its place
-const FIRST = 20, NEXT = 10; // nouns to begin with, and how many open each time
-const TO_OPEN = 20;          // right answers that open the next nouns
+const FIRST = 15, NEXT = 5;  // nouns to begin with, and how many open each time
+const TO_OPEN = 10;          // right answers that open the next nouns
+const SHOW = 2.8;            // seconds that a new combination stays big on the screen, while the bubbles wait
 const ROOM = 6;              // nouns the four verbs on the screen should have between them
 const POINTS = [[10, 20], [5, 15], [0, 10]]; // this many right in a row: points for a match
 const STORY_LINES = 10, STORY_PRIZE = [5, 20], PICK = 4000;
@@ -16,9 +17,11 @@ const shuffle = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).
 const pause = ms => new Promise(r => setTimeout(r, ms));
 
 // What this browser remembers. high: best score for each length. seen and shown: how often each noun and verb came by.
-// open: how many nouns are in the game. right: right answers since the last ones opened. story: [noun, verb] pairs of the last day
-let me = { min: 2, high: {}, seen: {}, shown: {}, open: FIRST, right: 0, story: [] };
+// open: how many nouns are in the game. right: right answers since the last ones opened. story: [noun, verb] pairs of the last day.
+// pairs: every combination matched so far
+let me = { min: 2, high: {}, seen: {}, shown: {}, open: FIRST, right: 0, story: [], pairs: [] };
 try { me = { ...me, ...JSON.parse(localStorage.getItem(KEY)) } } catch (e) {}
+if (me.open === 20 && !me.pairs.length) { me.open = FIRST; me.right = 0 } // the game used to begin with 20 nouns
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)) } catch (e) {} };
 
 let verbs = [], nouns = [], links = [], art = {};
@@ -113,7 +116,9 @@ function nextNoun() { // a noun that came by least, for a verb that still waits 
 }
 function measure() {
   const W = field.clientWidth, H = field.clientHeight;
-  return { W, H, d: Math.max(58, Math.min(96, W * .235, H * .3)) };
+  // The bubbles fall in front of the verbs, down to the bottom of the screen
+  const floor = Math.max(H, $('verbs').getBoundingClientRect().bottom - field.getBoundingClientRect().top);
+  return { W, floor, d: Math.max(58, Math.min(96, W * .235, H * .3)) };
 }
 function drop() {
   const n = nextNoun();
@@ -140,7 +145,7 @@ function drop() {
 function place(b, m, now) {
   const r = m.d / 2, p = Math.min(1, b.t / b.life);
   b.x = Math.max(r, Math.min(m.W - r, b.x));
-  b.y = r + 2 + p * Math.max(0, m.H - m.d);
+  b.y = r + 2 + p * Math.max(0, m.floor - m.d);
   const sway = still.matches || b.held ? 0 : Math.sin(now / 700 + b.sway) * 4, big = (b.held ? 1.12 : 1) * Math.min(1, .3 + b.t * 4);
   b.el.style.width = b.el.style.height = m.d + 'px';
   b.el.style.transform = `translate(${b.x + b.dx + sway - r}px,${b.y + b.dy - r}px) scale(${big})`;
@@ -218,17 +223,40 @@ function match(b, s) {
   float('+' + won, x, y);
   if (round.run % 5) Sound.coin(); else { Sound.jackpot(); burst(x, y) }
   tell(b.n, s.v);
+  const pair = b.n.fr + '|' + s.v.id;
+  if (!me.pairs.includes(pair)) { me.pairs.push(pair); show(b.n, s.v) }
   Sound.say(b.n.yes[s.v.id][0]);
   learn();
+}
+// A combination matched for the first time: the verb and the noun, each big with its picture
+function show(n, v) {
+  const [french, english] = n.yes[v.id];
+  const part = (pic, text, kind) => { const d = document.createElement('div'), b = document.createElement('b'); d.className = kind; b.textContent = curly(text); b.lang = 'fr'; d.append(picture(pic), b); return d };
+  const en = document.createElement('p');
+  en.textContent = english;
+  $('show').replaceChildren(part(v.pic, v.fr, 'verb'), part(n.pic, french.slice(v.fr.length + 1), 'noun'), en);
+  $('show').hidden = false;
+  round.hold = SHOW;
+  if (!still.matches) [...$('show').children].forEach((e, i) => e.animate([{ transform: 'scale(.3)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }], { duration: 340, delay: i * 160, fill: 'backwards' }));
+}
+function shown() { // the bubbles fall again
+  round.hold = 0;
+  $('show').hidden = true;
+  if (round.news) news();
+}
+function news() {
+  round.news = false;
+  $('new').textContent = `${NEXT} new things!`;
+  $('new').animate([{ opacity: 0, transform: 'scale(.5)' }, { opacity: 1, transform: 'scale(1)', offset: .12 }, { opacity: 1, transform: 'scale(1)', offset: .8 }, { opacity: 0, transform: 'scale(1)' }], 2200);
+  Sound.jackpot();
 }
 function learn() { // enough right answers open the next nouns
   me.right++;
   if (me.right >= TO_OPEN && me.open < nouns.length) {
     me.right = 0;
     openMore();
-    $('new').textContent = `${NEXT} new things!`;
-    $('new').animate([{ opacity: 0, transform: 'scale(.5)' }, { opacity: 1, transform: 'scale(1)', offset: .12 }, { opacity: 1, transform: 'scale(1)', offset: .8 }, { opacity: 0, transform: 'scale(1)' }], 2200);
-    Sound.jackpot();
+    round.news = true;
+    if (!round.hold) news();
   }
   save();
   count();
@@ -290,7 +318,7 @@ function begin() {
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
   field.replaceChildren();
   bubbles = []; waiting = [];
-  round = { min: me.min, left: me.min * 60, points: 0, run: 0, best: 0, got: 0, since: EVERY - .6, lately: [], story: [] };
+  round = { min: me.min, left: me.min * 60, points: 0, run: 0, best: 0, got: 0, since: EVERY - .6, hold: 0, lately: [], story: [] };
   tip();
   dealVerbs();
   count();
@@ -322,23 +350,27 @@ function frame(now) {
   const dt = Math.min(.05, (now - before) / 1000), m = measure();
   before = now;
   round.left = Math.max(0, round.left - dt);
-  round.since += dt;
+  const fall = round.hold > 0 ? 0 : dt; // the day goes on while a new combination shows, but the bubbles wait
+  if (round.hold > 0 && (round.hold -= dt) <= 0) shown();
+  round.since += fall;
   clock();
   for (const b of [...bubbles]) {
-    b.t += dt;
-    if (b.held) { const r = m.d / 2, y = r + 2 + Math.min(1, b.t / b.life) * Math.max(0, m.H - m.d); b.dy = b.held.dy === undefined ? b.held.by - y : b.held.by + b.held.dy - y } // it stays under the finger
+    b.t += fall;
+    if (b.held) { const r = m.d / 2, y = r + 2 + Math.min(1, b.t / b.life) * Math.max(0, m.floor - m.d); b.dy = b.held.dy === undefined ? b.held.by - y : b.held.by + b.held.dy - y } // it stays under the finger
     else { b.dx *= Math.exp(-dt * 12); b.dy *= Math.exp(-dt * 12) }
     place(b, m, now);
     if (b.t >= b.life && !b.held) landed(b);
   }
   changeVerbs();
   if (round.since >= EVERY && bubbles.length < MOST) drop();
-  if (waiting.length && Sound.free()) Sound.say(waiting.shift().n.fr);
+  if (waiting.length && !(round.hold > 0) && Sound.free()) Sound.say(waiting.shift().n.fr);
   if (round.left <= 0) return over();
   requestAnimationFrame(frame);
 }
 function over() {
   go(false);
+  round.news = false;
+  shown();
   bubbles.forEach(b => b.el.remove());
   bubbles = []; waiting = [];
   me.story = [...new Map(round.story)];
@@ -357,7 +389,7 @@ function rank() { // true for a new high score
   save();
   return better;
 }
-function halt() { if (on) { go(false); $('paused').showModal() } }
+function halt() { if (on) { go(false); shown(); $('paused').showModal() } }
 
 // ---- My day story: hear each sentence of the day again and recall its noun ----
 let telling = 0;
@@ -450,6 +482,7 @@ $('hear').addEventListener('click', () => { Sound.wake(); $('done').close(); sto
 $('tell').addEventListener('click', story);
 $('replay').addEventListener('click', () => { $('done').close(); menu() });
 for (const e of ['pointerup', 'click']) $('pause').addEventListener(e, halt); // right after a fast swipe, some browsers leave out the click
+$('show').addEventListener('click', () => { if (on) shown() }); // a tap goes on sooner
 $('resume').addEventListener('click', () => $('paused').close());
 $('finish').addEventListener('click', () => { round.ended = true; $('paused').close() });
 $('paused').addEventListener('close', () => { if (!round || on || !round.left) return; Sound.wake(); if (round.ended) over(); else go(true) });
