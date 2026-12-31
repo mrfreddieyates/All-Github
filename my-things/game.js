@@ -24,8 +24,10 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
 
 // What this browser remembers. mode: pictures or sound. high: best score for each length (for the sound mode: s1, s2...). seen and shown: how often each noun and verb came by.
 // open: how many nouns are in the game. right: right answers since the last ones opened. story: [noun, verb] pairs of the last day.
-// from: how many nouns the game began with. notes: what each noun or verb sounds like, typed in by the player
-let me = { mode: 'pictures', min: 2, high: {}, seen: {}, shown: {}, open: FIRST, right: 0, story: [], notes: {} };
+// from: how many nouns the game began with. notes: what each noun or verb sounds like, typed in by the player.
+// rounds: how many were played. learn: for each noun, right and wrong count its matches and its misses (a wrong verb, or it fell off the screen),
+// row the matches since the last miss, and last and due the rounds in which its pop-up showed and may show again
+let me = { mode: 'pictures', min: 2, high: {}, seen: {}, shown: {}, open: FIRST, right: 0, story: [], notes: {}, rounds: 0, learn: {} };
 try { me = { ...me, ...JSON.parse(localStorage.getItem(KEY)) } } catch (e) {}
 if (!me.from) { // the game used to begin with 20 nouns
   if (me.open === 20 && !me.pairs?.length) { me.open = FIRST; me.right = 0 }
@@ -270,11 +272,32 @@ function match(b, s) {
   float((top ? 'Best fit! +' : '+') + won, x, y);
   if (round.run % 5) Sound.coin(); else { Sound.jackpot(); burst(x, y) }
   tell(b.n, s.v);
-  if (round.met.has(b.n)) Sound.say(b.n.yes[s.v.id][0]);
-  else { round.met.add(b.n); show(b.n, s.v) }
+  if (matched(b.n)) { round.met.add(b.n); show(b.n, s.v) }
+  else Sound.say(b.n.yes[s.v.id][0]);
   learn();
 }
-// The first match of a noun in this round: the verb and the noun roll in, bump together, and their words
+// When a noun shows its pop-up: at its first match ever, and then again after 2 to 5 rounds. A noun with a miss
+// comes back after 2. The longer it goes without one, the longer it stays away.
+const learning = n => me.learn[n.fr] ??= { right: 0, wrong: 0, row: 0, last: 0, due: 0 };
+function matched(n) { // counts the match. True if the pop-up shows now
+  const l = learning(n);
+  l.right++;
+  l.row++;
+  if (me.rounds < l.due) return false;
+  l.last = me.rounds;
+  l.due = me.rounds + (l.missed ? 2 : l.row < 3 ? between(2, 4) : l.row < 6 ? between(3, 5) : between(4, 5));
+  delete l.missed;
+  return true;
+}
+function missed(n) {
+  const l = learning(n);
+  l.wrong++;
+  l.row = 0;
+  l.missed = 1;
+  if (l.due) l.due = Math.min(l.due, l.last + 2);
+  save();
+}
+// The pop-up: the verb and the noun roll in, bump together, and their words
 // light up while the voice says them slowly. The bubbles wait until it is done.
 function show(n, v) {
   const [french, english] = n.yes[v.id], card = $('show'), make = (tag, name, ...inside) => { const e = document.createElement(tag); e.className = name; e.append(...inside); return e };
@@ -361,12 +384,14 @@ function miss(b, s) { // it makes no sense: no points, and the bubble goes back 
   setTimeout(() => b.el.classList.remove('no'), 500);
   round.run = round.rush = 0;
   again(b.n);
+  missed(b.n);
   Sound.wrong();
   flash(s, 'no');
 }
 const again = n => { me.seen[n.fr] = Math.max(0, (me.seen[n.fr] || 0) - 1) }; // it comes back sooner
 function landed(b) { // nobody caught it: it fades away and comes back later
   again(b.n);
+  missed(b.n);
   round.rush = Math.max(0, round.rush - 2); // too fast: a little slower again
   Sound.land();
   leave(b, t => [{ transform: t, opacity: .7 }, { transform: t.replace(/scale\(.*/, 'scale(1.15)'), opacity: .3, offset: .3 }, { transform: t.replace(/scale\(.*/, 'scale(1.3)'), opacity: 0 }], 600);
@@ -407,6 +432,8 @@ function begin() {
   field.replaceChildren();
   bubbles = []; waiting = [];
   round = { ear: me.mode === 'sound', key: (me.mode === 'sound' ? 's' : '') + me.min, min: me.min, left: me.min * 60, points: 0, run: 0, rush: 0, pace: 1, used: new Set(), hits: new Map(), rest: new Map(), retry: 0, turn: between(...TURN), swap: between(1, 2), met: new Set(), showing: null, best: 0, got: 0, since: EVERY - .6, hold: 0, lately: [], story: [] };
+  me.rounds++;
+  save();
   tip();
   dealVerbs();
   count();
@@ -612,6 +639,7 @@ function noteField(w) { // what this word sounds like, in up to 50 characters. I
 }
 function listNotes() { // every verb and noun with its note
   for (const f of $('list').querySelectorAll('.note')) f.value = me.notes[f.name] || ''; // the day review can change them too
+  for (const t of $('list').querySelectorAll('.tally')) { const l = me.learn[t.dataset.of]; t.textContent = l ? `${l.right} right · ${l.wrong} missed` : '' }
   if ($('list').children.length || !nouns.length) return;
   const title = t => { const h = document.createElement('h3'); h.textContent = t; return h };
   const row = w => {
@@ -622,6 +650,7 @@ function listNotes() { // every verb and noun with its note
     fr.lang = 'fr';
     en.textContent = w.en;
     words.append(fr, en);
+    if (!w.verb) { const t = document.createElement('small'), l = me.learn[w.fr]; t.className = 'tally'; t.dataset.of = w.fr; t.textContent = l ? `${l.right} right · ${l.wrong} missed` : ''; words.append(t) }
     hear.append(picture(w.pic), words, picture('SPEAKER'));
     hear.addEventListener('click', () => Sound.say(w.fr));
     d.append(hear, noteField(w));

@@ -104,6 +104,7 @@ dialog[open]{display:flex;flex-direction:column;gap:12px}
 .word button{display:flex;align-items:center;gap:10px;width:100%;border:0;padding:2px 0;text-align:left}
 .word button>span:nth-child(2){flex:1}
 .word .pic{flex:none;width:36px;height:36px}.word .pic:last-child{width:26px;height:26px}
+.word .tally{display:block;color:#4a5b7c;font-size:14px}
 .word b{display:block;font-size:19px;font-weight:800}.word small{font-size:15px;color:#0b5d8f}
 dialog::backdrop{background:#0b1a4988}
 #st:focus{outline:none}
