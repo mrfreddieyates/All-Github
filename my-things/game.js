@@ -1,0 +1,448 @@
+{
+const $ = id => document.getElementById(id), field = $('field');
+const KEY = 'my-things';
+const SECONDS = [4, 6];      // how long a bubble takes to come down
+const EVERY = 2, MOST = 5;   // a new bubble every 2 seconds, and never more than 5 at a time
+const SLOTS = 4;             // verbs on the screen
+const STAY = [4, 6];         // nouns a verb gets before another verb takes its place
+const FIRST = 20, NEXT = 10; // nouns to begin with, and how many open each time
+const TO_OPEN = 20;          // right answers that open the next nouns
+const ROOM = 6;              // nouns the four verbs on the screen should have between them
+const POINTS = [[10, 20], [5, 15], [0, 10]]; // this many right in a row: points for a match
+const STORY_LINES = 10, STORY_PRIZE = [5, 20], PICK = 4000;
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const between = (a, b) => a + (Math.random() * (b - a + 1) | 0);
+const shuffle = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+const pause = ms => new Promise(r => setTimeout(r, ms));
+
+// What this browser remembers. high: best score for each length. seen and shown: how often each noun and verb came by.
+// open: how many nouns are in the game. right: right answers since the last ones opened. story: [noun, verb] pairs of the last day
+let me = { min: 2, high: {}, seen: {}, shown: {}, open: FIRST, right: 0, story: [] };
+try { me = { ...me, ...JSON.parse(localStorage.getItem(KEY)) } } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)) } catch (e) {} };
+
+let verbs = [], nouns = [], links = [], art = {};
+let bubbles = [], board = [], waiting = [], round = null, on = false, before = 0;
+
+function picture(name) {
+  const s = document.createElement('span');
+  s.className = 'pic';
+  paint(s, name);
+  return s;
+}
+const paint = (el, name) => { el.innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true">${art[name] || ''}</svg>` }; // our own pictures.json
+const curly = t => t.replaceAll("'", '’');
+const least = (list, count) => shuffle(list).sort((a, b) => (count[a.fr] || 0) - (count[b.fr] || 0))[0];
+
+// ---- The verbs at the bottom ----
+// words.json says for each noun which verbs sound natural with it (yes) and which are possible but odd (odd).
+// A noun only comes down while one of its natural verbs is there and none of the odd ones, so wrong is always really wrong.
+const inPlay = () => nouns.slice(0, me.open);
+const fits = (n, four) => four.some(v => n.yes[v.id]) && !four.some(v => n.odd.includes(v.id));
+const playable = four => inPlay().filter(n => fits(n, four));
+// How good four verbs are together: the nouns that came by least count most, and each verb needs nouns of its own
+function worth(four) {
+  const list = playable(four), fewest = Math.min(...inPlay().map(n => me.seen[n.fr] || 0)), own = Math.min(...four.map(v => list.filter(n => n.yes[v.id]).length));
+  if (!own || list.length < 5) return own + list.length - 1000; // too few nouns: only if there is nothing better
+  const easy = list.filter(n => four.filter(v => n.yes[v.id]).length > 2).length; // nearly any verb would do
+  return Math.min(ROOM, list.length) * 2 + Math.min(2, own) * 6 + list.reduce((sum, n) => sum + 9 / (1 + (me.seen[n.fr] || 0) - fewest) ** 2, 0) - easy - four.reduce((sum, v) => sum + (me.shown[v.fr] || 0), 0) / 4;
+}
+function newVerb(slot) { // one that leaves every noun in the air a natural verb, and is not an odd one for it
+  const rest = board.filter((s, i) => i !== slot).map(s => s.v), air = bubbles.map(b => b.n);
+  const could = verbs.filter(v => v !== board[slot].v && !rest.includes(v) && air.every(n => fits(n, [...rest, v])));
+  const best = could.map(v => [worth([...rest, v]) + Math.random() * 3, v]).sort((a, b) => b[0] - a[0])[0];
+  return best?.[0] > -500 ? best[1] : null;
+}
+function putVerb(slot, v) {
+  const old = board[slot]?.el, el = document.createElement('button'), text = document.createElement('span');
+  el.className = 'card' + (v.fr.length > 16 ? ' long' : '');
+  text.textContent = curly(v.fr);
+  text.lang = 'fr';
+  el.append(picture(v.pic), text);
+  const s = board[slot] = { v, el, text, left: between(...STAY) };
+  el.addEventListener('click', () => { // hear it again, with the English
+    if (!on) return;
+    Sound.say(v.fr);
+    el.classList.add('eng');
+    text.textContent = v.en;
+    text.lang = 'en';
+    clearTimeout(s.back);
+    s.back = setTimeout(() => { el.classList.remove('eng'); text.textContent = curly(v.fr); text.lang = 'fr' }, 1300);
+  });
+  me.shown[v.fr] = (me.shown[v.fr] || 0) + 1;
+  if (old) old.replaceWith(el); else $('verbs').append(el);
+  if (!still.matches) el.animate([{ transform: 'scale(.4)', opacity: 0 }, { transform: 'scale(1.06)', opacity: 1, offset: .7 }, { transform: 'none' }], 320);
+}
+function dealVerbs() {
+  $('verbs').replaceChildren();
+  let four, best = -Infinity;
+  for (let k = 0; k < 400; k++) { const f = shuffle(verbs).slice(0, SLOTS), w = worth(f) + Math.random() * 3; if (w > best) { best = w; four = f } }
+  board = [];
+  four.forEach((v, i) => putVerb(i, v));
+}
+function changeVerbs() { // a verb that had its nouns makes room for another, one at a time
+  const i = board.findIndex(s => s.left <= 0);
+  if (i < 0 || bubbles.some(b => b.held)) return; // never while a bubble is on its way to a verb
+  const v = newVerb(i);
+  if (v) putVerb(i, v); else board[i].left = 2;
+}
+
+// ---- The bubbles ----
+function nextNoun() { // a noun that came by least, for a verb that still waits for one
+  const four = board.map(s => s.v), all = playable(four).filter(n => !bubbles.some(b => b.n === n)), fresh = all.filter(n => !round.lately.includes(n));
+  const list = fresh.length ? fresh : all, s = shuffle(board.filter(s => list.some(n => n.yes[s.v.id]))).sort((a, b) => b.left - a.left)[0];
+  if (!s) return null;
+  s.left--;
+  return least(list.filter(n => n.yes[s.v.id]), me.seen);
+}
+function measure() {
+  const W = field.clientWidth, H = field.clientHeight;
+  return { W, H, d: Math.max(58, Math.min(96, W * .235, H * .3)) };
+}
+function drop() {
+  const n = nextNoun();
+  if (!n) return;
+  const { W, d } = measure(), el = document.createElement('button');
+  el.className = 'b';
+  el.setAttribute('aria-label', n.fr);
+  el.lang = 'fr';
+  el.append(picture(n.pic));
+  // Lanes across the screen: take the emptiest one
+  const lanes = Math.max(2, Math.min(7, Math.floor(W / (d + 6)))), wide = Math.min(W, lanes * (d + 40)), at = k => (W - wide) / 2 + wide * (k + .5) / lanes;
+  const crowd = k => bubbles.reduce((sum, b) => sum + (Math.abs(b.x - at(k)) < d ? 2 - b.t / b.life : 0), 0);
+  const lane = shuffle([...Array(lanes).keys()]).sort((a, b) => crowd(a) - crowd(b))[0];
+  const b = { n, el, x: at(lane), y: 0, dx: 0, dy: 0, t: 0, life: SECONDS[0] + Math.random() * (SECONDS[1] - SECONDS[0]), sway: Math.random() * 6, held: null };
+  bubbles.push(b);
+  waiting.push(b);
+  field.append(el);
+  grab(b);
+  Sound.pop(1 + Math.random() * .4, .14);
+  me.seen[n.fr] = (me.seen[n.fr] || 0) + 1;
+  round.lately = [...round.lately, n].slice(-4);
+  round.since = 0;
+}
+function place(b, m, now) {
+  const r = m.d / 2, p = Math.min(1, b.t / b.life);
+  b.x = Math.max(r, Math.min(m.W - r, b.x));
+  b.y = r + 2 + p * Math.max(0, m.H - m.d);
+  const sway = still.matches || b.held ? 0 : Math.sin(now / 700 + b.sway) * 4, big = (b.held ? 1.12 : 1) * Math.min(1, .3 + b.t * 4);
+  b.el.style.width = b.el.style.height = m.d + 'px';
+  b.el.style.transform = `translate(${b.x + b.dx + sway - r}px,${b.y + b.dy - r}px) scale(${big})`;
+}
+function grab(b) {
+  const { el } = b;
+  el.addEventListener('pointerdown', e => {
+    if (!on || b.held || b.over) return;
+    e.preventDefault();
+    Sound.wake();
+    try { el.setPointerCapture(e.pointerId) } catch (x) {}
+    b.held = { id: e.pointerId, x: e.clientX - b.dx, y: e.clientY - b.dy, by: b.y, fromX: e.clientX, fromY: e.clientY, far: 0 };
+    el.classList.add('held');
+  });
+  el.addEventListener('pointermove', e => {
+    const h = b.held;
+    if (!h || h.id !== e.pointerId) return;
+    b.dx = e.clientX - h.x;
+    h.dy = e.clientY - h.y;
+    h.px = e.clientX; h.py = e.clientY;
+    h.far = Math.max(h.far, Math.hypot(e.clientX - h.fromX, e.clientY - h.fromY));
+    const s = h.far > 8 ? under(h.px, h.py) : null;
+    board.forEach(o => o.el.classList.toggle('over', o === s));
+  });
+  const release = (e, lost) => {
+    const h = b.held;
+    if (!h || h.id !== e.pointerId) return;
+    b.held = null;
+    el.classList.remove('held');
+    board.forEach(o => o.el.classList.remove('over'));
+    if (!on || b.over) return;
+    const s = !lost && h.far > 8 ? under(h.px, h.py) : null;
+    if (s) return b.n.yes[s.v.id] ? match(b, s) : miss(b, s);
+    if (h.far <= 8 && !lost) { waiting = waiting.filter(w => w !== b); Sound.say(b.n.fr) } // a tap says it again
+    b.t = Math.min(b.t, b.life - .7); // let go over nothing: a moment to catch it again
+  };
+  el.addEventListener('pointerup', e => release(e, false));
+  el.addEventListener('pointercancel', e => release(e, true));
+  el.addEventListener('lostpointercapture', e => release(e, true));
+}
+function under(x, y) { // the verb at this point, or just beside it
+  const far = s => { const r = s.el.getBoundingClientRect(); return Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom)) };
+  const s = [...board].sort((a, b) => far(a) - far(b))[0];
+  return s && far(s) < 26 ? s : null;
+}
+function leave(b, frames, ms) {
+  b.over = true;
+  b.el.classList.add('out');
+  b.el.disabled = true;
+  bubbles = bubbles.filter(o => o !== b);
+  waiting = waiting.filter(o => o !== b);
+  const t = b.el.style.transform;
+  b.el.animate(still.matches ? [{ opacity: 1 }, { opacity: 0 }] : frames(t), { duration: ms, fill: 'forwards' }).onfinish = () => b.el.remove();
+}
+function flash(s, name, ms = 600) { s.el.classList.add(name); setTimeout(() => s.el.classList.remove(name), ms) }
+function tip(...parts) { $('say').firstElementChild.replaceChildren(...parts) }
+function tell(n, v) { // the word is shown now, in its sentence, with the English
+  const [fr, english] = n.yes[v.id], b = document.createElement('b'), en = document.createElement('small');
+  b.textContent = curly(fr.slice(v.fr.length + 1));
+  en.textContent = english;
+  tip(curly(v.fr) + ' ', b, ' ', en);
+}
+function match(b, s) {
+  round.run++;
+  round.best = Math.max(round.best, round.run);
+  round.got++;
+  round.story.push([b.n.fr, s.v.id]);
+  const won = POINTS.find(p => round.run >= p[0])[1];
+  round.points += won;
+  score();
+  const r = s.el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top;
+  leave(b, t => [{ transform: t, opacity: 1 }, { transform: t.replace(/scale\(.*/, 'scale(.15)'), opacity: .2 }], 200);
+  flash(s, 'yes');
+  float('+' + won, x, y);
+  if (round.run % 5) Sound.coin(); else { Sound.jackpot(); burst(x, y) }
+  tell(b.n, s.v);
+  Sound.say(b.n.yes[s.v.id][0]);
+  learn();
+}
+function learn() { // enough right answers open the next nouns
+  me.right++;
+  if (me.right >= TO_OPEN && me.open < nouns.length) {
+    me.right = 0;
+    openMore();
+    $('new').textContent = `${NEXT} new things!`;
+    $('new').animate([{ opacity: 0, transform: 'scale(.5)' }, { opacity: 1, transform: 'scale(1)', offset: .12 }, { opacity: 1, transform: 'scale(1)', offset: .8 }, { opacity: 0, transform: 'scale(1)' }], 2200);
+    Sound.jackpot();
+  }
+  save();
+  count();
+}
+function openMore() { // the new nouns come a few times more than the others at first, but do not take over
+  const usual = inPlay().reduce((sum, n) => sum + (me.seen[n.fr] || 0), 0) / me.open;
+  me.open = Math.min(nouns.length, me.open + NEXT);
+  for (const n of inPlay().slice(-NEXT)) me.seen[n.fr] = Math.max(0, Math.round(usual) - 3);
+}
+function count() {
+  $('count').textContent = `${me.open} of ${nouns.length} things` + (me.open < nouns.length ? ` · ${TO_OPEN - me.right} right to open more` : '');
+}
+function miss(b, s) { // the wrong verb: no points, and the bubble goes back up and keeps falling
+  round.run = 0;
+  again(b.n);
+  Sound.wrong();
+  flash(s, 'no');
+  b.el.classList.add('no');
+  setTimeout(() => b.el.classList.remove('no'), 500);
+}
+const again = n => { me.seen[n.fr] = Math.max(0, (me.seen[n.fr] || 0) - 1) }; // it comes back sooner
+function landed(b) { // nobody caught it: it fades away and comes back later
+  again(b.n);
+  Sound.land();
+  leave(b, t => [{ transform: t, opacity: .7 }, { transform: t.replace(/scale\(.*/, 'scale(1.15)'), opacity: .3, offset: .3 }, { transform: t.replace(/scale\(.*/, 'scale(1.3)'), opacity: 0 }], 600);
+}
+function float(text, x, y) {
+  const p = document.createElement('b');
+  p.className = 'plus';
+  p.textContent = text;
+  document.body.append(p);
+  const at = up => `translate(${x - 28}px,${y - (still.matches ? 20 : up)}px)`;
+  p.animate([{ transform: at(10) }, { transform: at(56), opacity: 1, offset: .6 }, { transform: at(70), opacity: 0 }], 900).onfinish = () => p.remove();
+}
+function burst(x, y) {
+  if (still.matches) return;
+  for (let i = 0; i < 16; i++) {
+    const c = document.createElement('i'), a = Math.random() * 6.3, r = 50 + Math.random() * 100, at = (dx, dy) => `translate(${x + dx - 10}px,${y + dy}px)`;
+    c.className = 'coin';
+    document.body.append(c);
+    c.animate([{ transform: at(0, 0) }, { transform: at(Math.cos(a) * r, Math.sin(a) * r - 60), offset: .45 }, { transform: at(Math.cos(a) * r * 1.3, Math.sin(a) * r + 160), opacity: 0 }], 900 + Math.random() * 400).onfinish = () => c.remove();
+  }
+}
+
+// ---- The day ----
+function score() {
+  const high = me.high[round.min] || 0;
+  $('points').textContent = round.points;
+  $('goal').textContent = !high ? 'Points' : round.points > high ? 'New best!' : `Best ${high}`;
+}
+function clock() {
+  const left = Math.ceil(round.left);
+  $('left').textContent = `${left / 60 | 0}:${String(left % 60).padStart(2, '0')}`;
+  $('track').style.setProperty('--p', 100 * (1 - round.left / (round.min * 60)) + '%');
+  document.body.classList.toggle('last', left <= 10);
+}
+function begin() {
+  Sound.wake();
+  document.querySelectorAll('dialog[open]').forEach(d => d.close());
+  field.replaceChildren();
+  bubbles = []; waiting = [];
+  round = { min: me.min, left: me.min * 60, points: 0, run: 0, best: 0, got: 0, since: EVERY - .6, lately: [], story: [] };
+  tip();
+  dealVerbs();
+  count();
+  score();
+  clock();
+  go(true);
+}
+function go(yes) {
+  on = yes;
+  $('pause').disabled = !yes;
+  if (!yes) return Sound.hush();
+  before = performance.now();
+  requestAnimationFrame(frame);
+}
+function frame(now) {
+  if (!on) return;
+  const dt = Math.min(.05, (now - before) / 1000), m = measure();
+  before = now;
+  round.left = Math.max(0, round.left - dt);
+  round.since += dt;
+  clock();
+  for (const b of [...bubbles]) {
+    b.t += dt;
+    if (b.held) { const r = m.d / 2, y = r + 2 + Math.min(1, b.t / b.life) * Math.max(0, m.H - m.d); b.dy = b.held.dy === undefined ? b.held.by - y : b.held.by + b.held.dy - y } // it stays under the finger
+    else { b.dx *= Math.exp(-dt * 12); b.dy *= Math.exp(-dt * 12) }
+    place(b, m, now);
+    if (b.t >= b.life && !b.held) landed(b);
+  }
+  changeVerbs();
+  if (round.since >= EVERY && bubbles.length < MOST) drop();
+  if (waiting.length && Sound.free()) Sound.say(waiting.shift().n.fr);
+  if (round.left <= 0) return over();
+  requestAnimationFrame(frame);
+}
+function over() {
+  go(false);
+  bubbles.forEach(b => b.el.remove());
+  bubbles = []; waiting = [];
+  me.story = [...new Map(round.story)];
+  $('won').textContent = round.points;
+  $('did').textContent = round.got;
+  $('row').textContent = round.best;
+  round.pays = me.story.length > 0;
+  $('hear').hidden = !round.pays;
+  $('record').textContent = rank() ? 'New best score!' : round.points ? `Best for ${round.min} min: ${me.high[round.min]}` : 'No matches this time. Try again!';
+  Sound.jackpot();
+  $('done').showModal();
+}
+function rank() { // true for a new high score
+  const better = round.points > (me.high[round.min] || 0);
+  if (better) me.high[round.min] = round.points;
+  save();
+  return better;
+}
+function halt() { if (on) { go(false); $('paused').showModal() } }
+
+// ---- My day story: hear each sentence of the day again and recall its noun ----
+let telling = 0;
+function three(n, v) { // the noun and two that do not go with the verb at all
+  return shuffle([n, ...shuffle(inPlay().filter(o => o !== n && !o.yes[v.id] && !o.odd.includes(v.id))).slice(0, 2)]);
+}
+async function story() {
+  const t = ++telling, pays = !!round?.pays, byName = Object.fromEntries(nouns.map(n => [n.fr, n]));
+  if (round) round.pays = false; // it wins points once
+  const all = me.story.map(([fr, id]) => ({ n: byName[fr], v: verbs.find(v => v.id === id) })).filter(l => l.n?.yes[l.v?.id]), keep = new Set(shuffle(all).slice(0, STORY_LINES)), list = all.filter(l => keep.has(l));
+  let right = 0, won = 0, deck = [];
+  $('tell').hidden = true;
+  $('lines').replaceChildren();
+  $('gain').textContent = '';
+  if (!$('story').open) $('story').showModal();
+  for (const [k, { n, v }] of list.entries()) {
+    const [french, english] = n.yes[v.id];
+    if (!deck.length) deck = shuffle(links.slice(1, -1));
+    const link = !k ? links[0] : k === list.length - 1 ? links.at(-1) : deck.pop();
+    $('sofar').textContent = `${k + 1} of ${list.length}`;
+    $('bar').firstElementChild.style.transform = `scaleX(${(k + 1) / list.length})`;
+    const li = document.createElement('li'), fr = document.createElement('span'), verb = document.createElement('span'), noun = document.createElement('b'), en = document.createElement('small');
+    fr.lang = 'fr';
+    verb.textContent = curly(v.fr.replace('J', 'j')) + ' ';
+    noun.textContent = '•••';
+    fr.append(curly(link.link) + ', ', verb, noun);
+    li.append(fr, en);
+    $('lines').append(li);
+    li.scrollIntoView({ block: 'nearest' });
+    let answered = false, settle;
+    const settled = new Promise(r => { settle = r }), options = three(n, v);
+    const cards = options.map(o => {
+      const b = document.createElement('button');
+      b.setAttribute('aria-label', o.en);
+      b.append(picture(o.pic));
+      b.addEventListener('click', () => answer(o));
+      return b;
+    });
+    const answer = o => { // one pick for each sentence. Without a pick, o is empty
+      if (answered || t !== telling) return;
+      answered = true;
+      const yes = o === n, prize = yes && pays ? between(...STORY_PRIZE) : 0;
+      cards.forEach((c, i) => {
+        c.classList.add(options[i] === n ? 'yes' : options[i] === o ? 'no' : 'dim');
+        if (options[i] === n && prize) c.dataset.won = '+' + prize;
+      });
+      noun.textContent = curly(french.slice(v.fr.length + 1)) + '.';
+      en.textContent = `${link.en}, ${english}.`;
+      li.scrollIntoView({ block: 'nearest' });
+      if (yes) right++;
+      if (prize) { won += prize; round.points += prize; rank(); score(); $('gain').textContent = '+' + won; Sound.coin() }
+      settle();
+    };
+    $('stage').replaceChildren(...cards);
+    Sound.pop(1.25, .2);
+    await pause(450);
+    if (t !== telling) return;
+    await Sound.say(link.link);
+    if (t !== telling) return;
+    await Sound.say(french);
+    if (t !== telling) return;
+    await Promise.race([settled, pause(PICK)]);
+    if (t !== telling) return;
+    answer();
+    await pause(1300);
+    if (t !== telling) return;
+  }
+  $('stage').textContent = `You recalled ${right} of ${list.length} noun${list.length === 1 ? '' : 's'}.` + (won ? ` +${won} points!` : '');
+  if (right) Sound.jackpot();
+  $('tell').hidden = false;
+}
+function closeStory() {
+  telling++;
+  Sound.hush();
+  if ($('done').open || !round) return;
+  menu();
+}
+
+// ---- Buttons ----
+function lengths() { for (const b of $('long').children) b.setAttribute('aria-pressed', +b.dataset.min === me.min) }
+function menu() {
+  lengths();
+  $('again').hidden = !me.story.length;
+  if (!$('start').open) $('start').showModal();
+}
+$('long').addEventListener('click', e => { const m = +e.target.dataset.min; if (m) { me.min = m; save(); lengths() } });
+$('play').addEventListener('click', begin);
+$('again').addEventListener('click', () => { Sound.wake(); if (round) round.pays = false; story() });
+$('hear').addEventListener('click', () => { Sound.wake(); $('done').close(); story() });
+$('tell').addEventListener('click', story);
+$('replay').addEventListener('click', () => { $('done').close(); menu() });
+for (const e of ['pointerup', 'click']) $('pause').addEventListener(e, halt); // right after a fast swipe, some browsers leave out the click
+$('resume').addEventListener('click', () => $('paused').close());
+$('finish').addEventListener('click', () => { round.ended = true; $('paused').close() });
+$('paused').addEventListener('close', () => { if (!round || on || !round.left) return; Sound.wake(); if (round.ended) over(); else go(true) });
+$('story').querySelector('.x').addEventListener('click', () => $('story').close());
+$('story').addEventListener('close', closeStory);
+$('start').addEventListener('cancel', e => e.preventDefault());
+$('done').addEventListener('cancel', e => { e.preventDefault(); $('done').close(); menu() });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { halt(); if ($('story').open) $('story').close() } });
+addEventListener('contextmenu', e => e.preventDefault());
+
+// ---- Loading ----
+const get = name => fetch(name + '.json').then(r => { if (!r.ok) throw Error(r.status); return r.json() });
+Promise.all([get('words'), get('pictures'), get('audio').catch(() => [])]).then(([words, pictures, audio]) => { // without the recordings the device's voice reads
+  art = Object.fromEntries(pictures);
+  verbs = words.filter(w => w.verb);
+  nouns = words.filter(w => w.yes);
+  links = words.filter(w => w.link);
+  Sound.setClips(audio);
+  document.querySelectorAll('[data-pic]').forEach(e => paint(e, e.dataset.pic));
+  count();
+  $('play').disabled = false;
+  $('play').textContent = 'Play';
+}).catch(() => { $('play').textContent = 'It did not load. Reload the page to try again.' });
+menu();
+}

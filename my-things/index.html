@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Things</title>
+<meta name="claude:search" content="My Things is a French vocabulary game about house cleaning, in the past tense. Pictures of nouns float down in bubbles and are said aloud, and you drag each one to a verb that sounds natural with it, such as the plate to J'ai lavé. New nouns open as you get more right. A story at the end asks you to recall the nouns. Sunny sky with hills, bubbles and round lettering.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="sky" aria-hidden="true"><b id="sun"></b>
+<svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
+<path class="far" d="M0 130Q150 60 330 110T700 80T1200 120V260H0Z"/>
+<g class="town"><path d="M420 180v-52l26-22 26 22v52zM480 180v-40l22-18 22 18v40zM532 180v-74l14-46 14 46v74zM568 180v-46l28-22 28 22v46zM636 180v-34l20-18 20 18v34zM690 180v-58l24-20 24 20v58zM748 180v-36l22-18 22 18v36z"/><path class="lit" d="M440 140h12v14h-12zM496 148h12v12h-12zM541 116h10v16h-10zM590 142h12v14h-12zM650 152h12v11h-12zM708 130h12v14h-12zM764 150h12v12h-12z"/></g>
+<path class="near" d="M0 190Q220 130 480 176T900 166T1200 186V260H0Z"/></svg></div>
+<header><h1>My Things <small>French, past tense</small></h1><button id="pause" disabled>Pause</button></header>
+<div id="day"><div id="clock"><span id="track"><span class="pic moon" data-pic="crescent-moon"></span><i id="gone"></i><span class="pic" id="sunny" data-pic="sun-with-face"></span></span><span id="left">2:00</span></div>
+<div id="purse"><small id="goal">Points</small><span><span class="pic" data-pic="coin"></span><b id="points">0</b></span></div></div>
+<p id="count"></p>
+<main id="field" aria-label="Falling nouns"></main><b id="new" aria-live="polite"></b>
+<p id="say" aria-live="polite"><span></span></p>
+<footer id="verbs" aria-label="Verbs"></footer>
+
+<dialog id="start" aria-labelledby="st"><h2 id="st">Drag each picture to its verb</h2>
+<div id="demo" aria-hidden="true"><span class="ball"><span class="pic" data-pic="fork-and-knife-with-plate"></span></span><span class="card" lang="fr"><span class="pic" data-pic="bubbles"></span>J’ai lavé</span></div>
+<p>You hear each thing as it floats down. Pick a verb that sounds natural: you can wash a plate, but you can’t fold it. Tap a bubble or a verb to hear it again.</p>
+<h3 id="hl">How long is your day?</h3><div id="long" class="pick" role="group" aria-labelledby="hl"><button data-min="1">1 min</button><button data-min="2">2 min</button><button data-min="3">3 min</button><button data-min="5">5 min</button></div>
+<button id="play" class="big" disabled>Loading…</button><button id="again">My day story</button>
+<p class="fine">Voice: Siwis, from the free and open source Kokoro (Apache 2.0). Pictures: Fluent Emoji by Microsoft (MIT) and our own.</p></dialog>
+
+<dialog id="paused" aria-labelledby="pt"><h2 id="pt">Paused</h2><button id="resume" class="big">Keep playing</button><button id="finish">End this day</button></dialog>
+
+<dialog id="done" aria-labelledby="dt"><h2 id="dt">Your day is over</h2>
+<div id="sum"><p><span class="pic" data-pic="coin"></span><b id="won"></b>points</p><p><span class="pic" data-pic="speaking-head"></span><b id="did"></b>matched</p><p><span class="pic" data-pic="fire"></span><b id="row"></b>in a row</p></div>
+<p id="record"></p><button id="hear" class="big">Play my story to add points</button><button id="replay">Play again</button></dialog>
+
+<dialog id="story" aria-labelledby="yt"><div class="row"><h2 id="yt">My day story</h2><button class="x" aria-label="Close">✕</button></div>
+<div id="stage" role="group" aria-label="Pick the noun you heard"></div>
+<div id="status"><span id="sofar"></span><div id="bar"><i></i></div><b id="gain"></b></div>
+<ol id="lines"></ol><button id="tell" class="big">Play the story again</button></dialog>
+<script src="sound.js"></script><script src="game.js"></script></body></html>
