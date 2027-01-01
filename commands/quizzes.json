@@ -894,5 +894,118 @@
 "pre": true
 }
 ]
+},
+{
+"n": 32,
+"title": "Faire un gâteau",
+"t": "2027-01-01T21:47:00Z",
+"qs": [
+{
+"s": "Casse les œufs.",
+"o": [
+"Break the eggs.",
+"Buy the eggs.",
+"Beat the eggs."
+],
+"a": 0,
+"x": "casser = to break → casse. les œufs = the eggs. acheter = to buy. battre = to beat.",
+"au": "audio/q32-1.mp3",
+"p": "Command 1: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ajoute de la farine.",
+"o": [
+"Add some sugar.",
+"Add some flour.",
+"Buy some flour."
+],
+"a": 1,
+"x": "ajouter = to add → ajoute. de la farine = some flour. du sucre = some sugar. acheter = to buy.",
+"au": "audio/q32-2.mp3",
+"p": "Command 2: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Mélange bien.",
+"o": [
+"Cut well.",
+"Mix quickly.",
+"Mix well."
+],
+"a": 2,
+"x": "mélanger = to mix → mélange. bien = well. vite = quickly. couper = to cut.",
+"au": "audio/q32-3.mp3",
+"p": "Command 3: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Verse le lait.",
+"o": [
+"Pour the milk.",
+"Drink the milk.",
+"Pour the water."
+],
+"a": 0,
+"x": "verser = to pour → verse. le lait = the milk. l'eau = the water. boire = to drink.",
+"au": "audio/q32-4.mp3",
+"p": "Command 4: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Allume le four.",
+"o": [
+"Turn off the oven.",
+"Turn on the oven.",
+"Open the oven."
+],
+"a": 1,
+"x": "allumer = to turn on → allume (éteindre = to turn off). le four = the oven. ouvrir = to open.",
+"au": "audio/q32-5.mp3",
+"p": "Command 5: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Attendez trente minutes.",
+"o": [
+"Wait thirteen minutes.",
+"Wait three minutes.",
+"Wait thirty minutes."
+],
+"a": 2,
+"x": "attendre = to wait; attendez is the polite or plural \"vous\" form. trente = 30. treize = 13. trois = 3.",
+"au": "audio/q32-6.mp3",
+"p": "Command 6: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Ne l'ouvre pas trop tôt.",
+"o": [
+"Don't open it too early.",
+"Don't open it too late.",
+"Don't close it too early."
+],
+"a": 0,
+"lv": "A2",
+"x": "(A2) In a negative command the pronoun goes before the verb: ne l'ouvre pas = don't open it. trop tôt = too early (trop tard = too late). fermer = to close.",
+"au": "audio/q32-7.mp3",
+"p": "Command 7: tap 🔊 and listen",
+"pre": true
+},
+{
+"s": "Laisse refroidir le gâteau avant de le couper.",
+"o": [
+"Let the cake cool after cutting it.",
+"Let the cake cool before cutting it.",
+"Let the cake cool before eating it."
+],
+"a": 1,
+"lv": "B1",
+"x": "(B1) laisser + verb = to let something happen: laisse refroidir = let (it) cool. avant de + verb = before doing (après = after). le couper = to cut it. le manger = to eat it.",
+"au": "audio/q32-8.mp3",
+"p": "Command 8: tap 🔊 and listen",
+"pre": true
+}
+]
 }
 ]
