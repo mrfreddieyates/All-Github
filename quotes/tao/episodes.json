@@ -2685,5 +2685,42 @@
    "Grow",
    "Build"
   ]
+ },
+ {
+  "id": "70",
+  "book": "the Tao Te Ching",
+  "title": "Stay Flexible, Stay Alive",
+  "chapter": "Chapter 76",
+  "quote": "Man at his birth is supple and weak; at his death, firm and strong. Thus it is that firmness and strength are the concomitants of death; softness and weakness, the concomitants of life.",
+  "passage": "Tao Te Ching, Chapter 76, translated by James Legge",
+  "meaning": "Think about a young green tree branch. You can bend it way over, and it just springs back. Now think about an old dry stick. It feels hard and strong, but when you bend it, snap, it breaks. Lao Tzu noticed that living things are soft and flexible, like a baby's body or a young plant, while dead things get stiff and rigid. He uses this to teach something about how we live. When we get stubborn, rigid and unwilling to bend, we're more like the dry stick, easy to break. When we stay flexible, open and able to adapt, we're more like the green branch, full of life and able to survive storms. Concomitants is an old word that means things that go together. So Lao Tzu is saying stiffness goes with death, and softness goes with life.",
+  "example": "Building a show and a platform means things will change constantly. A network wants a different format, users behave in ways you didn't expect or a new app changes the game. If you're rigid, saying, this is the only way, you might snap. If you stay flexible, you can bend, learn and come back stronger. That doesn't mean giving up your core vision. It means holding your methods loosely. Stay firm on why you're doing it, and flexible on how. Here's a small practice for today. Think of one plan you're holding onto tightly, and brainstorm two other ways you could reach the same goal. And a question to sit with. Where in your life have you become stiff like an old branch, and what would it feel like to bend a little?",
+  "summary": "Stiffness goes with death and flexibility with life; stay firm on why, flexible on how.",
+  "v": "20270101",
+  "tips": [
+   {
+    "type": "do",
+    "text": "Brainstorm two other ways to reach a goal you're holding onto tightly."
+   },
+   {
+    "type": "dont",
+    "text": "Don't insist there's only one way to do things."
+   },
+   {
+    "type": "do",
+    "text": "Stay firm on your why and flexible on your how."
+   },
+   {
+    "type": "dont",
+    "text": "Don't treat feedback as an attack; bend and learn from it."
+   },
+   {
+    "type": "do",
+    "text": "Do a short stretch or walk today as a reminder to stay loose, in body and mind."
+   }
+  ],
+  "chapters": [
+   "Chapter 76"
+  ]
  }
 ]
