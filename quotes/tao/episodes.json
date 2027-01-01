@@ -2647,5 +2647,43 @@
    "The power of questions",
    "Identifying needs"
   ]
+ },
+ {
+  "id": "69",
+  "book": "Abundance",
+  "title": "Many Shortages Are Chosen",
+  "chapter": "Grow",
+  "quote": "The idea that many shortages aren't natural; they come from rules and choices that make it hard to build what people need. (Ezra Klein and Derek Thompson)",
+  "passage": "From Abundance by Ezra Klein and Derek Thompson",
+  "meaning": "Imagine your school has only one water fountain for five hundred kids. The line is always huge, and everyone's thirsty. You might think, well, water must be really scarce. But it's not. There's plenty of water. The problem is that the school never added more fountains, maybe because of complicated rules or because nobody made it a priority. Ezra Klein and Derek Thompson say a lot of shortages in the real world work like this. Homes are expensive in many cities, not because there's no land or no builders, but because rules make it slow and hard to build them. Their big idea is that many shortages are choices, not facts of nature. And if something is a choice, it can be changed. When we focus on making it easier to build more of what people need, we can turn scarcity into abundance.",
+  "example": "Think about your own projects. Are there places where you're acting like something is scarce when really, you've just made it hard for yourself? Maybe you think there aren't enough good creators for your platform, but your sign-up process is so complicated that people give up. Maybe your show feels short on ideas, but your team has no easy way to pitch them. Look for the rules, habits and steps that create shortages, and remove them. Make it easier for good things to happen. Here's a small practice for today. Pick one thing you feel you never have enough of, and find one rule or step you could remove to make more of it. And a question to sit with. What shortage in your life might actually be a choice you could change?",
+  "summary": "Many shortages come from rules and choices, not nature; remove the barriers and make it easier to build more.",
+  "v": "20270101",
+  "tips": [
+   {
+    "type": "do",
+    "text": "Find one step in your process that makes good things harder, and remove it."
+   },
+   {
+    "type": "dont",
+    "text": "Don't assume a shortage is natural before checking what's causing it."
+   },
+   {
+    "type": "do",
+    "text": "Make it easy for creators and team members to contribute ideas."
+   },
+   {
+    "type": "dont",
+    "text": "Don't add rules that slow everyone down without a clear reason."
+   },
+   {
+    "type": "do",
+    "text": "Simplify your platform's sign-up so more people actually join."
+   }
+  ],
+  "chapters": [
+   "Grow",
+   "Build"
+  ]
  }
 ]
