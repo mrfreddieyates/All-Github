@@ -2571,5 +2571,43 @@
   "chapters": [
    "Chapter 22"
   ]
+ },
+ {
+  "id": "67",
+  "book": "Jab, Jab, Jab, Right Hook",
+  "title": "Speak Each Platform's Language",
+  "chapter": "Native content",
+  "quote": "The idea of native content: make content that fits the style and culture of each platform, instead of posting the same thing everywhere. (Gary Vaynerchuk)",
+  "passage": "From Jab, Jab, Jab, Right Hook by Gary Vaynerchuk",
+  "meaning": "Imagine you're telling the same joke at a birthday party, in a library and at a football game. At the party, you can be loud and silly. In the library, you have to whisper. At the football game, you'd better shout it over the crowd. The joke might be great, but if you tell it the wrong way for the place, it flops. Gary Vaynerchuk says social media works the same way. Each platform has its own culture, style and unwritten rules. What works as a quick, funny video on one app might feel weird on a platform built for long posts or polished photos. He calls content that fits its platform native content. Instead of copying and pasting the same post everywhere, he says to respect each platform's language, so your message feels like it belongs there and people actually stop to pay attention.",
+  "example": "Think about promoting your show. Don't just post the same trailer everywhere. On a short video app, share a quick, funny behind-the-scenes moment with trending sounds. On a photo app, post a striking still with a short, punchy caption. On a professional network, share a story about building the show and what you learned. On your own platform, design features and posts that feel natural to your community's style. Study what the top creators do on each platform before you post. Here's a small practice for today. Take one idea about your show and rewrite it three ways, one for each of three different platforms. And a question to sit with. Where in your life are you saying the right thing in the wrong way for the room you're in?",
+  "summary": "Each platform has its own culture; shape your content to fit it instead of posting the same thing everywhere.",
+  "v": "20261231",
+  "tips": [
+   {
+    "type": "do",
+    "text": "Study what top creators do on a platform before you post there."
+   },
+   {
+    "type": "dont",
+    "text": "Don't copy and paste the same post onto every platform."
+   },
+   {
+    "type": "do",
+    "text": "Rewrite one idea three ways, one for each of three platforms."
+   },
+   {
+    "type": "dont",
+    "text": "Don't ignore a platform's style, like length, sound or photo quality."
+   },
+   {
+    "type": "do",
+    "text": "Design your own platform's features to match how your community naturally talks."
+   }
+  ],
+  "chapters": [
+   "Native content",
+   "Context"
+  ]
  }
 ]
