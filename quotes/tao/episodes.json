@@ -2534,5 +2534,42 @@
    "The primal code",
    "The sacred words"
   ]
+ },
+ {
+  "id": "66",
+  "book": "the Tao Te Ching",
+  "title": "Shine Without Showing Off",
+  "chapter": "Chapter 22",
+  "quote": "He is free from self-display, and therefore he shines; from self-assertion, and therefore he is distinguished; from self-boasting, and therefore his merit is acknowledged.",
+  "passage": "Tao Te Ching, Chapter 22, translated by James Legge",
+  "meaning": "Imagine two kids on a soccer team. The first one scores a goal and then runs around yelling, I'm the best, did you see that? Everyone gets a little annoyed. The second kid scores, smiles, high-fives his teammates and jogs back to position. Later, everyone's talking about how great the second kid is. Lao Tzu noticed this a long time ago. He says the person who doesn't show off is the one who really shines. The person who doesn't push to be noticed is the one people notice. And the person who doesn't brag is the one whose good work gets recognized. It sounds backward, but it works, because when you brag, people push back. When you just do great work and stay humble, people want to praise you for you. Your work speaks louder than your words about it.",
+  "example": "As you build your show and your platform, there's pressure to constantly hype yourself. You don't have to stay silent, because sharing your work matters. But there's a difference between showing the work and showing off. Let the episode, the feature or the story do the talking. Give credit to your team. Celebrate your audience and collaborators more than yourself. People will notice, and they'll often do the bragging for you, which is far more powerful. Here's a small practice for today. The next time you share a win, spend more words on who helped and what people can get from it than on yourself. And a question to sit with. When have you seen someone's quiet excellence speak louder than another person's loud self-promotion?",
+  "summary": "Let your work speak; humility makes you shine, and others will praise what you don't brag about.",
+  "v": "20261231",
+  "tips": [
+   {
+    "type": "do",
+    "text": "When you share a win, give credit to the people who helped."
+   },
+   {
+    "type": "dont",
+    "text": "Don't confuse sharing your work with showing off."
+   },
+   {
+    "type": "do",
+    "text": "Let strong work do most of the talking."
+   },
+   {
+    "type": "dont",
+    "text": "Don't push for attention in every conversation."
+   },
+   {
+    "type": "do",
+    "text": "Celebrate your audience and collaborators more than yourself."
+   }
+  ],
+  "chapters": [
+   "Chapter 22"
+  ]
  }
 ]
