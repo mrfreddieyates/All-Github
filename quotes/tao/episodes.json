@@ -2609,5 +2609,43 @@
    "Native content",
    "Context"
   ]
+ },
+ {
+  "id": "68",
+  "book": "The Psychology of Selling",
+  "title": "Questions Lead the Way",
+  "chapter": "The power of questions",
+  "quote": "The idea that the person who asks the questions guides the conversation, and that good questions build trust faster than clever talk. (Brian Tracy)",
+  "passage": "From The Psychology of Selling by Brian Tracy",
+  "meaning": "Imagine you're at a new school and you meet two kids. The first one talks nonstop about himself, his games, his dog and his vacation. The second one asks you questions. What games do you like? Where did you move from? Then she actually listens. Which one do you want to hang out with again? Probably the second. Brian Tracy says great salespeople act like the second kid. They don't win by talking the most. They win by asking thoughtful questions and listening carefully to the answers. Questions show you care, they help you understand what the other person really needs and, interestingly, they let you guide the conversation without being pushy. When you ask, the other person thinks, talks and discovers things, and they feel respected. When you just talk, they tune out.",
+  "example": "Think about meeting a potential partner, investor or creator for your show or platform. Before the meeting, write five open questions, like, what are you most excited about this year? What's been frustrating about the platforms you use now? What would success look like for you? Then listen more than you talk. Take notes. Use what they say to shape how you describe your project, so it fits what they actually care about. You'll come across as thoughtful, and you'll learn exactly how to help them. Here's a small practice for today. In your next conversation, ask at least three questions before you share your own opinion. And a question to sit with. In your last important conversation, who asked more questions, you or the other person?",
+  "summary": "Ask thoughtful questions and listen; questions build trust and guide the conversation better than clever talk.",
+  "v": "20270101",
+  "tips": [
+   {
+    "type": "do",
+    "text": "Write five open questions before every important meeting."
+   },
+   {
+    "type": "dont",
+    "text": "Don't talk about yourself for the first five minutes."
+   },
+   {
+    "type": "do",
+    "text": "Ask at least three questions before sharing your own opinion."
+   },
+   {
+    "type": "dont",
+    "text": "Don't interrupt; let people finish their answers."
+   },
+   {
+    "type": "do",
+    "text": "Use the other person's own words when you describe how you can help."
+   }
+  ],
+  "chapters": [
+   "The power of questions",
+   "Identifying needs"
+  ]
  }
 ]
