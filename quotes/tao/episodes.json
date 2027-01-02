@@ -2911,5 +2911,43 @@
    "Govern",
    "Build"
   ]
+ },
+ {
+  "id": "76",
+  "book": "The Psychology of Selling",
+  "title": "Rejection Isn't Personal",
+  "chapter": "Fear of rejection",
+  "quote": "The idea that the fear of rejection holds people back more than anything else, and that a no is not a rejection of you as a person. (Brian Tracy)",
+  "passage": "From The Psychology of Selling by Brian Tracy",
+  "meaning": "Imagine you offer a friend a slice of pizza and they say, no thanks. Do you feel like they hate you? Of course not. Maybe they're full, or they don't like pepperoni. Their no is about the pizza and their situation, not about you. Brian Tracy says that in selling, and in life, a lot of people are so scared of hearing no that they never ask at all. They take every no personally, like it means they're not good enough. But a no usually means the timing is wrong, the fit isn't right or the person has their own reasons. Tracy teaches that once you stop taking no personally, the fear loses its power. You can ask more often, and the more you ask, the more yeses you'll get.",
+  "example": "Think about pitching your show, asking a sponsor for support or inviting creators to join your platform. You'll hear no a lot. That's normal. Each no is about their budget, timing or priorities, not your worth. Try treating rejections like data. After a no, ask yourself, what can I learn? Maybe your pitch needs to be shorter, or you need a different partner. Then move on to the next ask. Some people even count their nos as progress, because every no brings them closer to a yes. Here's a small practice for today. Make one ask you've been avoiding, and if you hear no, write down one thing you learned. And a question to sit with. What would you ask for if you truly believed a no couldn't hurt you?",
+  "summary": "A no is about the situation, not your worth; stop taking it personally and the fear loses its power.",
+  "v": "20270102",
+  "tips": [
+   {
+    "type": "do",
+    "text": "Make one ask today that you've been putting off out of fear."
+   },
+   {
+    "type": "dont",
+    "text": "Don't treat a no as a judgment of who you are."
+   },
+   {
+    "type": "do",
+    "text": "After a no, write down one thing you can learn or improve."
+   },
+   {
+    "type": "dont",
+    "text": "Don't stop asking after a few rejections; keep going."
+   },
+   {
+    "type": "do",
+    "text": "Count your nos as progress toward your next yes."
+   }
+  ],
+  "chapters": [
+   "Overcoming the fear of rejection",
+   "The inner game of selling"
+  ]
  }
 ]
