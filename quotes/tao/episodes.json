@@ -2835,5 +2835,43 @@
    "Your father",
    "Growing beyond your limits"
   ]
+ },
+ {
+  "id": "74",
+  "book": "The Let Them Theory",
+  "title": "You Can't Force Change",
+  "chapter": "Motivating others",
+  "quote": "The idea that you can't make anyone change; people change when they decide to, and the best you can do is inspire them by example. (Mel Robbins)",
+  "passage": "From The Let Them Theory by Mel Robbins",
+  "meaning": "Imagine trying to make a flower bloom by pulling its petals open. You'd probably just tear it. Flowers open when they're ready, with the right sun and water. Mel Robbins says people are like that. We often try to push, nag or pressure someone into changing, like getting a friend to eat healthier or a teammate to work harder. But pushing usually makes people dig in and resist. Robbins says people change when they feel ready and want to, not when someone forces them. So instead of pushing, let them be where they are. Then focus on what you can do, which is to live the change yourself, be kind and make it easy for them to join you when they're ready. Your example is the sunshine that helps them open up.",
+  "example": "Think about your team or your collaborators. Maybe someone isn't as fired up about the show as you are. You could lecture them, but that often backfires. Instead, let them have their own pace. Show them what excites you by doing great work, share small wins and ask what would make the project more meaningful for them. The same goes for friends and family who don't get your vision yet. Let them. Keep building. When they see your results, some will come around on their own. Here's a small practice for today. Think of one person you've been trying to change, and for today, stop pushing and simply model what you hope they'll do. And a question to sit with. Who are you trying to pull open, when they just need some sunlight?",
+  "summary": "You can't force anyone to change; let them be, and inspire them by living the change yourself.",
+  "v": "20270102",
+  "tips": [
+   {
+    "type": "do",
+    "text": "Model the change you want to see instead of lecturing about it."
+   },
+   {
+    "type": "dont",
+    "text": "Don't nag or pressure people; it usually makes them resist."
+   },
+   {
+    "type": "do",
+    "text": "Ask others what would make a goal meaningful for them."
+   },
+   {
+    "type": "dont",
+    "text": "Don't take it personally when someone isn't ready yet."
+   },
+   {
+    "type": "do",
+    "text": "Share small wins so people can see the results for themselves."
+   }
+  ],
+  "chapters": [
+   "Motivating others",
+   "Let them, then let me"
+  ]
  }
 ]
