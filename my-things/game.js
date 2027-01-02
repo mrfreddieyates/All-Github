@@ -65,7 +65,7 @@ function worth(four) {
   const top = list.filter(n => four.some(v => bestFit(n, v))).length / list.length; // a best fit to find
   return Math.min(ROOM, list.length) * 2 + Math.min(2, own) * 6 + list.reduce((sum, n) => sum + 9 / (1 + (me.seen[n.fr] || 0) - fewest) ** 2, 0) - easy + top * 12;
 }
-// Every verb gets its turn: the ones in this list have not been on the screen yet since the last time all 12 were. It goes on from day to day
+// Every verb gets its turn: the ones in this list have not been on the screen yet since the last time all of them were. It goes on from day to day
 const turns = () => { if (!me.due?.length) me.due = verbs.map(v => v.id).filter(id => !board.some(s => s?.v.id === id)); return me.due };
 const fresh = set => set.filter(v => turns().includes(v.id)).length;
 // New verbs for these places on the board. Every noun in the air keeps a natural verb
