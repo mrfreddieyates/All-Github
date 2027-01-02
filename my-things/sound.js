@@ -3,7 +3,7 @@
 const Sound = (() => {
   // On an iPhone, "playback" lets the page be heard with the silent switch on
   try { navigator.audioSession.type = 'playback' } catch (e) {}
-  let ctx, out, voice = null, spoke = false, clips = new Map();
+  let ctx, out, voice = null, spoke = false, clips = new Map(), joined = new Map(); // joined: sentences made of more than one clip
   const ready = new Map(); // decoded clips, the last ones used
   function wake() { // has to run inside a tap the first time
     if (!ctx) {
@@ -23,7 +23,8 @@ const Sound = (() => {
   function decoded(text) {
     let c = ready.get(text);
     ready.delete(text);
-    if (!c) {
+    if (!c && !clips.has(text)) c = Promise.all(joined.get(text).map(decoded)).then(chain);
+    else if (!c) {
       const raw = atob(clips.get(text)), bytes = new Uint8Array(raw.length);
       for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
       c = ctx.decodeAudioData(bytes.buffer);
@@ -33,6 +34,13 @@ const Sound = (() => {
     if (ready.size > 40) ready.delete(ready.keys().next().value);
     return c;
   }
+  function chain(list) { // one after the other, as one sentence
+    const out = ctx.createBuffer(1, list.reduce((n, b) => n + b.length, 0), list[0].sampleRate);
+    let at = 0;
+    for (const b of list) { out.copyToChannel(b.getChannelData(0), 0, at); at += b.length }
+    return out;
+  }
+  const has = text => clips.has(text) || !!joined.get(text)?.every(has);
   function hush() { const v = voice; voice = null; v?.stop() }
   // The same recording, slower but not lower: short overlapping pieces, each laid where it best continues the last one
   function slower(b, speed) {
@@ -77,7 +85,7 @@ const Sound = (() => {
           speechSynthesis.speak(u);
         } catch (e) {}
       };
-      if (!clips.has(text)) return read();
+      if (!has(text)) return read();
       decoded(text).then(b => {
         if (voice !== me) return;
         const s = me.src = ctx.createBufferSource();
@@ -110,5 +118,5 @@ const Sound = (() => {
     [523, 659, 784, 1047, 1319, 1568, 2093].forEach((f, i) => tone(t + i * .07, .32, .16, 'triangle', f, f));
     for (let i = 0; i < 16; i++) { const at = t + .18 + i * .062, f = 2100 + Math.random() * 1500; tone(at + .04, .24, .1, 'sine', f * 1.34, f * 1.34) }
   }
-  return { wake, say, slower, hush, free: () => !voice, pop, coin, wrong, land, jackpot, addClips: list => list.forEach(([t, c]) => clips.set(t, c)), has: t => clips.has(t) };
+  return { wake, say, slower, hush, free: () => !voice, pop, coin, wrong, land, jackpot, addClips: list => list.forEach(([t, c]) => clips.set(t, c)), join: (text, parts) => joined.set(text, parts), has };
 })();

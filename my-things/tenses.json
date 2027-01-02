@@ -1,0 +1,1103 @@
+{
+ "verbs": {
+  "J'ai nettoyé": {
+   "present": "Je nettoie",
+   "future": "Je vais nettoyer",
+   "imparfait": "Je nettoyais",
+   "would": "Je nettoierais",
+   "command": "Nettoie"
+  },
+  "J'ai rangé": {
+   "present": "Je range",
+   "future": "Je vais ranger",
+   "imparfait": "Je rangeais",
+   "would": "Je rangerais",
+   "command": "Range"
+  },
+  "J'ai lavé": {
+   "present": "Je lave",
+   "future": "Je vais laver",
+   "imparfait": "Je lavais",
+   "would": "Je laverais",
+   "command": "Lave"
+  },
+  "J'ai essuyé": {
+   "present": "J'essuie",
+   "future": "Je vais essuyer",
+   "imparfait": "J'essuyais",
+   "would": "J'essuierais",
+   "command": "Essuie"
+  },
+  "J'ai pris": {
+   "present": "Je prends",
+   "future": "Je vais prendre",
+   "imparfait": "Je prenais",
+   "would": "Je prendrais",
+   "command": "Prends"
+  },
+  "J'ai vidé": {
+   "present": "Je vide",
+   "future": "Je vais vider",
+   "imparfait": "Je vidais",
+   "would": "Je viderais",
+   "command": "Vide"
+  },
+  "J'ai balayé": {
+   "present": "Je balaie",
+   "future": "Je vais balayer",
+   "imparfait": "Je balayais",
+   "would": "Je balaierais",
+   "command": "Balaie"
+  },
+  "J'ai passé la serpillière": {
+   "present": "Je passe la serpillière",
+   "future": "Je vais passer la serpillière",
+   "imparfait": "Je passais la serpillière",
+   "would": "Je passerais la serpillière",
+   "command": "Passe la serpillière"
+  },
+  "J'ai déplacé": {
+   "present": "Je déplace",
+   "future": "Je vais déplacer",
+   "imparfait": "Je déplaçais",
+   "would": "Je déplacerais",
+   "command": "Déplace"
+  },
+  "J'ai dépoussiéré": {
+   "present": "Je dépoussière",
+   "future": "Je vais dépoussiérer",
+   "imparfait": "Je dépoussiérais",
+   "would": "Je dépoussiérerais",
+   "command": "Dépoussière"
+  },
+  "J'ai jeté": {
+   "present": "Je jette",
+   "future": "Je vais jeter",
+   "imparfait": "Je jetais",
+   "would": "Je jetterais",
+   "command": "Jette"
+  },
+  "J'ai changé": {
+   "present": "Je change",
+   "future": "Je vais changer",
+   "imparfait": "Je changeais",
+   "would": "Je changerais",
+   "command": "Change"
+  },
+  "J'ai passé l'aspirateur": {
+   "present": "Je passe l'aspirateur",
+   "future": "Je vais passer l'aspirateur",
+   "imparfait": "Je passais l'aspirateur",
+   "would": "Je passerais l'aspirateur",
+   "command": "Passe l'aspirateur"
+  },
+  "J'ai frotté": {
+   "present": "Je frotte",
+   "future": "Je vais frotter",
+   "imparfait": "Je frottais",
+   "would": "Je frotterais",
+   "command": "Frotte"
+  },
+  "J'ai rincé": {
+   "present": "Je rince",
+   "future": "Je vais rincer",
+   "imparfait": "Je rinçais",
+   "would": "Je rincerais",
+   "command": "Rince"
+  },
+  "J'ai rempli": {
+   "present": "Je remplis",
+   "future": "Je vais remplir",
+   "imparfait": "Je remplissais",
+   "would": "Je remplirais",
+   "command": "Remplis"
+  },
+  "J'ai plié": {
+   "present": "Je plie",
+   "future": "Je vais plier",
+   "imparfait": "Je pliais",
+   "would": "Je plierais",
+   "command": "Plie"
+  },
+  "J'ai repassé": {
+   "present": "Je repasse",
+   "future": "Je vais repasser",
+   "imparfait": "Je repassais",
+   "would": "Je repasserais",
+   "command": "Repasse"
+  },
+  "J'ai étendu": {
+   "present": "J'étends",
+   "future": "Je vais étendre",
+   "imparfait": "J'étendais",
+   "would": "J'étendrais",
+   "command": "Étends"
+  },
+  "J'ai sorti": {
+   "present": "Je sors",
+   "future": "Je vais sortir",
+   "imparfait": "Je sortais",
+   "would": "Je sortirais",
+   "command": "Sors"
+  },
+  "J'ai parlé à": {
+   "present": "Je parle à",
+   "future": "Je vais parler à",
+   "imparfait": "Je parlais à",
+   "would": "Je parlerais à",
+   "command": "Parle à"
+  },
+  "J'ai discuté avec": {
+   "present": "Je discute avec",
+   "future": "Je vais discuter avec",
+   "imparfait": "Je discutais avec",
+   "would": "Je discuterais avec",
+   "command": "Discute avec"
+  },
+  "J'ai rendu visite à": {
+   "present": "Je rends visite à",
+   "future": "Je vais rendre visite à",
+   "imparfait": "Je rendais visite à",
+   "would": "Je rendrais visite à",
+   "command": "Rends visite à"
+  },
+  "J'ai passé du temps avec": {
+   "present": "Je passe du temps avec",
+   "future": "Je vais passer du temps avec",
+   "imparfait": "Je passais du temps avec",
+   "would": "Je passerais du temps avec",
+   "command": "Passe du temps avec"
+  },
+  "J'ai appelé": {
+   "present": "J'appelle",
+   "future": "Je vais appeler",
+   "imparfait": "J'appelais",
+   "would": "J'appellerais",
+   "command": "Appelle"
+  },
+  "J'ai pris un verre avec": {
+   "present": "Je prends un verre avec",
+   "future": "Je vais prendre un verre avec",
+   "imparfait": "Je prenais un verre avec",
+   "would": "Je prendrais un verre avec",
+   "command": "Prends un verre avec"
+  },
+  "J'ai fait la fête avec": {
+   "present": "Je fais la fête avec",
+   "future": "Je vais faire la fête avec",
+   "imparfait": "Je faisais la fête avec",
+   "would": "Je ferais la fête avec",
+   "command": "Fais la fête avec"
+  },
+  "J'ai traîné avec": {
+   "present": "Je traîne avec",
+   "future": "Je vais traîner avec",
+   "imparfait": "Je traînais avec",
+   "would": "Je traînerais avec",
+   "command": "Traîne avec"
+  },
+  "J'ai invité": {
+   "present": "J'invite",
+   "future": "Je vais inviter",
+   "imparfait": "J'invitais",
+   "would": "J'inviterais",
+   "command": "Invite"
+  },
+  "J'ai aidé": {
+   "present": "J'aide",
+   "future": "Je vais aider",
+   "imparfait": "J'aidais",
+   "would": "J'aiderais",
+   "command": "Aide"
+  },
+  "J'ai dansé avec": {
+   "present": "Je danse avec",
+   "future": "Je vais danser avec",
+   "imparfait": "Je dansais avec",
+   "would": "Je danserais avec",
+   "command": "Danse avec"
+  },
+  "J'ai mangé": {
+   "present": "Je mange",
+   "future": "Je vais manger",
+   "imparfait": "Je mangeais",
+   "would": "Je mangerais",
+   "command": "Mange"
+  },
+  "J'ai bu": {
+   "present": "Je bois",
+   "future": "Je vais boire",
+   "imparfait": "Je buvais",
+   "would": "Je boirais",
+   "command": "Bois"
+  },
+  "J'ai offert": {
+   "present": "J'offre",
+   "future": "Je vais offrir",
+   "imparfait": "J'offrais",
+   "would": "J'offrirais",
+   "command": "Offre"
+  },
+  "J'ai préparé": {
+   "present": "Je prépare",
+   "future": "Je vais préparer",
+   "imparfait": "Je préparais",
+   "would": "Je préparerais",
+   "command": "Prépare"
+  },
+  "J'ai regardé": {
+   "present": "Je regarde",
+   "future": "Je vais regarder",
+   "imparfait": "Je regardais",
+   "would": "Je regarderais",
+   "command": "Regarde"
+  },
+  "J'ai partagé": {
+   "present": "Je partage",
+   "future": "Je vais partager",
+   "imparfait": "Je partageais",
+   "would": "Je partagerais",
+   "command": "Partage"
+  },
+  "J'ai envoyé": {
+   "present": "J'envoie",
+   "future": "Je vais envoyer",
+   "imparfait": "J'envoyais",
+   "would": "J'enverrais",
+   "command": "Envoie"
+  },
+  "J'ai organisé": {
+   "present": "J'organise",
+   "future": "Je vais organiser",
+   "imparfait": "J'organisais",
+   "would": "J'organiserais",
+   "command": "Organise"
+  },
+  "J'ai visité": {
+   "present": "Je visite",
+   "future": "Je vais visiter",
+   "imparfait": "Je visitais",
+   "would": "Je visiterais",
+   "command": "Visite"
+  },
+  "J'ai modifié": {
+   "present": "Je modifie",
+   "future": "Je vais modifier",
+   "imparfait": "Je modifiais",
+   "would": "Je modifierais",
+   "command": "Modifie"
+  },
+  "J'ai filmé": {
+   "present": "Je filme",
+   "future": "Je vais filmer",
+   "imparfait": "Je filmais",
+   "would": "Je filmerais",
+   "command": "Filme"
+  },
+  "J'ai vérifié": {
+   "present": "Je vérifie",
+   "future": "Je vais vérifier",
+   "imparfait": "Je vérifiais",
+   "would": "Je vérifierais",
+   "command": "Vérifie"
+  },
+  "J'ai créé": {
+   "present": "Je crée",
+   "future": "Je vais créer",
+   "imparfait": "Je créais",
+   "would": "Je créerais",
+   "command": "Crée"
+  },
+  "J'ai fait défiler": {
+   "present": "Je fais défiler",
+   "future": "Je vais faire défiler",
+   "imparfait": "Je faisais défiler",
+   "would": "Je ferais défiler",
+   "command": "Fais défiler"
+  },
+  "J'ai planifié": {
+   "present": "Je planifie",
+   "future": "Je vais planifier",
+   "imparfait": "Je planifiais",
+   "would": "Je planifierais",
+   "command": "Planifie"
+  },
+  "J'ai programmé": {
+   "present": "Je programme",
+   "future": "Je vais programmer",
+   "imparfait": "Je programmais",
+   "would": "Je programmerais",
+   "command": "Programme"
+  },
+  "J'ai discuté": {
+   "present": "Je discute",
+   "future": "Je vais discuter",
+   "imparfait": "Je discutais",
+   "would": "Je discuterais",
+   "command": "Discute"
+  },
+  "J'ai reçu": {
+   "present": "Je reçois",
+   "future": "Je vais recevoir",
+   "imparfait": "Je recevais",
+   "would": "Je recevrais"
+  },
+  "J'ai eu": {
+   "present": "J'ai",
+   "future": "Je vais avoir",
+   "imparfait": "J'avais",
+   "would": "J'aurais"
+  },
+  "J'ai tapé": {
+   "present": "Je tape",
+   "future": "Je vais taper",
+   "imparfait": "Je tapais",
+   "would": "Je taperais",
+   "command": "Tape"
+  },
+  "J'ai envoyé par e-mail": {
+   "present": "J'envoie par e-mail",
+   "future": "Je vais envoyer par e-mail",
+   "imparfait": "J'envoyais par e-mail",
+   "would": "J'enverrais par e-mail",
+   "command": "Envoie par e-mail"
+  },
+  "J'ai dû utiliser": {
+   "present": "Je dois utiliser",
+   "future": "Je vais devoir utiliser",
+   "imparfait": "Je devais utiliser",
+   "would": "Je devrais utiliser",
+   "command": "Utilise"
+  },
+  "J'ai payé": {
+   "present": "Je paie",
+   "future": "Je vais payer",
+   "imparfait": "Je payais",
+   "would": "Je paierais",
+   "command": "Paie"
+  },
+  "J'ai rencontré": {
+   "present": "Je rencontre",
+   "future": "Je vais rencontrer",
+   "imparfait": "Je rencontrais",
+   "would": "Je rencontrerais",
+   "command": "Rencontre"
+  },
+  "J'ai conçu": {
+   "present": "Je conçois",
+   "future": "Je vais concevoir",
+   "imparfait": "Je concevais",
+   "would": "Je concevrais",
+   "command": "Conçois"
+  },
+  "J'ai publié": {
+   "present": "Je publie",
+   "future": "Je vais publier",
+   "imparfait": "Je publiais",
+   "would": "Je publierais",
+   "command": "Publie"
+  },
+  "J'ai signé": {
+   "present": "Je signe",
+   "future": "Je vais signer",
+   "imparfait": "Je signais",
+   "would": "Je signerais",
+   "command": "Signe"
+  },
+  "J'ai acheté": {
+   "present": "J'achète",
+   "future": "Je vais acheter",
+   "imparfait": "J'achetais",
+   "would": "J'achèterais",
+   "command": "Achète"
+  },
+  "J'ai décompressé": {
+   "present": "Je décompresse",
+   "future": "Je vais décompresser",
+   "imparfait": "Je décompressais",
+   "would": "Je décompresserais",
+   "command": "Décompresse"
+  },
+  "J'ai traîné": {
+   "present": "Je traîne",
+   "future": "Je vais traîner",
+   "imparfait": "Je traînais",
+   "would": "Je traînerais",
+   "command": "Traîne"
+  },
+  "J'ai paressé": {
+   "present": "Je paresse",
+   "future": "Je vais paresser",
+   "imparfait": "Je paressais",
+   "would": "Je paresserais",
+   "command": "Paresse"
+  },
+  "J'ai fait du sport": {
+   "present": "Je fais du sport",
+   "future": "Je vais faire du sport",
+   "imparfait": "Je faisais du sport",
+   "would": "Je ferais du sport",
+   "command": "Fais du sport"
+  },
+  "J'ai soulevé des poids": {
+   "present": "Je soulève des poids",
+   "future": "Je vais soulever des poids",
+   "imparfait": "Je soulevais des poids",
+   "would": "Je soulèverais des poids",
+   "command": "Soulève des poids"
+  },
+  "J'ai couru": {
+   "present": "Je cours",
+   "future": "Je vais courir",
+   "imparfait": "Je courais",
+   "would": "Je courrais",
+   "command": "Cours"
+  },
+  "J'ai marché": {
+   "present": "Je marche",
+   "future": "Je vais marcher",
+   "imparfait": "Je marchais",
+   "would": "Je marcherais",
+   "command": "Marche"
+  },
+  "J'ai fait des étirements": {
+   "present": "Je fais des étirements",
+   "future": "Je vais faire des étirements",
+   "imparfait": "Je faisais des étirements",
+   "would": "Je ferais des étirements",
+   "command": "Fais des étirements"
+  },
+  "J'ai joué": {
+   "present": "Je joue",
+   "future": "Je vais jouer",
+   "imparfait": "Je jouais",
+   "would": "Je jouerais",
+   "command": "Joue"
+  },
+  "J'ai peint": {
+   "present": "Je peins",
+   "future": "Je vais peindre",
+   "imparfait": "Je peignais",
+   "would": "Je peindrais",
+   "command": "Peins"
+  },
+  "J'ai vu": {
+   "present": "Je vois",
+   "future": "Je vais voir",
+   "imparfait": "Je voyais",
+   "would": "Je verrais",
+   "command": "Va voir"
+  },
+  "J'ai écouté": {
+   "present": "J'écoute",
+   "future": "Je vais écouter",
+   "imparfait": "J'écoutais",
+   "would": "J'écouterais",
+   "command": "Écoute"
+  },
+  "J'ai lu": {
+   "present": "Je lis",
+   "future": "Je vais lire",
+   "imparfait": "Je lisais",
+   "would": "Je lirais",
+   "command": "Lis"
+  },
+  "J'ai nagé": {
+   "present": "Je nage",
+   "future": "Je vais nager",
+   "imparfait": "Je nageais",
+   "would": "Je nagerais",
+   "command": "Nage"
+  },
+  "J'ai dansé": {
+   "present": "Je danse",
+   "future": "Je vais danser",
+   "imparfait": "Je dansais",
+   "would": "Je danserais",
+   "command": "Danse"
+  },
+  "J'ai chanté": {
+   "present": "Je chante",
+   "future": "Je vais chanter",
+   "imparfait": "Je chantais",
+   "would": "Je chanterais",
+   "command": "Chante"
+  },
+  "J'ai dormi": {
+   "present": "Je dors",
+   "future": "Je vais dormir",
+   "imparfait": "Je dormais",
+   "would": "Je dormirais",
+   "command": "Dors"
+  },
+  "J'ai pratiqué": {
+   "present": "Je pratique",
+   "future": "Je vais pratiquer",
+   "imparfait": "Je pratiquais",
+   "would": "Je pratiquerais",
+   "command": "Pratique"
+  },
+  "J'ai essayé": {
+   "present": "J'essaie",
+   "future": "Je vais essayer",
+   "imparfait": "J'essayais",
+   "would": "J'essaierais",
+   "command": "Essaie"
+  }
+ },
+ "english": {
+  "had": {
+   "present": "I have",
+   "future": "I'm going to have",
+   "imparfait": "I had",
+   "would": "I would have",
+   "command": "have"
+  },
+  "had to": {
+   "present": "I have to",
+   "future": "I'm going to have to",
+   "imparfait": "I had to",
+   "would": "I should",
+   "command": ""
+  },
+  "ate": {
+   "present": "I'm eating",
+   "future": "I'm going to eat",
+   "imparfait": "I was eating",
+   "would": "I would eat",
+   "command": "eat"
+  },
+  "bought": {
+   "present": "I'm buying",
+   "future": "I'm going to buy",
+   "imparfait": "I was buying",
+   "would": "I would buy",
+   "command": "buy"
+  },
+  "called": {
+   "present": "I'm calling",
+   "future": "I'm going to call",
+   "imparfait": "I was calling",
+   "would": "I would call",
+   "command": "call"
+  },
+  "changed": {
+   "present": "I'm changing",
+   "future": "I'm going to change",
+   "imparfait": "I was changing",
+   "would": "I would change",
+   "command": "change"
+  },
+  "chatted": {
+   "present": "I'm chatting",
+   "future": "I'm going to chat",
+   "imparfait": "I was chatting",
+   "would": "I would chat",
+   "command": "chat"
+  },
+  "chilled": {
+   "present": "I'm chilling",
+   "future": "I'm going to chill",
+   "imparfait": "I was chilling",
+   "would": "I would chill",
+   "command": "chill"
+  },
+  "cleaned": {
+   "present": "I'm cleaning",
+   "future": "I'm going to clean",
+   "imparfait": "I was cleaning",
+   "would": "I would clean",
+   "command": "clean"
+  },
+  "danced": {
+   "present": "I'm dancing",
+   "future": "I'm going to dance",
+   "imparfait": "I was dancing",
+   "would": "I would dance",
+   "command": "dance"
+  },
+  "designed": {
+   "present": "I'm designing",
+   "future": "I'm going to design",
+   "imparfait": "I was designing",
+   "would": "I would design",
+   "command": "design"
+  },
+  "discussed": {
+   "present": "I'm discussing",
+   "future": "I'm going to discuss",
+   "imparfait": "I was discussing",
+   "would": "I would discuss",
+   "command": "discuss"
+  },
+  "drank": {
+   "present": "I'm drinking",
+   "future": "I'm going to drink",
+   "imparfait": "I was drinking",
+   "would": "I would drink",
+   "command": "drink"
+  },
+  "dusted": {
+   "present": "I'm dusting",
+   "future": "I'm going to dust",
+   "imparfait": "I was dusting",
+   "would": "I would dust",
+   "command": "dust"
+  },
+  "edited": {
+   "present": "I'm editing",
+   "future": "I'm going to edit",
+   "imparfait": "I was editing",
+   "would": "I would edit",
+   "command": "edit"
+  },
+  "emailed": {
+   "present": "I'm emailing",
+   "future": "I'm going to email",
+   "imparfait": "I was emailing",
+   "would": "I would email",
+   "command": "email"
+  },
+  "emptied": {
+   "present": "I'm emptying",
+   "future": "I'm going to empty",
+   "imparfait": "I was emptying",
+   "would": "I would empty",
+   "command": "empty"
+  },
+  "filled": {
+   "present": "I'm filling",
+   "future": "I'm going to fill",
+   "imparfait": "I was filling",
+   "would": "I would fill",
+   "command": "fill"
+  },
+  "filmed": {
+   "present": "I'm filming",
+   "future": "I'm going to film",
+   "imparfait": "I was filming",
+   "would": "I would film",
+   "command": "film"
+  },
+  "folded": {
+   "present": "I'm folding",
+   "future": "I'm going to fold",
+   "imparfait": "I was folding",
+   "would": "I would fold",
+   "command": "fold"
+  },
+  "gave": {
+   "present": "I'm giving",
+   "future": "I'm going to give",
+   "imparfait": "I was giving",
+   "would": "I would give",
+   "command": "give"
+  },
+  "got": {
+   "present": "I'm getting",
+   "future": "I'm going to get",
+   "imparfait": "I was getting",
+   "would": "I would get",
+   "command": "get"
+  },
+  "grabbed": {
+   "present": "I'm grabbing",
+   "future": "I'm going to grab",
+   "imparfait": "I was grabbing",
+   "would": "I would grab",
+   "command": "grab"
+  },
+  "helped": {
+   "present": "I'm helping",
+   "future": "I'm going to help",
+   "imparfait": "I was helping",
+   "would": "I would help",
+   "command": "help"
+  },
+  "hung": {
+   "present": "I'm hanging",
+   "future": "I'm going to hang",
+   "imparfait": "I was hanging",
+   "would": "I would hang",
+   "command": "hang"
+  },
+  "invited": {
+   "present": "I'm inviting",
+   "future": "I'm going to invite",
+   "imparfait": "I was inviting",
+   "would": "I would invite",
+   "command": "invite"
+  },
+  "ironed": {
+   "present": "I'm ironing",
+   "future": "I'm going to iron",
+   "imparfait": "I was ironing",
+   "would": "I would iron",
+   "command": "iron"
+  },
+  "lifted": {
+   "present": "I'm lifting",
+   "future": "I'm going to lift",
+   "imparfait": "I was lifting",
+   "would": "I would lift",
+   "command": "lift"
+  },
+  "listened": {
+   "present": "I'm listening",
+   "future": "I'm going to listen",
+   "imparfait": "I was listening",
+   "would": "I would listen",
+   "command": "listen"
+  },
+  "looked": {
+   "present": "I'm looking",
+   "future": "I'm going to look",
+   "imparfait": "I was looking",
+   "would": "I would look",
+   "command": "look"
+  },
+  "made": {
+   "present": "I'm making",
+   "future": "I'm going to make",
+   "imparfait": "I was making",
+   "would": "I would make",
+   "command": "make"
+  },
+  "met": {
+   "present": "I'm meeting",
+   "future": "I'm going to meet",
+   "imparfait": "I was meeting",
+   "would": "I would meet",
+   "command": "meet"
+  },
+  "mopped": {
+   "present": "I'm mopping",
+   "future": "I'm going to mop",
+   "imparfait": "I was mopping",
+   "would": "I would mop",
+   "command": "mop"
+  },
+  "moved": {
+   "present": "I'm moving",
+   "future": "I'm going to move",
+   "imparfait": "I was moving",
+   "would": "I would move",
+   "command": "move"
+  },
+  "organized": {
+   "present": "I'm organizing",
+   "future": "I'm going to organize",
+   "imparfait": "I was organizing",
+   "would": "I would organize",
+   "command": "organize"
+  },
+  "paid": {
+   "present": "I'm paying",
+   "future": "I'm going to pay",
+   "imparfait": "I was paying",
+   "would": "I would pay",
+   "command": "pay"
+  },
+  "painted": {
+   "present": "I'm painting",
+   "future": "I'm going to paint",
+   "imparfait": "I was painting",
+   "would": "I would paint",
+   "command": "paint"
+  },
+  "partied": {
+   "present": "I'm partying",
+   "future": "I'm going to party",
+   "imparfait": "I was partying",
+   "would": "I would party",
+   "command": "party"
+  },
+  "planned": {
+   "present": "I'm planning",
+   "future": "I'm going to plan",
+   "imparfait": "I was planning",
+   "would": "I would plan",
+   "command": "plan"
+  },
+  "played": {
+   "present": "I'm playing",
+   "future": "I'm going to play",
+   "imparfait": "I was playing",
+   "would": "I would play",
+   "command": "play"
+  },
+  "posted": {
+   "present": "I'm posting",
+   "future": "I'm going to post",
+   "imparfait": "I was posting",
+   "would": "I would post",
+   "command": "post"
+  },
+  "practiced": {
+   "present": "I'm practicing",
+   "future": "I'm going to practice",
+   "imparfait": "I was practicing",
+   "would": "I would practice",
+   "command": "practice"
+  },
+  "prepared": {
+   "present": "I'm preparing",
+   "future": "I'm going to prepare",
+   "imparfait": "I was preparing",
+   "would": "I would prepare",
+   "command": "prepare"
+  },
+  "put": {
+   "present": "I'm putting",
+   "future": "I'm going to put",
+   "imparfait": "I was putting",
+   "would": "I would put",
+   "command": "put"
+  },
+  "ran": {
+   "present": "I'm running",
+   "future": "I'm going to run",
+   "imparfait": "I was running",
+   "would": "I would run",
+   "command": "run"
+  },
+  "read": {
+   "present": "I'm reading",
+   "future": "I'm going to read",
+   "imparfait": "I was reading",
+   "would": "I would read",
+   "command": "read"
+  },
+  "received": {
+   "present": "I'm receiving",
+   "future": "I'm going to receive",
+   "imparfait": "I was receiving",
+   "would": "I would receive",
+   "command": "receive"
+  },
+  "relaxed": {
+   "present": "I'm relaxing",
+   "future": "I'm going to relax",
+   "imparfait": "I was relaxing",
+   "would": "I would relax",
+   "command": "relax"
+  },
+  "replaced": {
+   "present": "I'm replacing",
+   "future": "I'm going to replace",
+   "imparfait": "I was replacing",
+   "would": "I would replace",
+   "command": "replace"
+  },
+  "reviewed": {
+   "present": "I'm reviewing",
+   "future": "I'm going to review",
+   "imparfait": "I was reviewing",
+   "would": "I would review",
+   "command": "review"
+  },
+  "rinsed": {
+   "present": "I'm rinsing",
+   "future": "I'm going to rinse",
+   "imparfait": "I was rinsing",
+   "would": "I would rinse",
+   "command": "rinse"
+  },
+  "sang": {
+   "present": "I'm singing",
+   "future": "I'm going to sing",
+   "imparfait": "I was singing",
+   "would": "I would sing",
+   "command": "sing"
+  },
+  "sat": {
+   "present": "I'm sitting",
+   "future": "I'm going to sit",
+   "imparfait": "I was sitting",
+   "would": "I would sit",
+   "command": "sit"
+  },
+  "saw": {
+   "present": "I'm seeing",
+   "future": "I'm going to see",
+   "imparfait": "I was seeing",
+   "would": "I would see",
+   "command": "go see"
+  },
+  "scheduled": {
+   "present": "I'm scheduling",
+   "future": "I'm going to schedule",
+   "imparfait": "I was scheduling",
+   "would": "I would schedule",
+   "command": "schedule"
+  },
+  "scrolled": {
+   "present": "I'm scrolling",
+   "future": "I'm going to scroll",
+   "imparfait": "I was scrolling",
+   "would": "I would scroll",
+   "command": "scroll"
+  },
+  "scrubbed": {
+   "present": "I'm scrubbing",
+   "future": "I'm going to scrub",
+   "imparfait": "I was scrubbing",
+   "would": "I would scrub",
+   "command": "scrub"
+  },
+  "sent": {
+   "present": "I'm sending",
+   "future": "I'm going to send",
+   "imparfait": "I was sending",
+   "would": "I would send",
+   "command": "send"
+  },
+  "shared": {
+   "present": "I'm sharing",
+   "future": "I'm going to share",
+   "imparfait": "I was sharing",
+   "would": "I would share",
+   "command": "share"
+  },
+  "signed": {
+   "present": "I'm signing",
+   "future": "I'm going to sign",
+   "imparfait": "I was signing",
+   "would": "I would sign",
+   "command": "sign"
+  },
+  "slept": {
+   "present": "I'm sleeping",
+   "future": "I'm going to sleep",
+   "imparfait": "I was sleeping",
+   "would": "I would sleep",
+   "command": "sleep"
+  },
+  "spent": {
+   "present": "I'm spending",
+   "future": "I'm going to spend",
+   "imparfait": "I was spending",
+   "would": "I would spend",
+   "command": "spend"
+  },
+  "spoke": {
+   "present": "I'm speaking",
+   "future": "I'm going to speak",
+   "imparfait": "I was speaking",
+   "would": "I would speak",
+   "command": "speak"
+  },
+  "stretched": {
+   "present": "I'm stretching",
+   "future": "I'm going to stretch",
+   "imparfait": "I was stretching",
+   "would": "I would stretch",
+   "command": "stretch"
+  },
+  "swam": {
+   "present": "I'm swimming",
+   "future": "I'm going to swim",
+   "imparfait": "I was swimming",
+   "would": "I would swim",
+   "command": "swim"
+  },
+  "swept": {
+   "present": "I'm sweeping",
+   "future": "I'm going to sweep",
+   "imparfait": "I was sweeping",
+   "would": "I would sweep",
+   "command": "sweep"
+  },
+  "threw": {
+   "present": "I'm throwing",
+   "future": "I'm going to throw",
+   "imparfait": "I was throwing",
+   "would": "I would throw",
+   "command": "throw"
+  },
+  "tidied": {
+   "present": "I'm tidying",
+   "future": "I'm going to tidy",
+   "imparfait": "I was tidying",
+   "would": "I would tidy",
+   "command": "tidy"
+  },
+  "took": {
+   "present": "I'm taking",
+   "future": "I'm going to take",
+   "imparfait": "I was taking",
+   "would": "I would take",
+   "command": "take"
+  },
+  "treated": {
+   "present": "I'm treating",
+   "future": "I'm going to treat",
+   "imparfait": "I was treating",
+   "would": "I would treat",
+   "command": "treat"
+  },
+  "tried": {
+   "present": "I'm trying",
+   "future": "I'm going to try",
+   "imparfait": "I was trying",
+   "would": "I would try",
+   "command": "try"
+  },
+  "typed": {
+   "present": "I'm typing",
+   "future": "I'm going to type",
+   "imparfait": "I was typing",
+   "would": "I would type",
+   "command": "type"
+  },
+  "vacuumed": {
+   "present": "I'm vacuuming",
+   "future": "I'm going to vacuum",
+   "imparfait": "I was vacuuming",
+   "would": "I would vacuum",
+   "command": "vacuum"
+  },
+  "visited": {
+   "present": "I'm visiting",
+   "future": "I'm going to visit",
+   "imparfait": "I was visiting",
+   "would": "I would visit",
+   "command": "visit"
+  },
+  "walked": {
+   "present": "I'm walking",
+   "future": "I'm going to walk",
+   "imparfait": "I was walking",
+   "would": "I would walk",
+   "command": "walk"
+  },
+  "washed": {
+   "present": "I'm washing",
+   "future": "I'm going to wash",
+   "imparfait": "I was washing",
+   "would": "I would wash",
+   "command": "wash"
+  },
+  "watched": {
+   "present": "I'm watching",
+   "future": "I'm going to watch",
+   "imparfait": "I was watching",
+   "would": "I would watch",
+   "command": "watch"
+  },
+  "wiped": {
+   "present": "I'm wiping",
+   "future": "I'm going to wipe",
+   "imparfait": "I was wiping",
+   "would": "I would wipe",
+   "command": "wipe"
+  },
+  "worked": {
+   "present": "I'm working",
+   "future": "I'm going to work",
+   "imparfait": "I was working",
+   "would": "I would work",
+   "command": "work"
+  }
+ }
+}
