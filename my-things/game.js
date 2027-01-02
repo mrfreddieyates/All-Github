@@ -22,10 +22,16 @@ const between = (a, b) => a + (Math.random() * (b - a + 1) | 0);
 const shuffle = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 const pause = ms => new Promise(r => setTimeout(r, ms));
 
+const TOPICS = {
+  cleaning: { files: '', demo: ['fork-and-knife-with-plate', 'bubbles', 'J’ai lavé'], how: 'you can wash a plate, but you can’t sweep it' },
+  family: { files: '-family', demo: ['beer-mug', 'cup-with-straw', 'J’ai bu'], how: 'you can drink a beer, but you can’t call it' },
+  activities: { files: '-activities', demo: ['guitar', 'PLAYED', 'J’ai joué'], how: 'you can play the guitar, but you can’t swim it' },
+  business: { files: '-business', demo: ['CONTRACT', 'writing-hand', 'J’ai signé'], how: 'you can sign a contract, but you can’t call it' },
+};
 // What this browser remembers. mode: pictures or sound. high: best score for each length (for the sound mode: s1, s2...). seen: how often each noun came by. due: the verbs that wait for their turn on the screen.
 // open: how many nouns are in the game. right: right answers since the last ones opened. story: [noun, verb] pairs of the last day.
 // from: how many nouns the game began with. notes: what each noun or verb sounds like, typed in by the player, and noted: when.
-// topic: cleaning, family or business. rounds: how many were played. learn: for each noun, right and wrong count its matches and its misses (a wrong verb, or it fell off the screen),
+// topic: cleaning, family, activities or business. rounds: how many were played. learn: for each noun, right and wrong count its matches and its misses (a wrong verb, or it fell off the screen),
 // row the matches since the last miss, and last and due the rounds in which its pop-up showed and may show again
 // Each topic has its own progress: everything here but mode, min, topic, notes and noted is in topics, and my is the part for the topic that is on now
 const NEW = { high: {}, seen: {}, open: FIRST, right: 0, story: [], rounds: 0, learn: {}, from: FIRST };
@@ -39,7 +45,7 @@ function shaped(d = {}) { // what was remembered before there were topics is all
     }
     d = { ...Object.fromEntries(Object.entries({ mode, min, notes, noted }).filter(([, v]) => v !== undefined)), topics: { cleaning: old } };
   }
-  const topics = Object.fromEntries(['cleaning', 'family', 'business'].map(t => [t, { ...structuredClone(NEW), ...d.topics[t] }]));
+  const topics = Object.fromEntries(Object.keys(TOPICS).map(t => [t, { ...structuredClone(NEW), ...d.topics[t] }]));
   return { ...structuredClone(FRESH), ...d, topics };
 }
 let me = shaped();
@@ -772,11 +778,6 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { hal
 addEventListener('contextmenu', e => { if (e.target.tagName !== 'INPUT') e.preventDefault() });
 
 // ---- Topics and loading ----
-const TOPICS = {
-  cleaning: { files: '', demo: ['fork-and-knife-with-plate', 'bubbles', 'J’ai lavé'], how: 'you can wash a plate, but you can’t sweep it' },
-  family: { files: '-family', demo: ['beer-mug', 'cup-with-straw', 'J’ai bu'], how: 'you can drink a beer, but you can’t call it' },
-  business: { files: '-business', demo: ['CONTRACT', 'writing-hand', 'J’ai signé'], how: 'you can sign a contract, but you can’t call it' },
-};
 const version = document.currentScript.src.split('?')[1] || '';
 const get = name => fetch(`${name}.json?${version}`).then(r => { if (!r.ok) throw Error(r.status); return r.json() });
 const loaded = {}; // each topic loads once, when it is first picked
