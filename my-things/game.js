@@ -27,7 +27,10 @@ const TOPICS = {
   family: { files: '-family', demo: ['beer-mug', 'cup-with-straw', 'J’ai bu'], how: 'you can drink a beer, but you can’t call it' },
   activities: { files: '-activities', demo: ['guitar', 'PLAYED', 'J’ai joué'], how: 'you can play the guitar, but you can’t swim it' },
   business: { files: '-business', demo: ['CONTRACT', 'writing-hand', 'J’ai signé'], how: 'you can sign a contract, but you can’t call it' },
+  // set phrases, so there is no tense to pick
+  exchange: { files: '-exchange', demo: ['WORD', 'writing-hand', 'Comment s’écrit'], how: 'you can spell a word, but you can’t spell a comma', about: 'set phrases', hub: 'FR' },
 };
+const tenseOf = (t, tense) => TOPICS[t].about ? 'past' : tense;
 // The tenses. hub: what stands in the circle between the verbs
 const TENSES = { past: { name: 'past tense', hub: 'J’ai' }, present: { name: 'present tense', hub: 'Je' }, future: { name: 'near future', hub: 'Je vais' },
   imparfait: { name: 'imparfait', hub: 'Je' }, would: { name: 'conditionnel', hub: 'Je' }, command: { name: 'commands', hub: '!' } };
@@ -66,7 +69,7 @@ function picture(name) {
   return s;
 }
 const paint = (el, name) => { el.innerHTML = `<svg viewBox="0 0 32 32" aria-hidden="true">${art[name] || ''}</svg>` }; // our own pictures.json
-const curly = t => t.replaceAll("'", '’');
+const curly = t => t.replaceAll("'", '’').replace(/ \?/g, '\u00a0?');
 const least = (list, count) => shuffle(list).sort((a, b) => (count[a.fr] || 0) - (count[b.fr] || 0))[0];
 
 // ---- The verbs at the bottom ----
@@ -551,6 +554,7 @@ function three(n, v) { // the noun and two others, if possible ones that make no
   const others = shuffle(inPlay().filter(o => o !== n)).sort((a, b) => !!a.yes[v.id] - !!b.yes[v.id]);
   return shuffle([n, ...others.slice(0, 2)]);
 }
+const full = t => /\?$/.test(t) ? t : t + '.';
 const small = t => t[0].toLowerCase() + t.slice(1);
 async function story() {
   const t = ++telling, pays = !!round?.pays, byName = Object.fromEntries(nouns.map(n => [n.fr, n]));
@@ -593,8 +597,8 @@ async function story() {
         c.classList.add(options[i] === n ? 'yes' : options[i] === o ? 'no' : 'dim');
         if (options[i] === n && prize) c.dataset.won = '+' + prize;
       });
-      noun.textContent = curly(french.slice(v.fr.length + 1)) + '.';
-      en.textContent = `${link.en}, ${/^I\b/.test(english) ? english : small(english)}.`;
+      noun.textContent = curly(full(french.slice(v.fr.length + 1)));
+      en.textContent = full(`${link.en}, ${/^I\b/.test(english) ? english : small(english)}`);
       li.scrollIntoView({ block: 'nearest' });
       if (yes) right++;
       if (prize) { won += prize; round.points += prize; rank(); score(); $('gain').textContent = '+' + won; Sound.coin() }
@@ -696,9 +700,10 @@ function modes() {
   const [thing, act, words] = about.demo, card = $('demo').querySelector('.card');
   paint(ball.firstElementChild, ear ? 'SPEAKER' : thing);
   paint(card.firstElementChild, act);
-  card.lastChild.data = curly(table?.verbs[words.replace('’', "'")]?.[me.tense] || words);
+  card.lastChild.data = curly(table?.verbs[words.replace('’', "'")]?.[tenseOf(me.topic, me.tense)] || words);
   for (const s of document.querySelectorAll('.tense')) s.value = me.tense;
-  $('tense').textContent = 'French, ' + TENSES[me.tense].name;
+  for (const w of document.querySelectorAll('.when')) w.hidden = !!about.about;
+  $('tense').textContent = 'French, ' + (about.about || TENSES[me.tense].name);
 }
 function noteField(w) { // what this word sounds like, in up to 50 characters. It is saved while it is typed
   const note = document.createElement('input');
@@ -781,7 +786,7 @@ $('back').addEventListener('click', () => { $('start').close(); carryOn() });
 async function carryOn() { // a day goes on in its own topic
   if (!round?.live || on) return;
   Sound.wake();
-  if (round.topic !== topic || round.tense !== tense || topic !== me.topic || tense !== me.tense) await use(round.topic, round.tense);
+  if (round.topic !== topic || round.tense !== tense || topic !== me.topic || tense !== tenseOf(topic, me.tense)) await use(round.topic, TOPICS[round.topic].about ? me.tense : round.tense);
   count();
   if (!on) go(true);
 }
@@ -826,18 +831,19 @@ const conjugate = (t, tense) => first(t + tense, async () => {
   })) }));
   return { verbs, nouns, links: words.links };
 });
-function use(t, when = me.tense) { // makes this the topic and the tense of the game
-  if (me.topic !== t || me.tense !== when) { me.topic = t; me.tense = when; my = me.topics[t]; save() }
+function use(t, pick = me.tense) { // makes this the topic and the tense of the game
+  const when = tenseOf(t, pick), other = () => me.topic !== t || tenseOf(t, me.tense) !== when;
+  if (me.topic !== t || me.tense !== pick) { me.topic = t; me.tense = pick; my = me.topics[t]; save() }
   $('play').disabled = true;
   $('play').textContent = 'Loading…';
   modes();
   return conjugate(t, when).then(words => {
-    if (me.topic !== t || me.tense !== when) return; // another one was picked in the meantime
+    if (other()) return; // another one was picked in the meantime
     ({ verbs, nouns, links } = words);
     if (topic !== t || tense !== when) { $('list').replaceChildren(); $('find').value = '' }
     topic = t;
     tense = when;
-    $('hub').textContent = TENSES[when].hub;
+    $('hub').textContent = TOPICS[t].hub || TENSES[when].hub;
     $('hub').classList.toggle('long', TENSES[when].hub.length > 5);
     document.querySelectorAll('[data-pic]').forEach(e => paint(e, e.dataset.pic));
     modes();
