@@ -14,6 +14,8 @@ const SLOW = .8;             // speed of the voice while the pop-up shows
 const ROOM = 6;              // nouns the four verbs on the screen should have between them
 const POINTS = [[10, 20], [5, 15], [0, 10]]; // this many right in a row: points for a verb that fits
 const BEST = 10;             // more points when it is a best fit
+const THAT = [7, .25];        // "ça" comes after at least this many other bubbles, and then with this chance each time
+const SHORT = .5;            // how often the pop-up also has the short version, "I ate it"
 const NOTE = 50;              // characters in a "sounds like" note
 const STORY_LINES = 10, STORY_PRIZE = [5, 20], PICK = 4000;
 const COLORS = ['#ff8474', '#ffab4a', '#ffdf4d', '#6fd986', '#3fd0ca', '#6aaeff', '#b38cff', '#ff8fcb']; // bubbles of the sound mode
@@ -59,7 +61,7 @@ try { me = shaped(JSON.parse(localStorage.getItem(KEY)) || {}) } catch (e) {}
 let my = me.topics[me.topic];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)) } catch (e) {} Login.changed() };
 
-let verbs = [], nouns = [], links = [], art = {}, topic = '', tense = ''; // the topic and the tense that are loaded
+let verbs = [], nouns = [], links = [], that = null, short = () => null, art = {}, topic = '', tense = ''; // the topic and the tense that are loaded
 let bubbles = [], board = [], waiting = [], round = null, on = false, before = 0;
 
 function picture(name) {
@@ -190,8 +192,9 @@ function measure() {
   return { W, floor, d: Math.max(58, Math.min(96, W * .235, H * .3)) };
 }
 function drop() {
-  const n = nextNoun();
+  const n = round.plain >= THAT[0] && that && !bubbles.some(b => b.n === that) && !alone(that, board.map(s => s.v)) && Math.random() < THAT[1] ? that : nextNoun();
   if (!n) return;
+  round.plain = n === that ? 0 : round.plain + 1;
   const { W, d } = measure(), el = document.createElement('button');
   el.className = 'b';
   el.setAttribute('aria-label', n.fr);
@@ -295,7 +298,7 @@ function match(b, s) {
   round.best = Math.max(round.best, round.run);
   round.got++;
   round.hits.set(s.v, (round.hits.get(s.v) || 0) + 1);
-  round.story.push([b.n.fr, s.v.id]);
+  if (b.n !== that) round.story.push([b.n.fr, s.v.id]);
   const top = bestFit(b.n, s.v), won = POINTS.find(p => round.run >= p[0])[1] + (top ? BEST : 0);
   round.points += won;
   score();
@@ -347,10 +350,12 @@ function show(n, v) {
   line.lang = 'fr';
   card.getAnimations().forEach(a => a.cancel());
   const notes = [v, n].filter(w => me.notes[w.past || w.fr]).map(w => { const b = make('b', '', curly(w.fr)); b.lang = 'fr'; return make('p', '', b, ' sounds like ', make('q', '', me.notes[w.past || w.fr])) });
-  card.replaceChildren(make('div', 'meet', ring, ...rays, verb, noun), line, en, ...(notes.length ? [make('div', 'notes', ...notes)] : []));
+  const it = Math.random() < SHORT && short(n, v), also = it && make('p', 'it', make('b', '', curly(it[0])), make('small', '', it[1])); // "Je l'ai mangé", after the whole sentence
+  if (it) also.firstChild.lang = 'fr';
+  card.replaceChildren(make('div', 'meet', ring, ...rays, verb, noun), line, en, ...(it ? [also] : []), ...(notes.length ? [make('div', 'notes', ...notes)] : []));
   card.hidden = false;
   const mine = round.showing = {};
-  round.hold = 10; // at most: it ends with the voice
+  round.hold = it ? 16 : 10; // at most: it ends with the voice
   if (!still.matches) {
     const roll = (el, side) => el.animate([
       { transform: `translateX(${side * 190}px) rotate(${side * 300}deg)`, opacity: 0, easing: 'cubic-bezier(.5,0,.9,.6)' },
@@ -378,6 +383,11 @@ function show(n, v) {
   setTimeout(async () => {
     if (!on || round.showing !== mine) return;
     await Sound.say(french, SLOW);
+    if (it && on && round.showing === mine) {
+      also.classList.add('on');
+      if (!still.matches) also.animate([{ transform: 'translateY(14px) scale(.8)', opacity: 0 }, { transform: 'translateY(-3px) scale(1.06)', opacity: 1, offset: .6 }, { transform: 'none', opacity: 1 }], { duration: 380, easing: 'ease-out' });
+      await Sound.say(it[0], SLOW);
+    }
     if (round.showing === mine) round.hold = Math.min(round.hold, LINGER);
   }, still.matches ? 0 : 420);
 }
@@ -469,7 +479,7 @@ function begin() {
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
   field.replaceChildren();
   bubbles = []; waiting = [];
-  round = { topic, ear: me.mode === 'sound', key: (tense === 'past' ? '' : tense + ' ') + (me.mode === 'sound' ? 's' : '') + me.min, tense, min: me.min, left: me.min * 60, points: 0, run: 0, rush: 0, pace: 1, hits: new Map(), rest: new Map(), turn: 0, swap: 1, met: new Set(), showing: null, best: 0, got: 0, since: EVERY - .6, hold: 0, lately: [], story: [] };
+  round = { topic, ear: me.mode === 'sound', key: (tense === 'past' ? '' : tense + ' ') + (me.mode === 'sound' ? 's' : '') + me.min, tense, min: me.min, left: me.min * 60, points: 0, run: 0, rush: 0, pace: 1, hits: new Map(), rest: new Map(), turn: 0, swap: 1, met: new Set(), showing: null, best: 0, got: 0, since: EVERY - .6, hold: 0, lately: [], plain: 0, story: [] };
   my.rounds++;
   save();
   tip();
@@ -809,27 +819,32 @@ const once = {}; // everything loads once, when it is first needed
 const first = (key, make) => once[key] ??= make().catch(e => { delete once[key]; throw e });
 const load = t => first(t, () => { // the words of a topic
   const f = TOPICS[t].files;
-  return Promise.all([get('words' + f), get('pictures' + f), get('audio' + f).catch(() => []), get('tenses')]).then(([words, pictures, audio, tenses]) => { // without the recordings the device's voice reads
+  return Promise.all([get('words' + f), get('pictures' + f), get('audio' + f).catch(() => []), get('tenses'), TOPICS[t].about ? null : get('it' + f), get('audio-that').catch(() => [])]).then(([words, pictures, audio, tenses, it, ca]) => { // without the recordings the device's voice reads
     Object.assign(art, Object.fromEntries(pictures));
     Sound.addClips(audio);
+    Sound.addClips(ca);
     table = tenses;
-    return { verbs: words.filter(w => w.verb), nouns: words.filter(w => w.yes), links: words.filter(w => w.link) };
+    for (const [fr, same] of Object.entries(it?.same || {})) Sound.join(fr, [same]); // mangé and mangée sound the same
+    return { it, verbs: words.filter(w => w.verb), nouns: words.filter(w => w.yes), links: words.filter(w => w.link) };
   });
 });
 // The words of a topic in one tense. Only the past has a recording of each sentence. In the others the verb and the rest have one each
 const conjugate = (t, tense) => first(t + tense, async () => {
   const words = await load(t), f = TOPICS[t].files, sounds = name => get(name).then(Sound.addClips);
-  if (tense === 'past') { sounds('sentences' + f).catch(() => {}); return words } // they load while the first bubbles fall
+  const { it } = words, ca = yes => it && { fr: 'ça', en: 'that', pic: 'backhand-index-pointing-down', yes };
+  const brief = english => (n, v) => { const [code, en] = it?.nouns[n.fr]?.[v.id] || [], fr = it?.forms[v.id]?.[code]?.[tense]; return fr && [fr, english(en)] };
+  if (it) sounds(`it${f}-${tense}`).catch(() => {});
+  if (tense === 'past') { sounds('sentences' + f).catch(() => {}); return { ...words, that: ca(it?.that), short: brief(en => en) } } // they load while the first bubbles fall
   sounds('parts' + f).catch(() => {});
   await sounds('audio-' + tense).catch(() => {});
   const english = text => { const [all, past] = text.match(/^I (had to|\S+)/), t = (table.english[past][tense] + text.slice(all.length)).trim(); return t[0].toUpperCase() + t.slice(1) };
   const verbs = words.verbs.filter(v => table.verbs[v.fr][tense]).map(v => ({ ...v, past: v.fr, fr: table.verbs[v.fr][tense], en: english(v.en) }));
-  const nouns = words.nouns.map(n => ({ ...n, yes: Object.fromEntries(verbs.filter(v => n.yes[v.id]).map(v => {
-    const [fr, en, ...best] = n.yes[v.id], rest = fr.slice(v.past.length + 1);
+  const inTense = yes => Object.fromEntries(verbs.filter(v => yes[v.id]).map(v => {
+    const [fr, en, ...best] = yes[v.id], rest = fr.slice(v.past.length + 1);
     Sound.join(`${v.fr} ${rest}`, [v.fr, rest]);
     return [v.id, [`${v.fr} ${rest}`, english(en), ...best]];
-  })) }));
-  return { verbs, nouns, links: words.links };
+  }));
+  return { verbs, nouns: words.nouns.map(n => ({ ...n, yes: inTense(n.yes) })), links: words.links, that: it && ca(inTense(it.that)), short: brief(english) };
 });
 function use(t, pick = me.tense) { // makes this the topic and the tense of the game
   const when = tenseOf(t, pick), other = () => me.topic !== t || tenseOf(t, me.tense) !== when;
@@ -839,7 +854,7 @@ function use(t, pick = me.tense) { // makes this the topic and the tense of the 
   modes();
   return conjugate(t, when).then(words => {
     if (other()) return; // another one was picked in the meantime
-    ({ verbs, nouns, links } = words);
+    ({ verbs, nouns, links, that, short } = words);
     if (topic !== t || tense !== when) { $('list').replaceChildren(); $('find').value = '' }
     topic = t;
     tense = when;

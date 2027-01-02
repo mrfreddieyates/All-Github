@@ -170,3 +170,4 @@ dialog .x{width:44px;padding:0;border-color:transparent}
 #play{position:sticky;bottom:0;z-index:1;box-shadow:0 0 0 8px #fff,0 30px 0 8px #fff}
 #topics button:last-child{grid-column:1/-1}
 .when[hidden]{display:none!important}
+#show .it{margin:8px -4px 0;padding:6px 8px;border-radius:16px;background:#ffffff1f;opacity:0;font-size:22px;line-height:1.1}#show .it.on{opacity:1}#show .it b{display:block;font-weight:800}#show .it small{font-size:15px;font-weight:600;color:#bfe3fa}
