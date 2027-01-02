@@ -1,0 +1,4702 @@
+{
+ "forms": {
+  "P": {
+   "m": {
+    "past": "Je l'ai pris",
+    "present": "Je le prends",
+    "future": "Je vais le prendre",
+    "imparfait": "Je le prenais",
+    "would": "Je le prendrais",
+    "command": "Prends-le"
+   },
+   "f": {
+    "past": "Je l'ai prise",
+    "present": "Je la prends",
+    "future": "Je vais la prendre",
+    "imparfait": "Je la prenais",
+    "would": "Je la prendrais",
+    "command": "Prends-la"
+   },
+   "mp": {
+    "past": "Je les ai pris",
+    "present": "Je les prends",
+    "future": "Je vais les prendre",
+    "imparfait": "Je les prenais",
+    "would": "Je les prendrais",
+    "command": "Prends-les"
+   },
+   "fp": {
+    "past": "Je les ai prises",
+    "present": "Je les prends",
+    "future": "Je vais les prendre",
+    "imparfait": "Je les prenais",
+    "would": "Je les prendrais",
+    "command": "Prends-les"
+   }
+  },
+  "R": {
+   "m": {
+    "past": "Je l'ai rangé",
+    "present": "Je le range",
+    "future": "Je vais le ranger",
+    "imparfait": "Je le rangeais",
+    "would": "Je le rangerais",
+    "command": "Range-le"
+   },
+   "f": {
+    "past": "Je l'ai rangée",
+    "present": "Je la range",
+    "future": "Je vais la ranger",
+    "imparfait": "Je la rangeais",
+    "would": "Je la rangerais",
+    "command": "Range-la"
+   },
+   "mp": {
+    "past": "Je les ai rangés",
+    "present": "Je les range",
+    "future": "Je vais les ranger",
+    "imparfait": "Je les rangeais",
+    "would": "Je les rangerais",
+    "command": "Range-les"
+   },
+   "fp": {
+    "past": "Je les ai rangées",
+    "present": "Je les range",
+    "future": "Je vais les ranger",
+    "imparfait": "Je les rangeais",
+    "would": "Je les rangerais",
+    "command": "Range-les"
+   }
+  },
+  "N": {
+   "m": {
+    "past": "Je l'ai nettoyé",
+    "present": "Je le nettoie",
+    "future": "Je vais le nettoyer",
+    "imparfait": "Je le nettoyais",
+    "would": "Je le nettoierais",
+    "command": "Nettoie-le"
+   },
+   "f": {
+    "past": "Je l'ai nettoyée",
+    "present": "Je la nettoie",
+    "future": "Je vais la nettoyer",
+    "imparfait": "Je la nettoyais",
+    "would": "Je la nettoierais",
+    "command": "Nettoie-la"
+   },
+   "mp": {
+    "past": "Je les ai nettoyés",
+    "present": "Je les nettoie",
+    "future": "Je vais les nettoyer",
+    "imparfait": "Je les nettoyais",
+    "would": "Je les nettoierais",
+    "command": "Nettoie-les"
+   },
+   "fp": {
+    "past": "Je les ai nettoyées",
+    "present": "Je les nettoie",
+    "future": "Je vais les nettoyer",
+    "imparfait": "Je les nettoyais",
+    "would": "Je les nettoierais",
+    "command": "Nettoie-les"
+   }
+  },
+  "L": {
+   "m": {
+    "past": "Je l'ai lavé",
+    "present": "Je le lave",
+    "future": "Je vais le laver",
+    "imparfait": "Je le lavais",
+    "would": "Je le laverais",
+    "command": "Lave-le"
+   },
+   "f": {
+    "past": "Je l'ai lavée",
+    "present": "Je la lave",
+    "future": "Je vais la laver",
+    "imparfait": "Je la lavais",
+    "would": "Je la laverais",
+    "command": "Lave-la"
+   },
+   "mp": {
+    "past": "Je les ai lavés",
+    "present": "Je les lave",
+    "future": "Je vais les laver",
+    "imparfait": "Je les lavais",
+    "would": "Je les laverais",
+    "command": "Lave-les"
+   },
+   "fp": {
+    "past": "Je les ai lavées",
+    "present": "Je les lave",
+    "future": "Je vais les laver",
+    "imparfait": "Je les lavais",
+    "would": "Je les laverais",
+    "command": "Lave-les"
+   }
+  },
+  "D": {
+   "m": {
+    "past": "Je l'ai déplacé",
+    "present": "Je le déplace",
+    "future": "Je vais le déplacer",
+    "imparfait": "Je le déplaçais",
+    "would": "Je le déplacerais",
+    "command": "Déplace-le"
+   },
+   "f": {
+    "past": "Je l'ai déplacée",
+    "present": "Je la déplace",
+    "future": "Je vais la déplacer",
+    "imparfait": "Je la déplaçais",
+    "would": "Je la déplacerais",
+    "command": "Déplace-la"
+   },
+   "mp": {
+    "past": "Je les ai déplacés",
+    "present": "Je les déplace",
+    "future": "Je vais les déplacer",
+    "imparfait": "Je les déplaçais",
+    "would": "Je les déplacerais",
+    "command": "Déplace-les"
+   },
+   "fp": {
+    "past": "Je les ai déplacées",
+    "present": "Je les déplace",
+    "future": "Je vais les déplacer",
+    "imparfait": "Je les déplaçais",
+    "would": "Je les déplacerais",
+    "command": "Déplace-les"
+   }
+  },
+  "J": {
+   "m": {
+    "past": "Je l'ai jeté",
+    "present": "Je le jette",
+    "future": "Je vais le jeter",
+    "imparfait": "Je le jetais",
+    "would": "Je le jetterais",
+    "command": "Jette-le"
+   },
+   "f": {
+    "past": "Je l'ai jetée",
+    "present": "Je la jette",
+    "future": "Je vais la jeter",
+    "imparfait": "Je la jetais",
+    "would": "Je la jetterais",
+    "command": "Jette-la"
+   },
+   "mp": {
+    "past": "Je les ai jetés",
+    "present": "Je les jette",
+    "future": "Je vais les jeter",
+    "imparfait": "Je les jetais",
+    "would": "Je les jetterais",
+    "command": "Jette-les"
+   },
+   "fp": {
+    "past": "Je les ai jetées",
+    "present": "Je les jette",
+    "future": "Je vais les jeter",
+    "imparfait": "Je les jetais",
+    "would": "Je les jetterais",
+    "command": "Jette-les"
+   }
+  },
+  "G": {
+   "m": {
+    "past": "Je l'ai changé",
+    "present": "Je le change",
+    "future": "Je vais le changer",
+    "imparfait": "Je le changeais",
+    "would": "Je le changerais",
+    "command": "Change-le"
+   },
+   "f": {
+    "past": "Je l'ai changée",
+    "present": "Je la change",
+    "future": "Je vais la changer",
+    "imparfait": "Je la changeais",
+    "would": "Je la changerais",
+    "command": "Change-la"
+   },
+   "mp": {
+    "past": "Je les ai changés",
+    "present": "Je les change",
+    "future": "Je vais les changer",
+    "imparfait": "Je les changeais",
+    "would": "Je les changerais",
+    "command": "Change-les"
+   },
+   "fp": {
+    "past": "Je les ai changées",
+    "present": "Je les change",
+    "future": "Je vais les changer",
+    "imparfait": "Je les changeais",
+    "would": "Je les changerais",
+    "command": "Change-les"
+   }
+  },
+  "K": {
+   "m": {
+    "past": "Je l'ai rincé",
+    "present": "Je le rince",
+    "future": "Je vais le rincer",
+    "imparfait": "Je le rinçais",
+    "would": "Je le rincerais",
+    "command": "Rince-le"
+   },
+   "f": {
+    "past": "Je l'ai rincée",
+    "present": "Je la rince",
+    "future": "Je vais la rincer",
+    "imparfait": "Je la rinçais",
+    "would": "Je la rincerais",
+    "command": "Rince-la"
+   },
+   "mp": {
+    "past": "Je les ai rincés",
+    "present": "Je les rince",
+    "future": "Je vais les rincer",
+    "imparfait": "Je les rinçais",
+    "would": "Je les rincerais",
+    "command": "Rince-les"
+   },
+   "fp": {
+    "past": "Je les ai rincées",
+    "present": "Je les rince",
+    "future": "Je vais les rincer",
+    "imparfait": "Je les rinçais",
+    "would": "Je les rincerais",
+    "command": "Rince-les"
+   }
+  },
+  "O": {
+   "m": {
+    "past": "Je l'ai sorti",
+    "present": "Je le sors",
+    "future": "Je vais le sortir",
+    "imparfait": "Je le sortais",
+    "would": "Je le sortirais",
+    "command": "Sors-le"
+   },
+   "f": {
+    "past": "Je l'ai sortie",
+    "present": "Je la sors",
+    "future": "Je vais la sortir",
+    "imparfait": "Je la sortais",
+    "would": "Je la sortirais",
+    "command": "Sors-la"
+   },
+   "mp": {
+    "past": "Je les ai sortis",
+    "present": "Je les sors",
+    "future": "Je vais les sortir",
+    "imparfait": "Je les sortais",
+    "would": "Je les sortirais",
+    "command": "Sors-les"
+   },
+   "fp": {
+    "past": "Je les ai sorties",
+    "present": "Je les sors",
+    "future": "Je vais les sortir",
+    "imparfait": "Je les sortais",
+    "would": "Je les sortirais",
+    "command": "Sors-les"
+   }
+  },
+  "H": {
+   "f": {
+    "past": "Je l'ai étendue",
+    "present": "Je l'étends",
+    "future": "Je vais l'étendre",
+    "imparfait": "Je l'étendais",
+    "would": "Je l'étendrais",
+    "command": "Étends-la"
+   },
+   "m": {
+    "past": "Je l'ai étendu",
+    "present": "Je l'étends",
+    "future": "Je vais l'étendre",
+    "imparfait": "Je l'étendais",
+    "would": "Je l'étendrais",
+    "command": "Étends-le"
+   },
+   "mp": {
+    "past": "Je les ai étendus",
+    "present": "Je les étends",
+    "future": "Je vais les étendre",
+    "imparfait": "Je les étendais",
+    "would": "Je les étendrais",
+    "command": "Étends-les"
+   },
+   "fp": {
+    "past": "Je les ai étendues",
+    "present": "Je les étends",
+    "future": "Je vais les étendre",
+    "imparfait": "Je les étendais",
+    "would": "Je les étendrais",
+    "command": "Étends-les"
+   }
+  },
+  "S": {
+   "m": {
+    "past": "Je l'ai repassé",
+    "present": "Je le repasse",
+    "future": "Je vais le repasser",
+    "imparfait": "Je le repassais",
+    "would": "Je le repasserais",
+    "command": "Repasse-le"
+   },
+   "mp": {
+    "past": "Je les ai repassés",
+    "present": "Je les repasse",
+    "future": "Je vais les repasser",
+    "imparfait": "Je les repassais",
+    "would": "Je les repasserais",
+    "command": "Repasse-les"
+   },
+   "f": {
+    "past": "Je l'ai repassée",
+    "present": "Je la repasse",
+    "future": "Je vais la repasser",
+    "imparfait": "Je la repassais",
+    "would": "Je la repasserais",
+    "command": "Repasse-la"
+   },
+   "fp": {
+    "past": "Je les ai repassées",
+    "present": "Je les repasse",
+    "future": "Je vais les repasser",
+    "imparfait": "Je les repassais",
+    "would": "Je les repasserais",
+    "command": "Repasse-les"
+   }
+  },
+  "I": {
+   "m": {
+    "past": "Je l'ai plié",
+    "present": "Je le plie",
+    "future": "Je vais le plier",
+    "imparfait": "Je le pliais",
+    "would": "Je le plierais",
+    "command": "Plie-le"
+   },
+   "f": {
+    "past": "Je l'ai pliée",
+    "present": "Je la plie",
+    "future": "Je vais la plier",
+    "imparfait": "Je la pliais",
+    "would": "Je la plierais",
+    "command": "Plie-la"
+   },
+   "mp": {
+    "past": "Je les ai pliés",
+    "present": "Je les plie",
+    "future": "Je vais les plier",
+    "imparfait": "Je les pliais",
+    "would": "Je les plierais",
+    "command": "Plie-les"
+   },
+   "fp": {
+    "past": "Je les ai pliées",
+    "present": "Je les plie",
+    "future": "Je vais les plier",
+    "imparfait": "Je les pliais",
+    "would": "Je les plierais",
+    "command": "Plie-les"
+   }
+  },
+  "V": {
+   "m": {
+    "past": "Je l'ai vidé",
+    "present": "Je le vide",
+    "future": "Je vais le vider",
+    "imparfait": "Je le vidais",
+    "would": "Je le viderais",
+    "command": "Vide-le"
+   },
+   "f": {
+    "past": "Je l'ai vidée",
+    "present": "Je la vide",
+    "future": "Je vais la vider",
+    "imparfait": "Je la vidais",
+    "would": "Je la viderais",
+    "command": "Vide-la"
+   }
+  },
+  "W": {
+   "m": {
+    "past": "Je l'ai rempli",
+    "present": "Je le remplis",
+    "future": "Je vais le remplir",
+    "imparfait": "Je le remplissais",
+    "would": "Je le remplirais",
+    "command": "Remplis-le"
+   },
+   "f": {
+    "past": "Je l'ai remplie",
+    "present": "Je la remplis",
+    "future": "Je vais la remplir",
+    "imparfait": "Je la remplissais",
+    "would": "Je la remplirais",
+    "command": "Remplis-la"
+   }
+  },
+  "E": {
+   "m": {
+    "past": "Je l'ai essuyé",
+    "present": "Je l'essuie",
+    "future": "Je vais l'essuyer",
+    "imparfait": "Je l'essuyais",
+    "would": "Je l'essuierais",
+    "command": "Essuie-le"
+   },
+   "f": {
+    "past": "Je l'ai essuyée",
+    "present": "Je l'essuie",
+    "future": "Je vais l'essuyer",
+    "imparfait": "Je l'essuyais",
+    "would": "Je l'essuierais",
+    "command": "Essuie-la"
+   },
+   "fp": {
+    "past": "Je les ai essuyées",
+    "present": "Je les essuie",
+    "future": "Je vais les essuyer",
+    "imparfait": "Je les essuyais",
+    "would": "Je les essuierais",
+    "command": "Essuie-les"
+   },
+   "mp": {
+    "past": "Je les ai essuyés",
+    "present": "Je les essuie",
+    "future": "Je vais les essuyer",
+    "imparfait": "Je les essuyais",
+    "would": "Je les essuierais",
+    "command": "Essuie-les"
+   }
+  },
+  "F": {
+   "m": {
+    "past": "Je l'ai frotté",
+    "present": "Je le frotte",
+    "future": "Je vais le frotter",
+    "imparfait": "Je le frottais",
+    "would": "Je le frotterais",
+    "command": "Frotte-le"
+   },
+   "f": {
+    "past": "Je l'ai frottée",
+    "present": "Je la frotte",
+    "future": "Je vais la frotter",
+    "imparfait": "Je la frottais",
+    "would": "Je la frotterais",
+    "command": "Frotte-la"
+   },
+   "fp": {
+    "past": "Je les ai frottées",
+    "present": "Je les frotte",
+    "future": "Je vais les frotter",
+    "imparfait": "Je les frottais",
+    "would": "Je les frotterais",
+    "command": "Frotte-les"
+   },
+   "mp": {
+    "past": "Je les ai frottés",
+    "present": "Je les frotte",
+    "future": "Je vais les frotter",
+    "imparfait": "Je les frottais",
+    "would": "Je les frotterais",
+    "command": "Frotte-les"
+   }
+  },
+  "B": {
+   "m": {
+    "past": "Je l'ai balayé",
+    "present": "Je le balaie",
+    "future": "Je vais le balayer",
+    "imparfait": "Je le balayais",
+    "would": "Je le balaierais",
+    "command": "Balaie-le"
+   },
+   "f": {
+    "past": "Je l'ai balayée",
+    "present": "Je la balaie",
+    "future": "Je vais la balayer",
+    "imparfait": "Je la balayais",
+    "would": "Je la balaierais",
+    "command": "Balaie-la"
+   },
+   "fp": {
+    "past": "Je les ai balayées",
+    "present": "Je les balaie",
+    "future": "Je vais les balayer",
+    "imparfait": "Je les balayais",
+    "would": "Je les balaierais",
+    "command": "Balaie-les"
+   }
+  },
+  "U": {
+   "m": {
+    "past": "Je l'ai dépoussiéré",
+    "present": "Je le dépoussière",
+    "future": "Je vais le dépoussiérer",
+    "imparfait": "Je le dépoussiérais",
+    "would": "Je le dépoussiérerais",
+    "command": "Dépoussière-le"
+   },
+   "f": {
+    "past": "Je l'ai dépoussiérée",
+    "present": "Je la dépoussière",
+    "future": "Je vais la dépoussiérer",
+    "imparfait": "Je la dépoussiérais",
+    "would": "Je la dépoussiérerais",
+    "command": "Dépoussière-la"
+   },
+   "mp": {
+    "past": "Je les ai dépoussiérés",
+    "present": "Je les dépoussière",
+    "future": "Je vais les dépoussiérer",
+    "imparfait": "Je les dépoussiérais",
+    "would": "Je les dépoussiérerais",
+    "command": "Dépoussière-les"
+   },
+   "fp": {
+    "past": "Je les ai dépoussiérées",
+    "present": "Je les dépoussière",
+    "future": "Je vais les dépoussiérer",
+    "imparfait": "Je les dépoussiérais",
+    "would": "Je les dépoussiérerais",
+    "command": "Dépoussière-les"
+   }
+  }
+ },
+ "same": {
+  "Je l'ai rangée": "Je l'ai rangé",
+  "Je l'ai lavée": "Je l'ai lavé",
+  "Je l'ai nettoyée": "Je l'ai nettoyé",
+  "Je l'ai jetée": "Je l'ai jeté",
+  "Je l'ai changée": "Je l'ai changé",
+  "Je l'ai déplacée": "Je l'ai déplacé",
+  "Je l'ai rincée": "Je l'ai rincé",
+  "Je l'ai étendue": "Je l'ai étendu",
+  "Je l'ai sortie": "Je l'ai sorti",
+  "Je l'ai essuyée": "Je l'ai essuyé",
+  "Je l'ai dépoussiérée": "Je l'ai dépoussiéré",
+  "Je l'ai frottée": "Je l'ai frotté",
+  "Je l'ai pliée": "Je l'ai plié",
+  "Je l'ai balayée": "Je l'ai balayé",
+  "Je l'ai vidée": "Je l'ai vidé",
+  "Je l'ai remplie": "Je l'ai rempli",
+  "Je l'ai repassée": "Je l'ai repassé",
+  "Je les ai balayées": "Je les ai balayés",
+  "Je les ai jetées": "Je les ai jetés",
+  "Je les ai essuyées": "Je les ai essuyés",
+  "Je les ai nettoyées": "Je les ai nettoyés",
+  "Je les ai frottées": "Je les ai frottés",
+  "Je les ai lavées": "Je les ai lavés",
+  "Je les ai étendues": "Je les ai étendus",
+  "Je les ai changées": "Je les ai changés",
+  "Je les ai rangées": "Je les ai rangés",
+  "Je les ai déplacées": "Je les ai déplacés",
+  "Je les ai rincées": "Je les ai rincés",
+  "Je les ai repassées": "Je les ai repassés",
+  "Je les ai pliées": "Je les ai pliés",
+  "Je les ai sorties": "Je les ai sortis",
+  "Je les ai dépoussiérées": "Je les ai dépoussiérés"
+ },
+ "nouns": {
+  "le balai": {
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "K": [
+    "m",
+    "I rinsed it"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "la serpillière": {
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ],
+   "H": [
+    "f",
+    "I hung it out"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "le chiffon": {
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "K": [
+    "m",
+    "I rinsed it"
+   ],
+   "S": [
+    "m",
+    "I ironed it"
+   ],
+   "I": [
+    "m",
+    "I folded it"
+   ],
+   "H": [
+    "m",
+    "I hung it out"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "le seau": {
+   "V": [
+    "m",
+    "I emptied it"
+   ],
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "W": [
+    "m",
+    "I filled it"
+   ],
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "F": [
+    "m",
+    "I scrubbed it"
+   ],
+   "K": [
+    "m",
+    "I rinsed it"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "le sol": {
+   "B": [
+    "m",
+    "I swept it"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "U": [
+    "m",
+    "I dusted it"
+   ],
+   "F": [
+    "m",
+    "I scrubbed it"
+   ],
+   "K": [
+    "m",
+    "I rinsed it"
+   ]
+  },
+  "la table": {
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "U": [
+    "f",
+    "I dusted it"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ],
+   "I": [
+    "f",
+    "I folded it"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "la cuisine": {
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "R": [
+    "f",
+    "I tidied it up"
+   ],
+   "B": [
+    "f",
+    "I swept it"
+   ],
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "U": [
+    "f",
+    "I dusted it"
+   ],
+   "V": [
+    "f",
+    "I emptied it"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ]
+  },
+  "la chambre": {
+   "R": [
+    "f",
+    "I tidied it up"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "B": [
+    "f",
+    "I swept it"
+   ],
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "U": [
+    "f",
+    "I dusted it"
+   ],
+   "V": [
+    "f",
+    "I emptied it"
+   ]
+  },
+  "la maison": {
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "R": [
+    "f",
+    "I tidied it up"
+   ],
+   "B": [
+    "f",
+    "I swept it"
+   ],
+   "V": [
+    "f",
+    "I emptied it"
+   ],
+   "U": [
+    "f",
+    "I dusted it"
+   ],
+   "L": [
+    "f",
+    "I washed it"
+   ]
+  },
+  "la poubelle": {
+   "V": [
+    "f",
+    "I emptied it"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ],
+   "W": [
+    "f",
+    "I filled it"
+   ]
+  },
+  "les draps": {
+   "G": [
+    "mp",
+    "I changed them"
+   ],
+   "L": [
+    "mp",
+    "I washed them"
+   ],
+   "I": [
+    "mp",
+    "I folded them"
+   ],
+   "P": [
+    "mp",
+    "I grabbed them"
+   ],
+   "R": [
+    "mp",
+    "I put them away"
+   ],
+   "N": [
+    "mp",
+    "I cleaned them"
+   ],
+   "J": [
+    "mp",
+    "I threw them away"
+   ],
+   "D": [
+    "mp",
+    "I moved them"
+   ],
+   "K": [
+    "mp",
+    "I rinsed them"
+   ],
+   "S": [
+    "mp",
+    "I ironed them"
+   ],
+   "H": [
+    "mp",
+    "I hung them out"
+   ],
+   "O": [
+    "mp",
+    "I took them out"
+   ]
+  },
+  "le tapis": {
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "U": [
+    "m",
+    "I dusted it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "B": [
+    "m",
+    "I swept it"
+   ],
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "F": [
+    "m",
+    "I scrubbed it"
+   ],
+   "I": [
+    "m",
+    "I folded it"
+   ],
+   "H": [
+    "m",
+    "I hung it out"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "la chemise": {
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "S": [
+    "f",
+    "I ironed it"
+   ],
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ],
+   "I": [
+    "f",
+    "I folded it"
+   ],
+   "H": [
+    "f",
+    "I hung it out"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "la serviette": {
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "I": [
+    "f",
+    "I folded it"
+   ],
+   "G": [
+    "f",
+    "I changed it"
+   ],
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ],
+   "S": [
+    "f",
+    "I ironed it"
+   ],
+   "H": [
+    "f",
+    "I hung it out"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "la vaisselle": {
+   "L": [
+    "f",
+    "I washed them"
+   ],
+   "K": [
+    "f",
+    "I rinsed them"
+   ],
+   "R": [
+    "f",
+    "I put them away"
+   ],
+   "E": [
+    "f",
+    "I wiped them"
+   ],
+   "N": [
+    "f",
+    "I cleaned them"
+   ],
+   "P": [
+    "f",
+    "I grabbed them"
+   ],
+   "D": [
+    "f",
+    "I moved them"
+   ],
+   "J": [
+    "f",
+    "I threw them away"
+   ],
+   "G": [
+    "f",
+    "I replaced them"
+   ],
+   "F": [
+    "f",
+    "I scrubbed them"
+   ],
+   "O": [
+    "f",
+    "I took them out"
+   ]
+  },
+  "l'étagère": {
+   "U": [
+    "f",
+    "I dusted it"
+   ],
+   "R": [
+    "f",
+    "I tidied it up"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "V": [
+    "f",
+    "I emptied it"
+   ],
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ],
+   "W": [
+    "f",
+    "I filled it"
+   ]
+  },
+  "les miettes": {
+   "B": [
+    "fp",
+    "I swept them up"
+   ],
+   "J": [
+    "fp",
+    "I threw them away"
+   ],
+   "E": [
+    "fp",
+    "I wiped them up"
+   ],
+   "N": [
+    "fp",
+    "I cleaned them up"
+   ]
+  },
+  "l'éponge": {
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "la fenêtre": {
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "U": [
+    "f",
+    "I dusted it"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ]
+  },
+  "le lit": {
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "G": [
+    "m",
+    "I changed it"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "U": [
+    "m",
+    "I dusted it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "l'assiette": {
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "V": [
+    "f",
+    "I emptied it"
+   ],
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ],
+   "W": [
+    "f",
+    "I filled it"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "l'aspirateur": {
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ],
+   "V": [
+    "m",
+    "I emptied it"
+   ],
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "U": [
+    "m",
+    "I dusted it"
+   ]
+  },
+  "le miroir": {
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "U": [
+    "m",
+    "I dusted it"
+   ],
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "F": [
+    "m",
+    "I scrubbed it"
+   ]
+  },
+  "les toilettes": {
+   "N": [
+    "fp",
+    "I cleaned it"
+   ],
+   "F": [
+    "fp",
+    "I scrubbed it"
+   ],
+   "L": [
+    "fp",
+    "I washed it"
+   ],
+   "E": [
+    "fp",
+    "I wiped it"
+   ]
+  },
+  "la baignoire": {
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ],
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "V": [
+    "f",
+    "I emptied it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ],
+   "W": [
+    "f",
+    "I filled it"
+   ]
+  },
+  "la douche": {
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ],
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "P": [
+    "f",
+    "I took it"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ]
+  },
+  "l'évier": {
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "F": [
+    "m",
+    "I scrubbed it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "V": [
+    "m",
+    "I emptied it"
+   ],
+   "K": [
+    "m",
+    "I rinsed it"
+   ],
+   "W": [
+    "m",
+    "I filled it"
+   ]
+  },
+  "le savon": {
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "la chaise": {
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "U": [
+    "f",
+    "I dusted it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ],
+   "I": [
+    "f",
+    "I folded it"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "le canapé": {
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "U": [
+    "m",
+    "I dusted it"
+   ],
+   "B": [
+    "m",
+    "I swept it"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "F": [
+    "m",
+    "I scrubbed it"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "le frigo": {
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "V": [
+    "m",
+    "I emptied it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "U": [
+    "m",
+    "I dusted it"
+   ],
+   "R": [
+    "m",
+    "I tidied it up"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "F": [
+    "m",
+    "I scrubbed it"
+   ],
+   "W": [
+    "m",
+    "I filled it"
+   ]
+  },
+  "le four": {
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "F": [
+    "m",
+    "I scrubbed it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "V": [
+    "m",
+    "I emptied it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "U": [
+    "m",
+    "I dusted it"
+   ],
+   "W": [
+    "m",
+    "I filled it"
+   ]
+  },
+  "les gants": {
+   "L": [
+    "mp",
+    "I washed them"
+   ],
+   "R": [
+    "mp",
+    "I put them away"
+   ],
+   "J": [
+    "mp",
+    "I threw them away"
+   ],
+   "G": [
+    "mp",
+    "I replaced them"
+   ],
+   "N": [
+    "mp",
+    "I cleaned them"
+   ],
+   "D": [
+    "mp",
+    "I moved them"
+   ],
+   "F": [
+    "mp",
+    "I scrubbed them"
+   ],
+   "K": [
+    "mp",
+    "I rinsed them"
+   ],
+   "H": [
+    "mp",
+    "I hung them out"
+   ],
+   "O": [
+    "mp",
+    "I took them out"
+   ]
+  },
+  "le verre": {
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "K": [
+    "m",
+    "I rinsed it"
+   ],
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "V": [
+    "m",
+    "I emptied it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "F": [
+    "m",
+    "I scrubbed it"
+   ],
+   "W": [
+    "m",
+    "I filled it"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "la tasse": {
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ],
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "V": [
+    "f",
+    "I emptied it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ],
+   "W": [
+    "f",
+    "I filled it"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "la casserole": {
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ],
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "V": [
+    "f",
+    "I emptied it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ],
+   "W": [
+    "f",
+    "I filled it"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "la poêle": {
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "V": [
+    "f",
+    "I emptied it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ],
+   "W": [
+    "f",
+    "I filled it"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "la fourchette": {
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "la cuillère": {
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ],
+   "W": [
+    "f",
+    "I filled it"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "le couteau": {
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "F": [
+    "m",
+    "I scrubbed it"
+   ],
+   "K": [
+    "m",
+    "I rinsed it"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "le bol": {
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "K": [
+    "m",
+    "I rinsed it"
+   ],
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "V": [
+    "m",
+    "I emptied it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "F": [
+    "m",
+    "I scrubbed it"
+   ],
+   "W": [
+    "m",
+    "I filled it"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "la théière": {
+   "V": [
+    "f",
+    "I emptied it"
+   ],
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "U": [
+    "f",
+    "I dusted it"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ],
+   "W": [
+    "f",
+    "I filled it"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "la bouteille": {
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "V": [
+    "f",
+    "I emptied it"
+   ],
+   "W": [
+    "f",
+    "I filled it"
+   ],
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "le linge": {
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "I": [
+    "m",
+    "I folded it"
+   ],
+   "H": [
+    "m",
+    "I hung it out"
+   ],
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "F": [
+    "m",
+    "I scrubbed it"
+   ],
+   "K": [
+    "m",
+    "I rinsed it"
+   ],
+   "S": [
+    "m",
+    "I ironed it"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "le jean": {
+   "L": [
+    "m",
+    "I washed them"
+   ],
+   "H": [
+    "m",
+    "I hung them out"
+   ],
+   "P": [
+    "m",
+    "I grabbed them"
+   ],
+   "G": [
+    "m",
+    "I replaced them"
+   ],
+   "R": [
+    "m",
+    "I put them away"
+   ],
+   "J": [
+    "m",
+    "I threw them away"
+   ],
+   "N": [
+    "m",
+    "I cleaned them"
+   ],
+   "D": [
+    "m",
+    "I moved them"
+   ],
+   "F": [
+    "m",
+    "I scrubbed them"
+   ],
+   "K": [
+    "m",
+    "I rinsed them"
+   ],
+   "S": [
+    "m",
+    "I ironed them"
+   ],
+   "I": [
+    "m",
+    "I folded them"
+   ],
+   "O": [
+    "m",
+    "I took them out"
+   ]
+  },
+  "les chaussettes": {
+   "L": [
+    "fp",
+    "I washed them"
+   ],
+   "H": [
+    "fp",
+    "I hung them out"
+   ],
+   "P": [
+    "fp",
+    "I grabbed them"
+   ],
+   "G": [
+    "fp",
+    "I replaced them"
+   ],
+   "R": [
+    "fp",
+    "I put them away"
+   ],
+   "J": [
+    "fp",
+    "I threw them away"
+   ],
+   "N": [
+    "fp",
+    "I cleaned them"
+   ],
+   "D": [
+    "fp",
+    "I moved them"
+   ],
+   "F": [
+    "fp",
+    "I scrubbed them"
+   ],
+   "K": [
+    "fp",
+    "I rinsed them"
+   ],
+   "S": [
+    "fp",
+    "I ironed them"
+   ],
+   "I": [
+    "fp",
+    "I folded them"
+   ],
+   "O": [
+    "fp",
+    "I took them out"
+   ]
+  },
+  "le t-shirt": {
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "I": [
+    "m",
+    "I folded it"
+   ],
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "F": [
+    "m",
+    "I scrubbed it"
+   ],
+   "K": [
+    "m",
+    "I rinsed it"
+   ],
+   "S": [
+    "m",
+    "I ironed it"
+   ],
+   "H": [
+    "m",
+    "I hung it out"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "la robe": {
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "S": [
+    "f",
+    "I ironed it"
+   ],
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ],
+   "I": [
+    "f",
+    "I folded it"
+   ],
+   "H": [
+    "f",
+    "I hung it out"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "la couverture": {
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "I": [
+    "f",
+    "I folded it"
+   ],
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "G": [
+    "f",
+    "I changed it"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ],
+   "S": [
+    "f",
+    "I ironed it"
+   ],
+   "H": [
+    "f",
+    "I hung it out"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "l'oreiller": {
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "les rideaux": {
+   "L": [
+    "mp",
+    "I washed them"
+   ],
+   "G": [
+    "mp",
+    "I changed them"
+   ],
+   "N": [
+    "mp",
+    "I cleaned them"
+   ],
+   "U": [
+    "mp",
+    "I dusted them"
+   ],
+   "D": [
+    "mp",
+    "I moved them"
+   ],
+   "J": [
+    "mp",
+    "I threw them away"
+   ],
+   "R": [
+    "mp",
+    "I put them away"
+   ],
+   "K": [
+    "mp",
+    "I rinsed them"
+   ],
+   "S": [
+    "mp",
+    "I ironed them"
+   ],
+   "I": [
+    "mp",
+    "I folded them"
+   ],
+   "H": [
+    "mp",
+    "I hung them out"
+   ]
+  },
+  "le fer à repasser": {
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "V": [
+    "m",
+    "I emptied it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "U": [
+    "m",
+    "I dusted it"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "le salon": {
+   "R": [
+    "m",
+    "I tidied it up"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "B": [
+    "m",
+    "I swept it"
+   ],
+   "U": [
+    "m",
+    "I dusted it"
+   ],
+   "V": [
+    "m",
+    "I emptied it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ]
+  },
+  "la salle de bain": {
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "R": [
+    "f",
+    "I tidied it up"
+   ],
+   "B": [
+    "f",
+    "I swept it"
+   ],
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "V": [
+    "f",
+    "I emptied it"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ]
+  },
+  "le garage": {
+   "R": [
+    "m",
+    "I tidied it up"
+   ],
+   "B": [
+    "m",
+    "I swept it"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "V": [
+    "m",
+    "I emptied it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "F": [
+    "m",
+    "I scrubbed it"
+   ],
+   "W": [
+    "m",
+    "I filled it"
+   ]
+  },
+  "le bureau": {
+   "U": [
+    "m",
+    "I dusted it"
+   ],
+   "R": [
+    "m",
+    "I tidied it up"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "V": [
+    "m",
+    "I emptied it"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "F": [
+    "m",
+    "I scrubbed it"
+   ]
+  },
+  "l'escalier": {
+   "B": [
+    "m",
+    "I swept them"
+   ],
+   "N": [
+    "m",
+    "I cleaned them"
+   ],
+   "L": [
+    "m",
+    "I washed them"
+   ],
+   "U": [
+    "m",
+    "I dusted them"
+   ],
+   "F": [
+    "m",
+    "I scrubbed them"
+   ]
+  },
+  "la porte": {
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "U": [
+    "f",
+    "I dusted it"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ]
+  },
+  "le mur": {
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "U": [
+    "m",
+    "I dusted it"
+   ],
+   "F": [
+    "m",
+    "I scrubbed it"
+   ]
+  },
+  "la lampe": {
+   "U": [
+    "f",
+    "I dusted it"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "le placard": {
+   "R": [
+    "m",
+    "I tidied it up"
+   ],
+   "V": [
+    "m",
+    "I emptied it"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "U": [
+    "m",
+    "I dusted it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "F": [
+    "m",
+    "I scrubbed it"
+   ],
+   "W": [
+    "m",
+    "I filled it"
+   ]
+  },
+  "le tiroir": {
+   "R": [
+    "m",
+    "I tidied it up"
+   ],
+   "V": [
+    "m",
+    "I emptied it"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "U": [
+    "m",
+    "I dusted it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "W": [
+    "m",
+    "I filled it"
+   ]
+  },
+  "la télé": {
+   "U": [
+    "f",
+    "I dusted it"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ]
+  },
+  "les livres": {
+   "R": [
+    "mp",
+    "I put them away"
+   ],
+   "U": [
+    "mp",
+    "I dusted them"
+   ],
+   "D": [
+    "mp",
+    "I moved them"
+   ],
+   "P": [
+    "mp",
+    "I grabbed them"
+   ],
+   "E": [
+    "mp",
+    "I wiped them"
+   ],
+   "J": [
+    "mp",
+    "I threw them away"
+   ],
+   "N": [
+    "mp",
+    "I cleaned them"
+   ],
+   "O": [
+    "mp",
+    "I took them out"
+   ]
+  },
+  "la peluche": {
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "U": [
+    "f",
+    "I dusted it"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "le tableau": {
+   "U": [
+    "m",
+    "I dusted it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ]
+  },
+  "la plante": {
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "U": [
+    "f",
+    "I dusted it"
+   ],
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "l'horloge": {
+   "U": [
+    "f",
+    "I dusted it"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ]
+  },
+  "le robinet": {
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "U": [
+    "m",
+    "I dusted it"
+   ],
+   "F": [
+    "m",
+    "I scrubbed it"
+   ]
+  },
+  "le lave-vaisselle": {
+   "V": [
+    "m",
+    "I emptied it"
+   ],
+   "W": [
+    "m",
+    "I filled it"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "U": [
+    "m",
+    "I dusted it"
+   ]
+  },
+  "la machine à laver": {
+   "V": [
+    "f",
+    "I emptied it"
+   ],
+   "W": [
+    "f",
+    "I filled it"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "U": [
+    "f",
+    "I dusted it"
+   ]
+  },
+  "le vaporisateur": {
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "W": [
+    "m",
+    "I filled it"
+   ],
+   "V": [
+    "m",
+    "I emptied it"
+   ],
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "K": [
+    "m",
+    "I rinsed it"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "la brosse": {
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "la pelle": {
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "V": [
+    "f",
+    "I emptied it"
+   ],
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "la ventouse": {
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "le panier": {
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "V": [
+    "m",
+    "I emptied it"
+   ],
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "U": [
+    "m",
+    "I dusted it"
+   ],
+   "W": [
+    "m",
+    "I filled it"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "le sac-poubelle": {
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ],
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "G": [
+    "m",
+    "I changed it"
+   ],
+   "V": [
+    "m",
+    "I emptied it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "I": [
+    "m",
+    "I folded it"
+   ],
+   "W": [
+    "m",
+    "I filled it"
+   ]
+  },
+  "le carton": {
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "V": [
+    "m",
+    "I emptied it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "I": [
+    "m",
+    "I folded it"
+   ],
+   "W": [
+    "m",
+    "I filled it"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "le journal": {
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "I": [
+    "m",
+    "I folded it"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "le papier toilette": {
+   "G": [
+    "m",
+    "I changed it"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "l'ampoule": {
+   "G": [
+    "m",
+    "I changed it"
+   ],
+   "U": [
+    "m",
+    "I dusted it"
+   ],
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "la poussière": {
+   "E": [
+    "f",
+    "I wiped it off"
+   ],
+   "B": [
+    "f",
+    "I swept it up"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ]
+  },
+  "les feuilles": {
+   "B": [
+    "fp",
+    "I swept them up"
+   ],
+   "J": [
+    "fp",
+    "I threw them away"
+   ],
+   "N": [
+    "fp",
+    "I cleaned them"
+   ],
+   "U": [
+    "fp",
+    "I dusted them"
+   ],
+   "R": [
+    "fp",
+    "I put them away"
+   ],
+   "P": [
+    "fp",
+    "I grabbed them"
+   ],
+   "D": [
+    "fp",
+    "I moved them"
+   ]
+  },
+  "la tache": {
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ],
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "E": [
+    "f",
+    "I wiped it off"
+   ]
+  },
+  "la lessive": {
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "V": [
+    "f",
+    "I emptied it"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "les chaussures": {
+   "R": [
+    "fp",
+    "I put them away"
+   ],
+   "N": [
+    "fp",
+    "I cleaned them"
+   ],
+   "L": [
+    "fp",
+    "I washed them"
+   ],
+   "P": [
+    "fp",
+    "I grabbed them"
+   ],
+   "D": [
+    "fp",
+    "I moved them"
+   ],
+   "J": [
+    "fp",
+    "I threw them away"
+   ],
+   "U": [
+    "fp",
+    "I dusted them"
+   ],
+   "G": [
+    "fp",
+    "I replaced them"
+   ],
+   "E": [
+    "fp",
+    "I wiped them"
+   ],
+   "F": [
+    "fp",
+    "I scrubbed them"
+   ],
+   "O": [
+    "fp",
+    "I took them out"
+   ]
+  },
+  "le manteau": {
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "S": [
+    "m",
+    "I ironed it"
+   ],
+   "I": [
+    "m",
+    "I folded it"
+   ],
+   "H": [
+    "m",
+    "I hung it out"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "les clés": {
+   "P": [
+    "fp",
+    "I grabbed them"
+   ],
+   "R": [
+    "fp",
+    "I put them away"
+   ],
+   "J": [
+    "fp",
+    "I threw them away"
+   ],
+   "N": [
+    "fp",
+    "I cleaned them"
+   ],
+   "D": [
+    "fp",
+    "I moved them"
+   ],
+   "G": [
+    "fp",
+    "I replaced them"
+   ],
+   "L": [
+    "fp",
+    "I washed them"
+   ],
+   "O": [
+    "fp",
+    "I took them out"
+   ]
+  },
+  "le sac à dos": {
+   "V": [
+    "m",
+    "I emptied it"
+   ],
+   "R": [
+    "m",
+    "I tidied it up"
+   ],
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "U": [
+    "m",
+    "I dusted it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "F": [
+    "m",
+    "I scrubbed it"
+   ],
+   "W": [
+    "m",
+    "I filled it"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "la valise": {
+   "V": [
+    "f",
+    "I emptied it"
+   ],
+   "R": [
+    "f",
+    "I tidied it up"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "U": [
+    "f",
+    "I dusted it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ],
+   "W": [
+    "f",
+    "I filled it"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "la boîte à outils": {
+   "R": [
+    "f",
+    "I tidied it up"
+   ],
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "V": [
+    "f",
+    "I emptied it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "U": [
+    "f",
+    "I dusted it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "W": [
+    "f",
+    "I filled it"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "l'ordinateur": {
+   "U": [
+    "m",
+    "I dusted it"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "le vase": {
+   "V": [
+    "m",
+    "I emptied it"
+   ],
+   "W": [
+    "m",
+    "I filled it"
+   ],
+   "P": [
+    "m",
+    "I grabbed it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "U": [
+    "m",
+    "I dusted it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "F": [
+    "m",
+    "I scrubbed it"
+   ],
+   "K": [
+    "m",
+    "I rinsed it"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ]
+  },
+  "la voiture": {
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "V": [
+    "f",
+    "I emptied it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "U": [
+    "f",
+    "I dusted it"
+   ],
+   "P": [
+    "f",
+    "I took it"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "le piano": {
+   "U": [
+    "m",
+    "I dusted it"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ]
+  },
+  "la radio": {
+   "U": [
+    "f",
+    "I dusted it"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "G": [
+    "f",
+    "I replaced it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "le vélo": {
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "O": [
+    "m",
+    "I took it out"
+   ],
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "R": [
+    "m",
+    "I put it away"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "P": [
+    "m",
+    "I took it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "U": [
+    "m",
+    "I dusted it"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "F": [
+    "m",
+    "I scrubbed it"
+   ],
+   "K": [
+    "m",
+    "I rinsed it"
+   ]
+  },
+  "les lunettes": {
+   "N": [
+    "fp",
+    "I cleaned them"
+   ],
+   "E": [
+    "fp",
+    "I wiped them"
+   ],
+   "P": [
+    "fp",
+    "I grabbed them"
+   ],
+   "L": [
+    "fp",
+    "I washed them"
+   ],
+   "R": [
+    "fp",
+    "I put them away"
+   ],
+   "G": [
+    "fp",
+    "I replaced them"
+   ],
+   "J": [
+    "fp",
+    "I threw them away"
+   ],
+   "D": [
+    "fp",
+    "I moved them"
+   ],
+   "K": [
+    "fp",
+    "I rinsed them"
+   ],
+   "O": [
+    "fp",
+    "I took them out"
+   ]
+  },
+  "la nappe": {
+   "L": [
+    "f",
+    "I washed it"
+   ],
+   "G": [
+    "f",
+    "I changed it"
+   ],
+   "S": [
+    "f",
+    "I ironed it"
+   ],
+   "P": [
+    "f",
+    "I grabbed it"
+   ],
+   "R": [
+    "f",
+    "I put it away"
+   ],
+   "N": [
+    "f",
+    "I cleaned it"
+   ],
+   "E": [
+    "f",
+    "I wiped it"
+   ],
+   "D": [
+    "f",
+    "I moved it"
+   ],
+   "J": [
+    "f",
+    "I threw it away"
+   ],
+   "F": [
+    "f",
+    "I scrubbed it"
+   ],
+   "K": [
+    "f",
+    "I rinsed it"
+   ],
+   "I": [
+    "f",
+    "I folded it"
+   ],
+   "H": [
+    "f",
+    "I hung it out"
+   ],
+   "O": [
+    "f",
+    "I took it out"
+   ]
+  },
+  "le micro-ondes": {
+   "N": [
+    "m",
+    "I cleaned it"
+   ],
+   "E": [
+    "m",
+    "I wiped it"
+   ],
+   "U": [
+    "m",
+    "I dusted it"
+   ],
+   "L": [
+    "m",
+    "I washed it"
+   ],
+   "D": [
+    "m",
+    "I moved it"
+   ],
+   "V": [
+    "m",
+    "I emptied it"
+   ],
+   "G": [
+    "m",
+    "I replaced it"
+   ],
+   "J": [
+    "m",
+    "I threw it away"
+   ],
+   "F": [
+    "m",
+    "I scrubbed it"
+   ]
+  }
+ },
+ "that": {
+  "N": [
+   "J'ai nettoyé ça",
+   "I cleaned that"
+  ],
+  "R": [
+   "J'ai rangé ça",
+   "I tidied that up"
+  ],
+  "L": [
+   "J'ai lavé ça",
+   "I washed that"
+  ],
+  "E": [
+   "J'ai essuyé ça",
+   "I wiped that"
+  ],
+  "P": [
+   "J'ai pris ça",
+   "I grabbed that"
+  ],
+  "V": [
+   "J'ai vidé ça",
+   "I emptied that"
+  ],
+  "B": [
+   "J'ai balayé ça",
+   "I swept that"
+  ],
+  "D": [
+   "J'ai déplacé ça",
+   "I moved that"
+  ],
+  "U": [
+   "J'ai dépoussiéré ça",
+   "I dusted that"
+  ],
+  "J": [
+   "J'ai jeté ça",
+   "I threw that away"
+  ],
+  "G": [
+   "J'ai changé ça",
+   "I changed that"
+  ],
+  "F": [
+   "J'ai frotté ça",
+   "I scrubbed that"
+  ],
+  "K": [
+   "J'ai rincé ça",
+   "I rinsed that"
+  ],
+  "W": [
+   "J'ai rempli ça",
+   "I filled that"
+  ],
+  "I": [
+   "J'ai plié ça",
+   "I folded that"
+  ],
+  "S": [
+   "J'ai repassé ça",
+   "I ironed that"
+  ],
+  "H": [
+   "J'ai étendu ça",
+   "I hung that out"
+  ],
+  "O": [
+   "J'ai sorti ça",
+   "I took that out"
+  ]
+ }
+}

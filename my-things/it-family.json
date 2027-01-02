@@ -1,0 +1,3137 @@
+{
+ "forms": {
+  "T": {
+   "f": {
+    "past": "Je lui ai parlé",
+    "present": "Je lui parle",
+    "future": "Je vais lui parler",
+    "imparfait": "Je lui parlais",
+    "would": "Je lui parlerais",
+    "command": "Parle-lui"
+   },
+   "m": {
+    "past": "Je lui ai parlé",
+    "present": "Je lui parle",
+    "future": "Je vais lui parler",
+    "imparfait": "Je lui parlais",
+    "would": "Je lui parlerais",
+    "command": "Parle-lui"
+   },
+   "mp": {
+    "past": "Je leur ai parlé",
+    "present": "Je leur parle",
+    "future": "Je vais leur parler",
+    "imparfait": "Je leur parlais",
+    "would": "Je leur parlerais",
+    "command": "Parle-leur"
+   }
+  },
+  "H": {
+   "f": {
+    "past": "J'ai traîné avec elle",
+    "present": "Je traîne avec elle",
+    "future": "Je vais traîner avec elle",
+    "imparfait": "Je traînais avec elle",
+    "would": "Je traînerais avec elle",
+    "command": "Traîne avec elle"
+   },
+   "m": {
+    "past": "J'ai traîné avec lui",
+    "present": "Je traîne avec lui",
+    "future": "Je vais traîner avec lui",
+    "imparfait": "Je traînais avec lui",
+    "would": "Je traînerais avec lui",
+    "command": "Traîne avec lui"
+   },
+   "mp": {
+    "past": "J'ai traîné avec eux",
+    "present": "Je traîne avec eux",
+    "future": "Je vais traîner avec eux",
+    "imparfait": "Je traînais avec eux",
+    "would": "Je traînerais avec eux",
+    "command": "Traîne avec eux"
+   }
+  },
+  "C": {
+   "f": {
+    "past": "J'ai discuté avec elle",
+    "present": "Je discute avec elle",
+    "future": "Je vais discuter avec elle",
+    "imparfait": "Je discutais avec elle",
+    "would": "Je discuterais avec elle",
+    "command": "Discute avec elle"
+   },
+   "m": {
+    "past": "J'ai discuté avec lui",
+    "present": "Je discute avec lui",
+    "future": "Je vais discuter avec lui",
+    "imparfait": "Je discutais avec lui",
+    "would": "Je discuterais avec lui",
+    "command": "Discute avec lui"
+   },
+   "mp": {
+    "past": "J'ai discuté avec eux",
+    "present": "Je discute avec eux",
+    "future": "Je vais discuter avec eux",
+    "imparfait": "Je discutais avec eux",
+    "would": "Je discuterais avec eux",
+    "command": "Discute avec eux"
+   }
+  },
+  "V": {
+   "f": {
+    "past": "Je lui ai rendu visite",
+    "present": "Je lui rends visite",
+    "future": "Je vais lui rendre visite",
+    "imparfait": "Je lui rendais visite",
+    "would": "Je lui rendrais visite",
+    "command": "Rends-lui visite"
+   },
+   "m": {
+    "past": "Je lui ai rendu visite",
+    "present": "Je lui rends visite",
+    "future": "Je vais lui rendre visite",
+    "imparfait": "Je lui rendais visite",
+    "would": "Je lui rendrais visite",
+    "command": "Rends-lui visite"
+   },
+   "mp": {
+    "past": "Je leur ai rendu visite",
+    "present": "Je leur rends visite",
+    "future": "Je vais leur rendre visite",
+    "imparfait": "Je leur rendais visite",
+    "would": "Je leur rendrais visite",
+    "command": "Rends-leur visite"
+   }
+  },
+  "P": {
+   "f": {
+    "past": "J'ai passé du temps avec elle",
+    "present": "Je passe du temps avec elle",
+    "future": "Je vais passer du temps avec elle",
+    "imparfait": "Je passais du temps avec elle",
+    "would": "Je passerais du temps avec elle",
+    "command": "Passe du temps avec elle"
+   },
+   "m": {
+    "past": "J'ai passé du temps avec lui",
+    "present": "Je passe du temps avec lui",
+    "future": "Je vais passer du temps avec lui",
+    "imparfait": "Je passais du temps avec lui",
+    "would": "Je passerais du temps avec lui",
+    "command": "Passe du temps avec lui"
+   },
+   "mp": {
+    "past": "J'ai passé du temps avec eux",
+    "present": "Je passe du temps avec eux",
+    "future": "Je vais passer du temps avec eux",
+    "imparfait": "Je passais du temps avec eux",
+    "would": "Je passerais du temps avec eux",
+    "command": "Passe du temps avec eux"
+   }
+  },
+  "A": {
+   "f": {
+    "past": "Je l'ai appelée",
+    "present": "Je l'appelle",
+    "future": "Je vais l'appeler",
+    "imparfait": "Je l'appelais",
+    "would": "Je l'appellerais",
+    "command": "Appelle-la"
+   },
+   "m": {
+    "past": "Je l'ai appelé",
+    "present": "Je l'appelle",
+    "future": "Je vais l'appeler",
+    "imparfait": "Je l'appelais",
+    "would": "Je l'appellerais",
+    "command": "Appelle-le"
+   },
+   "mp": {
+    "past": "Je les ai appelés",
+    "present": "Je les appelle",
+    "future": "Je vais les appeler",
+    "imparfait": "Je les appelais",
+    "would": "Je les appellerais",
+    "command": "Appelle-les"
+   }
+  },
+  "G": {
+   "f": {
+    "past": "J'ai pris un verre avec elle",
+    "present": "Je prends un verre avec elle",
+    "future": "Je vais prendre un verre avec elle",
+    "imparfait": "Je prenais un verre avec elle",
+    "would": "Je prendrais un verre avec elle",
+    "command": "Prends un verre avec elle"
+   },
+   "m": {
+    "past": "J'ai pris un verre avec lui",
+    "present": "Je prends un verre avec lui",
+    "future": "Je vais prendre un verre avec lui",
+    "imparfait": "Je prenais un verre avec lui",
+    "would": "Je prendrais un verre avec lui",
+    "command": "Prends un verre avec lui"
+   },
+   "mp": {
+    "past": "J'ai pris un verre avec eux",
+    "present": "Je prends un verre avec eux",
+    "future": "Je vais prendre un verre avec eux",
+    "imparfait": "Je prenais un verre avec eux",
+    "would": "Je prendrais un verre avec eux",
+    "command": "Prends un verre avec eux"
+   }
+  },
+  "F": {
+   "f": {
+    "past": "J'ai fait la fête avec elle",
+    "present": "Je fais la fête avec elle",
+    "future": "Je vais faire la fête avec elle",
+    "imparfait": "Je faisais la fête avec elle",
+    "would": "Je ferais la fête avec elle",
+    "command": "Fais la fête avec elle"
+   },
+   "m": {
+    "past": "J'ai fait la fête avec lui",
+    "present": "Je fais la fête avec lui",
+    "future": "Je vais faire la fête avec lui",
+    "imparfait": "Je faisais la fête avec lui",
+    "would": "Je ferais la fête avec lui",
+    "command": "Fais la fête avec lui"
+   },
+   "mp": {
+    "past": "J'ai fait la fête avec eux",
+    "present": "Je fais la fête avec eux",
+    "future": "Je vais faire la fête avec eux",
+    "imparfait": "Je faisais la fête avec eux",
+    "would": "Je ferais la fête avec eux",
+    "command": "Fais la fête avec eux"
+   }
+  },
+  "I": {
+   "f": {
+    "past": "Je l'ai invitée",
+    "present": "Je l'invite",
+    "future": "Je vais l'inviter",
+    "imparfait": "Je l'invitais",
+    "would": "Je l'inviterais",
+    "command": "Invite-la"
+   },
+   "m": {
+    "past": "Je l'ai invité",
+    "present": "Je l'invite",
+    "future": "Je vais l'inviter",
+    "imparfait": "Je l'invitais",
+    "would": "Je l'inviterais",
+    "command": "Invite-le"
+   },
+   "mp": {
+    "past": "Je les ai invités",
+    "present": "Je les invite",
+    "future": "Je vais les inviter",
+    "imparfait": "Je les invitais",
+    "would": "Je les inviterais",
+    "command": "Invite-les"
+   }
+  },
+  "E": {
+   "f": {
+    "past": "Je l'ai aidée",
+    "present": "Je l'aide",
+    "future": "Je vais l'aider",
+    "imparfait": "Je l'aidais",
+    "would": "Je l'aiderais",
+    "command": "Aide-la"
+   },
+   "m": {
+    "past": "Je l'ai aidé",
+    "present": "Je l'aide",
+    "future": "Je vais l'aider",
+    "imparfait": "Je l'aidais",
+    "would": "Je l'aiderais",
+    "command": "Aide-le"
+   },
+   "mp": {
+    "past": "Je les ai aidés",
+    "present": "Je les aide",
+    "future": "Je vais les aider",
+    "imparfait": "Je les aidais",
+    "would": "Je les aiderais",
+    "command": "Aide-les"
+   }
+  },
+  "D": {
+   "f": {
+    "past": "J'ai dansé avec elle",
+    "present": "Je danse avec elle",
+    "future": "Je vais danser avec elle",
+    "imparfait": "Je dansais avec elle",
+    "would": "Je danserais avec elle",
+    "command": "Danse avec elle"
+   },
+   "m": {
+    "past": "J'ai dansé avec lui",
+    "present": "Je danse avec lui",
+    "future": "Je vais danser avec lui",
+    "imparfait": "Je dansais avec lui",
+    "would": "Je danserais avec lui",
+    "command": "Danse avec lui"
+   },
+   "mp": {
+    "past": "J'ai dansé avec eux",
+    "present": "Je danse avec eux",
+    "future": "Je vais danser avec eux",
+    "imparfait": "Je dansais avec eux",
+    "would": "Je danserais avec eux",
+    "command": "Danse avec eux"
+   }
+  },
+  "L": {
+   "f": {
+    "past": "Je l'ai regardée",
+    "present": "Je la regarde",
+    "future": "Je vais la regarder",
+    "imparfait": "Je la regardais",
+    "would": "Je la regarderais",
+    "command": "Regarde-la"
+   },
+   "m": {
+    "past": "Je l'ai regardé",
+    "present": "Je le regarde",
+    "future": "Je vais le regarder",
+    "imparfait": "Je le regardais",
+    "would": "Je le regarderais",
+    "command": "Regarde-le"
+   },
+   "mp": {
+    "past": "Je les ai regardés",
+    "present": "Je les regarde",
+    "future": "Je vais les regarder",
+    "imparfait": "Je les regardais",
+    "would": "Je les regarderais",
+    "command": "Regarde-les"
+   }
+  },
+  "O": {
+   "m": {
+    "past": "Je l'ai offert",
+    "present": "Je l'offre",
+    "future": "Je vais l'offrir",
+    "imparfait": "Je l'offrais",
+    "would": "Je l'offrirais",
+    "command": "Offre-le"
+   },
+   "f": {
+    "past": "Je l'ai offerte",
+    "present": "Je l'offre",
+    "future": "Je vais l'offrir",
+    "imparfait": "Je l'offrais",
+    "would": "Je l'offrirais",
+    "command": "Offre-la"
+   }
+  },
+  "Z": {
+   "m": {
+    "past": "Je l'ai partagé",
+    "present": "Je le partage",
+    "future": "Je vais le partager",
+    "imparfait": "Je le partageais",
+    "would": "Je le partagerais",
+    "command": "Partage-le"
+   },
+   "f": {
+    "past": "Je l'ai partagée",
+    "present": "Je la partage",
+    "future": "Je vais la partager",
+    "imparfait": "Je la partageais",
+    "would": "Je la partagerais",
+    "command": "Partage-la"
+   }
+  },
+  "Y": {
+   "m": {
+    "past": "Je l'ai envoyé",
+    "present": "Je l'envoie",
+    "future": "Je vais l'envoyer",
+    "imparfait": "Je l'envoyais",
+    "would": "Je l'enverrais",
+    "command": "Envoie-le"
+   },
+   "f": {
+    "past": "Je l'ai envoyée",
+    "present": "Je l'envoie",
+    "future": "Je vais l'envoyer",
+    "imparfait": "Je l'envoyais",
+    "would": "Je l'enverrais",
+    "command": "Envoie-la"
+   }
+  },
+  "Q": {
+   "f": {
+    "past": "Je l'ai visitée",
+    "present": "Je la visite",
+    "future": "Je vais la visiter",
+    "imparfait": "Je la visitais",
+    "would": "Je la visiterais",
+    "command": "Visite-la"
+   },
+   "m": {
+    "past": "Je l'ai visité",
+    "present": "Je le visite",
+    "future": "Je vais le visiter",
+    "imparfait": "Je le visitais",
+    "would": "Je le visiterais",
+    "command": "Visite-le"
+   }
+  },
+  "B": {
+   "f": {
+    "past": "Je l'ai bue",
+    "present": "Je la bois",
+    "future": "Je vais la boire",
+    "imparfait": "Je la buvais",
+    "would": "Je la boirais",
+    "command": "Bois-la"
+   },
+   "m": {
+    "past": "Je l'ai bu",
+    "present": "Je le bois",
+    "future": "Je vais le boire",
+    "imparfait": "Je le buvais",
+    "would": "Je le boirais",
+    "command": "Bois-le"
+   }
+  },
+  "R": {
+   "f": {
+    "past": "Je l'ai préparée",
+    "present": "Je la prépare",
+    "future": "Je vais la préparer",
+    "imparfait": "Je la préparais",
+    "would": "Je la préparerais",
+    "command": "Prépare-la"
+   },
+   "m": {
+    "past": "Je l'ai préparé",
+    "present": "Je le prépare",
+    "future": "Je vais le préparer",
+    "imparfait": "Je le préparais",
+    "would": "Je le préparerais",
+    "command": "Prépare-le"
+   }
+  },
+  "S": {
+   "m": {
+    "past": "Je l'ai organisé",
+    "present": "Je l'organise",
+    "future": "Je vais l'organiser",
+    "imparfait": "Je l'organisais",
+    "would": "Je l'organiserais",
+    "command": "Organise-le"
+   },
+   "f": {
+    "past": "Je l'ai organisée",
+    "present": "Je l'organise",
+    "future": "Je vais l'organiser",
+    "imparfait": "Je l'organisais",
+    "would": "Je l'organiserais",
+    "command": "Organise-la"
+   }
+  },
+  "M": {
+   "m": {
+    "past": "Je l'ai mangé",
+    "present": "Je le mange",
+    "future": "Je vais le manger",
+    "imparfait": "Je le mangeais",
+    "would": "Je le mangerais",
+    "command": "Mange-le"
+   },
+   "f": {
+    "past": "Je l'ai mangée",
+    "present": "Je la mange",
+    "future": "Je vais la manger",
+    "imparfait": "Je la mangeais",
+    "would": "Je la mangerais",
+    "command": "Mange-la"
+   }
+  }
+ },
+ "same": {
+  "J'ai traîné avec elle": "J'ai traîné avec lui",
+  "J'ai discuté avec elle": "J'ai discuté avec lui",
+  "J'ai passé du temps avec elle": "J'ai passé du temps avec lui",
+  "Je l'ai appelée": "Je l'ai appelé",
+  "Je l'ai invitée": "Je l'ai invité",
+  "Je l'ai aidée": "Je l'ai aidé",
+  "J'ai dansé avec elle": "J'ai dansé avec lui",
+  "Je l'ai regardée": "Je l'ai regardé",
+  "Je l'ai visitée": "Je l'ai visité",
+  "Je l'ai partagée": "Je l'ai partagé",
+  "Je l'ai bue": "Je l'ai bu",
+  "Je l'ai préparée": "Je l'ai préparé",
+  "Je l'ai envoyée": "Je l'ai envoyé",
+  "Je l'ai organisée": "Je l'ai organisé",
+  "Je l'ai mangée": "Je l'ai mangé"
+ },
+ "nouns": {
+  "ma sœur": {
+   "T": [
+    "f",
+    "I spoke to her"
+   ],
+   "H": [
+    "f",
+    "I hung out with her"
+   ],
+   "C": [
+    "f",
+    "I chatted with her"
+   ],
+   "V": [
+    "f",
+    "I visited her"
+   ],
+   "P": [
+    "f",
+    "I spent time with her"
+   ],
+   "A": [
+    "f",
+    "I called her"
+   ],
+   "G": [
+    "f",
+    "I grabbed drinks with her"
+   ],
+   "F": [
+    "f",
+    "I partied with her"
+   ],
+   "I": [
+    "f",
+    "I invited her"
+   ],
+   "E": [
+    "f",
+    "I helped her"
+   ],
+   "D": [
+    "f",
+    "I danced with her"
+   ],
+   "L": [
+    "f",
+    "I watched her"
+   ]
+  },
+  "ma mère": {
+   "A": [
+    "f",
+    "I called her"
+   ],
+   "V": [
+    "f",
+    "I visited her"
+   ],
+   "T": [
+    "f",
+    "I spoke to her"
+   ],
+   "C": [
+    "f",
+    "I chatted with her"
+   ],
+   "P": [
+    "f",
+    "I spent time with her"
+   ],
+   "G": [
+    "f",
+    "I grabbed drinks with her"
+   ],
+   "F": [
+    "f",
+    "I partied with her"
+   ],
+   "H": [
+    "f",
+    "I hung out with her"
+   ],
+   "I": [
+    "f",
+    "I invited her"
+   ],
+   "E": [
+    "f",
+    "I helped her"
+   ],
+   "D": [
+    "f",
+    "I danced with her"
+   ],
+   "L": [
+    "f",
+    "I watched her"
+   ]
+  },
+  "ma famille": {
+   "P": [
+    "f",
+    "I spent time with them"
+   ],
+   "T": [
+    "f",
+    "I spoke to them"
+   ],
+   "C": [
+    "f",
+    "I chatted with them"
+   ],
+   "V": [
+    "f",
+    "I visited them"
+   ],
+   "A": [
+    "f",
+    "I called them"
+   ],
+   "G": [
+    "f",
+    "I grabbed drinks with them"
+   ],
+   "F": [
+    "f",
+    "I partied with them"
+   ],
+   "H": [
+    "f",
+    "I hung out with them"
+   ],
+   "I": [
+    "f",
+    "I invited them"
+   ],
+   "E": [
+    "f",
+    "I helped them"
+   ],
+   "D": [
+    "f",
+    "I danced with them"
+   ],
+   "L": [
+    "f",
+    "I watched them"
+   ]
+  },
+  "ma copine": {
+   "G": [
+    "f",
+    "I grabbed drinks with her"
+   ],
+   "D": [
+    "f",
+    "I danced with her"
+   ],
+   "T": [
+    "f",
+    "I spoke to her"
+   ],
+   "C": [
+    "f",
+    "I chatted with her"
+   ],
+   "V": [
+    "f",
+    "I visited her"
+   ],
+   "P": [
+    "f",
+    "I spent time with her"
+   ],
+   "A": [
+    "f",
+    "I called her"
+   ],
+   "F": [
+    "f",
+    "I partied with her"
+   ],
+   "H": [
+    "f",
+    "I hung out with her"
+   ],
+   "I": [
+    "f",
+    "I invited her"
+   ],
+   "E": [
+    "f",
+    "I helped her"
+   ],
+   "L": [
+    "f",
+    "I watched her"
+   ]
+  },
+  "mon frère": {
+   "H": [
+    "m",
+    "I hung out with him"
+   ],
+   "E": [
+    "m",
+    "I helped him"
+   ],
+   "T": [
+    "m",
+    "I spoke to him"
+   ],
+   "C": [
+    "m",
+    "I chatted with him"
+   ],
+   "V": [
+    "m",
+    "I visited him"
+   ],
+   "P": [
+    "m",
+    "I spent time with him"
+   ],
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "G": [
+    "m",
+    "I grabbed drinks with him"
+   ],
+   "F": [
+    "m",
+    "I partied with him"
+   ],
+   "I": [
+    "m",
+    "I invited him"
+   ],
+   "D": [
+    "m",
+    "I danced with him"
+   ],
+   "L": [
+    "m",
+    "I watched him"
+   ]
+  },
+  "mes amis": {
+   "F": [
+    "mp",
+    "I partied with them"
+   ],
+   "I": [
+    "mp",
+    "I invited them"
+   ],
+   "T": [
+    "mp",
+    "I spoke to them"
+   ],
+   "C": [
+    "mp",
+    "I chatted with them"
+   ],
+   "V": [
+    "mp",
+    "I visited them"
+   ],
+   "P": [
+    "mp",
+    "I spent time with them"
+   ],
+   "A": [
+    "mp",
+    "I called them"
+   ],
+   "G": [
+    "mp",
+    "I grabbed drinks with them"
+   ],
+   "H": [
+    "mp",
+    "I hung out with them"
+   ],
+   "E": [
+    "mp",
+    "I helped them"
+   ],
+   "D": [
+    "mp",
+    "I danced with them"
+   ],
+   "L": [
+    "mp",
+    "I watched them"
+   ]
+  },
+  "le téléphone": {
+   "L": [
+    "m",
+    "I looked at it"
+   ],
+   "O": [
+    "m",
+    "I gave it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ],
+   "Y": [
+    "m",
+    "I sent it"
+   ]
+  },
+  "la maison": {
+   "Q": [
+    "f",
+    "I visited it"
+   ],
+   "L": [
+    "f",
+    "I looked at it"
+   ],
+   "Z": [
+    "f",
+    "I shared it"
+   ],
+   "O": [
+    "f",
+    "I gave it"
+   ]
+  },
+  "la bière": {
+   "B": [
+    "f",
+    "I drank it"
+   ],
+   "O": [
+    "f",
+    "I gave it"
+   ],
+   "Z": [
+    "f",
+    "I shared it"
+   ],
+   "R": [
+    "f",
+    "I got it"
+   ],
+   "Y": [
+    "f",
+    "I sent it"
+   ]
+  },
+  "le déjeuner": {
+   "R": [
+    "m",
+    "I made it"
+   ],
+   "S": [
+    "m",
+    "I organized it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ]
+  },
+  "le dîner": {
+   "S": [
+    "m",
+    "I organized it"
+   ],
+   "R": [
+    "m",
+    "I made it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ]
+  },
+  "le message": {
+   "Y": [
+    "m",
+    "I sent it"
+   ],
+   "R": [
+    "m",
+    "I prepared it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ],
+   "L": [
+    "m",
+    "I looked at it"
+   ]
+  },
+  "le gâteau": {
+   "M": [
+    "m",
+    "I ate it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ],
+   "R": [
+    "m",
+    "I made it"
+   ],
+   "O": [
+    "m",
+    "I gave it"
+   ],
+   "L": [
+    "m",
+    "I looked at it"
+   ],
+   "Y": [
+    "m",
+    "I sent it"
+   ]
+  },
+  "la fête": {
+   "S": [
+    "f",
+    "I organized it"
+   ],
+   "R": [
+    "f",
+    "I prepared it"
+   ],
+   "L": [
+    "f",
+    "I watched it"
+   ]
+  },
+  "le restaurant": {
+   "Q": [
+    "m",
+    "I visited it"
+   ],
+   "A": [
+    "m",
+    "I called it"
+   ],
+   "L": [
+    "m",
+    "I looked at it"
+   ]
+  },
+  "mon père": {
+   "T": [
+    "m",
+    "I spoke to him"
+   ],
+   "E": [
+    "m",
+    "I helped him"
+   ],
+   "C": [
+    "m",
+    "I chatted with him"
+   ],
+   "V": [
+    "m",
+    "I visited him"
+   ],
+   "P": [
+    "m",
+    "I spent time with him"
+   ],
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "G": [
+    "m",
+    "I grabbed drinks with him"
+   ],
+   "F": [
+    "m",
+    "I partied with him"
+   ],
+   "H": [
+    "m",
+    "I hung out with him"
+   ],
+   "I": [
+    "m",
+    "I invited him"
+   ],
+   "D": [
+    "m",
+    "I danced with him"
+   ],
+   "L": [
+    "m",
+    "I watched him"
+   ]
+  },
+  "mes parents": {
+   "V": [
+    "mp",
+    "I visited them"
+   ],
+   "T": [
+    "mp",
+    "I spoke to them"
+   ],
+   "C": [
+    "mp",
+    "I chatted with them"
+   ],
+   "P": [
+    "mp",
+    "I spent time with them"
+   ],
+   "A": [
+    "mp",
+    "I called them"
+   ],
+   "G": [
+    "mp",
+    "I grabbed drinks with them"
+   ],
+   "F": [
+    "mp",
+    "I partied with them"
+   ],
+   "H": [
+    "mp",
+    "I hung out with them"
+   ],
+   "I": [
+    "mp",
+    "I invited them"
+   ],
+   "E": [
+    "mp",
+    "I helped them"
+   ],
+   "D": [
+    "mp",
+    "I danced with them"
+   ],
+   "L": [
+    "mp",
+    "I watched them"
+   ]
+  },
+  "la pizza": {
+   "M": [
+    "f",
+    "I ate it"
+   ],
+   "Z": [
+    "f",
+    "I shared it"
+   ],
+   "R": [
+    "f",
+    "I made it"
+   ],
+   "O": [
+    "f",
+    "I gave it"
+   ],
+   "L": [
+    "f",
+    "I looked at it"
+   ]
+  },
+  "le film": {
+   "L": [
+    "m",
+    "I watched it"
+   ],
+   "O": [
+    "m",
+    "I gave it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ],
+   "Y": [
+    "m",
+    "I sent it"
+   ],
+   "R": [
+    "m",
+    "I got it"
+   ]
+  },
+  "ma grand-mère": {
+   "V": [
+    "f",
+    "I visited her"
+   ],
+   "E": [
+    "f",
+    "I helped her"
+   ],
+   "T": [
+    "f",
+    "I spoke to her"
+   ],
+   "C": [
+    "f",
+    "I chatted with her"
+   ],
+   "P": [
+    "f",
+    "I spent time with her"
+   ],
+   "A": [
+    "f",
+    "I called her"
+   ],
+   "G": [
+    "f",
+    "I grabbed drinks with her"
+   ],
+   "F": [
+    "f",
+    "I partied with her"
+   ],
+   "H": [
+    "f",
+    "I hung out with her"
+   ],
+   "I": [
+    "f",
+    "I invited her"
+   ],
+   "D": [
+    "f",
+    "I danced with her"
+   ],
+   "L": [
+    "f",
+    "I watched her"
+   ]
+  },
+  "le cadeau": {
+   "O": [
+    "m",
+    "I gave it"
+   ],
+   "Y": [
+    "m",
+    "I sent it"
+   ],
+   "R": [
+    "m",
+    "I got it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ],
+   "L": [
+    "m",
+    "I looked at it"
+   ]
+  },
+  "mon copain": {
+   "D": [
+    "m",
+    "I danced with him"
+   ],
+   "G": [
+    "m",
+    "I grabbed drinks with him"
+   ],
+   "T": [
+    "m",
+    "I spoke to him"
+   ],
+   "C": [
+    "m",
+    "I chatted with him"
+   ],
+   "V": [
+    "m",
+    "I visited him"
+   ],
+   "P": [
+    "m",
+    "I spent time with him"
+   ],
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "F": [
+    "m",
+    "I partied with him"
+   ],
+   "H": [
+    "m",
+    "I hung out with him"
+   ],
+   "I": [
+    "m",
+    "I invited him"
+   ],
+   "E": [
+    "m",
+    "I helped him"
+   ],
+   "L": [
+    "m",
+    "I watched him"
+   ]
+  },
+  "mon grand-père": {
+   "V": [
+    "m",
+    "I visited him"
+   ],
+   "T": [
+    "m",
+    "I spoke to him"
+   ],
+   "C": [
+    "m",
+    "I chatted with him"
+   ],
+   "P": [
+    "m",
+    "I spent time with him"
+   ],
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "G": [
+    "m",
+    "I grabbed drinks with him"
+   ],
+   "F": [
+    "m",
+    "I partied with him"
+   ],
+   "H": [
+    "m",
+    "I hung out with him"
+   ],
+   "I": [
+    "m",
+    "I invited him"
+   ],
+   "E": [
+    "m",
+    "I helped him"
+   ],
+   "D": [
+    "m",
+    "I danced with him"
+   ],
+   "L": [
+    "m",
+    "I watched him"
+   ]
+  },
+  "le parc": {
+   "Q": [
+    "m",
+    "I visited it"
+   ],
+   "L": [
+    "m",
+    "I looked at it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ]
+  },
+  "le café": {
+   "B": [
+    "m",
+    "I drank it"
+   ],
+   "R": [
+    "m",
+    "I made it"
+   ],
+   "O": [
+    "m",
+    "I gave it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ]
+  },
+  "mes enfants": {
+   "P": [
+    "mp",
+    "I spent time with them"
+   ],
+   "L": [
+    "mp",
+    "I watched them"
+   ],
+   "T": [
+    "mp",
+    "I spoke to them"
+   ],
+   "C": [
+    "mp",
+    "I chatted with them"
+   ],
+   "V": [
+    "mp",
+    "I visited them"
+   ],
+   "A": [
+    "mp",
+    "I called them"
+   ],
+   "F": [
+    "mp",
+    "I partied with them"
+   ],
+   "H": [
+    "mp",
+    "I hung out with them"
+   ],
+   "I": [
+    "mp",
+    "I invited them"
+   ],
+   "E": [
+    "mp",
+    "I helped them"
+   ],
+   "D": [
+    "mp",
+    "I danced with them"
+   ]
+  },
+  "l'anniversaire": {
+   "S": [
+    "m",
+    "I organized it"
+   ],
+   "R": [
+    "m",
+    "I prepared it"
+   ],
+   "L": [
+    "m",
+    "I watched it"
+   ]
+  },
+  "mon meilleur ami": {
+   "H": [
+    "m",
+    "I hung out with him"
+   ],
+   "C": [
+    "m",
+    "I chatted with him"
+   ],
+   "T": [
+    "m",
+    "I spoke to him"
+   ],
+   "V": [
+    "m",
+    "I visited him"
+   ],
+   "P": [
+    "m",
+    "I spent time with him"
+   ],
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "G": [
+    "m",
+    "I grabbed drinks with him"
+   ],
+   "F": [
+    "m",
+    "I partied with him"
+   ],
+   "I": [
+    "m",
+    "I invited him"
+   ],
+   "E": [
+    "m",
+    "I helped him"
+   ],
+   "D": [
+    "m",
+    "I danced with him"
+   ],
+   "L": [
+    "m",
+    "I watched him"
+   ]
+  },
+  "la lettre": {
+   "Y": [
+    "f",
+    "I sent it"
+   ],
+   "O": [
+    "f",
+    "I gave it"
+   ],
+   "Z": [
+    "f",
+    "I shared it"
+   ],
+   "R": [
+    "f",
+    "I prepared it"
+   ],
+   "L": [
+    "f",
+    "I looked at it"
+   ]
+  },
+  "ma tante": {
+   "V": [
+    "f",
+    "I visited her"
+   ],
+   "A": [
+    "f",
+    "I called her"
+   ],
+   "T": [
+    "f",
+    "I spoke to her"
+   ],
+   "C": [
+    "f",
+    "I chatted with her"
+   ],
+   "P": [
+    "f",
+    "I spent time with her"
+   ],
+   "G": [
+    "f",
+    "I grabbed drinks with her"
+   ],
+   "F": [
+    "f",
+    "I partied with her"
+   ],
+   "H": [
+    "f",
+    "I hung out with her"
+   ],
+   "I": [
+    "f",
+    "I invited her"
+   ],
+   "E": [
+    "f",
+    "I helped her"
+   ],
+   "D": [
+    "f",
+    "I danced with her"
+   ],
+   "L": [
+    "f",
+    "I watched her"
+   ]
+  },
+  "la plage": {
+   "Q": [
+    "f",
+    "I visited it"
+   ],
+   "L": [
+    "f",
+    "I looked at it"
+   ],
+   "Z": [
+    "f",
+    "I shared it"
+   ]
+  },
+  "mon oncle": {
+   "T": [
+    "m",
+    "I spoke to him"
+   ],
+   "G": [
+    "m",
+    "I grabbed drinks with him"
+   ],
+   "C": [
+    "m",
+    "I chatted with him"
+   ],
+   "V": [
+    "m",
+    "I visited him"
+   ],
+   "P": [
+    "m",
+    "I spent time with him"
+   ],
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "F": [
+    "m",
+    "I partied with him"
+   ],
+   "H": [
+    "m",
+    "I hung out with him"
+   ],
+   "I": [
+    "m",
+    "I invited him"
+   ],
+   "E": [
+    "m",
+    "I helped him"
+   ],
+   "D": [
+    "m",
+    "I danced with him"
+   ],
+   "L": [
+    "m",
+    "I watched him"
+   ]
+  },
+  "la salade": {
+   "M": [
+    "f",
+    "I ate it"
+   ],
+   "R": [
+    "f",
+    "I made it"
+   ],
+   "O": [
+    "f",
+    "I gave it"
+   ],
+   "Z": [
+    "f",
+    "I shared it"
+   ],
+   "L": [
+    "f",
+    "I looked at it"
+   ]
+  },
+  "le voyage": {
+   "S": [
+    "m",
+    "I organized it"
+   ],
+   "R": [
+    "m",
+    "I planned it"
+   ],
+   "O": [
+    "m",
+    "I gave it"
+   ],
+   "L": [
+    "m",
+    "I looked at it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ]
+  },
+  "mon bébé": {
+   "L": [
+    "m",
+    "I watched him"
+   ],
+   "T": [
+    "m",
+    "I spoke to him"
+   ],
+   "C": [
+    "m",
+    "I chatted with him"
+   ],
+   "V": [
+    "m",
+    "I visited him"
+   ],
+   "P": [
+    "m",
+    "I spent time with him"
+   ],
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "F": [
+    "m",
+    "I partied with him"
+   ],
+   "H": [
+    "m",
+    "I hung out with him"
+   ],
+   "I": [
+    "m",
+    "I invited him"
+   ],
+   "E": [
+    "m",
+    "I helped him"
+   ],
+   "D": [
+    "m",
+    "I danced with him"
+   ]
+  },
+  "le match": {
+   "L": [
+    "m",
+    "I watched it"
+   ],
+   "S": [
+    "m",
+    "I organized it"
+   ],
+   "R": [
+    "m",
+    "I prepared for it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ]
+  },
+  "mon mari": {
+   "P": [
+    "m",
+    "I spent time with him"
+   ],
+   "D": [
+    "m",
+    "I danced with him"
+   ],
+   "T": [
+    "m",
+    "I spoke to him"
+   ],
+   "C": [
+    "m",
+    "I chatted with him"
+   ],
+   "V": [
+    "m",
+    "I visited him"
+   ],
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "G": [
+    "m",
+    "I grabbed drinks with him"
+   ],
+   "F": [
+    "m",
+    "I partied with him"
+   ],
+   "H": [
+    "m",
+    "I hung out with him"
+   ],
+   "I": [
+    "m",
+    "I invited him"
+   ],
+   "E": [
+    "m",
+    "I helped him"
+   ],
+   "L": [
+    "m",
+    "I watched him"
+   ]
+  },
+  "ma femme": {
+   "P": [
+    "f",
+    "I spent time with her"
+   ],
+   "D": [
+    "f",
+    "I danced with her"
+   ],
+   "T": [
+    "f",
+    "I spoke to her"
+   ],
+   "C": [
+    "f",
+    "I chatted with her"
+   ],
+   "V": [
+    "f",
+    "I visited her"
+   ],
+   "A": [
+    "f",
+    "I called her"
+   ],
+   "G": [
+    "f",
+    "I grabbed drinks with her"
+   ],
+   "F": [
+    "f",
+    "I partied with her"
+   ],
+   "H": [
+    "f",
+    "I hung out with her"
+   ],
+   "I": [
+    "f",
+    "I invited her"
+   ],
+   "E": [
+    "f",
+    "I helped her"
+   ],
+   "L": [
+    "f",
+    "I watched her"
+   ]
+  },
+  "le petit-déjeuner": {
+   "R": [
+    "m",
+    "I made it"
+   ],
+   "S": [
+    "m",
+    "I organized it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ]
+  },
+  "la télé": {
+   "L": [
+    "f",
+    "I watched it"
+   ],
+   "O": [
+    "f",
+    "I gave it"
+   ],
+   "Z": [
+    "f",
+    "I shared it"
+   ]
+  },
+  "mon chien": {
+   "P": [
+    "m",
+    "I spent time with him"
+   ],
+   "T": [
+    "m",
+    "I spoke to him"
+   ],
+   "C": [
+    "m",
+    "I chatted with him"
+   ],
+   "V": [
+    "m",
+    "I visited him"
+   ],
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "F": [
+    "m",
+    "I partied with him"
+   ],
+   "H": [
+    "m",
+    "I hung out with him"
+   ],
+   "I": [
+    "m",
+    "I invited him"
+   ],
+   "E": [
+    "m",
+    "I helped him"
+   ],
+   "D": [
+    "m",
+    "I danced with him"
+   ],
+   "L": [
+    "m",
+    "I watched him"
+   ]
+  },
+  "mon chat": {
+   "L": [
+    "m",
+    "I watched him"
+   ],
+   "T": [
+    "m",
+    "I spoke to him"
+   ],
+   "C": [
+    "m",
+    "I chatted with him"
+   ],
+   "V": [
+    "m",
+    "I visited him"
+   ],
+   "P": [
+    "m",
+    "I spent time with him"
+   ],
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "F": [
+    "m",
+    "I partied with him"
+   ],
+   "H": [
+    "m",
+    "I hung out with him"
+   ],
+   "I": [
+    "m",
+    "I invited him"
+   ],
+   "E": [
+    "m",
+    "I helped him"
+   ],
+   "D": [
+    "m",
+    "I danced with him"
+   ]
+  },
+  "le thé": {
+   "B": [
+    "m",
+    "I drank it"
+   ],
+   "R": [
+    "m",
+    "I made it"
+   ],
+   "O": [
+    "m",
+    "I gave it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ]
+  },
+  "la soupe": {
+   "R": [
+    "f",
+    "I made it"
+   ],
+   "M": [
+    "f",
+    "I ate it"
+   ],
+   "B": [
+    "f",
+    "I drank it"
+   ],
+   "O": [
+    "f",
+    "I gave it"
+   ],
+   "Z": [
+    "f",
+    "I shared it"
+   ],
+   "L": [
+    "f",
+    "I looked at it"
+   ]
+  },
+  "le jardin": {
+   "Q": [
+    "m",
+    "I visited it"
+   ],
+   "L": [
+    "m",
+    "I looked at it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ],
+   "R": [
+    "m",
+    "I got it"
+   ],
+   "O": [
+    "m",
+    "I gave it"
+   ]
+  },
+  "le jeu": {
+   "S": [
+    "m",
+    "I organized it"
+   ],
+   "O": [
+    "m",
+    "I gave it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ],
+   "R": [
+    "m",
+    "I got it"
+   ],
+   "L": [
+    "m",
+    "I looked at it"
+   ],
+   "Y": [
+    "m",
+    "I sent it"
+   ]
+  },
+  "mon voisin": {
+   "C": [
+    "m",
+    "I chatted with him"
+   ],
+   "I": [
+    "m",
+    "I invited him"
+   ],
+   "T": [
+    "m",
+    "I spoke to him"
+   ],
+   "V": [
+    "m",
+    "I visited him"
+   ],
+   "P": [
+    "m",
+    "I spent time with him"
+   ],
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "G": [
+    "m",
+    "I grabbed drinks with him"
+   ],
+   "F": [
+    "m",
+    "I partied with him"
+   ],
+   "H": [
+    "m",
+    "I hung out with him"
+   ],
+   "E": [
+    "m",
+    "I helped him"
+   ],
+   "D": [
+    "m",
+    "I danced with him"
+   ],
+   "L": [
+    "m",
+    "I watched him"
+   ]
+  },
+  "ma voisine": {
+   "C": [
+    "f",
+    "I chatted with her"
+   ],
+   "E": [
+    "f",
+    "I helped her"
+   ],
+   "T": [
+    "f",
+    "I spoke to her"
+   ],
+   "V": [
+    "f",
+    "I visited her"
+   ],
+   "P": [
+    "f",
+    "I spent time with her"
+   ],
+   "A": [
+    "f",
+    "I called her"
+   ],
+   "G": [
+    "f",
+    "I grabbed drinks with her"
+   ],
+   "F": [
+    "f",
+    "I partied with her"
+   ],
+   "H": [
+    "f",
+    "I hung out with her"
+   ],
+   "I": [
+    "f",
+    "I invited her"
+   ],
+   "D": [
+    "f",
+    "I danced with her"
+   ],
+   "L": [
+    "f",
+    "I watched her"
+   ]
+  },
+  "le barbecue": {
+   "S": [
+    "m",
+    "I organized it"
+   ],
+   "R": [
+    "m",
+    "I prepared it"
+   ],
+   "L": [
+    "m",
+    "I looked at it"
+   ]
+  },
+  "l'appartement": {
+   "Q": [
+    "m",
+    "I visited it"
+   ],
+   "L": [
+    "m",
+    "I looked at it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ],
+   "O": [
+    "m",
+    "I gave it"
+   ]
+  },
+  "mes invités": {
+   "C": [
+    "mp",
+    "I chatted with them"
+   ],
+   "T": [
+    "mp",
+    "I spoke to them"
+   ],
+   "V": [
+    "mp",
+    "I visited them"
+   ],
+   "P": [
+    "mp",
+    "I spent time with them"
+   ],
+   "A": [
+    "mp",
+    "I called them"
+   ],
+   "G": [
+    "mp",
+    "I grabbed drinks with them"
+   ],
+   "F": [
+    "mp",
+    "I partied with them"
+   ],
+   "H": [
+    "mp",
+    "I hung out with them"
+   ],
+   "I": [
+    "mp",
+    "I invited them"
+   ],
+   "E": [
+    "mp",
+    "I helped them"
+   ],
+   "D": [
+    "mp",
+    "I danced with them"
+   ],
+   "L": [
+    "mp",
+    "I watched them"
+   ]
+  },
+  "le dessert": {
+   "R": [
+    "m",
+    "I made it"
+   ],
+   "M": [
+    "m",
+    "I ate it"
+   ],
+   "O": [
+    "m",
+    "I gave it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ],
+   "L": [
+    "m",
+    "I looked at it"
+   ]
+  },
+  "la vidéo": {
+   "L": [
+    "f",
+    "I watched it"
+   ],
+   "Y": [
+    "f",
+    "I sent it"
+   ],
+   "Z": [
+    "f",
+    "I shared it"
+   ],
+   "O": [
+    "f",
+    "I gave it"
+   ],
+   "R": [
+    "f",
+    "I made it"
+   ],
+   "S": [
+    "f",
+    "I organized it"
+   ]
+  },
+  "le taxi": {
+   "A": [
+    "m",
+    "I called it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ],
+   "L": [
+    "m",
+    "I looked at it"
+   ],
+   "O": [
+    "m",
+    "I gave it"
+   ],
+   "Y": [
+    "m",
+    "I sent it"
+   ]
+  },
+  "mon collègue": {
+   "G": [
+    "m",
+    "I grabbed drinks with him"
+   ],
+   "C": [
+    "m",
+    "I chatted with him"
+   ],
+   "T": [
+    "m",
+    "I spoke to him"
+   ],
+   "V": [
+    "m",
+    "I visited him"
+   ],
+   "P": [
+    "m",
+    "I spent time with him"
+   ],
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "F": [
+    "m",
+    "I partied with him"
+   ],
+   "H": [
+    "m",
+    "I hung out with him"
+   ],
+   "I": [
+    "m",
+    "I invited him"
+   ],
+   "E": [
+    "m",
+    "I helped him"
+   ],
+   "D": [
+    "m",
+    "I danced with him"
+   ],
+   "L": [
+    "m",
+    "I watched him"
+   ]
+  },
+  "mon patron": {
+   "T": [
+    "m",
+    "I spoke to him"
+   ],
+   "C": [
+    "m",
+    "I chatted with him"
+   ],
+   "V": [
+    "m",
+    "I visited him"
+   ],
+   "P": [
+    "m",
+    "I spent time with him"
+   ],
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "G": [
+    "m",
+    "I grabbed drinks with him"
+   ],
+   "F": [
+    "m",
+    "I partied with him"
+   ],
+   "H": [
+    "m",
+    "I hung out with him"
+   ],
+   "I": [
+    "m",
+    "I invited him"
+   ],
+   "E": [
+    "m",
+    "I helped him"
+   ],
+   "D": [
+    "m",
+    "I danced with him"
+   ],
+   "L": [
+    "m",
+    "I watched him"
+   ]
+  },
+  "mon professeur": {
+   "T": [
+    "m",
+    "I spoke to him"
+   ],
+   "C": [
+    "m",
+    "I chatted with him"
+   ],
+   "V": [
+    "m",
+    "I visited him"
+   ],
+   "P": [
+    "m",
+    "I spent time with him"
+   ],
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "G": [
+    "m",
+    "I grabbed drinks with him"
+   ],
+   "F": [
+    "m",
+    "I partied with him"
+   ],
+   "H": [
+    "m",
+    "I hung out with him"
+   ],
+   "I": [
+    "m",
+    "I invited him"
+   ],
+   "E": [
+    "m",
+    "I helped him"
+   ],
+   "D": [
+    "m",
+    "I danced with him"
+   ],
+   "L": [
+    "m",
+    "I watched him"
+   ]
+  },
+  "l'école": {
+   "Q": [
+    "f",
+    "I visited it"
+   ],
+   "A": [
+    "f",
+    "I called it"
+   ],
+   "L": [
+    "f",
+    "I looked at it"
+   ]
+  },
+  "mon équipe": {
+   "F": [
+    "f",
+    "I partied with them"
+   ],
+   "T": [
+    "f",
+    "I spoke to them"
+   ],
+   "C": [
+    "f",
+    "I chatted with them"
+   ],
+   "V": [
+    "f",
+    "I visited them"
+   ],
+   "P": [
+    "f",
+    "I spent time with them"
+   ],
+   "A": [
+    "f",
+    "I called them"
+   ],
+   "G": [
+    "f",
+    "I grabbed drinks with them"
+   ],
+   "H": [
+    "f",
+    "I hung out with them"
+   ],
+   "I": [
+    "f",
+    "I invited them"
+   ],
+   "E": [
+    "f",
+    "I helped them"
+   ],
+   "D": [
+    "f",
+    "I danced with them"
+   ],
+   "L": [
+    "f",
+    "I watched them"
+   ]
+  },
+  "le sandwich": {
+   "M": [
+    "m",
+    "I ate it"
+   ],
+   "R": [
+    "m",
+    "I made it"
+   ],
+   "O": [
+    "m",
+    "I gave it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ],
+   "L": [
+    "m",
+    "I looked at it"
+   ]
+  },
+  "le jus d'orange": {
+   "B": [
+    "m",
+    "I drank it"
+   ],
+   "R": [
+    "m",
+    "I made it"
+   ],
+   "O": [
+    "m",
+    "I gave it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ]
+  },
+  "mon médecin": {
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "T": [
+    "m",
+    "I spoke to him"
+   ],
+   "C": [
+    "m",
+    "I chatted with him"
+   ],
+   "V": [
+    "m",
+    "I visited him"
+   ],
+   "P": [
+    "m",
+    "I spent time with him"
+   ],
+   "G": [
+    "m",
+    "I grabbed drinks with him"
+   ],
+   "F": [
+    "m",
+    "I partied with him"
+   ],
+   "H": [
+    "m",
+    "I hung out with him"
+   ],
+   "I": [
+    "m",
+    "I invited him"
+   ],
+   "E": [
+    "m",
+    "I helped him"
+   ],
+   "D": [
+    "m",
+    "I danced with him"
+   ],
+   "L": [
+    "m",
+    "I watched him"
+   ]
+  },
+  "l'hôtel": {
+   "Q": [
+    "m",
+    "I visited it"
+   ],
+   "A": [
+    "m",
+    "I called it"
+   ],
+   "L": [
+    "m",
+    "I looked at it"
+   ]
+  },
+  "le livre": {
+   "O": [
+    "m",
+    "I gave it"
+   ],
+   "Y": [
+    "m",
+    "I sent it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ],
+   "R": [
+    "m",
+    "I got it"
+   ],
+   "L": [
+    "m",
+    "I looked at it"
+   ]
+  },
+  "ma fille": {
+   "E": [
+    "f",
+    "I helped her"
+   ],
+   "T": [
+    "f",
+    "I spoke to her"
+   ],
+   "C": [
+    "f",
+    "I chatted with her"
+   ],
+   "V": [
+    "f",
+    "I visited her"
+   ],
+   "P": [
+    "f",
+    "I spent time with her"
+   ],
+   "A": [
+    "f",
+    "I called her"
+   ],
+   "G": [
+    "f",
+    "I grabbed drinks with her"
+   ],
+   "F": [
+    "f",
+    "I partied with her"
+   ],
+   "H": [
+    "f",
+    "I hung out with her"
+   ],
+   "I": [
+    "f",
+    "I invited her"
+   ],
+   "D": [
+    "f",
+    "I danced with her"
+   ],
+   "L": [
+    "f",
+    "I watched her"
+   ]
+  },
+  "mon fils": {
+   "E": [
+    "m",
+    "I helped him"
+   ],
+   "T": [
+    "m",
+    "I spoke to him"
+   ],
+   "C": [
+    "m",
+    "I chatted with him"
+   ],
+   "V": [
+    "m",
+    "I visited him"
+   ],
+   "P": [
+    "m",
+    "I spent time with him"
+   ],
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "G": [
+    "m",
+    "I grabbed drinks with him"
+   ],
+   "F": [
+    "m",
+    "I partied with him"
+   ],
+   "H": [
+    "m",
+    "I hung out with him"
+   ],
+   "I": [
+    "m",
+    "I invited him"
+   ],
+   "D": [
+    "m",
+    "I danced with him"
+   ],
+   "L": [
+    "m",
+    "I watched him"
+   ]
+  },
+  "mes grands-parents": {
+   "V": [
+    "mp",
+    "I visited them"
+   ],
+   "T": [
+    "mp",
+    "I spoke to them"
+   ],
+   "C": [
+    "mp",
+    "I chatted with them"
+   ],
+   "P": [
+    "mp",
+    "I spent time with them"
+   ],
+   "A": [
+    "mp",
+    "I called them"
+   ],
+   "G": [
+    "mp",
+    "I grabbed drinks with them"
+   ],
+   "F": [
+    "mp",
+    "I partied with them"
+   ],
+   "H": [
+    "mp",
+    "I hung out with them"
+   ],
+   "I": [
+    "mp",
+    "I invited them"
+   ],
+   "E": [
+    "mp",
+    "I helped them"
+   ],
+   "D": [
+    "mp",
+    "I danced with them"
+   ],
+   "L": [
+    "mp",
+    "I watched them"
+   ]
+  },
+  "mon cousin": {
+   "H": [
+    "m",
+    "I hung out with him"
+   ],
+   "T": [
+    "m",
+    "I spoke to him"
+   ],
+   "C": [
+    "m",
+    "I chatted with him"
+   ],
+   "V": [
+    "m",
+    "I visited him"
+   ],
+   "P": [
+    "m",
+    "I spent time with him"
+   ],
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "G": [
+    "m",
+    "I grabbed drinks with him"
+   ],
+   "F": [
+    "m",
+    "I partied with him"
+   ],
+   "I": [
+    "m",
+    "I invited him"
+   ],
+   "E": [
+    "m",
+    "I helped him"
+   ],
+   "D": [
+    "m",
+    "I danced with him"
+   ],
+   "L": [
+    "m",
+    "I watched him"
+   ]
+  },
+  "ma cousine": {
+   "F": [
+    "f",
+    "I partied with her"
+   ],
+   "T": [
+    "f",
+    "I spoke to her"
+   ],
+   "C": [
+    "f",
+    "I chatted with her"
+   ],
+   "V": [
+    "f",
+    "I visited her"
+   ],
+   "P": [
+    "f",
+    "I spent time with her"
+   ],
+   "A": [
+    "f",
+    "I called her"
+   ],
+   "G": [
+    "f",
+    "I grabbed drinks with her"
+   ],
+   "H": [
+    "f",
+    "I hung out with her"
+   ],
+   "I": [
+    "f",
+    "I invited her"
+   ],
+   "E": [
+    "f",
+    "I helped her"
+   ],
+   "D": [
+    "f",
+    "I danced with her"
+   ],
+   "L": [
+    "f",
+    "I watched her"
+   ]
+  },
+  "le mariage": {
+   "S": [
+    "m",
+    "I organized it"
+   ],
+   "R": [
+    "m",
+    "I prepared it"
+   ],
+   "L": [
+    "m",
+    "I watched it"
+   ],
+   "O": [
+    "m",
+    "I gave it"
+   ]
+  },
+  "le pique-nique": {
+   "S": [
+    "m",
+    "I organized it"
+   ],
+   "R": [
+    "m",
+    "I prepared it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ],
+   "O": [
+    "m",
+    "I gave it"
+   ],
+   "L": [
+    "m",
+    "I looked at it"
+   ]
+  },
+  "la bague": {
+   "O": [
+    "f",
+    "I gave it"
+   ],
+   "Y": [
+    "f",
+    "I sent it"
+   ],
+   "L": [
+    "f",
+    "I looked at it"
+   ],
+   "Z": [
+    "f",
+    "I shared it"
+   ]
+  },
+  "la glace": {
+   "M": [
+    "f",
+    "I ate it"
+   ],
+   "R": [
+    "f",
+    "I made it"
+   ],
+   "O": [
+    "f",
+    "I gave it"
+   ],
+   "Z": [
+    "f",
+    "I shared it"
+   ],
+   "L": [
+    "f",
+    "I looked at it"
+   ]
+  },
+  "le musée": {
+   "Q": [
+    "m",
+    "I visited it"
+   ],
+   "A": [
+    "m",
+    "I called it"
+   ],
+   "L": [
+    "m",
+    "I looked at it"
+   ]
+  },
+  "le zoo": {
+   "Q": [
+    "m",
+    "I visited it"
+   ],
+   "A": [
+    "m",
+    "I called it"
+   ],
+   "L": [
+    "m",
+    "I looked at it"
+   ]
+  },
+  "le château": {
+   "Q": [
+    "m",
+    "I visited it"
+   ],
+   "A": [
+    "m",
+    "I called it"
+   ],
+   "L": [
+    "m",
+    "I looked at it"
+   ],
+   "O": [
+    "m",
+    "I gave it"
+   ]
+  },
+  "la ville": {
+   "Q": [
+    "f",
+    "I visited it"
+   ],
+   "L": [
+    "f",
+    "I looked at it"
+   ],
+   "Z": [
+    "f",
+    "I shared it"
+   ]
+  },
+  "le concert": {
+   "S": [
+    "m",
+    "I organized it"
+   ],
+   "L": [
+    "m",
+    "I watched it"
+   ],
+   "R": [
+    "m",
+    "I prepared it"
+   ],
+   "O": [
+    "m",
+    "I gave it"
+   ]
+  },
+  "le feu d'artifice": {
+   "L": [
+    "m",
+    "I watched them"
+   ],
+   "S": [
+    "m",
+    "I organized them"
+   ],
+   "R": [
+    "m",
+    "I prepared them"
+   ],
+   "O": [
+    "m",
+    "I gave them"
+   ]
+  },
+  "le coucher de soleil": {
+   "L": [
+    "m",
+    "I watched it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ]
+  },
+  "l'invitation": {
+   "Y": [
+    "f",
+    "I sent it"
+   ],
+   "R": [
+    "f",
+    "I prepared it"
+   ],
+   "L": [
+    "f",
+    "I looked at it"
+   ],
+   "Z": [
+    "f",
+    "I shared it"
+   ],
+   "O": [
+    "f",
+    "I gave it"
+   ]
+  },
+  "le stade": {
+   "Q": [
+    "m",
+    "I visited it"
+   ],
+   "A": [
+    "m",
+    "I called it"
+   ],
+   "L": [
+    "m",
+    "I looked at it"
+   ]
+  },
+  "la ferme": {
+   "Q": [
+    "f",
+    "I visited it"
+   ],
+   "A": [
+    "f",
+    "I called it"
+   ],
+   "L": [
+    "f",
+    "I looked at it"
+   ],
+   "Z": [
+    "f",
+    "I shared it"
+   ],
+   "O": [
+    "f",
+    "I gave it"
+   ]
+  },
+  "le cocktail": {
+   "B": [
+    "m",
+    "I drank it"
+   ],
+   "R": [
+    "m",
+    "I made it"
+   ],
+   "O": [
+    "m",
+    "I gave it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ],
+   "L": [
+    "m",
+    "I looked at it"
+   ]
+  },
+  "le colis": {
+   "Y": [
+    "m",
+    "I sent it"
+   ],
+   "R": [
+    "m",
+    "I got it"
+   ],
+   "L": [
+    "m",
+    "I looked at it"
+   ],
+   "O": [
+    "m",
+    "I gave it"
+   ],
+   "Z": [
+    "m",
+    "I shared it"
+   ]
+  },
+  "la chanson": {
+   "Z": [
+    "f",
+    "I shared it"
+   ],
+   "Y": [
+    "f",
+    "I sent it"
+   ],
+   "O": [
+    "f",
+    "I gave it"
+   ],
+   "R": [
+    "f",
+    "I prepared it"
+   ],
+   "L": [
+    "f",
+    "I looked at it"
+   ]
+  }
+ },
+ "that": {
+  "M": [
+   "J'ai mangé ça",
+   "I ate that"
+  ],
+  "B": [
+   "J'ai bu ça",
+   "I drank that"
+  ],
+  "O": [
+   "J'ai offert ça",
+   "I gave that"
+  ],
+  "R": [
+   "J'ai préparé ça",
+   "I made that"
+  ],
+  "L": [
+   "J'ai regardé ça",
+   "I watched that"
+  ],
+  "Z": [
+   "J'ai partagé ça",
+   "I shared that"
+  ],
+  "Y": [
+   "J'ai envoyé ça",
+   "I sent that"
+  ],
+  "S": [
+   "J'ai organisé ça",
+   "I organized that"
+  ]
+ }
+}

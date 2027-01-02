@@ -1,0 +1,4501 @@
+{
+ "forms": {
+  "U": {
+   "m": {
+    "past": "J'ai dû l'utiliser",
+    "present": "Je dois l'utiliser",
+    "future": "Je vais devoir l'utiliser",
+    "imparfait": "Je devais l'utiliser",
+    "would": "Je devrais l'utiliser",
+    "command": "Utilise-le"
+   },
+   "f": {
+    "past": "J'ai dû l'utiliser",
+    "present": "Je dois l'utiliser",
+    "future": "Je vais devoir l'utiliser",
+    "imparfait": "Je devais l'utiliser",
+    "would": "Je devrais l'utiliser",
+    "command": "Utilise-la"
+   },
+   "mp": {
+    "past": "J'ai dû les utiliser",
+    "present": "Je dois les utiliser",
+    "future": "Je vais devoir les utiliser",
+    "imparfait": "Je devais les utiliser",
+    "would": "Je devrais les utiliser",
+    "command": "Utilise-les"
+   }
+  },
+  "O": {
+   "m": {
+    "past": "Je l'ai acheté",
+    "present": "Je l'achète",
+    "future": "Je vais l'acheter",
+    "imparfait": "Je l'achetais",
+    "would": "Je l'achèterais",
+    "command": "Achète-le"
+   },
+   "f": {
+    "past": "Je l'ai achetée",
+    "present": "Je l'achète",
+    "future": "Je vais l'acheter",
+    "imparfait": "Je l'achetais",
+    "would": "Je l'achèterais",
+    "command": "Achète-la"
+   }
+  },
+  "R": {
+   "m": {
+    "past": "Je l'ai vérifié",
+    "present": "Je le vérifie",
+    "future": "Je vais le vérifier",
+    "imparfait": "Je le vérifiais",
+    "would": "Je le vérifierais",
+    "command": "Vérifie-le"
+   },
+   "f": {
+    "past": "Je l'ai vérifiée",
+    "present": "Je la vérifie",
+    "future": "Je vais la vérifier",
+    "imparfait": "Je la vérifiais",
+    "would": "Je la vérifierais",
+    "command": "Vérifie-la"
+   },
+   "mp": {
+    "past": "Je les ai vérifiés",
+    "present": "Je les vérifie",
+    "future": "Je vais les vérifier",
+    "imparfait": "Je les vérifiais",
+    "would": "Je les vérifierais",
+    "command": "Vérifie-les"
+   }
+  },
+  "F": {
+   "m": {
+    "past": "Je l'ai filmé",
+    "present": "Je le filme",
+    "future": "Je vais le filmer",
+    "imparfait": "Je le filmais",
+    "would": "Je le filmerais",
+    "command": "Filme-le"
+   },
+   "f": {
+    "past": "Je l'ai filmée",
+    "present": "Je la filme",
+    "future": "Je vais la filmer",
+    "imparfait": "Je la filmais",
+    "would": "Je la filmerais",
+    "command": "Filme-la"
+   },
+   "mp": {
+    "past": "Je les ai filmés",
+    "present": "Je les filme",
+    "future": "Je vais les filmer",
+    "imparfait": "Je les filmais",
+    "would": "Je les filmerais",
+    "command": "Filme-les"
+   }
+  },
+  "Y": {
+   "m": {
+    "past": "Je l'ai payé",
+    "present": "Je le paie",
+    "future": "Je vais le payer",
+    "imparfait": "Je le payais",
+    "would": "Je le paierais",
+    "command": "Paie-le"
+   },
+   "f": {
+    "past": "Je l'ai payée",
+    "present": "Je la paie",
+    "future": "Je vais la payer",
+    "imparfait": "Je la payais",
+    "would": "Je la paierais",
+    "command": "Paie-la"
+   },
+   "mp": {
+    "past": "Je les ai payés",
+    "present": "Je les paie",
+    "future": "Je vais les payer",
+    "imparfait": "Je les payais",
+    "would": "Je les paierais",
+    "command": "Paie-les"
+   }
+  },
+  "C": {
+   "m": {
+    "past": "Je l'ai reçu",
+    "present": "Je le reçois",
+    "future": "Je vais le recevoir",
+    "imparfait": "Je le recevais",
+    "would": "Je le recevrais"
+   },
+   "f": {
+    "past": "Je l'ai reçue",
+    "present": "Je la reçois",
+    "future": "Je vais la recevoir",
+    "imparfait": "Je la recevais",
+    "would": "Je la recevrais"
+   }
+  },
+  "H": {
+   "m": {
+    "past": "Je l'ai eu",
+    "present": "Je l'ai",
+    "future": "Je vais l'avoir",
+    "imparfait": "Je l'avais",
+    "would": "Je l'aurais"
+   },
+   "f": {
+    "past": "Je l'ai eue",
+    "present": "Je l'ai",
+    "future": "Je vais l'avoir",
+    "imparfait": "Je l'avais",
+    "would": "Je l'aurais"
+   }
+  },
+  "K": {
+   "m": {
+    "past": "Je l'ai conçu",
+    "present": "Je le conçois",
+    "future": "Je vais le concevoir",
+    "imparfait": "Je le concevais",
+    "would": "Je le concevrais",
+    "command": "Conçois-le"
+   },
+   "f": {
+    "past": "Je l'ai conçue",
+    "present": "Je la conçois",
+    "future": "Je vais la concevoir",
+    "imparfait": "Je la concevais",
+    "would": "Je la concevrais",
+    "command": "Conçois-la"
+   }
+  },
+  "V": {
+   "f": {
+    "past": "Je l'ai créée",
+    "present": "Je la crée",
+    "future": "Je vais la créer",
+    "imparfait": "Je la créais",
+    "would": "Je la créerais",
+    "command": "Crée-la"
+   },
+   "m": {
+    "past": "Je l'ai créé",
+    "present": "Je le crée",
+    "future": "Je vais le créer",
+    "imparfait": "Je le créais",
+    "would": "Je le créerais",
+    "command": "Crée-le"
+   },
+   "mp": {
+    "past": "Je les ai créés",
+    "present": "Je les crée",
+    "future": "Je vais les créer",
+    "imparfait": "Je les créais",
+    "would": "Je les créerais",
+    "command": "Crée-les"
+   }
+  },
+  "B": {
+   "f": {
+    "past": "Je l'ai publiée",
+    "present": "Je la publie",
+    "future": "Je vais la publier",
+    "imparfait": "Je la publiais",
+    "would": "Je la publierais",
+    "command": "Publie-la"
+   },
+   "m": {
+    "past": "Je l'ai publié",
+    "present": "Je le publie",
+    "future": "Je vais le publier",
+    "imparfait": "Je le publiais",
+    "would": "Je le publierais",
+    "command": "Publie-le"
+   }
+  },
+  "N": {
+   "f": {
+    "past": "Je l'ai modifiée",
+    "present": "Je la modifie",
+    "future": "Je vais la modifier",
+    "imparfait": "Je la modifiais",
+    "would": "Je la modifierais",
+    "command": "Modifie-la"
+   },
+   "m": {
+    "past": "Je l'ai modifié",
+    "present": "Je le modifie",
+    "future": "Je vais le modifier",
+    "imparfait": "Je le modifiais",
+    "would": "Je le modifierais",
+    "command": "Modifie-le"
+   }
+  },
+  "S": {
+   "f": {
+    "past": "Je l'ai fait défiler",
+    "present": "Je la fais défiler",
+    "future": "Je vais la faire défiler",
+    "imparfait": "Je la faisais défiler",
+    "would": "Je la ferais défiler",
+    "command": "Fais-la défiler"
+   },
+   "m": {
+    "past": "Je l'ai fait défiler",
+    "present": "Je le fais défiler",
+    "future": "Je vais le faire défiler",
+    "imparfait": "Je le faisais défiler",
+    "would": "Je le ferais défiler",
+    "command": "Fais-le défiler"
+   },
+   "mp": {
+    "past": "Je les ai fait défiler",
+    "present": "Je les fais défiler",
+    "future": "Je vais les faire défiler",
+    "imparfait": "Je les faisais défiler",
+    "would": "Je les ferais défiler",
+    "command": "Fais-les défiler"
+   }
+  },
+  "P": {
+   "f": {
+    "past": "Je l'ai planifiée",
+    "present": "Je la planifie",
+    "future": "Je vais la planifier",
+    "imparfait": "Je la planifiais",
+    "would": "Je la planifierais",
+    "command": "Planifie-la"
+   },
+   "m": {
+    "past": "Je l'ai planifié",
+    "present": "Je le planifie",
+    "future": "Je vais le planifier",
+    "imparfait": "Je le planifiais",
+    "would": "Je le planifierais",
+    "command": "Planifie-le"
+   },
+   "mp": {
+    "past": "Je les ai planifiés",
+    "present": "Je les planifie",
+    "future": "Je vais les planifier",
+    "imparfait": "Je les planifiais",
+    "would": "Je les planifierais",
+    "command": "Planifie-les"
+   }
+  },
+  "G": {
+   "f": {
+    "past": "Je l'ai programmée",
+    "present": "Je la programme",
+    "future": "Je vais la programmer",
+    "imparfait": "Je la programmais",
+    "would": "Je la programmerais",
+    "command": "Programme-la"
+   },
+   "m": {
+    "past": "Je l'ai programmé",
+    "present": "Je le programme",
+    "future": "Je vais le programmer",
+    "imparfait": "Je le programmais",
+    "would": "Je le programmerais",
+    "command": "Programme-le"
+   }
+  },
+  "E": {
+   "f": {
+    "past": "Je l'ai envoyée par e-mail",
+    "present": "Je l'envoie par e-mail",
+    "future": "Je vais l'envoyer par e-mail",
+    "imparfait": "Je l'envoyais par e-mail",
+    "would": "Je l'enverrais par e-mail",
+    "command": "Envoie-la par e-mail"
+   },
+   "m": {
+    "past": "Je l'ai envoyé par e-mail",
+    "present": "Je l'envoie par e-mail",
+    "future": "Je vais l'envoyer par e-mail",
+    "imparfait": "Je l'envoyais par e-mail",
+    "would": "Je l'enverrais par e-mail",
+    "command": "Envoie-le par e-mail"
+   }
+  },
+  "T": {
+   "m": {
+    "past": "Je l'ai tapé",
+    "present": "Je le tape",
+    "future": "Je vais le taper",
+    "imparfait": "Je le tapais",
+    "would": "Je le taperais",
+    "command": "Tape-le"
+   },
+   "f": {
+    "past": "Je l'ai tapée",
+    "present": "Je la tape",
+    "future": "Je vais la taper",
+    "imparfait": "Je la tapais",
+    "would": "Je la taperais",
+    "command": "Tape-la"
+   }
+  },
+  "A": {
+   "m": {
+    "past": "Je l'ai appelé",
+    "present": "Je l'appelle",
+    "future": "Je vais l'appeler",
+    "imparfait": "Je l'appelais",
+    "would": "Je l'appellerais",
+    "command": "Appelle-le"
+   },
+   "mp": {
+    "past": "Je les ai appelés",
+    "present": "Je les appelle",
+    "future": "Je vais les appeler",
+    "imparfait": "Je les appelais",
+    "would": "Je les appellerais",
+    "command": "Appelle-les"
+   },
+   "f": {
+    "past": "Je l'ai appelée",
+    "present": "Je l'appelle",
+    "future": "Je vais l'appeler",
+    "imparfait": "Je l'appelais",
+    "would": "Je l'appellerais",
+    "command": "Appelle-la"
+   }
+  },
+  "M": {
+   "m": {
+    "past": "Je l'ai rencontré",
+    "present": "Je le rencontre",
+    "future": "Je vais le rencontrer",
+    "imparfait": "Je le rencontrais",
+    "would": "Je le rencontrerais",
+    "command": "Rencontre-le"
+   },
+   "mp": {
+    "past": "Je les ai rencontrés",
+    "present": "Je les rencontre",
+    "future": "Je vais les rencontrer",
+    "imparfait": "Je les rencontrais",
+    "would": "Je les rencontrerais",
+    "command": "Rencontre-les"
+   },
+   "f": {
+    "past": "Je l'ai rencontrée",
+    "present": "Je la rencontre",
+    "future": "Je vais la rencontrer",
+    "imparfait": "Je la rencontrais",
+    "would": "Je la rencontrerais",
+    "command": "Rencontre-la"
+   }
+  },
+  "W": {
+   "m": {
+    "past": "Je l'ai signé",
+    "present": "Je le signe",
+    "future": "Je vais le signer",
+    "imparfait": "Je le signais",
+    "would": "Je le signerais",
+    "command": "Signe-le"
+   },
+   "f": {
+    "past": "Je l'ai signée",
+    "present": "Je la signe",
+    "future": "Je vais la signer",
+    "imparfait": "Je la signais",
+    "would": "Je la signerais",
+    "command": "Signe-la"
+   }
+  }
+ },
+ "same": {
+  "Je l'ai achetée": "Je l'ai acheté",
+  "Je l'ai vérifiée": "Je l'ai vérifié",
+  "Je l'ai filmée": "Je l'ai filmé",
+  "Je l'ai payée": "Je l'ai payé",
+  "Je l'ai reçue": "Je l'ai reçu",
+  "Je l'ai eue": "Je l'ai eu",
+  "Je l'ai conçue": "Je l'ai conçu",
+  "Je l'ai créée": "Je l'ai créé",
+  "Je l'ai publiée": "Je l'ai publié",
+  "Je l'ai modifiée": "Je l'ai modifié",
+  "Je l'ai planifiée": "Je l'ai planifié",
+  "Je l'ai programmée": "Je l'ai programmé",
+  "Je l'ai envoyée par e-mail": "Je l'ai envoyé par e-mail",
+  "Je l'ai tapée": "Je l'ai tapé",
+  "Je l'ai signée": "Je l'ai signé",
+  "Je l'ai rencontrée": "Je l'ai rencontré",
+  "Je l'ai appelée": "Je l'ai appelé"
+ },
+ "nouns": {
+  "l'ordinateur": {
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "O": [
+    "m",
+    "I bought it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "la caméra": {
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "O": [
+    "f",
+    "I bought it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "Y": [
+    "f",
+    "I paid for it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "K": [
+    "f",
+    "I designed it"
+   ]
+  },
+  "la vidéo": {
+   "V": [
+    "f",
+    "I made it"
+   ],
+   "B": [
+    "f",
+    "I posted it"
+   ],
+   "N": [
+    "f",
+    "I edited it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "S": [
+    "f",
+    "I scrolled through it"
+   ],
+   "P": [
+    "f",
+    "I planned it"
+   ],
+   "G": [
+    "f",
+    "I scheduled it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "E": [
+    "f",
+    "I emailed it"
+   ],
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "Y": [
+    "f",
+    "I paid for it"
+   ],
+   "O": [
+    "f",
+    "I bought it"
+   ],
+   "K": [
+    "f",
+    "I designed it"
+   ]
+  },
+  "l'e-mail": {
+   "T": [
+    "m",
+    "I typed it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "S": [
+    "m",
+    "I scrolled through it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "G": [
+    "m",
+    "I scheduled it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "E": [
+    "m",
+    "I emailed it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "B": [
+    "m",
+    "I posted it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "le message": {
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "T": [
+    "m",
+    "I typed it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "S": [
+    "m",
+    "I scrolled through it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "G": [
+    "m",
+    "I scheduled it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "E": [
+    "m",
+    "I emailed it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "B": [
+    "m",
+    "I posted it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "les réseaux sociaux": {
+   "S": [
+    "mp",
+    "I scrolled through them"
+   ],
+   "R": [
+    "mp",
+    "I reviewed them"
+   ],
+   "U": [
+    "mp",
+    "I had to use them"
+   ],
+   "F": [
+    "mp",
+    "I filmed them"
+   ]
+  },
+  "mon client": {
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "M": [
+    "m",
+    "I met him"
+   ],
+   "F": [
+    "m",
+    "I filmed him"
+   ],
+   "C": [
+    "m",
+    "I received him"
+   ],
+   "Y": [
+    "m",
+    "I paid him"
+   ],
+   "R": [
+    "m",
+    "I reviewed him"
+   ],
+   "W": [
+    "m",
+    "I signed him"
+   ]
+  },
+  "mon patron": {
+   "M": [
+    "m",
+    "I met him"
+   ],
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "F": [
+    "m",
+    "I filmed him"
+   ],
+   "Y": [
+    "m",
+    "I paid him"
+   ],
+   "C": [
+    "m",
+    "I received him"
+   ],
+   "R": [
+    "m",
+    "I reviewed him"
+   ]
+  },
+  "la réunion": {
+   "P": [
+    "f",
+    "I planned it"
+   ],
+   "G": [
+    "f",
+    "I scheduled it"
+   ],
+   "V": [
+    "f",
+    "I made it"
+   ],
+   "N": [
+    "f",
+    "I edited it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "Y": [
+    "f",
+    "I paid for it"
+   ]
+  },
+  "l'appel": {
+   "G": [
+    "m",
+    "I scheduled it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ]
+  },
+  "la facture": {
+   "Y": [
+    "f",
+    "I paid it"
+   ],
+   "E": [
+    "f",
+    "I emailed it"
+   ],
+   "N": [
+    "f",
+    "I edited it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "V": [
+    "f",
+    "I made it"
+   ],
+   "S": [
+    "f",
+    "I scrolled through it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "T": [
+    "f",
+    "I typed it"
+   ],
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "W": [
+    "f",
+    "I signed it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "G": [
+    "f",
+    "I scheduled it"
+   ],
+   "P": [
+    "f",
+    "I planned it"
+   ],
+   "B": [
+    "f",
+    "I posted it"
+   ],
+   "K": [
+    "f",
+    "I designed it"
+   ]
+  },
+  "le clavier": {
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "O": [
+    "m",
+    "I bought it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "mon bureau": {
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "A": [
+    "m",
+    "I called it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "O": [
+    "m",
+    "I bought it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "le contrat": {
+   "W": [
+    "m",
+    "I signed it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "S": [
+    "m",
+    "I scrolled through it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "T": [
+    "m",
+    "I typed it"
+   ],
+   "E": [
+    "m",
+    "I emailed it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "B": [
+    "m",
+    "I posted it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "le micro": {
+   "O": [
+    "m",
+    "I bought it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "le bureau": {
+   "O": [
+    "m",
+    "I bought it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "la souris": {
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "O": [
+    "f",
+    "I bought it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "Y": [
+    "f",
+    "I paid for it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "K": [
+    "f",
+    "I designed it"
+   ]
+  },
+  "l'appareil photo": {
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "O": [
+    "m",
+    "I bought it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "le logiciel": {
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "O": [
+    "m",
+    "I bought it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "le calendrier": {
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "S": [
+    "m",
+    "I scrolled through it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "T": [
+    "m",
+    "I typed it"
+   ],
+   "E": [
+    "m",
+    "I emailed it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "O": [
+    "m",
+    "I bought it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "B": [
+    "m",
+    "I posted it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "le rendez-vous": {
+   "G": [
+    "m",
+    "I scheduled it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ]
+  },
+  "l'écran": {
+   "O": [
+    "m",
+    "I bought it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "la photo": {
+   "B": [
+    "f",
+    "I posted it"
+   ],
+   "N": [
+    "f",
+    "I edited it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "V": [
+    "f",
+    "I made it"
+   ],
+   "S": [
+    "f",
+    "I scrolled through it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "E": [
+    "f",
+    "I emailed it"
+   ],
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "O": [
+    "f",
+    "I bought it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "Y": [
+    "f",
+    "I paid for it"
+   ],
+   "G": [
+    "f",
+    "I scheduled it"
+   ],
+   "P": [
+    "f",
+    "I planned it"
+   ],
+   "W": [
+    "f",
+    "I signed it"
+   ],
+   "K": [
+    "f",
+    "I designed it"
+   ]
+  },
+  "le fichier": {
+   "E": [
+    "m",
+    "I emailed it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "S": [
+    "m",
+    "I scrolled through it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "T": [
+    "m",
+    "I typed it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "B": [
+    "m",
+    "I posted it"
+   ]
+  },
+  "le devis": {
+   "E": [
+    "m",
+    "I emailed it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "S": [
+    "m",
+    "I scrolled through it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "T": [
+    "m",
+    "I typed it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "W": [
+    "m",
+    "I signed it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ]
+  },
+  "le budget": {
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "S": [
+    "m",
+    "I scrolled through it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "T": [
+    "m",
+    "I typed it"
+   ],
+   "E": [
+    "m",
+    "I emailed it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "W": [
+    "m",
+    "I signed it"
+   ],
+   "B": [
+    "m",
+    "I posted it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "la carte bancaire": {
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "W": [
+    "f",
+    "I signed it"
+   ],
+   "O": [
+    "f",
+    "I bought it"
+   ]
+  },
+  "le salaire": {
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "Y": [
+    "m",
+    "I paid it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ]
+  },
+  "les impôts": {
+   "R": [
+    "mp",
+    "I reviewed them"
+   ],
+   "P": [
+    "mp",
+    "I planned them"
+   ],
+   "V": [
+    "mp",
+    "I made them"
+   ]
+  },
+  "le loyer": {
+   "Y": [
+    "m",
+    "I paid it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ]
+  },
+  "mon comptable": {
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "M": [
+    "m",
+    "I met him"
+   ],
+   "F": [
+    "m",
+    "I filmed him"
+   ],
+   "Y": [
+    "m",
+    "I paid him"
+   ],
+   "R": [
+    "m",
+    "I reviewed him"
+   ]
+  },
+  "le reçu": {
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "S": [
+    "m",
+    "I scrolled through it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "T": [
+    "m",
+    "I typed it"
+   ],
+   "E": [
+    "m",
+    "I emailed it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "W": [
+    "m",
+    "I signed it"
+   ]
+  },
+  "la commande": {
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "Y": [
+    "f",
+    "I paid for it"
+   ],
+   "N": [
+    "f",
+    "I edited it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "V": [
+    "f",
+    "I made it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "T": [
+    "f",
+    "I typed it"
+   ],
+   "E": [
+    "f",
+    "I emailed it"
+   ],
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "W": [
+    "f",
+    "I signed it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "P": [
+    "f",
+    "I planned it"
+   ],
+   "G": [
+    "f",
+    "I scheduled it"
+   ],
+   "O": [
+    "f",
+    "I bought it"
+   ]
+  },
+  "l'abonnement": {
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "O": [
+    "m",
+    "I bought it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "le script": {
+   "T": [
+    "m",
+    "I typed it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "S": [
+    "m",
+    "I scrolled through it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "E": [
+    "m",
+    "I emailed it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "O": [
+    "m",
+    "I bought it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "B": [
+    "m",
+    "I posted it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "le tournage": {
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "G": [
+    "m",
+    "I scheduled it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "la publicité": {
+   "V": [
+    "f",
+    "I made it"
+   ],
+   "B": [
+    "f",
+    "I posted it"
+   ],
+   "N": [
+    "f",
+    "I edited it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "S": [
+    "f",
+    "I scrolled through it"
+   ],
+   "P": [
+    "f",
+    "I planned it"
+   ],
+   "G": [
+    "f",
+    "I scheduled it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "T": [
+    "f",
+    "I typed it"
+   ],
+   "E": [
+    "f",
+    "I emailed it"
+   ],
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "Y": [
+    "f",
+    "I paid for it"
+   ],
+   "O": [
+    "f",
+    "I bought it"
+   ],
+   "K": [
+    "f",
+    "I designed it"
+   ]
+  },
+  "le podcast": {
+   "B": [
+    "m",
+    "I posted it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "S": [
+    "m",
+    "I scrolled through it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "G": [
+    "m",
+    "I scheduled it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "E": [
+    "m",
+    "I emailed it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "O": [
+    "m",
+    "I bought it"
+   ]
+  },
+  "le direct": {
+   "G": [
+    "m",
+    "I scheduled it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "B": [
+    "m",
+    "I posted it"
+   ]
+  },
+  "la miniature": {
+   "V": [
+    "f",
+    "I made it"
+   ],
+   "N": [
+    "f",
+    "I edited it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "S": [
+    "f",
+    "I scrolled through it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "E": [
+    "f",
+    "I emailed it"
+   ],
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "B": [
+    "f",
+    "I posted it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "Y": [
+    "f",
+    "I paid for it"
+   ],
+   "O": [
+    "f",
+    "I bought it"
+   ],
+   "G": [
+    "f",
+    "I scheduled it"
+   ],
+   "P": [
+    "f",
+    "I planned it"
+   ],
+   "K": [
+    "f",
+    "I designed it"
+   ]
+  },
+  "le commentaire": {
+   "T": [
+    "m",
+    "I typed it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "S": [
+    "m",
+    "I scrolled through it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "E": [
+    "m",
+    "I emailed it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "B": [
+    "m",
+    "I posted it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "G": [
+    "m",
+    "I scheduled it"
+   ]
+  },
+  "mes abonnés": {
+   "M": [
+    "mp",
+    "I met them"
+   ],
+   "F": [
+    "mp",
+    "I filmed them"
+   ],
+   "R": [
+    "mp",
+    "I reviewed them"
+   ],
+   "S": [
+    "mp",
+    "I scrolled through them"
+   ],
+   "Y": [
+    "mp",
+    "I paid them"
+   ],
+   "A": [
+    "mp",
+    "I called them"
+   ]
+  },
+  "mon collègue": {
+   "M": [
+    "m",
+    "I met him"
+   ],
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "F": [
+    "m",
+    "I filmed him"
+   ],
+   "Y": [
+    "m",
+    "I paid him"
+   ],
+   "R": [
+    "m",
+    "I reviewed him"
+   ]
+  },
+  "mon équipe": {
+   "M": [
+    "f",
+    "I met them"
+   ],
+   "A": [
+    "f",
+    "I called them"
+   ],
+   "F": [
+    "f",
+    "I filmed them"
+   ],
+   "Y": [
+    "f",
+    "I paid them"
+   ],
+   "R": [
+    "f",
+    "I reviewed them"
+   ],
+   "V": [
+    "f",
+    "I made them"
+   ]
+  },
+  "mon assistante": {
+   "A": [
+    "f",
+    "I called her"
+   ],
+   "M": [
+    "f",
+    "I met her"
+   ],
+   "F": [
+    "f",
+    "I filmed her"
+   ],
+   "Y": [
+    "f",
+    "I paid her"
+   ],
+   "R": [
+    "f",
+    "I reviewed her"
+   ]
+  },
+  "mon associé": {
+   "M": [
+    "m",
+    "I met him"
+   ],
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "F": [
+    "m",
+    "I filmed him"
+   ],
+   "Y": [
+    "m",
+    "I paid him"
+   ],
+   "R": [
+    "m",
+    "I reviewed him"
+   ],
+   "W": [
+    "m",
+    "I signed him"
+   ]
+  },
+  "mon avocat": {
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "M": [
+    "m",
+    "I met him"
+   ],
+   "F": [
+    "m",
+    "I filmed him"
+   ],
+   "Y": [
+    "m",
+    "I paid him"
+   ],
+   "R": [
+    "m",
+    "I reviewed him"
+   ]
+  },
+  "mon stagiaire": {
+   "M": [
+    "m",
+    "I met him"
+   ],
+   "A": [
+    "m",
+    "I called him"
+   ],
+   "F": [
+    "m",
+    "I filmed him"
+   ],
+   "Y": [
+    "m",
+    "I paid him"
+   ],
+   "R": [
+    "m",
+    "I reviewed him"
+   ],
+   "C": [
+    "m",
+    "I received him"
+   ]
+  },
+  "l'entretien": {
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "G": [
+    "m",
+    "I scheduled it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "B": [
+    "m",
+    "I posted it"
+   ]
+  },
+  "le projet": {
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "G": [
+    "m",
+    "I scheduled it"
+   ],
+   "E": [
+    "m",
+    "I emailed it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "B": [
+    "m",
+    "I posted it"
+   ],
+   "W": [
+    "m",
+    "I signed it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "la présentation": {
+   "N": [
+    "f",
+    "I edited it"
+   ],
+   "K": [
+    "f",
+    "I designed it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "V": [
+    "f",
+    "I made it"
+   ],
+   "S": [
+    "f",
+    "I scrolled through it"
+   ],
+   "P": [
+    "f",
+    "I planned it"
+   ],
+   "G": [
+    "f",
+    "I scheduled it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "T": [
+    "f",
+    "I typed it"
+   ],
+   "E": [
+    "f",
+    "I emailed it"
+   ],
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "Y": [
+    "f",
+    "I paid for it"
+   ],
+   "B": [
+    "f",
+    "I posted it"
+   ]
+  },
+  "la conférence": {
+   "P": [
+    "f",
+    "I planned it"
+   ],
+   "G": [
+    "f",
+    "I scheduled it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "V": [
+    "f",
+    "I made it"
+   ],
+   "Y": [
+    "f",
+    "I paid for it"
+   ],
+   "N": [
+    "f",
+    "I edited it"
+   ],
+   "K": [
+    "f",
+    "I designed it"
+   ]
+  },
+  "le site web": {
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "S": [
+    "m",
+    "I scrolled through it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "O": [
+    "m",
+    "I bought it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "B": [
+    "m",
+    "I posted it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "l'application": {
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "K": [
+    "f",
+    "I designed it"
+   ],
+   "N": [
+    "f",
+    "I edited it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "V": [
+    "f",
+    "I made it"
+   ],
+   "S": [
+    "f",
+    "I scrolled through it"
+   ],
+   "P": [
+    "f",
+    "I planned it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "O": [
+    "f",
+    "I bought it"
+   ],
+   "Y": [
+    "f",
+    "I paid for it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "B": [
+    "f",
+    "I posted it"
+   ]
+  },
+  "le programme": {
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "S": [
+    "m",
+    "I scrolled through it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "G": [
+    "m",
+    "I scheduled it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "T": [
+    "m",
+    "I typed it"
+   ],
+   "E": [
+    "m",
+    "I emailed it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "O": [
+    "m",
+    "I bought it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "B": [
+    "m",
+    "I posted it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "le mot de passe": {
+   "T": [
+    "m",
+    "I typed it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "E": [
+    "m",
+    "I emailed it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ]
+  },
+  "le lien": {
+   "E": [
+    "m",
+    "I emailed it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "T": [
+    "m",
+    "I typed it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "B": [
+    "m",
+    "I posted it"
+   ],
+   "G": [
+    "m",
+    "I scheduled it"
+   ],
+   "S": [
+    "m",
+    "I scrolled through it"
+   ]
+  },
+  "la publication": {
+   "G": [
+    "f",
+    "I scheduled it"
+   ],
+   "B": [
+    "f",
+    "I posted it"
+   ],
+   "N": [
+    "f",
+    "I edited it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "V": [
+    "f",
+    "I made it"
+   ],
+   "S": [
+    "f",
+    "I scrolled through it"
+   ],
+   "P": [
+    "f",
+    "I planned it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "T": [
+    "f",
+    "I typed it"
+   ],
+   "E": [
+    "f",
+    "I emailed it"
+   ],
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "Y": [
+    "f",
+    "I paid for it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "K": [
+    "f",
+    "I designed it"
+   ]
+  },
+  "la notification": {
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "N": [
+    "f",
+    "I edited it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "V": [
+    "f",
+    "I made it"
+   ],
+   "S": [
+    "f",
+    "I scrolled through it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "T": [
+    "f",
+    "I typed it"
+   ],
+   "G": [
+    "f",
+    "I scheduled it"
+   ],
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "B": [
+    "f",
+    "I posted it"
+   ],
+   "K": [
+    "f",
+    "I designed it"
+   ]
+  },
+  "la mise à jour": {
+   "G": [
+    "f",
+    "I scheduled it"
+   ],
+   "N": [
+    "f",
+    "I edited it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "V": [
+    "f",
+    "I made it"
+   ],
+   "P": [
+    "f",
+    "I planned it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "T": [
+    "f",
+    "I typed it"
+   ],
+   "E": [
+    "f",
+    "I emailed it"
+   ],
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "B": [
+    "f",
+    "I posted it"
+   ],
+   "Y": [
+    "f",
+    "I paid for it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "S": [
+    "f",
+    "I scrolled through it"
+   ],
+   "K": [
+    "f",
+    "I designed it"
+   ]
+  },
+  "le titre": {
+   "T": [
+    "m",
+    "I typed it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "E": [
+    "m",
+    "I emailed it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "B": [
+    "m",
+    "I posted it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "le logo": {
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "E": [
+    "m",
+    "I emailed it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "B": [
+    "m",
+    "I posted it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "O": [
+    "m",
+    "I bought it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ]
+  },
+  "le rapport": {
+   "T": [
+    "m",
+    "I typed it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "S": [
+    "m",
+    "I scrolled through it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "E": [
+    "m",
+    "I emailed it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "W": [
+    "m",
+    "I signed it"
+   ],
+   "B": [
+    "m",
+    "I posted it"
+   ],
+   "G": [
+    "m",
+    "I scheduled it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "la feuille de calcul": {
+   "N": [
+    "f",
+    "I edited it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "V": [
+    "f",
+    "I made it"
+   ],
+   "S": [
+    "f",
+    "I scrolled through it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "T": [
+    "f",
+    "I typed it"
+   ],
+   "E": [
+    "f",
+    "I emailed it"
+   ],
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "P": [
+    "f",
+    "I planned it"
+   ],
+   "B": [
+    "f",
+    "I posted it"
+   ],
+   "K": [
+    "f",
+    "I designed it"
+   ]
+  },
+  "le formulaire": {
+   "W": [
+    "m",
+    "I signed it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "S": [
+    "m",
+    "I scrolled through it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "T": [
+    "m",
+    "I typed it"
+   ],
+   "E": [
+    "m",
+    "I emailed it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "B": [
+    "m",
+    "I posted it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "la liste": {
+   "T": [
+    "f",
+    "I typed it"
+   ],
+   "N": [
+    "f",
+    "I edited it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "V": [
+    "f",
+    "I made it"
+   ],
+   "S": [
+    "f",
+    "I scrolled through it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "E": [
+    "f",
+    "I emailed it"
+   ],
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "P": [
+    "f",
+    "I planned it"
+   ],
+   "B": [
+    "f",
+    "I posted it"
+   ]
+  },
+  "le chèque": {
+   "W": [
+    "m",
+    "I signed it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ]
+  },
+  "le graphique": {
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "S": [
+    "m",
+    "I scrolled through it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "E": [
+    "m",
+    "I emailed it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "B": [
+    "m",
+    "I posted it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "le dossier": {
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "S": [
+    "m",
+    "I scrolled through it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "E": [
+    "m",
+    "I emailed it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "O": [
+    "m",
+    "I bought it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ]
+  },
+  "la carte de visite": {
+   "K": [
+    "f",
+    "I designed it"
+   ],
+   "N": [
+    "f",
+    "I edited it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "V": [
+    "f",
+    "I made it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "E": [
+    "f",
+    "I emailed it"
+   ],
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "O": [
+    "f",
+    "I bought it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "Y": [
+    "f",
+    "I paid for it"
+   ]
+  },
+  "le colis": {
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "O": [
+    "m",
+    "I bought it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "W": [
+    "m",
+    "I signed it"
+   ]
+  },
+  "l'imprimante": {
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "O": [
+    "f",
+    "I bought it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "Y": [
+    "f",
+    "I paid for it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "K": [
+    "f",
+    "I designed it"
+   ]
+  },
+  "le stylo": {
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "O": [
+    "m",
+    "I bought it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "le carnet": {
+   "O": [
+    "m",
+    "I bought it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "le téléphone": {
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "O": [
+    "m",
+    "I bought it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "la batterie": {
+   "O": [
+    "f",
+    "I bought it"
+   ],
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "Y": [
+    "f",
+    "I paid for it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ]
+  },
+  "le chargeur": {
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "O": [
+    "m",
+    "I bought it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ]
+  },
+  "la mallette": {
+   "O": [
+    "f",
+    "I bought it"
+   ],
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "Y": [
+    "f",
+    "I paid for it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "K": [
+    "f",
+    "I designed it"
+   ]
+  },
+  "la chaise": {
+   "O": [
+    "f",
+    "I bought it"
+   ],
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "Y": [
+    "f",
+    "I paid for it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "V": [
+    "f",
+    "I made it"
+   ],
+   "K": [
+    "f",
+    "I designed it"
+   ]
+  },
+  "le problème": {
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ]
+  },
+  "l'idée": {
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "N": [
+    "f",
+    "I edited it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "V": [
+    "f",
+    "I made it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "E": [
+    "f",
+    "I emailed it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "Y": [
+    "f",
+    "I paid for it"
+   ],
+   "B": [
+    "f",
+    "I posted it"
+   ],
+   "P": [
+    "f",
+    "I planned it"
+   ],
+   "T": [
+    "f",
+    "I typed it"
+   ],
+   "K": [
+    "f",
+    "I designed it"
+   ]
+  },
+  "la question": {
+   "N": [
+    "f",
+    "I edited it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "V": [
+    "f",
+    "I made it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "T": [
+    "f",
+    "I typed it"
+   ],
+   "E": [
+    "f",
+    "I emailed it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "B": [
+    "f",
+    "I posted it"
+   ],
+   "P": [
+    "f",
+    "I planned it"
+   ]
+  },
+  "l'objectif": {
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "T": [
+    "m",
+    "I typed it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "E": [
+    "m",
+    "I emailed it"
+   ],
+   "B": [
+    "m",
+    "I posted it"
+   ]
+  },
+  "la stratégie": {
+   "P": [
+    "f",
+    "I planned it"
+   ],
+   "N": [
+    "f",
+    "I edited it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "V": [
+    "f",
+    "I made it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "E": [
+    "f",
+    "I emailed it"
+   ],
+   "Y": [
+    "f",
+    "I paid for it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "T": [
+    "f",
+    "I typed it"
+   ],
+   "B": [
+    "f",
+    "I posted it"
+   ],
+   "K": [
+    "f",
+    "I designed it"
+   ]
+  },
+  "la date limite": {
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "N": [
+    "f",
+    "I edited it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "V": [
+    "f",
+    "I made it"
+   ],
+   "P": [
+    "f",
+    "I planned it"
+   ],
+   "G": [
+    "f",
+    "I scheduled it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "T": [
+    "f",
+    "I typed it"
+   ]
+  },
+  "la formation": {
+   "P": [
+    "f",
+    "I planned it"
+   ],
+   "N": [
+    "f",
+    "I edited it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "V": [
+    "f",
+    "I made it"
+   ],
+   "G": [
+    "f",
+    "I scheduled it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "Y": [
+    "f",
+    "I paid for it"
+   ],
+   "O": [
+    "f",
+    "I bought it"
+   ],
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "B": [
+    "f",
+    "I posted it"
+   ],
+   "K": [
+    "f",
+    "I designed it"
+   ]
+  },
+  "le voyage d'affaires": {
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "G": [
+    "m",
+    "I scheduled it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "O": [
+    "m",
+    "I bought it"
+   ]
+  },
+  "le déjeuner d'affaires": {
+   "G": [
+    "m",
+    "I scheduled it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ]
+  },
+  "l'événement": {
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "G": [
+    "m",
+    "I scheduled it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "B": [
+    "m",
+    "I posted it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  },
+  "la tablette": {
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "O": [
+    "f",
+    "I bought it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "Y": [
+    "f",
+    "I paid for it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "K": [
+    "f",
+    "I designed it"
+   ]
+  },
+  "la clé USB": {
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "O": [
+    "f",
+    "I bought it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "Y": [
+    "f",
+    "I paid for it"
+   ],
+   "C": [
+    "f",
+    "I received it"
+   ],
+   "H": [
+    "f",
+    "I had it"
+   ]
+  },
+  "la banque": {
+   "A": [
+    "f",
+    "I called it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "U": [
+    "f",
+    "I had to use it"
+   ],
+   "Y": [
+    "f",
+    "I paid it"
+   ]
+  },
+  "le tableau blanc": {
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "O": [
+    "m",
+    "I bought it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ]
+  },
+  "le prix": {
+   "N": [
+    "m",
+    "I edited it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "C": [
+    "m",
+    "I received it"
+   ],
+   "T": [
+    "m",
+    "I typed it"
+   ],
+   "E": [
+    "m",
+    "I emailed it"
+   ],
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "B": [
+    "m",
+    "I posted it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "Y": [
+    "m",
+    "I paid it"
+   ]
+  },
+  "la vente": {
+   "H": [
+    "f",
+    "I had it"
+   ],
+   "P": [
+    "f",
+    "I planned it"
+   ],
+   "G": [
+    "f",
+    "I scheduled it"
+   ],
+   "R": [
+    "f",
+    "I reviewed it"
+   ],
+   "F": [
+    "f",
+    "I filmed it"
+   ],
+   "V": [
+    "f",
+    "I made it"
+   ],
+   "B": [
+    "f",
+    "I posted it"
+   ]
+  },
+  "le studio": {
+   "F": [
+    "m",
+    "I filmed it"
+   ],
+   "O": [
+    "m",
+    "I bought it"
+   ],
+   "R": [
+    "m",
+    "I reviewed it"
+   ],
+   "U": [
+    "m",
+    "I had to use it"
+   ],
+   "Y": [
+    "m",
+    "I paid for it"
+   ],
+   "H": [
+    "m",
+    "I had it"
+   ],
+   "V": [
+    "m",
+    "I made it"
+   ],
+   "A": [
+    "m",
+    "I called it"
+   ],
+   "P": [
+    "m",
+    "I planned it"
+   ],
+   "K": [
+    "m",
+    "I designed it"
+   ]
+  }
+ },
+ "that": {
+  "N": [
+   "J'ai modifié ça",
+   "I edited that"
+  ],
+  "F": [
+   "J'ai filmé ça",
+   "I filmed that"
+  ],
+  "R": [
+   "J'ai vérifié ça",
+   "I reviewed that"
+  ],
+  "V": [
+   "J'ai créé ça",
+   "I made that"
+  ],
+  "S": [
+   "J'ai fait défiler ça",
+   "I scrolled through that"
+  ],
+  "P": [
+   "J'ai planifié ça",
+   "I planned that"
+  ],
+  "G": [
+   "J'ai programmé ça",
+   "I scheduled that"
+  ],
+  "D": [
+   "J'ai discuté de ça",
+   "I discussed that"
+  ],
+  "C": [
+   "J'ai reçu ça",
+   "I received that"
+  ],
+  "H": [
+   "J'ai eu ça",
+   "I had that"
+  ],
+  "T": [
+   "J'ai tapé ça",
+   "I typed that"
+  ],
+  "U": [
+   "J'ai dû utiliser ça",
+   "I had to use that"
+  ],
+  "Y": [
+   "J'ai payé ça",
+   "I paid for that"
+  ],
+  "K": [
+   "J'ai conçu ça",
+   "I designed that"
+  ],
+  "B": [
+   "J'ai publié ça",
+   "I posted that"
+  ],
+  "W": [
+   "J'ai signé ça",
+   "I signed that"
+  ],
+  "O": [
+   "J'ai acheté ça",
+   "I bought that"
+  ]
+ }
+}

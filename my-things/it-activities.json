@@ -1,0 +1,1346 @@
+{
+ "forms": {
+  "G": {
+   "f": {
+    "past": "Je l'ai pratiquée",
+    "present": "Je la pratique",
+    "future": "Je vais la pratiquer",
+    "imparfait": "Je la pratiquais",
+    "would": "Je la pratiquerais",
+    "command": "Pratique-la"
+   },
+   "m": {
+    "past": "Je l'ai pratiqué",
+    "present": "Je le pratique",
+    "future": "Je vais le pratiquer",
+    "imparfait": "Je le pratiquais",
+    "would": "Je le pratiquerais",
+    "command": "Pratique-le"
+   },
+   "mp": {
+    "past": "Je les ai pratiqués",
+    "present": "Je les pratique",
+    "future": "Je vais les pratiquer",
+    "imparfait": "Je les pratiquais",
+    "would": "Je les pratiquerais",
+    "command": "Pratique-les"
+   },
+   "fp": {
+    "past": "Je les ai pratiquées",
+    "present": "Je les pratique",
+    "future": "Je vais les pratiquer",
+    "imparfait": "Je les pratiquais",
+    "would": "Je les pratiquerais",
+    "command": "Pratique-les"
+   }
+  },
+  "V": {
+   "f": {
+    "past": "Je l'ai regardée",
+    "present": "Je la regarde",
+    "future": "Je vais la regarder",
+    "imparfait": "Je la regardais",
+    "would": "Je la regarderais",
+    "command": "Regarde-la"
+   },
+   "m": {
+    "past": "Je l'ai regardé",
+    "present": "Je le regarde",
+    "future": "Je vais le regarder",
+    "imparfait": "Je le regardais",
+    "would": "Je le regarderais",
+    "command": "Regarde-le"
+   },
+   "mp": {
+    "past": "Je les ai regardés",
+    "present": "Je les regarde",
+    "future": "Je vais les regarder",
+    "imparfait": "Je les regardais",
+    "would": "Je les regarderais",
+    "command": "Regarde-les"
+   },
+   "fp": {
+    "past": "Je les ai regardées",
+    "present": "Je les regarde",
+    "future": "Je vais les regarder",
+    "imparfait": "Je les regardais",
+    "would": "Je les regarderais",
+    "command": "Regarde-les"
+   }
+  },
+  "P": {
+   "f": {
+    "past": "Je l'ai peinte",
+    "present": "Je la peins",
+    "future": "Je vais la peindre",
+    "imparfait": "Je la peignais",
+    "would": "Je la peindrais",
+    "command": "Peins-la"
+   },
+   "m": {
+    "past": "Je l'ai peint",
+    "present": "Je le peins",
+    "future": "Je vais le peindre",
+    "imparfait": "Je le peignais",
+    "would": "Je le peindrais",
+    "command": "Peins-le"
+   },
+   "mp": {
+    "past": "Je les ai peints",
+    "present": "Je les peins",
+    "future": "Je vais les peindre",
+    "imparfait": "Je les peignais",
+    "would": "Je les peindrais",
+    "command": "Peins-les"
+   },
+   "fp": {
+    "past": "Je les ai peintes",
+    "present": "Je les peins",
+    "future": "Je vais les peindre",
+    "imparfait": "Je les peignais",
+    "would": "Je les peindrais",
+    "command": "Peins-les"
+   }
+  },
+  "O": {
+   "f": {
+    "past": "Je l'ai écoutée",
+    "present": "Je l'écoute",
+    "future": "Je vais l'écouter",
+    "imparfait": "Je l'écoutais",
+    "would": "Je l'écouterais",
+    "command": "Écoute-la"
+   },
+   "m": {
+    "past": "Je l'ai écouté",
+    "present": "Je l'écoute",
+    "future": "Je vais l'écouter",
+    "imparfait": "Je l'écoutais",
+    "would": "Je l'écouterais",
+    "command": "Écoute-le"
+   },
+   "mp": {
+    "past": "Je les ai écoutés",
+    "present": "Je les écoute",
+    "future": "Je vais les écouter",
+    "imparfait": "Je les écoutais",
+    "would": "Je les écouterais",
+    "command": "Écoute-les"
+   }
+  },
+  "Y": {
+   "f": {
+    "past": "Je l'ai essayée",
+    "present": "Je l'essaie",
+    "future": "Je vais l'essayer",
+    "imparfait": "Je l'essayais",
+    "would": "Je l'essaierais",
+    "command": "Essaie-la"
+   },
+   "m": {
+    "past": "Je l'ai essayé",
+    "present": "Je l'essaie",
+    "future": "Je vais l'essayer",
+    "imparfait": "Je l'essayais",
+    "would": "Je l'essaierais",
+    "command": "Essaie-le"
+   },
+   "mp": {
+    "past": "Je les ai essayés",
+    "present": "Je les essaie",
+    "future": "Je vais les essayer",
+    "imparfait": "Je les essayais",
+    "would": "Je les essaierais",
+    "command": "Essaie-les"
+   },
+   "fp": {
+    "past": "Je les ai essayées",
+    "present": "Je les essaie",
+    "future": "Je vais les essayer",
+    "imparfait": "Je les essayais",
+    "would": "Je les essaierais",
+    "command": "Essaie-les"
+   }
+  },
+  "Q": {
+   "f": {
+    "past": "Je l'ai vue",
+    "present": "Je la vois",
+    "future": "Je vais la voir",
+    "imparfait": "Je la voyais",
+    "would": "Je la verrais",
+    "command": "Va la voir"
+   },
+   "m": {
+    "past": "Je l'ai vu",
+    "present": "Je le vois",
+    "future": "Je vais le voir",
+    "imparfait": "Je le voyais",
+    "would": "Je le verrais",
+    "command": "Va le voir"
+   },
+   "mp": {
+    "past": "Je les ai vus",
+    "present": "Je les vois",
+    "future": "Je vais les voir",
+    "imparfait": "Je les voyais",
+    "would": "Je les verrais",
+    "command": "Va les voir"
+   },
+   "fp": {
+    "past": "Je les ai vues",
+    "present": "Je les vois",
+    "future": "Je vais les voir",
+    "imparfait": "Je les voyais",
+    "would": "Je les verrais",
+    "command": "Va les voir"
+   }
+  },
+  "T": {
+   "m": {
+    "past": "Je l'ai lu",
+    "present": "Je le lis",
+    "future": "Je vais le lire",
+    "imparfait": "Je le lisais",
+    "would": "Je le lirais",
+    "command": "Lis-le"
+   },
+   "f": {
+    "past": "Je l'ai lue",
+    "present": "Je la lis",
+    "future": "Je vais la lire",
+    "imparfait": "Je la lisais",
+    "would": "Je la lirais",
+    "command": "Lis-la"
+   }
+  },
+  "S": {
+   "f": {
+    "past": "Je l'ai chantée",
+    "present": "Je la chante",
+    "future": "Je vais la chanter",
+    "imparfait": "Je la chantais",
+    "would": "Je la chanterais",
+    "command": "Chante-la"
+   }
+  },
+  "B": {
+   "f": {
+    "past": "Je l'ai dansée",
+    "present": "Je la danse",
+    "future": "Je vais la danser",
+    "imparfait": "Je la dansais",
+    "would": "Je la danserais",
+    "command": "Danse-la"
+   }
+  }
+ },
+ "same": {
+  "Je l'ai pratiquée": "Je l'ai pratiqué",
+  "Je l'ai regardée": "Je l'ai regardé",
+  "Je l'ai écoutée": "Je l'ai écouté",
+  "Je l'ai essayée": "Je l'ai essayé",
+  "Je l'ai vue": "Je l'ai vu",
+  "Je l'ai chantée": "Je l'ai chanté",
+  "Je les ai regardées": "Je les ai regardés",
+  "Je les ai essayées": "Je les ai essayés",
+  "Je les ai vues": "Je les ai vus",
+  "Je les ai pratiquées": "Je les ai pratiqués",
+  "Je l'ai dansée": "Je l'ai dansé",
+  "Je l'ai lue": "Je l'ai lu"
+ },
+ "nouns": {
+  "la guitare": {
+   "G": [
+    "f",
+    "I practiced it"
+   ],
+   "V": [
+    "f",
+    "I watched it"
+   ],
+   "P": [
+    "f",
+    "I painted it"
+   ],
+   "O": [
+    "f",
+    "I listened to it"
+   ],
+   "Y": [
+    "f",
+    "I tried it"
+   ],
+   "Q": [
+    "f",
+    "I saw it"
+   ]
+  },
+  "le film": {
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "O": [
+    "m",
+    "I listened to it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "Q": [
+    "m",
+    "I saw it"
+   ]
+  },
+  "le piano": {
+   "G": [
+    "m",
+    "I practiced it"
+   ],
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "P": [
+    "m",
+    "I painted it"
+   ],
+   "O": [
+    "m",
+    "I listened to it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "Q": [
+    "m",
+    "I saw it"
+   ]
+  },
+  "le tableau": {
+   "P": [
+    "m",
+    "I painted it"
+   ],
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "Q": [
+    "m",
+    "I saw it"
+   ]
+  },
+  "le foot": {
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "G": [
+    "m",
+    "I practiced it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "O": [
+    "m",
+    "I listened to it"
+   ]
+  },
+  "le livre": {
+   "T": [
+    "m",
+    "I read it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "P": [
+    "m",
+    "I painted it"
+   ],
+   "O": [
+    "m",
+    "I listened to it"
+   ],
+   "Q": [
+    "m",
+    "I saw it"
+   ]
+  },
+  "le yoga": {
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "G": [
+    "m",
+    "I practiced it"
+   ],
+   "V": [
+    "m",
+    "I watched it"
+   ]
+  },
+  "la chanson": {
+   "S": [
+    "f",
+    "I sang it"
+   ],
+   "O": [
+    "f",
+    "I listened to it"
+   ],
+   "G": [
+    "f",
+    "I practiced it"
+   ],
+   "Y": [
+    "f",
+    "I tried it"
+   ]
+  },
+  "le basket": {
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "G": [
+    "m",
+    "I practiced it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "O": [
+    "m",
+    "I listened to it"
+   ]
+  },
+  "le football américain": {
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "G": [
+    "m",
+    "I practiced it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "O": [
+    "m",
+    "I listened to it"
+   ]
+  },
+  "le tennis": {
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "G": [
+    "m",
+    "I practiced it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "O": [
+    "m",
+    "I listened to it"
+   ]
+  },
+  "le match": {
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "O": [
+    "m",
+    "I listened to it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "Q": [
+    "m",
+    "I saw it"
+   ]
+  },
+  "la batterie": {
+   "G": [
+    "f",
+    "I practiced them"
+   ],
+   "V": [
+    "f",
+    "I watched them"
+   ],
+   "P": [
+    "f",
+    "I painted them"
+   ],
+   "O": [
+    "f",
+    "I listened to them"
+   ],
+   "Y": [
+    "f",
+    "I tried them"
+   ],
+   "Q": [
+    "f",
+    "I saw them"
+   ]
+  },
+  "les jeux vidéo": {
+   "V": [
+    "mp",
+    "I watched them"
+   ],
+   "Y": [
+    "mp",
+    "I tried them"
+   ],
+   "G": [
+    "mp",
+    "I practiced them"
+   ],
+   "P": [
+    "mp",
+    "I painted them"
+   ],
+   "Q": [
+    "mp",
+    "I saw them"
+   ]
+  },
+  "la série": {
+   "V": [
+    "f",
+    "I watched it"
+   ],
+   "O": [
+    "f",
+    "I listened to it"
+   ],
+   "Y": [
+    "f",
+    "I tried it"
+   ],
+   "Q": [
+    "f",
+    "I saw it"
+   ]
+  },
+  "la radio": {
+   "O": [
+    "f",
+    "I listened to it"
+   ],
+   "P": [
+    "f",
+    "I painted it"
+   ],
+   "Y": [
+    "f",
+    "I tried it"
+   ]
+  },
+  "le journal": {
+   "T": [
+    "m",
+    "I read it"
+   ],
+   "P": [
+    "m",
+    "I painted it"
+   ],
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "Q": [
+    "m",
+    "I saw it"
+   ]
+  },
+  "les cartes": {
+   "P": [
+    "fp",
+    "I painted them"
+   ],
+   "V": [
+    "fp",
+    "I watched them"
+   ],
+   "Y": [
+    "fp",
+    "I tried them"
+   ],
+   "Q": [
+    "fp",
+    "I saw them"
+   ]
+  },
+  "le violon": {
+   "G": [
+    "m",
+    "I practiced it"
+   ],
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "P": [
+    "m",
+    "I painted it"
+   ],
+   "O": [
+    "m",
+    "I listened to it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "Q": [
+    "m",
+    "I saw it"
+   ]
+  },
+  "la trompette": {
+   "G": [
+    "f",
+    "I practiced it"
+   ],
+   "V": [
+    "f",
+    "I watched it"
+   ],
+   "P": [
+    "f",
+    "I painted it"
+   ],
+   "O": [
+    "f",
+    "I listened to it"
+   ],
+   "Y": [
+    "f",
+    "I tried it"
+   ],
+   "Q": [
+    "f",
+    "I saw it"
+   ]
+  },
+  "le saxophone": {
+   "G": [
+    "m",
+    "I practiced it"
+   ],
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "P": [
+    "m",
+    "I painted it"
+   ],
+   "O": [
+    "m",
+    "I listened to it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "Q": [
+    "m",
+    "I saw it"
+   ]
+  },
+  "la flûte": {
+   "G": [
+    "f",
+    "I practiced it"
+   ],
+   "V": [
+    "f",
+    "I watched it"
+   ],
+   "P": [
+    "f",
+    "I painted it"
+   ],
+   "O": [
+    "f",
+    "I listened to it"
+   ],
+   "Y": [
+    "f",
+    "I tried it"
+   ],
+   "Q": [
+    "f",
+    "I saw it"
+   ]
+  },
+  "l'accordéon": {
+   "G": [
+    "m",
+    "I practiced it"
+   ],
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "P": [
+    "m",
+    "I painted it"
+   ],
+   "O": [
+    "m",
+    "I listened to it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "Q": [
+    "m",
+    "I saw it"
+   ]
+  },
+  "le podcast": {
+   "O": [
+    "m",
+    "I listened to it"
+   ],
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ]
+  },
+  "le concert": {
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "O": [
+    "m",
+    "I listened to it"
+   ],
+   "P": [
+    "m",
+    "I painted it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "Q": [
+    "m",
+    "I saw it"
+   ]
+  },
+  "le volley": {
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "G": [
+    "m",
+    "I practiced it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "O": [
+    "m",
+    "I listened to it"
+   ]
+  },
+  "le baseball": {
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "G": [
+    "m",
+    "I practiced it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "O": [
+    "m",
+    "I listened to it"
+   ]
+  },
+  "le golf": {
+   "G": [
+    "m",
+    "I practiced it"
+   ],
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "O": [
+    "m",
+    "I listened to it"
+   ]
+  },
+  "le ping-pong": {
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "G": [
+    "m",
+    "I practiced it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "O": [
+    "m",
+    "I listened to it"
+   ]
+  },
+  "le bowling": {
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "G": [
+    "m",
+    "I practiced it"
+   ],
+   "O": [
+    "m",
+    "I listened to it"
+   ]
+  },
+  "les échecs": {
+   "V": [
+    "mp",
+    "I watched it"
+   ],
+   "G": [
+    "mp",
+    "I practiced it"
+   ],
+   "Y": [
+    "mp",
+    "I tried it"
+   ],
+   "O": [
+    "mp",
+    "I listened to it"
+   ],
+   "Q": [
+    "mp",
+    "I saw it"
+   ]
+  },
+  "les fléchettes": {
+   "Y": [
+    "fp",
+    "I tried them"
+   ],
+   "V": [
+    "fp",
+    "I watched them"
+   ],
+   "G": [
+    "fp",
+    "I practiced them"
+   ],
+   "P": [
+    "fp",
+    "I painted them"
+   ],
+   "Q": [
+    "fp",
+    "I saw them"
+   ]
+  },
+  "le billard": {
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "G": [
+    "m",
+    "I practiced it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "O": [
+    "m",
+    "I listened to it"
+   ]
+  },
+  "le rugby": {
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "G": [
+    "m",
+    "I practiced it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "O": [
+    "m",
+    "I listened to it"
+   ]
+  },
+  "le hockey": {
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "G": [
+    "m",
+    "I practiced it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "O": [
+    "m",
+    "I listened to it"
+   ]
+  },
+  "la boxe": {
+   "Y": [
+    "f",
+    "I tried it"
+   ],
+   "G": [
+    "f",
+    "I practiced it"
+   ],
+   "V": [
+    "f",
+    "I watched it"
+   ]
+  },
+  "la danse": {
+   "G": [
+    "f",
+    "I practiced it"
+   ],
+   "Y": [
+    "f",
+    "I tried it"
+   ],
+   "V": [
+    "f",
+    "I watched it"
+   ],
+   "P": [
+    "f",
+    "I painted it"
+   ],
+   "Q": [
+    "f",
+    "I saw it"
+   ]
+  },
+  "le karaté": {
+   "G": [
+    "m",
+    "I practiced it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "V": [
+    "m",
+    "I watched it"
+   ]
+  },
+  "le ski": {
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "G": [
+    "m",
+    "I practiced it"
+   ],
+   "V": [
+    "m",
+    "I watched it"
+   ]
+  },
+  "le skate": {
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "G": [
+    "m",
+    "I practiced it"
+   ],
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "P": [
+    "m",
+    "I painted it"
+   ],
+   "Q": [
+    "m",
+    "I saw it"
+   ]
+  },
+  "le surf": {
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "G": [
+    "m",
+    "I practiced it"
+   ],
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "P": [
+    "m",
+    "I painted it"
+   ],
+   "Q": [
+    "m",
+    "I saw it"
+   ]
+  },
+  "l'escalade": {
+   "Y": [
+    "f",
+    "I tried it"
+   ],
+   "G": [
+    "f",
+    "I practiced it"
+   ],
+   "V": [
+    "f",
+    "I watched it"
+   ]
+  },
+  "la méditation": {
+   "G": [
+    "f",
+    "I practiced it"
+   ],
+   "Y": [
+    "f",
+    "I tried it"
+   ]
+  },
+  "le vélo": {
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "G": [
+    "m",
+    "I practiced it"
+   ],
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "P": [
+    "m",
+    "I painted it"
+   ],
+   "Q": [
+    "m",
+    "I saw it"
+   ]
+  },
+  "la salsa": {
+   "B": [
+    "f",
+    "I danced it"
+   ],
+   "G": [
+    "f",
+    "I practiced it"
+   ],
+   "Y": [
+    "f",
+    "I tried it"
+   ],
+   "V": [
+    "f",
+    "I watched it"
+   ],
+   "O": [
+    "f",
+    "I listened to it"
+   ],
+   "Q": [
+    "f",
+    "I saw it"
+   ]
+  },
+  "le portrait": {
+   "P": [
+    "m",
+    "I painted it"
+   ],
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "Q": [
+    "m",
+    "I saw it"
+   ]
+  },
+  "le paysage": {
+   "P": [
+    "m",
+    "I painted it"
+   ],
+   "Q": [
+    "m",
+    "I saw it"
+   ],
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ]
+  },
+  "le mur": {
+   "P": [
+    "m",
+    "I painted it"
+   ],
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "Q": [
+    "m",
+    "I saw it"
+   ]
+  },
+  "la fleur": {
+   "Q": [
+    "f",
+    "I saw it"
+   ],
+   "P": [
+    "f",
+    "I painted it"
+   ],
+   "V": [
+    "f",
+    "I watched it"
+   ]
+  },
+  "le magazine": {
+   "T": [
+    "m",
+    "I read it"
+   ],
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "P": [
+    "m",
+    "I painted it"
+   ],
+   "Q": [
+    "m",
+    "I saw it"
+   ]
+  },
+  "la bande dessinée": {
+   "T": [
+    "f",
+    "I read it"
+   ],
+   "P": [
+    "f",
+    "I painted it"
+   ],
+   "V": [
+    "f",
+    "I watched it"
+   ],
+   "Y": [
+    "f",
+    "I tried it"
+   ],
+   "Q": [
+    "f",
+    "I saw it"
+   ]
+  },
+  "le dessin animé": {
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "O": [
+    "m",
+    "I listened to it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "Q": [
+    "m",
+    "I saw it"
+   ]
+  },
+  "le coucher de soleil": {
+   "Q": [
+    "m",
+    "I saw it"
+   ],
+   "V": [
+    "m",
+    "I watched it"
+   ],
+   "P": [
+    "m",
+    "I painted it"
+   ]
+  },
+  "la vidéo": {
+   "V": [
+    "f",
+    "I watched it"
+   ],
+   "O": [
+    "f",
+    "I listened to it"
+   ],
+   "Y": [
+    "f",
+    "I tried it"
+   ],
+   "Q": [
+    "f",
+    "I saw it"
+   ]
+  },
+  "le roman": {
+   "T": [
+    "m",
+    "I read it"
+   ],
+   "Y": [
+    "m",
+    "I tried it"
+   ],
+   "O": [
+    "m",
+    "I listened to it"
+   ],
+   "Q": [
+    "m",
+    "I saw it"
+   ]
+  }
+ },
+ "that": {
+  "M": [
+   "J'ai joué à ça",
+   "I played that"
+  ],
+  "V": [
+   "J'ai regardé ça",
+   "I watched that"
+  ],
+  "P": [
+   "J'ai peint ça",
+   "I painted that"
+  ],
+  "Q": [
+   "J'ai vu ça",
+   "I saw that"
+  ],
+  "O": [
+   "J'ai écouté ça",
+   "I listened to that"
+  ],
+  "T": [
+   "J'ai lu ça",
+   "I read that"
+  ],
+  "S": [
+   "J'ai chanté ça",
+   "I sang that"
+  ],
+  "G": [
+   "J'ai pratiqué ça",
+   "I practiced that"
+  ],
+  "Y": [
+   "J'ai essayé ça",
+   "I tried that"
+  ]
+ }
+}
