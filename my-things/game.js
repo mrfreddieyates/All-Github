@@ -25,19 +25,29 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
 // What this browser remembers. mode: pictures or sound. high: best score for each length (for the sound mode: s1, s2...). seen: how often each noun came by. due: the verbs that wait for their turn on the screen.
 // open: how many nouns are in the game. right: right answers since the last ones opened. story: [noun, verb] pairs of the last day.
 // from: how many nouns the game began with. notes: what each noun or verb sounds like, typed in by the player, and noted: when.
-// rounds: how many were played. learn: for each noun, right and wrong count its matches and its misses (a wrong verb, or it fell off the screen),
+// topic: cleaning, family or business. rounds: how many were played. learn: for each noun, right and wrong count its matches and its misses (a wrong verb, or it fell off the screen),
 // row the matches since the last miss, and last and due the rounds in which its pop-up showed and may show again
-const FRESH = { mode: 'pictures', min: 2, high: {}, seen: {}, open: FIRST, right: 0, story: [], notes: {}, noted: {}, rounds: 0, learn: {} };
-let me = structuredClone(FRESH);
-try { me = { ...me, ...JSON.parse(localStorage.getItem(KEY)) } } catch (e) {}
-if (!me.from) { // the game used to begin with 20 nouns
-  if (me.open === 20 && !me.pairs?.length) { me.open = FIRST; me.right = 0 }
-  me.from = FIRST;
-  delete me.pairs;
+// Each topic has its own progress: everything here but mode, min, topic, notes and noted is in topics, and my is the part for the topic that is on now
+const NEW = { high: {}, seen: {}, open: FIRST, right: 0, story: [], rounds: 0, learn: {}, from: FIRST };
+const FRESH = { mode: 'pictures', min: 2, topic: 'cleaning', topics: {}, notes: {}, noted: {} };
+function shaped(d = {}) { // what was remembered before there were topics is all about cleaning
+  if (!d.topics) {
+    const { mode, min, notes, noted, pairs, shown, ...old } = d;
+    if (!old.from) { // the game used to begin with 20 nouns
+      if (old.open === 20 && !pairs?.length) { old.open = FIRST; old.right = 0 }
+      old.from = FIRST;
+    }
+    d = { ...Object.fromEntries(Object.entries({ mode, min, notes, noted }).filter(([, v]) => v !== undefined)), topics: { cleaning: old } };
+  }
+  const topics = Object.fromEntries(['cleaning', 'family', 'business'].map(t => [t, { ...structuredClone(NEW), ...d.topics[t] }]));
+  return { ...structuredClone(FRESH), ...d, topics };
 }
+let me = shaped();
+try { me = shaped(JSON.parse(localStorage.getItem(KEY)) || {}) } catch (e) {}
+let my = me.topics[me.topic];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)) } catch (e) {} Login.changed() };
 
-let verbs = [], nouns = [], links = [], art = {};
+let verbs = [], nouns = [], links = [], art = {}, topic = ''; // the topic that is loaded
 let bubbles = [], board = [], waiting = [], round = null, on = false, before = 0;
 
 function picture(name) {
@@ -53,20 +63,20 @@ const least = (list, count) => shuffle(list).sort((a, b) => (count[a.fr] || 0) -
 // ---- The verbs at the bottom ----
 // words.json has for each noun every verb that makes sense with it (yes): the sentence, its English, and a 1 for a best fit.
 // All of them score. Any other verb makes no sense with the noun. A noun only comes down while one of its verbs is there.
-const inPlay = () => nouns.slice(0, me.open);
+const inPlay = () => nouns.slice(0, my.open);
 const bestFit = (n, v) => !!n.yes[v.id]?.[2];
 const fits = (n, four) => four.some(v => n.yes[v.id]);
 const playable = four => inPlay().filter(n => fits(n, four));
 // How good four verbs are together: the nouns that came by least count most, and each verb needs nouns of its own
 function worth(four) {
-  const list = playable(four), fewest = Math.min(...inPlay().map(n => me.seen[n.fr] || 0)), own = Math.min(...four.map(v => list.filter(n => n.yes[v.id]).length));
+  const list = playable(four), fewest = Math.min(...inPlay().map(n => my.seen[n.fr] || 0)), own = Math.min(...four.map(v => list.filter(n => n.yes[v.id]).length));
   if (!own || list.length < 5) return own + list.length - 1000; // too few nouns: only if there is nothing better
   const easy = list.filter(n => four.filter(v => n.yes[v.id]).length > 3).length / 2; // any verb would do
   const top = list.filter(n => four.some(v => bestFit(n, v))).length / list.length; // a best fit to find
-  return Math.min(ROOM, list.length) * 2 + Math.min(2, own) * 6 + list.reduce((sum, n) => sum + 9 / (1 + (me.seen[n.fr] || 0) - fewest) ** 2, 0) - easy + top * 12;
+  return Math.min(ROOM, list.length) * 2 + Math.min(2, own) * 6 + list.reduce((sum, n) => sum + 9 / (1 + (my.seen[n.fr] || 0) - fewest) ** 2, 0) - easy + top * 12;
 }
 // Every verb gets its turn: the ones in this list have not been on the screen yet since the last time all of them were. It goes on from day to day
-const turns = () => { if (!me.due?.length) me.due = verbs.map(v => v.id).filter(id => !board.some(s => s?.v.id === id)); return me.due };
+const turns = () => { if (!my.due?.length) my.due = verbs.map(v => v.id).filter(id => !board.some(s => s?.v.id === id)); return my.due };
 const fresh = set => set.filter(v => turns().includes(v.id)).length;
 // New verbs for these places on the board. Every noun in the air keeps a natural verb
 function newVerbs(slots) {
@@ -91,7 +101,7 @@ function putVerb(slot, v) {
     clearTimeout(s.back);
     s.back = setTimeout(() => { el.classList.remove('eng'); text.textContent = curly(v.fr); text.lang = 'fr' }, 1300);
   });
-  me.due = turns().filter(id => id !== v.id);
+  my.due = turns().filter(id => id !== v.id);
   round.rest.delete(v);
   round.rest.forEach(others => others.delete(v));
   if (old) old.replaceWith(el); else $('verbs').append(el);
@@ -139,7 +149,7 @@ function changeVerbs(dt) { // every 25 to 45 seconds 1 or 2 new verbs, and a new
   plan();
 }
 function plan() { // when the next verbs come, and how many: sooner and 2 at once while many still wait for their turn
-  const wait = Math.ceil(me.due.length / 2), soon = round.left / (wait + 1);
+  const wait = Math.ceil(my.due.length / 2), soon = round.left / (wait + 1);
   round.turn = wait > 1 ? Math.max(TURN[0], Math.min(TURN[1], soon)) : between(...TURN);
   round.swap = wait > 1 ? 2 : between(1, 2);
 }
@@ -151,7 +161,7 @@ function nextNoun() { // a noun that came by least, for a verb that still waits 
   if (!s) return null;
   s.left--;
   const some = list.filter(n => n.yes[s.v.id]), top = some.filter(n => four.some(v => bestFit(n, v)));
-  return least(top.length && Math.random() < .8 ? top : some, me.seen); // mostly one with a best fit on the screen
+  return least(top.length && Math.random() < .8 ? top : some, my.seen); // mostly one with a best fit on the screen
 }
 function measure() {
   const W = field.clientWidth, H = field.clientHeight;
@@ -183,7 +193,7 @@ function drop() {
   field.append(el);
   grab(b);
   Sound.pop(1 + Math.random() * .4, .14);
-  me.seen[n.fr] = (me.seen[n.fr] || 0) + 1;
+  my.seen[n.fr] = (my.seen[n.fr] || 0) + 1;
   round.lately = [...round.lately, n].slice(-4);
   round.since = 0;
 }
@@ -285,14 +295,14 @@ function match(b, s) {
 }
 // When a noun shows its pop-up: at its first match ever, and then again after 2 to 5 rounds. A noun with a miss
 // comes back after 2. The longer it goes without one, the longer it stays away.
-const learning = n => me.learn[n.fr] ??= { right: 0, wrong: 0, row: 0, last: 0, due: 0 };
+const learning = n => my.learn[n.fr] ??= { right: 0, wrong: 0, row: 0, last: 0, due: 0 };
 function matched(n) { // counts the match. True if the pop-up shows now
   const l = learning(n);
   l.right++;
   l.row++;
-  if (me.rounds < l.due) return false;
-  l.last = me.rounds;
-  l.due = me.rounds + (l.missed ? 2 : l.row < 3 ? between(2, 4) : l.row < 6 ? between(3, 5) : between(4, 5));
+  if (my.rounds < l.due) return false;
+  l.last = my.rounds;
+  l.due = my.rounds + (l.missed ? 2 : l.row < 3 ? between(2, 4) : l.row < 6 ? between(3, 5) : between(4, 5));
   delete l.missed;
   return true;
 }
@@ -368,9 +378,9 @@ function news() {
   Sound.jackpot();
 }
 function learn() { // enough right answers open the next nouns
-  me.right++;
-  if (me.right >= TO_OPEN && me.open < nouns.length) {
-    me.right = 0;
+  my.right++;
+  if (my.right >= TO_OPEN && my.open < nouns.length) {
+    my.right = 0;
     openMore();
     round.news = true;
     if (!round.hold) news();
@@ -379,12 +389,12 @@ function learn() { // enough right answers open the next nouns
   count();
 }
 function openMore() { // the new nouns come a few times more than the others at first, but do not take over
-  const usual = inPlay().reduce((sum, n) => sum + (me.seen[n.fr] || 0), 0) / me.open;
-  me.open = Math.min(nouns.length, me.open + NEXT);
-  for (const n of inPlay().slice(-NEXT)) me.seen[n.fr] = Math.max(0, Math.round(usual) - 3);
+  const usual = inPlay().reduce((sum, n) => sum + (my.seen[n.fr] || 0), 0) / my.open;
+  my.open = Math.min(nouns.length, my.open + NEXT);
+  for (const n of inPlay().slice(-NEXT)) my.seen[n.fr] = Math.max(0, Math.round(usual) - 3);
 }
 function count() {
-  $('count').textContent = `${me.open} of ${nouns.length} things` + (me.open < nouns.length ? ` · ${TO_OPEN - me.right} right to open more` : '');
+  $('count').textContent = `${my.open} of ${nouns.length} things` + (my.open < nouns.length ? ` · ${TO_OPEN - my.right} right to open more` : '');
 }
 function miss(b, s) { // it makes no sense: no points, and the bubble goes back up and keeps falling
   b.el.classList.add('no');
@@ -395,7 +405,7 @@ function miss(b, s) { // it makes no sense: no points, and the bubble goes back 
   Sound.wrong();
   flash(s, 'no');
 }
-const again = n => { me.seen[n.fr] = Math.max(0, (me.seen[n.fr] || 0) - 1) }; // it comes back sooner
+const again = n => { my.seen[n.fr] = Math.max(0, (my.seen[n.fr] || 0) - 1) }; // it comes back sooner
 function landed(b) { // nobody caught it: it fades away and comes back later
   again(b.n);
   missed(b.n);
@@ -423,7 +433,7 @@ function burst(x, y) {
 
 // ---- The day ----
 function score() {
-  const high = me.high[round.key] || 0;
+  const high = my.high[round.key] || 0;
   $('points').textContent = round.points;
   $('goal').textContent = !high ? 'Points' : round.points > high ? 'New best!' : `Best ${high}`;
 }
@@ -438,8 +448,8 @@ function begin() {
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
   field.replaceChildren();
   bubbles = []; waiting = [];
-  round = { ear: me.mode === 'sound', key: (me.mode === 'sound' ? 's' : '') + me.min, min: me.min, left: me.min * 60, points: 0, run: 0, rush: 0, pace: 1, hits: new Map(), rest: new Map(), retry: 0, turn: 0, swap: 1, met: new Set(), showing: null, best: 0, got: 0, since: EVERY - .6, hold: 0, lately: [], story: [] };
-  me.rounds++;
+  round = { topic, ear: me.mode === 'sound', key: (me.mode === 'sound' ? 's' : '') + me.min, min: me.min, left: me.min * 60, points: 0, run: 0, rush: 0, pace: 1, hits: new Map(), rest: new Map(), retry: 0, turn: 0, swap: 1, met: new Set(), showing: null, best: 0, got: 0, since: EVERY - .6, hold: 0, lately: [], story: [] };
+  my.rounds++;
   save();
   tip();
   dealVerbs();
@@ -498,20 +508,20 @@ function over() {
   shown();
   bubbles.forEach(b => b.el.remove());
   bubbles = []; waiting = [];
-  me.story = [...new Map(round.story)];
+  my.story = [...new Map(round.story)];
   $('won').textContent = round.points;
   $('did').textContent = round.got;
   $('row').textContent = round.best;
-  round.pays = me.story.length > 0;
+  round.pays = my.story.length > 0;
   $('hear').hidden = !round.pays;
-  $('record').textContent = rank() ? 'New best score!' : round.points ? `Best for ${round.min} min: ${me.high[round.key]}` : 'No matches this time. Try again!';
+  $('record').textContent = rank() ? 'New best score!' : round.points ? `Best for ${round.min} min: ${my.high[round.key]}` : 'No matches this time. Try again!';
   Sound.jackpot();
   $('done').showModal();
   Login.send();
 }
 function rank() { // true for a new high score
-  const better = round.points > (me.high[round.key] || 0);
-  if (better) me.high[round.key] = round.points;
+  const better = round.points > (my.high[round.key] || 0);
+  if (better) my.high[round.key] = round.points;
   save();
   return better;
 }
@@ -526,7 +536,7 @@ function three(n, v) { // the noun and two others, if possible ones that make no
 async function story() {
   const t = ++telling, pays = !!round?.pays, byName = Object.fromEntries(nouns.map(n => [n.fr, n]));
   if (round) round.pays = false; // it wins points once
-  const all = me.story.map(([fr, id]) => ({ n: byName[fr], v: verbs.find(v => v.id === id) })).filter(l => l.n?.yes[l.v?.id]), keep = new Set(shuffle(all).slice(0, STORY_LINES)), list = all.filter(l => keep.has(l));
+  const all = my.story.map(([fr, id]) => ({ n: byName[fr], v: verbs.find(v => v.id === id) })).filter(l => l.n?.yes[l.v?.id]), keep = new Set(shuffle(all).slice(0, STORY_LINES)), list = all.filter(l => keep.has(l));
   let right = 0, won = 0, deck = [];
   $('tell').hidden = true;
   $('lines').replaceChildren();
@@ -618,29 +628,33 @@ function closeStory() {
 
 // ---- Login: login.js keeps this progress in a Google Sheet, so that it comes along to other browsers ----
 // Two copies of the progress become one, and nothing learned is lost: the most of each count, and the newest of each note
+const most = (x = {}, y = {}) => Object.fromEntries([...new Set([...Object.keys(x), ...Object.keys(y)])].map(k => [k, Math.max(x[k] || 0, y[k] || 0)]));
 function both(a, b) {
-  const most = (x = {}, y = {}) => Object.fromEntries([...new Set([...Object.keys(x), ...Object.keys(y)])].map(k => [k, Math.max(x[k] || 0, y[k] || 0)]));
-  const learn = { ...a.learn }, notes = {}, noted = most(a.noted, b.noted), ahead = (b.rounds || 0) > (a.rounds || 0) ? b : a;
-  for (const [k, l] of Object.entries(b.learn || {})) if (!learn[k] || l.right + l.wrong > learn[k].right + learn[k].wrong) learn[k] = l;
-  for (const k of new Set([...Object.keys(a.notes || {}), ...Object.keys(b.notes || {})])) {
-    const t = ((b.noted?.[k] || 0) > (a.noted?.[k] || 0) || !(a.noted?.[k] || a.notes?.[k]) ? b : a).notes?.[k];
+  const notes = {}, noted = most(a.noted, b.noted);
+  for (const k of new Set([...Object.keys(a.notes), ...Object.keys(b.notes)])) {
+    const t = ((b.noted[k] || 0) > (a.noted[k] || 0) || !(a.noted[k] || a.notes[k]) ? b : a).notes[k];
     if (t) notes[k] = t;
   }
-  const open = Math.max(a.open || FIRST, b.open || FIRST);
-  return { ...b, ...a, high: most(a.high, b.high), seen: most(a.seen, b.seen), learn, notes, noted, open,
-    right: Math.max(...[a, b].filter(m => m.open === open).map(m => m.right || 0), 0), rounds: Math.max(a.rounds || 0, b.rounds || 0), story: ahead.story?.length ? ahead.story : a.story || [] };
+  return { ...b, ...a, notes, noted, topics: Object.fromEntries(Object.keys(a.topics).map(t => [t, bothTopics(a.topics[t], b.topics[t])])) };
+}
+function bothTopics(a, b) {
+  const learn = { ...a.learn }, open = Math.max(a.open, b.open), ahead = b.rounds > a.rounds ? b : a;
+  for (const [k, l] of Object.entries(b.learn)) if (!learn[k] || l.right + l.wrong > learn[k].right + learn[k].wrong) learn[k] = l;
+  return { ...b, ...a, high: most(a.high, b.high), seen: most(a.seen, b.seen), learn, open,
+    right: Math.max(...[a, b].filter(m => m.open === open).map(m => m.right)), rounds: Math.max(a.rounds, b.rounds), story: ahead.story.length ? ahead.story : a.story };
 }
 Login.start({
   read: () => me,
   // from: the progress in the sheet. mine: whether what this browser has belongs to the same person
   take(from, mine) {
-    me = mine ? both(me, from) : { ...structuredClone(FRESH), from: FIRST, ...from };
+    me = mine ? both(me, shaped(from)) : { ...shaped(from), topic: me.topic };
+    my = me.topics[me.topic];
     try { localStorage.setItem(KEY, JSON.stringify(me)) } catch (e) {}
     lengths();
     if (tab !== 'notes') tab = me.mode;
     modes();
     count();
-    $('again').hidden = !me.story.length;
+    $('again').hidden = !my.story.length;
   },
 });
 
@@ -651,14 +665,19 @@ function modes() {
   const ear = me.mode === 'sound', notes = tab === 'notes', ball = $('demo').querySelector('.ball');
   for (const b of $('modes').children) b.setAttribute('aria-pressed', b.dataset.mode === tab);
   $('st').textContent = notes ? 'What does it sound like?' : ear ? 'Drag each sound to its verb' : 'Drag each picture to its verb';
+  const about = TOPICS[me.topic];
+  for (const b of $('topics').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.topic === me.topic);
   $('how').textContent = ear ? 'Listen: the bubbles only have a sound, and each has its own color. The picture shows when you match it. Tap a bubble or a verb to hear it again.'
-    : 'You hear each thing as it floats down. Pick a verb that makes sense: you can wash a plate, but you can’t sweep it. Tap a bubble or a verb to hear it again.';
+    : 'You hear each thing as it floats down. Pick a verb that makes sense: ' + about.how + '. Tap a bubble or a verb to hear it again.';
   $('game').hidden = notes;
   $('notes').hidden = !notes;
   $('start').classList.toggle('tall', notes);
   if (notes) listNotes();
   ball.classList.toggle('ear', ear);
-  paint(ball.firstElementChild, ear ? 'SPEAKER' : 'fork-and-knife-with-plate');
+  const [thing, act, words] = about.demo, card = $('demo').querySelector('.card');
+  paint(ball.firstElementChild, ear ? 'SPEAKER' : thing);
+  paint(card.firstElementChild, act);
+  card.lastChild.data = words;
 }
 function noteField(w) { // what this word sounds like, in up to 50 characters. It is saved while it is typed
   const note = document.createElement('input');
@@ -676,7 +695,7 @@ function noteField(w) { // what this word sounds like, in up to 50 characters. I
 }
 function listNotes() { // every verb and noun with its note
   for (const f of $('list').querySelectorAll('.note')) f.value = me.notes[f.name] || ''; // the day review can change them too
-  for (const t of $('list').querySelectorAll('.tally')) { const l = me.learn[t.dataset.of]; t.textContent = l ? `${l.right} right · ${l.wrong} missed` : '' }
+  for (const t of $('list').querySelectorAll('.tally')) { const l = my.learn[t.dataset.of]; t.textContent = l ? `${l.right} right · ${l.wrong} missed` : '' }
   if ($('list').children.length || !nouns.length) return;
   const title = t => { const h = document.createElement('h3'); h.textContent = t; return h };
   const row = w => {
@@ -687,7 +706,7 @@ function listNotes() { // every verb and noun with its note
     fr.lang = 'fr';
     en.textContent = w.en;
     words.append(fr, en);
-    if (!w.verb) { const t = document.createElement('small'), l = me.learn[w.fr]; t.className = 'tally'; t.dataset.of = w.fr; t.textContent = l ? `${l.right} right · ${l.wrong} missed` : ''; words.append(t) }
+    if (!w.verb) { const t = document.createElement('small'), l = my.learn[w.fr]; t.className = 'tally'; t.dataset.of = w.fr; t.textContent = l ? `${l.right} right · ${l.wrong} missed` : ''; words.append(t) }
     hear.append(picture(w.pic), words, picture('SPEAKER'));
     hear.addEventListener('click', () => Sound.say(w.fr));
     d.append(hear, noteField(w));
@@ -705,7 +724,7 @@ function menu(first = me.mode) {
   $('back').hidden = !round?.live;
   lengths();
   modes();
-  $('again').hidden = !me.story.length;
+  $('again').hidden = !my.story.length;
   if (!$('start').open) $('start').showModal();
 }
 $('long').addEventListener('click', e => { const m = +e.target.dataset.min; if (m) { me.min = m; save(); lengths() } });
@@ -720,21 +739,27 @@ for (const e of ['pointerup', 'click']) $('pause').addEventListener(e, () => hal
 $('show').addEventListener('click', () => { if (on) shown() }); // a tap goes on sooner
 // The menu in the corner: the day waits behind it, and goes on when it closes without a choice
 for (const e of ['pointerup', 'click']) $('menu').addEventListener(e, () => {
-  for (const b of $('corner').querySelectorAll('[data-go]')) b.setAttribute('aria-pressed', b.dataset.go === (round?.ear ? 'sound' : 'pictures'));
+  for (const b of $('corner').querySelectorAll('[data-go]')) b.setAttribute('aria-pressed', b.dataset.go === (round?.ear ? 'sound' : 'pictures') || b.dataset.go === round?.topic);
   halt('corner');
 });
 $('corner').addEventListener('click', e => {
   if (e.target.closest('.login')) return; // it opens over this menu, and the day keeps waiting
   const to = e.target.closest('button')?.dataset.go;
   if (to && e.target.closest('button').getAttribute('aria-pressed') !== 'true') {
-    if (to !== 'notes') { me.mode = to; save() }
+    if (TOPICS[to]) use(to); else if (to !== 'notes') { me.mode = to; save() }
     $('corner').close('left');
-    menu(to);
+    menu(to === 'notes' ? to : me.mode);
   } else if (e.target === $('corner') || e.target.closest('button')) $('corner').close(''); // a tap beside it, too
 });
 $('corner').addEventListener('close', () => { if ($('corner').returnValue !== 'left') carryOn(); $('corner').returnValue = '' });
 $('back').addEventListener('click', () => { $('start').close(); carryOn() });
-function carryOn() { if (round?.live && !on) { Sound.wake(); go(true) } }
+async function carryOn() { // a day goes on in its own topic
+  if (!round?.live || on) return;
+  Sound.wake();
+  if (round.topic !== me.topic || round.topic !== topic) await use(round.topic);
+  count();
+  if (!on) go(true);
+}
 $('resume').addEventListener('click', () => $('paused').close());
 $('finish').addEventListener('click', () => { round.ended = true; $('paused').close() });
 $('paused').addEventListener('close', () => { if (!round || on || !round.left) return; Sound.wake(); if (round.ended) over(); else go(true) });
@@ -746,21 +771,43 @@ $('done').addEventListener('cancel', e => { e.preventDefault(); $('done').close(
 document.addEventListener('visibilitychange', () => { if (document.hidden) { halt(); if ($('story').open) $('story').close() } });
 addEventListener('contextmenu', e => { if (e.target.tagName !== 'INPUT') e.preventDefault() });
 
-// ---- Loading ----
+// ---- Topics and loading ----
+const TOPICS = {
+  cleaning: { files: '', demo: ['fork-and-knife-with-plate', 'bubbles', 'J’ai lavé'], how: 'you can wash a plate, but you can’t sweep it' },
+  family: { files: '-family', demo: ['beer-mug', 'cup-with-straw', 'J’ai bu'], how: 'you can drink a beer, but you can’t call it' },
+  business: { files: '-business', demo: ['CONTRACT', 'writing-hand', 'J’ai signé'], how: 'you can sign a contract, but you can’t call it' },
+};
 const version = document.currentScript.src.split('?')[1] || '';
 const get = name => fetch(`${name}.json?${version}`).then(r => { if (!r.ok) throw Error(r.status); return r.json() });
-Promise.all([get('words'), get('pictures'), get('audio').catch(() => [])]).then(([words, pictures, audio]) => { // without the recordings the device's voice reads
-  art = Object.fromEntries(pictures);
-  verbs = words.filter(w => w.verb);
-  nouns = words.filter(w => w.yes);
-  links = words.filter(w => w.link);
-  Sound.addClips(audio);
-  get('sentences').then(Sound.addClips).catch(() => {}); // they load while the first bubbles fall
-  document.querySelectorAll('[data-pic]').forEach(e => paint(e, e.dataset.pic));
+const loaded = {}; // each topic loads once, when it is first picked
+function load(t) {
+  const f = TOPICS[t].files;
+  return loaded[t] ??= Promise.all([get('words' + f), get('pictures' + f), get('audio' + f).catch(() => [])]).then(([words, pictures, audio]) => { // without the recordings the device's voice reads
+    Object.assign(art, Object.fromEntries(pictures));
+    Sound.addClips(audio);
+    get('sentences' + f).then(Sound.addClips).catch(() => {}); // they load while the first bubbles fall
+    return { verbs: words.filter(w => w.verb), nouns: words.filter(w => w.yes), links: words.filter(w => w.link) };
+  }).catch(e => { delete loaded[t]; throw e });
+}
+function use(t) { // makes this the topic of the game
+  if (me.topic !== t) { me.topic = t; my = me.topics[t]; save() }
+  $('play').disabled = true;
+  $('play').textContent = 'Loading…';
   modes();
-  count();
-  $('play').disabled = false;
-  $('play').textContent = 'Play';
-}).catch(() => { $('play').textContent = 'It did not load. Reload the page to try again.' });
+  return load(t).then(words => {
+    if (me.topic !== t) return; // another one was picked in the meantime
+    ({ verbs, nouns, links } = words);
+    if (topic !== t) { $('list').replaceChildren(); $('find').value = '' }
+    topic = t;
+    document.querySelectorAll('[data-pic]').forEach(e => paint(e, e.dataset.pic));
+    modes();
+    count();
+    $('again').hidden = !my.story.length;
+    $('play').disabled = false;
+    $('play').textContent = 'Play';
+  }).catch(() => { if (me.topic === t) $('play').textContent = 'It did not load. Reload the page to try again.' });
+}
+$('topics').addEventListener('click', e => { const t = e.target.closest('button')?.dataset.topic; if (t && (t !== me.topic || t !== topic)) use(t) });
+use(me.topic);
 menu();
 }

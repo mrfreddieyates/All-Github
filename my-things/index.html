@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>My Things</title>
-<meta name="claude:search" content="My Things is a French vocabulary game about house cleaning, in the past tense. Pictures of nouns float down in bubbles and are said aloud, and you drag each one to a verb that sounds natural with it, such as the plate to J'ai lavé. New nouns open as you get more right. A story at the end asks you to recall the nouns. Sunny sky with hills, bubbles and round lettering.">
+<meta name="claude:search" content="My Things is a French vocabulary game about house cleaning about friends and family, and about business, in the past tense. Pictures of nouns float down in bubbles and are said aloud, and you drag each one to a verb that sounds natural with it, such as the plate to J'ai lavé. New nouns open as you get more right. A story at the end asks you to recall the nouns. Sunny sky with hills, bubbles and round lettering.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=16"></head><body>
+<link rel="stylesheet" href="style.css?v=17"></head><body>
 <div id="sky" aria-hidden="true"><b id="sun"></b>
 <svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice">
 <path class="far" d="M0 130Q150 60 330 110T700 80T1200 120V260H0Z"/>
@@ -19,6 +19,7 @@
 <footer id="verbs" aria-label="Verbs"><svg id="strings" aria-hidden="true"><path/><path/><path/><path/></svg><b id="hub" lang="fr" aria-hidden="true">J’ai</b></footer>
 
 <dialog id="start" aria-labelledby="st"><div id="modes" role="group" aria-label="Game mode"><button data-mode="pictures"><span class="pic" data-pic="framed-picture"></span>Pictures</button><button data-mode="sound"><span class="pic" data-pic="SPEAKER"></span>Sound only</button><button data-mode="notes"><span class="pic" data-pic="speaking-head"></span>Sounds like</button></div>
+<div id="topics" class="pick" role="group" aria-label="Topic"><button data-topic="cleaning"><span class="pic" data-pic="bubbles"></span>House cleaning</button><button data-topic="family"><span class="pic" data-pic="busts-in-silhouette"></span>Friends and family</button><small>Speciality</small><button data-topic="business"><span class="pic" data-pic="briefcase"></span>Business</button></div>
 <h2 id="st" tabindex="-1" autofocus>Drag each picture to its verb</h2>
 <button id="back" hidden>Back to my game</button>
 <div id="game"><div id="demo" aria-hidden="true"><span class="ball"><span class="pic" data-pic="fork-and-knife-with-plate"></span></span><span class="card" lang="fr"><span class="pic" data-pic="bubbles"></span>J’ai lavé</span></div>
@@ -29,7 +30,9 @@
 <div id="notes" hidden><p>Write what a word sounds like to you. Your note shows in the pop-up for that word. <span id="kept">Notes are saved in this browser only.</span></p>
 <input id="find" type="search" placeholder="Find a word" aria-label="Find a word" autocomplete="off"><div id="list"></div></div></dialog>
 
-<dialog id="corner" aria-labelledby="ct"><div><h2 id="ct">Menu</h2><h3>Type of game</h3>
+<dialog id="corner" aria-labelledby="ct"><div><h2 id="ct">Menu</h2><h3>Topic</h3>
+<button data-go="cleaning"><span class="pic" data-pic="bubbles"></span>House cleaning</button><button data-go="family"><span class="pic" data-pic="busts-in-silhouette"></span>Friends and family</button><button data-go="business"><span class="pic" data-pic="briefcase"></span>Business <small>Speciality</small></button>
+<h3>Type of game</h3>
 <button data-go="pictures"><span class="pic" data-pic="framed-picture"></span>Pictures</button><button data-go="sound"><span class="pic" data-pic="SPEAKER"></span>Sound only</button>
 <h3>Your notes</h3><button data-go="notes"><span class="pic" data-pic="speaking-head"></span>Add “sounds like”</button><button class="login" hidden><span class="pic" data-pic="key"></span><span></span></button><button class="big">Keep playing</button></div></dialog>
 
@@ -50,4 +53,4 @@
 <button class="big">Log in</button><button id="join" type="button">Make a new login</button>
 <p class="fine">This is a test login. Don’t use a PIN that you use anywhere else. A lost PIN can’t be sent to you.</p></form>
 <div id="inside" hidden><p id="state"></p><button id="leave">Log out</button></div><p id="told" role="status"></p></dialog>
-<script src="sound.js?v=16"></script><script src="login.js?v=16"></script><script src="game.js?v=16"></script></body></html>
+<script src="sound.js?v=17"></script><script src="login.js?v=17"></script><script src="game.js?v=17"></script></body></html>
