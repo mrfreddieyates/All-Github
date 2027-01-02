@@ -8,7 +8,7 @@ const SLOTS = 4;             // verbs on the screen
 const TURN = [25, 45];       // seconds until 1 or 2 of the verbs make room for others from the list
 const ENOUGH = 5;            // a verb with more matches than this rests until all the others have been on the screen
 const FIRST = 15, NEXT = 5;  // nouns to begin with, and how many open each time
-const TO_OPEN = 10;          // right answers that open the next nouns
+const TO_OPEN = 20;          // right answers that open the next nouns
 const LINGER = 2.1;          // seconds that the pop-up stays after the voice
 const SLOW = .8;             // speed of the voice while the pop-up shows
 const ROOM = 6;              // nouns the four verbs on the screen should have between them
@@ -28,14 +28,17 @@ const TOPICS = {
   activities: { files: '-activities', demo: ['guitar', 'PLAYED', 'J’ai joué'], how: 'you can play the guitar, but you can’t swim it' },
   business: { files: '-business', demo: ['CONTRACT', 'writing-hand', 'J’ai signé'], how: 'you can sign a contract, but you can’t call it' },
 };
+// The tenses. hub: what stands in the circle between the verbs
+const TENSES = { past: { name: 'past tense', hub: 'J’ai' }, present: { name: 'present tense', hub: 'Je' }, future: { name: 'near future', hub: 'Je vais' },
+  imparfait: { name: 'imparfait', hub: 'Je' }, would: { name: 'conditionnel', hub: 'Je' }, command: { name: 'commands', hub: '!' } };
 // What this browser remembers. mode: pictures or sound. high: best score for each length (for the sound mode: s1, s2...). seen: how often each noun came by. due: the verbs that wait for their turn on the screen.
 // open: how many nouns are in the game. right: right answers since the last ones opened. story: [noun, verb] pairs of the last day.
 // from: how many nouns the game began with. notes: what each noun or verb sounds like, typed in by the player, and noted: when.
 // topic: cleaning, family, activities or business. rounds: how many were played. learn: for each noun, right and wrong count its matches and its misses (a wrong verb, or it fell off the screen),
 // row the matches since the last miss, and last and due the rounds in which its pop-up showed and may show again
-// Each topic has its own progress: everything here but mode, min, topic, notes and noted is in topics, and my is the part for the topic that is on now
+// Each topic has its own progress: everything here but mode, min, topic, tense, notes and noted is in topics, and my is the part for the topic that is on now
 const NEW = { high: {}, seen: {}, open: FIRST, right: 0, story: [], rounds: 0, learn: {}, from: FIRST };
-const FRESH = { mode: 'pictures', min: 2, topic: 'cleaning', topics: {}, notes: {}, noted: {} };
+const FRESH = { mode: 'pictures', min: 2, topic: 'cleaning', tense: 'past', topics: {}, notes: {}, noted: {} };
 function shaped(d = {}) { // what was remembered before there were topics is all about cleaning
   if (!d.topics) {
     const { mode, min, notes, noted, pairs, shown, ...old } = d;
@@ -53,7 +56,7 @@ try { me = shaped(JSON.parse(localStorage.getItem(KEY)) || {}) } catch (e) {}
 let my = me.topics[me.topic];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(me)) } catch (e) {} Login.changed() };
 
-let verbs = [], nouns = [], links = [], art = {}, topic = ''; // the topic that is loaded
+let verbs = [], nouns = [], links = [], art = {}, topic = '', tense = ''; // the topic and the tense that are loaded
 let bubbles = [], board = [], waiting = [], round = null, on = false, before = 0;
 
 function picture(name) {
@@ -82,7 +85,7 @@ function worth(four) {
   return Math.min(ROOM, list.length) * 2 + Math.min(2, own) * 6 + list.reduce((sum, n) => sum + 9 / (1 + (my.seen[n.fr] || 0) - fewest) ** 2, 0) - easy + top * 12;
 }
 // Every verb gets its turn: the ones in this list have not been on the screen yet since the last time all of them were. It goes on from day to day
-const turns = () => { if (!my.due?.length) my.due = verbs.map(v => v.id).filter(id => !board.some(s => s?.v.id === id)); return my.due };
+const turns = () => { my.due = my.due?.filter(id => verbs.some(v => v.id === id)); if (!my.due?.length) my.due = verbs.map(v => v.id).filter(id => !board.some(s => s?.v.id === id)); return my.due };
 const fresh = set => set.filter(v => turns().includes(v.id)).length;
 // New verbs for these places on the board. Every noun in the air keeps a natural verb
 function newVerbs(slots) {
@@ -301,7 +304,7 @@ function match(b, s) {
 }
 // When a noun shows its pop-up: at its first match ever, and then again after 2 to 5 rounds. A noun with a miss
 // comes back after 2. The longer it goes without one, the longer it stays away.
-const learning = n => my.learn[n.fr] ??= { right: 0, wrong: 0, row: 0, last: 0, due: 0 };
+const learning = n => my.learn[n.fr + (tense === 'past' ? '' : ' · ' + tense)] ??= { right: 0, wrong: 0, row: 0, last: 0, due: 0 };
 function matched(n) { // counts the match. True if the pop-up shows now
   const l = learning(n);
   l.right++;
@@ -331,7 +334,7 @@ function show(n, v) {
   if (bestFit(n, v)) en.append(make('b', 'best', 'Best fit'));
   line.lang = 'fr';
   card.getAnimations().forEach(a => a.cancel());
-  const notes = [v, n].filter(w => me.notes[w.fr]).map(w => { const b = make('b', '', curly(w.fr)); b.lang = 'fr'; return make('p', '', b, ' sounds like ', make('q', '', me.notes[w.fr])) });
+  const notes = [v, n].filter(w => me.notes[w.past || w.fr]).map(w => { const b = make('b', '', curly(w.fr)); b.lang = 'fr'; return make('p', '', b, ' sounds like ', make('q', '', me.notes[w.past || w.fr])) });
   card.replaceChildren(make('div', 'meet', ring, ...rays, verb, noun), line, en, ...(notes.length ? [make('div', 'notes', ...notes)] : []));
   card.hidden = false;
   const mine = round.showing = {};
@@ -454,7 +457,7 @@ function begin() {
   document.querySelectorAll('dialog[open]').forEach(d => d.close());
   field.replaceChildren();
   bubbles = []; waiting = [];
-  round = { topic, ear: me.mode === 'sound', key: (me.mode === 'sound' ? 's' : '') + me.min, min: me.min, left: me.min * 60, points: 0, run: 0, rush: 0, pace: 1, hits: new Map(), rest: new Map(), retry: 0, turn: 0, swap: 1, met: new Set(), showing: null, best: 0, got: 0, since: EVERY - .6, hold: 0, lately: [], story: [] };
+  round = { topic, ear: me.mode === 'sound', key: (tense === 'past' ? '' : tense + ' ') + (me.mode === 'sound' ? 's' : '') + me.min, tense, min: me.min, left: me.min * 60, points: 0, run: 0, rush: 0, pace: 1, hits: new Map(), rest: new Map(), retry: 0, turn: 0, swap: 1, met: new Set(), showing: null, best: 0, got: 0, since: EVERY - .6, hold: 0, lately: [], story: [] };
   my.rounds++;
   save();
   tip();
@@ -539,6 +542,7 @@ function three(n, v) { // the noun and two others, if possible ones that make no
   const others = shuffle(inPlay().filter(o => o !== n)).sort((a, b) => !!a.yes[v.id] - !!b.yes[v.id]);
   return shuffle([n, ...others.slice(0, 2)]);
 }
+const small = t => t[0].toLowerCase() + t.slice(1);
 async function story() {
   const t = ++telling, pays = !!round?.pays, byName = Object.fromEntries(nouns.map(n => [n.fr, n]));
   if (round) round.pays = false; // it wins points once
@@ -557,7 +561,7 @@ async function story() {
     $('bar').firstElementChild.style.transform = `scaleX(${(k + 1) / list.length})`;
     const li = document.createElement('li'), fr = document.createElement('span'), verb = document.createElement('span'), noun = document.createElement('b'), en = document.createElement('small');
     fr.lang = 'fr';
-    verb.textContent = curly(v.fr.replace('J', 'j')) + ' ';
+    verb.textContent = curly(small(v.fr)) + ' ';
     noun.textContent = '•••';
     fr.append(curly(link.link) + ', ', verb, noun);
     li.append(fr, en);
@@ -581,7 +585,7 @@ async function story() {
         if (options[i] === n && prize) c.dataset.won = '+' + prize;
       });
       noun.textContent = curly(french.slice(v.fr.length + 1)) + '.';
-      en.textContent = `${link.en}, ${english}.`;
+      en.textContent = `${link.en}, ${/^I\b/.test(english) ? english : small(english)}.`;
       li.scrollIntoView({ block: 'nearest' });
       if (yes) right++;
       if (prize) { won += prize; round.points += prize; rank(); score(); $('gain').textContent = '+' + won; Sound.coin() }
@@ -653,7 +657,7 @@ Login.start({
   read: () => me,
   // from: the progress in the sheet. mine: whether what this browser has belongs to the same person
   take(from, mine) {
-    me = mine ? both(me, shaped(from)) : { ...shaped(from), topic: me.topic };
+    me = mine ? both(me, shaped(from)) : { ...shaped(from), topic: me.topic, tense: me.tense };
     my = me.topics[me.topic];
     try { localStorage.setItem(KEY, JSON.stringify(me)) } catch (e) {}
     lengths();
@@ -683,25 +687,31 @@ function modes() {
   const [thing, act, words] = about.demo, card = $('demo').querySelector('.card');
   paint(ball.firstElementChild, ear ? 'SPEAKER' : thing);
   paint(card.firstElementChild, act);
-  card.lastChild.data = words;
+  card.lastChild.data = curly(table?.verbs[words.replace('’', "'")]?.[me.tense] || words);
+  for (const s of document.querySelectorAll('.tense')) s.value = me.tense;
+  $('tense').textContent = 'French, ' + TENSES[me.tense].name;
 }
 function noteField(w) { // what this word sounds like, in up to 50 characters. It is saved while it is typed
   const note = document.createElement('input');
   note.className = 'note';
-  note.name = w.fr;
+  note.name = w.past || w.fr;
   note.maxLength = NOTE;
-  note.value = me.notes[w.fr] || '';
+  note.value = me.notes[note.name] || '';
   note.placeholder = 'Sounds like…';
   note.setAttribute('aria-label', `${w.fr} sounds like`);
   note.autocomplete = 'off';
   note.enterKeyHint = 'done';
   note.addEventListener('keydown', e => { if (e.key === 'Enter') note.blur() });
-  note.addEventListener('input', () => { const t = note.value.trim(); if (t) me.notes[w.fr] = t; else delete me.notes[w.fr]; me.noted[w.fr] = Date.now(); save() });
+  note.addEventListener('input', () => { const t = note.value.trim(); if (t) me.notes[note.name] = t; else delete me.notes[note.name]; me.noted[note.name] = Date.now(); save() });
   return note;
+}
+function tally(fr) { // all tenses together
+  const all = Object.entries(my.learn).filter(([k]) => k.split(' · ')[0] === fr).map(([, l]) => l), sum = f => all.reduce((s, l) => s + l[f], 0);
+  return all.length ? `${sum('right')} right · ${sum('wrong')} missed` : '';
 }
 function listNotes() { // every verb and noun with its note
   for (const f of $('list').querySelectorAll('.note')) f.value = me.notes[f.name] || ''; // the day review can change them too
-  for (const t of $('list').querySelectorAll('.tally')) { const l = my.learn[t.dataset.of]; t.textContent = l ? `${l.right} right · ${l.wrong} missed` : '' }
+  for (const t of $('list').querySelectorAll('.tally')) { t.textContent = tally(t.dataset.of) }
   if ($('list').children.length || !nouns.length) return;
   const title = t => { const h = document.createElement('h3'); h.textContent = t; return h };
   const row = w => {
@@ -712,7 +722,7 @@ function listNotes() { // every verb and noun with its note
     fr.lang = 'fr';
     en.textContent = w.en;
     words.append(fr, en);
-    if (!w.verb) { const t = document.createElement('small'), l = my.learn[w.fr]; t.className = 'tally'; t.dataset.of = w.fr; t.textContent = l ? `${l.right} right · ${l.wrong} missed` : ''; words.append(t) }
+    if (!w.verb) { const t = document.createElement('small'); t.className = 'tally'; t.dataset.of = w.fr; t.textContent = tally(w.fr); words.append(t) }
     hear.append(picture(w.pic), words, picture('SPEAKER'));
     hear.addEventListener('click', () => Sound.say(w.fr));
     d.append(hear, noteField(w));
@@ -762,7 +772,7 @@ $('back').addEventListener('click', () => { $('start').close(); carryOn() });
 async function carryOn() { // a day goes on in its own topic
   if (!round?.live || on) return;
   Sound.wake();
-  if (round.topic !== me.topic || round.topic !== topic) await use(round.topic);
+  if (round.topic !== topic || round.tense !== tense || topic !== me.topic || tense !== me.tense) await use(round.topic, round.tense);
   count();
   if (!on) go(true);
 }
@@ -780,26 +790,46 @@ addEventListener('contextmenu', e => { if (e.target.tagName !== 'INPUT') e.preve
 // ---- Topics and loading ----
 const version = document.currentScript.src.split('?')[1] || '';
 const get = name => fetch(`${name}.json?${version}`).then(r => { if (!r.ok) throw Error(r.status); return r.json() });
-const loaded = {}; // each topic loads once, when it is first picked
-function load(t) {
+let table; // tenses.json: the verbs in the other tenses, and the start of the English sentences
+const once = {}; // everything loads once, when it is first needed
+const first = (key, make) => once[key] ??= make().catch(e => { delete once[key]; throw e });
+const load = t => first(t, () => { // the words of a topic
   const f = TOPICS[t].files;
-  return loaded[t] ??= Promise.all([get('words' + f), get('pictures' + f), get('audio' + f).catch(() => [])]).then(([words, pictures, audio]) => { // without the recordings the device's voice reads
+  return Promise.all([get('words' + f), get('pictures' + f), get('audio' + f).catch(() => []), get('tenses')]).then(([words, pictures, audio, tenses]) => { // without the recordings the device's voice reads
     Object.assign(art, Object.fromEntries(pictures));
     Sound.addClips(audio);
-    get('sentences' + f).then(Sound.addClips).catch(() => {}); // they load while the first bubbles fall
+    table = tenses;
     return { verbs: words.filter(w => w.verb), nouns: words.filter(w => w.yes), links: words.filter(w => w.link) };
-  }).catch(e => { delete loaded[t]; throw e });
-}
-function use(t) { // makes this the topic of the game
-  if (me.topic !== t) { me.topic = t; my = me.topics[t]; save() }
+  });
+});
+// The words of a topic in one tense. Only the past has a recording of each sentence. In the others the verb and the rest have one each
+const conjugate = (t, tense) => first(t + tense, async () => {
+  const words = await load(t), f = TOPICS[t].files, sounds = name => get(name).then(Sound.addClips);
+  if (tense === 'past') { sounds('sentences' + f).catch(() => {}); return words } // they load while the first bubbles fall
+  sounds('parts' + f).catch(() => {});
+  await sounds('audio-' + tense).catch(() => {});
+  const english = text => { const [all, past] = text.match(/^I (had to|\S+)/), t = (table.english[past][tense] + text.slice(all.length)).trim(); return t[0].toUpperCase() + t.slice(1) };
+  const verbs = words.verbs.filter(v => table.verbs[v.fr][tense]).map(v => ({ ...v, past: v.fr, fr: table.verbs[v.fr][tense], en: english(v.en) }));
+  const nouns = words.nouns.map(n => ({ ...n, yes: Object.fromEntries(verbs.filter(v => n.yes[v.id]).map(v => {
+    const [fr, en, ...best] = n.yes[v.id], rest = fr.slice(v.past.length + 1);
+    Sound.join(`${v.fr} ${rest}`, [v.fr, rest]);
+    return [v.id, [`${v.fr} ${rest}`, english(en), ...best]];
+  })) }));
+  return { verbs, nouns, links: words.links };
+});
+function use(t, when = me.tense) { // makes this the topic and the tense of the game
+  if (me.topic !== t || me.tense !== when) { me.topic = t; me.tense = when; my = me.topics[t]; save() }
   $('play').disabled = true;
   $('play').textContent = 'Loading…';
   modes();
-  return load(t).then(words => {
-    if (me.topic !== t) return; // another one was picked in the meantime
+  return conjugate(t, when).then(words => {
+    if (me.topic !== t || me.tense !== when) return; // another one was picked in the meantime
     ({ verbs, nouns, links } = words);
-    if (topic !== t) { $('list').replaceChildren(); $('find').value = '' }
+    if (topic !== t || tense !== when) { $('list').replaceChildren(); $('find').value = '' }
     topic = t;
+    tense = when;
+    $('hub').textContent = TENSES[when].hub;
+    $('hub').classList.toggle('long', TENSES[when].hub.length > 5);
     document.querySelectorAll('[data-pic]').forEach(e => paint(e, e.dataset.pic));
     modes();
     count();
@@ -808,6 +838,10 @@ function use(t) { // makes this the topic of the game
     $('play').textContent = 'Play';
   }).catch(() => { if (me.topic === t) $('play').textContent = 'It did not load. Reload the page to try again.' });
 }
+for (const s of document.querySelectorAll('.tense')) s.addEventListener('change', () => {
+  use(me.topic, s.value);
+  if ($('corner').open) { $('corner').close('left'); menu() }
+});
 $('topics').addEventListener('click', e => { const t = e.target.closest('button')?.dataset.topic; if (t && (t !== me.topic || t !== topic)) use(t) });
 use(me.topic);
 menu();

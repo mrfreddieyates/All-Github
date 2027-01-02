@@ -162,3 +162,9 @@ dialog .x{width:44px;padding:0;border-color:transparent}
 #told:empty{display:none}
 #told{font-weight:700}
 #topics{grid-template-columns:1fr 1fr;flex:none}#topics button{display:flex;align-items:center;justify-content:center;gap:7px;font-weight:700;line-height:1.05}#topics small{display:block;font-size:13px;font-weight:600;color:#4a5b7c}#corner small{font-size:13px;font-weight:600;color:#4a5b7c}#topics .pic{width:24px;height:24px;flex:none}
+.when{display:flex;align-items:center;gap:10px;flex:none;font-size:18px;font-weight:800}
+.when select{flex:1;min-width:0;min-height:46px;padding:4px 36px 4px 14px;border:2px solid #10264d;border-radius:16px;appearance:none;-webkit-appearance:none;color:#10264d;font:700 17px/1.1 "Baloo 2",system-ui,sans-serif;background:#ffe066 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.500l5 5 5-5' fill='none' stroke='%2310264d' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center/13px}
+#hub.long{font-size:14px;line-height:1;text-align:center}
+#corner .when{display:block}
+#corner .when select{display:block;width:100%;margin-top:8px}
+#play{position:sticky;bottom:0;z-index:1;box-shadow:0 0 0 8px #fff,0 30px 0 8px #fff}
