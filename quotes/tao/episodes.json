@@ -2873,5 +2873,43 @@
    "Motivating others",
    "Let them, then let me"
   ]
+ },
+ {
+  "id": "75",
+  "book": "Abundance",
+  "title": "Too Many People Can Say No",
+  "chapter": "Govern",
+  "quote": "The idea that when too many people can block a project, good things stop getting built, even when almost everyone wants them. (Ezra Klein and Derek Thompson)",
+  "passage": "From Abundance by Ezra Klein and Derek Thompson",
+  "meaning": "Imagine your class wants to plan a field trip. Everyone votes yes. But then the rule says every single parent, teacher and the principal must sign off, and any one of them can stop it. One person worries about the weather, another about the bus, another about the cost. Before long, the trip never happens, even though almost everyone wanted it. Ezra Klein and Derek Thompson say a lot of important things, like new homes, train lines and clean energy projects, get stuck this way. So many people and steps can say no that saying yes becomes almost impossible. They aren't saying nobody should get a voice. They're saying that when every voice becomes a veto, good ideas die slowly. We need systems where people are heard, but where things can still move forward.",
+  "example": "Think about how decisions get made on your show or your platform. If every idea needs approval from five people, and any one of them can kill it, your best ideas might never see daylight. Try setting up a clear way to decide. Listen to input from your team, but give one person the final call on each type of decision. Set deadlines for feedback, so silence doesn't stall everything. You'll still hear everyone, but you'll actually ship. Here's a small practice for today. Pick one stuck decision, name who gets the final say and set a date to decide. And a question to sit with. Where in your life are you waiting for everyone to say yes, when you really just need someone to decide?",
+  "summary": "When every voice becomes a veto, good things stop getting built; listen widely, but make it clear who decides.",
+  "v": "20270102",
+  "tips": [
+   {
+    "type": "do",
+    "text": "Name one person who makes the final call for each kind of decision."
+   },
+   {
+    "type": "dont",
+    "text": "Don't let a single 'what if' stop an idea that most people support."
+   },
+   {
+    "type": "do",
+    "text": "Set deadlines for feedback so silence doesn't stall progress."
+   },
+   {
+    "type": "dont",
+    "text": "Don't add extra sign-offs without asking whether they're truly needed."
+   },
+   {
+    "type": "do",
+    "text": "Listen to concerns, then decide and move forward."
+   }
+  ],
+  "chapters": [
+   "Govern",
+   "Build"
+  ]
  }
 ]
