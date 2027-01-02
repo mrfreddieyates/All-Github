@@ -678,5 +678,90 @@
 "au": "audio/q35-6.mp3"
 }
 ]
+},
+{
+"n": 36,
+"title": "Les bonnes résolutions",
+"created": "2027-01-02T18:46:00Z",
+"qs": [
+{
+"p": "Sentence 1: tap 🔊 and listen",
+"pre": true,
+"s": "Le premier janvier, je me suis inscrit à la salle de sport.",
+"o": [
+"On the first of January, I signed up at the gym.",
+"On the first of January, I went to the swimming pool.",
+"On New Year's Eve, I signed up at the gym."
+],
+"a": 0,
+"x": "le premier janvier = January 1st. s'inscrire → je me suis inscrit (signed up). la salle de sport = the gym.",
+"au": "audio/q36-1.mp3"
+},
+{
+"p": "Sentence 2: tap 🔊 and listen",
+"pre": true,
+"s": "J'ai couru pendant vingt minutes.",
+"o": [
+"I walked for twenty minutes.",
+"I ran for twenty minutes.",
+"I ran for two minutes."
+],
+"a": 1,
+"x": "courir → j'ai couru (ran). vingt = twenty.",
+"au": "audio/q36-2.mp3"
+},
+{
+"p": "Sentence 3: tap 🔊 and listen",
+"pre": true,
+"s": "Après, j'ai mangé un gros gâteau au chocolat.",
+"o": [
+"After, I made a big chocolate cake.",
+"Before, I ate a small chocolate cake.",
+"After, I ate a big chocolate cake."
+],
+"a": 2,
+"x": "après = after. gros = big. un gâteau = a cake.",
+"au": "audio/q36-3.mp3"
+},
+{
+"p": "Sentence 4: tap 🔊 and listen",
+"pre": true,
+"s": "Je n'ai pas pu finir ma vidéo sur l'ordinateur.",
+"o": [
+"I couldn't finish my video on the computer.",
+"I could finish my video on the computer.",
+"I didn't watch my video on the computer."
+],
+"a": 0,
+"x": "je n'ai pas pu = I couldn't. finir = to finish.",
+"au": "audio/q36-4.mp3"
+},
+{
+"p": "Word 5: tap 🔊 and listen",
+"pre": true,
+"s": "une bougie",
+"o": [
+"A lamp.",
+"A candle.",
+"A match."
+],
+"a": 1,
+"x": "une bougie = a candle.",
+"au": "audio/q36-5.mp3"
+},
+{
+"p": "Word 6: tap 🔊 and listen",
+"pre": true,
+"s": "hier soir",
+"o": [
+"This morning.",
+"Tomorrow night.",
+"Last night."
+],
+"a": 2,
+"x": "hier soir = last night (yesterday evening).",
+"au": "audio/q36-6.mp3"
+}
+]
 }
 ]
