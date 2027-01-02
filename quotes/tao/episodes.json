@@ -2760,5 +2760,42 @@
    "Reading the face",
    "Eye blocking"
   ]
+ },
+ {
+  "id": "72",
+  "book": "The 48 Laws of Power",
+  "title": "Plan All the Way to the End",
+  "chapter": "Law 29",
+  "quote": "Law 29: Plan all the way to the end. (Robert Greene)",
+  "passage": "From The 48 Laws of Power by Robert Greene",
+  "meaning": "Imagine building a really tall tower out of blocks. You get super excited and stack them fast, but you never think about how tall you want it or what happens at the top. Halfway up, it starts wobbling and falls over. Now imagine a kid who first decides, I want it this tall, so I need a wide, strong bottom. Their tower stands. Robert Greene says many people fail not because they start badly, but because they only think about the beginning. They get carried away by excitement and never picture the ending. Then surprises knock them over. His law says to think all the way to the finish line before you start. Picture where you want to end up, think about what could go wrong along the way, and plan for it. That way, you stay in control instead of getting swept along.",
+  "example": "Think about your show or your platform. It's easy to get excited about launch day. But what happens after? How will you keep people coming back in month three? What if a big partner says no, or costs run higher than you expected? Planning to the end means writing down your finish line, like what success looks like a year from now, and then working backward. List the two or three biggest things that could go wrong, and decide now what you'd do. Then when surprises come, you won't panic. You'll already have a plan. Here's a small practice for today. Pick one project, write one sentence describing what the finished version looks like, and list one thing that could derail it. And a question to sit with. Where are you so excited about the start that you haven't pictured the end?",
+  "summary": "Picture the finish line and the risks along the way before you start, so surprises don't knock you over.",
+  "v": "20270101",
+  "tips": [
+   {
+    "type": "do",
+    "text": "Write one sentence describing what finished and successful looks like before you start."
+   },
+   {
+    "type": "dont",
+    "text": "Don't let launch-day excitement replace a plan for what comes after."
+   },
+   {
+    "type": "do",
+    "text": "List the two or three biggest things that could go wrong, and decide your response now."
+   },
+   {
+    "type": "dont",
+    "text": "Don't change your goal every time a small win or setback shows up."
+   },
+   {
+    "type": "do",
+    "text": "Work backward from your finish line to set this week's priorities."
+   }
+  ],
+  "chapters": [
+   "Law 29: Plan all the way to the end"
+  ]
  }
 ]
