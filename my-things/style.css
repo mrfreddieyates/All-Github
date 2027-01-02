@@ -161,4 +161,4 @@ dialog .x{width:44px;padding:0;border-color:transparent}
 #login{overflow-y:auto}
 #told:empty{display:none}
 #told{font-weight:700}
-#topics{grid-template-columns:1fr 1fr;flex:none}#topics button{display:flex;align-items:center;justify-content:center;gap:7px;font-weight:700;line-height:1.05}#topics small{align-self:center;text-align:right;font-size:15px;font-weight:700;color:#4a5b7c;padding-right:4px}#corner small{font-size:13px;font-weight:600;color:#4a5b7c}#topics .pic{width:24px;height:24px;flex:none}
+#topics{grid-template-columns:1fr 1fr;flex:none}#topics button{display:flex;align-items:center;justify-content:center;gap:7px;font-weight:700;line-height:1.05}#topics small{display:block;font-size:13px;font-weight:600;color:#4a5b7c}#corner small{font-size:13px;font-weight:600;color:#4a5b7c}#topics .pic{width:24px;height:24px;flex:none}
